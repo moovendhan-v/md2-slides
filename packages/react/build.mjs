@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds @md2slides/react from the app's own sources (src/), like the VS Code extension:
+ * Builds @cybertechmind/md2slides-react from the app's own sources (src/), like the VS Code extension:
  *   dist/index.js (+ chunks)   ESM; npm dependencies stay imports, so the host dedupes them
  *   dist/index.d.ts            the public types (src/public-types.ts)
  *   dist/styles.css            Tailwind for the studio, scoped to .m2s-root, plus icons and KaTeX
@@ -166,4 +166,4 @@ copyFileSync(join(root, "node_modules/@phosphor-icons/web/src/regular/Phosphor.w
 copyFileSync(join(pkg, "src/public-types.ts"), join(out, "index.d.ts"));
 
 rmSync(gen, { recursive: true, force: true });
-console.log(`@md2slides/react built in ${Date.now() - t0} ms → ${relative(root, out)} (${inputs.length} modules, ${layoutCount} layouts)`);
+console.log(`@cybertechmind/md2slides-react built in ${Date.now() - t0} ms → ${relative(root, out)} (${inputs.length} modules, ${layoutCount} layouts)`);

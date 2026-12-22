@@ -1,4 +1,4 @@
-// @md2slides/react public API. Shipped as dist/index.d.ts; the implementation (slide-studio.tsx)
+// @cybertechmind/md2slides-react public API. Shipped as dist/index.d.ts; the implementation (slide-studio.tsx)
 // is typed against these declarations, so they can't drift apart.
 import type { CSSProperties, JSX, Ref, RefObject } from "react";
 

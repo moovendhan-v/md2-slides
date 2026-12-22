@@ -1,4 +1,4 @@
-# @md2slides/react
+# @cybertechmind/md2slides-react
 
 md2slides' slide studio as a React component. Write slides in Markdown, or edit them directly on
 the slides, with the customizer, slide strip, layout gallery, syntax reference and presenter.
@@ -6,12 +6,12 @@ The studio follows your app's light or dark theme and its shadcn colours. The sl
 own look, set in the deck's front matter.
 
 ```bash
-npm i @md2slides/react @tanstack/react-query
+npm i @cybertechmind/md2slides-react @tanstack/react-query
 ```
 
 ```tsx
-import { SlideStudio } from "@md2slides/react";
-import "@md2slides/react/styles.css";
+import { SlideStudio } from "@cybertechmind/md2slides-react";
+import "@cybertechmind/md2slides-react/styles.css";
 
 export function DeckEditor({ markdown, save }: { markdown: string; save: (md: string) => void }) {
   return (
@@ -51,7 +51,7 @@ the copy that ships in `dist/`.
   - Images in decks need `img-src` to allow their hosts.
 - **Styles are scoped.** Tailwind's preflight and the studio's utilities apply only inside
   `.m2s-root`, using CSS `@scope`, so your page's styles are untouched.
-- **Vite dev server.** Add `optimizeDeps: { exclude: ["@md2slides/react"] }` so the `.wasm` and font
+- **Vite dev server.** Add `optimizeDeps: { exclude: ["@cybertechmind/md2slides-react"] }` so the `.wasm` and font
   URLs resolve. Production builds need nothing extra.
 
 ## Building

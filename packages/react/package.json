@@ -1,26 +1,43 @@
 {
-  "name": "@md2slides/react",
-  "version": "0.1.0",
+  "name": "@cybertechmind/md2slides-react",
+  "version": "0.1.1",
   "description": "md2slides' slide studio as a React component: Markdown slides with live preview, editing on the slides, customizer, layout gallery and presenter",
-  "keywords": ["markdown", "slides", "presentation", "deck", "md2slides", "react", "editor"],
+  "keywords": [
+    "markdown",
+    "slides",
+    "presentation",
+    "deck",
+    "md2slides",
+    "react",
+    "editor"
+  ],
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "node build.mjs",
     "prepublishOnly": "node build.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/moovendhan-v/md2-slides.git",
+    "url": "git+https://github.com/moovendhan-v/md2-slides.git",
     "directory": "packages/react"
   },
   "homepage": "https://github.com/moovendhan-v/md2-slides/tree/main/packages/react",
