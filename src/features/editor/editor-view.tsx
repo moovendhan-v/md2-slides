@@ -16,13 +16,15 @@ import { PreviewPane } from "./preview-pane";
 import { ProblemsBar } from "./problems-bar";
 import { SlideStrip } from "./slide-strip";
 import { SyntaxPanel } from "./syntax-panel";
+import { TitleEditor, useStudioHost } from "./studio-host";
 
 /** Markdown | live preview | customizer, with the slide strip underneath. */
 export function EditorView() {
   const narrow = useIsNarrow();
   const { pane, previewOn, stripOn, customOpen } = useUi();
-  const showEditor = !narrow || pane === "editor";
-  const showPreview = narrow ? pane === "preview" : previewOn;
+  const { editMode } = useStudioHost();
+  const showEditor = editMode === "markdown" && (!narrow || pane === "editor");
+  const showPreview = editMode === "slides" || (narrow ? pane === "preview" : previewOn);
   const hasFile = useWorkspace((s) => !!s.activeKey);
   const blocks = useEditor((s) => s.sourceView === "blocks");
   const { newDeck } = useFileActions();
@@ -31,8 +33,8 @@ export function EditorView() {
     return (
       <EmptyState icon="note-pencil" title="No deck open" body="Open a .md file from a repository in the sidebar, or start a new deck — it is committed to GitHub on your next push.">
         <div className="flex gap-2">
-          <Button variant="outline" className="border-zinc-800" onClick={() => setView("repo")}>Browse repositories</Button>
-          <Button className="bg-zinc-50 text-zinc-950 hover:bg-zinc-200" onClick={newDeck}>New deck</Button>
+          <Button variant="outline" className="border-border" onClick={() => setView("repo")}>Browse repositories</Button>
+          <Button className="bg-primary text-primary-foreground hover:bg-primary/90" onClick={newDeck}>New deck</Button>
         </div>
       </EmptyState>
     );
@@ -53,6 +55,7 @@ export function EditorView() {
       {stripOn && <SlideStrip />}
       <InsertMenu />
       <BlockPicker />
+      <TitleEditor />
     </div>
   );
 }

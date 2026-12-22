@@ -17,9 +17,9 @@ export function CanvasTab() {
             <button key={id} type="button" onClick={() => setOption("bg", id)} className="flex flex-col gap-1 text-left">
               <span
                 className="aspect-video w-full rounded-md"
-                style={{ background: buildLook({ ...o, bg: id }).bgCss, boxShadow: o.bg === id ? "0 0 0 2px #fafafa" : "inset 0 0 0 1px #27272a", containerType: "inline-size" }}
+                style={{ background: buildLook({ ...o, bg: id }).bgCss, boxShadow: o.bg === id ? "0 0 0 2px var(--foreground)" : "inset 0 0 0 1px var(--border)", containerType: "inline-size" }}
               />
-              <span className="text-[11px] text-zinc-400 capitalize">{id}</span>
+              <span className="text-[11px] text-muted-foreground capitalize">{id}</span>
             </button>
           ))}
         </div>

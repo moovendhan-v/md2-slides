@@ -44,7 +44,7 @@ export function RawEditor({ value, onCommit, onCancel, autoFocus = true, placeho
         if (e.key === "Escape") finish(false);
         if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) finish(true);
       }}
-      className="block w-full resize-none overflow-hidden rounded-md border border-blue-500/50 bg-zinc-950 px-3 py-2 font-mono text-[13px] leading-5 text-zinc-100 outline-none"
+      className="block w-full resize-none overflow-hidden rounded-md border border-blue-500/50 bg-background px-3 py-2 font-mono text-[13px] leading-5 text-foreground outline-none"
     />
   );
 }

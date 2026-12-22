@@ -27,7 +27,7 @@ function TransitionChip({ i, value, own }: { i: number; value: string; own: bool
       }}
       className={cn(
         "flex h-[63px] w-9 shrink-0 flex-col items-center justify-center gap-1 self-start rounded-md border font-mono text-[9px] leading-none transition-colors",
-        picking ? "border-blue-500 bg-blue-500/15 text-blue-100" : own ? "border-zinc-700 text-zinc-200 hover:border-zinc-500" : "border-zinc-800/80 text-zinc-500 hover:border-zinc-600 hover:text-zinc-300",
+        picking ? "border-blue-500 bg-blue-500/15 text-blue-100" : own ? "border-input text-foreground hover:border-ring" : "border-border/80 text-muted-foreground hover:border-ring hover:text-foreground/85",
       )}
     >
       <Icon name="arrow-right" className="text-[11px]" />
@@ -49,19 +49,19 @@ export function SlideStrip() {
 
 
   return (
-    <nav aria-label="Slides" className="flex h-[92px] shrink-0 items-start gap-2 overflow-x-auto border-t border-zinc-800 bg-zinc-950 px-3 pt-2">
+    <nav aria-label="Slides" className="flex h-[92px] shrink-0 items-start gap-2 overflow-x-auto border-t border-border bg-background px-3 pt-2">
       {deck.slides.map((sl, i) => (
         <Fragment key={i}>
           {i > 0 && <TransitionChip i={i} value={sl.dir.transition || options.transition} own={!!sl.dir.transition} />}
           <button ref={(el) => void (refs.current[i] = el)} type="button" onClick={() => actions.jumpToSlide(i)} className="flex w-28 shrink-0 flex-col gap-1">
-            <div className={cn("w-full rounded-md", i === current ? "ring-2 ring-blue-500" : "ring-1 ring-zinc-800 hover:ring-zinc-600")}>
+            <div className={cn("w-full rounded-md", i === current ? "ring-2 ring-blue-500" : "ring-1 ring-border hover:ring-ring")}>
               <SlideView slide={sl} index={i} total={deck.slides.length} look={lk} />
             </div>
-            <span className={cn("font-mono text-[10px]", i === current ? "text-blue-400" : "text-zinc-600")}>{slideNumber(sl, i)}</span>
+            <span className={cn("font-mono text-[10px]", i === current ? "text-blue-400" : "text-muted-foreground/70")}>{slideNumber(sl, i)}</span>
           </button>
         </Fragment>
       ))}
-      <button type="button" onClick={() => openModal("newSlide")} className="grid h-[63px] w-20 shrink-0 place-items-center rounded-md border border-dashed border-zinc-700 text-zinc-500 hover:text-zinc-200" aria-label="Add slide">
+      <button type="button" onClick={() => openModal("newSlide")} className="grid h-[63px] w-20 shrink-0 place-items-center rounded-md border border-dashed border-input text-muted-foreground hover:text-foreground" aria-label="Add slide">
         <Icon name="plus" />
       </button>
       <TransitionPicker />

@@ -36,7 +36,7 @@ export function MotionTab() {
               <SlideView slide={{ ...sl, dir: { ...sl.dir, animate: an } }} index={current} total={deck.slides.length} look={look} opts={{ animate: true, seed }} />
             </div>
           </div>
-          <button type="button" onClick={() => { setPreview(null); replay(); }} className="flex items-center gap-1.5 self-end text-xs text-zinc-400 hover:text-zinc-100">
+          <button type="button" onClick={() => { setPreview(null); replay(); }} className="flex items-center gap-1.5 self-end text-xs text-muted-foreground hover:text-foreground">
             <Icon name="arrow-counter-clockwise" /> Replay
           </button>
         </div>

@@ -31,7 +31,7 @@ export function SlideTab() {
   ];
   return (
     <>
-      <p className="flex items-center gap-1.5 text-[11px] text-zinc-500">
+      <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
         <Icon name="info" /> Editing slide {current + 1} — move the caret to pick another.
       </p>
       <LayoutSection />
@@ -42,7 +42,7 @@ export function SlideTab() {
             {list.map((c) => (
               <Swatch key={c} css={c} color={c.startsWith("#") ? c : undefined} active={dir[key] === c} onClick={() => actions.setDirective(key, c)} round={false} />
             ))}
-            <label className="relative size-7 cursor-pointer overflow-hidden rounded-md ring-1 ring-zinc-700" title="Custom colour">
+            <label className="relative size-7 cursor-pointer overflow-hidden rounded-md ring-1 ring-input" title="Custom colour">
               <span className="absolute inset-0" style={{ background: "conic-gradient(red, yellow, lime, aqua, blue, magenta, red)" }} />
               <input type="color" value={/^#/.test(dir[key] || "") ? dir[key] : "#000000"} onChange={(e) => actions.setDirective(key, e.target.value)} className="absolute inset-0 opacity-0" />
             </label>
@@ -55,7 +55,7 @@ export function SlideTab() {
           defaultValue={/^(https?:|\.|\/)/.test(dir.bg || "") ? dir.bg : ""}
           placeholder="https://…/photo.jpg (darkened automatically)"
           onChange={(e) => actions.setDirective("bg", e.target.value)}
-          className="h-8 border-zinc-800 text-xs"
+          className="h-8 border-border text-xs"
         />
       </Section>
       <Section title="Alignment">
@@ -65,7 +65,7 @@ export function SlideTab() {
       <SliderRow label="Title size" value={+(dir.titleSize || 4.2)} min={2} max={10} step={0.2} display={dir.titleSize ? `${dir.titleSize}cqw` : "auto"} onChange={(v) => actions.setDirective("titleSize", String(v))} />
       <SliderRow label="Padding vertical" value={pad[0] || 5.6} min={1} max={12} step={0.2} display={dir.pad ? `${pad[0]}cqw` : "auto"} onChange={(v) => actions.setDirective("pad", `${v} ${pad[1] || 6.4}`)} />
       <SliderRow label="Padding horizontal" value={pad[1] || 6.4} min={1} max={14} step={0.2} display={dir.pad ? `${pad[1] || pad[0]}cqw` : "auto"} onChange={(v) => actions.setDirective("pad", `${pad[0] || 5.6} ${v}`)} />
-      <button type="button" onClick={actions.resetSlide} className="flex items-center gap-1.5 self-start text-xs text-zinc-400 hover:text-zinc-100">
+      <button type="button" onClick={actions.resetSlide} className="flex items-center gap-1.5 self-start text-xs text-muted-foreground hover:text-foreground">
         <Icon name="arrow-counter-clockwise" /> Reset slide overrides
       </button>
     </>

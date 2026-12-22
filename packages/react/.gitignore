@@ -1,0 +1,5 @@
+dist/
+.generated/
+.layout-build/
+src/stubs/layouts.generated.css
+*.tgz

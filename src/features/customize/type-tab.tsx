@@ -18,14 +18,14 @@ export function TypeTab() {
               key={id}
               type="button"
               onClick={() => setOption("font", id)}
-              className={cn("flex items-baseline justify-between rounded-lg px-3 py-2.5 text-left ring-1", o.font === id ? "ring-zinc-50" : "ring-zinc-800 hover:ring-zinc-600")}
+              className={cn("flex items-baseline justify-between rounded-lg px-3 py-2.5 text-left ring-1", o.font === id ? "ring-foreground" : "ring-border hover:ring-ring")}
             >
               <span style={{ fontFamily: f.head, fontWeight: f.w }} className="text-lg">
                 Aa
               </span>
               <span className="flex flex-col items-end">
-                <span className="text-xs text-zinc-200">{f.label}</span>
-                <span className="text-[11px] text-zinc-500" style={{ fontFamily: f.body }}>
+                <span className="text-xs text-foreground">{f.label}</span>
+                <span className="text-[11px] text-muted-foreground" style={{ fontFamily: f.body }}>
                   Body text sample
                 </span>
               </span>

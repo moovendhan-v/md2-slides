@@ -1,0 +1,48 @@
+/*
+ * The studio's styles. build.mjs compiles this with Tailwind and then scopes the result:
+ * preflight and utilities apply inside .m2s-root (the studio and its portal) only, so the host
+ * page's own styles are untouched.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where(.m2s-dark, .m2s-dark *));
+
+/* Colours come from the host's shadcn tokens when it has them (theme="inherit"), else md2slides' own. */
+@theme inline {
+  @M2S_THEME_INLINE@
+  --font-sans: Geist, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-heading: Geist, ui-sans-serif, sans-serif;
+  --radius-sm: calc(var(--m2s-radius) * 0.6);
+  --radius-md: calc(var(--m2s-radius) * 0.8);
+  --radius-lg: var(--m2s-radius);
+  --radius-xl: calc(var(--m2s-radius) * 1.4);
+  --radius-2xl: calc(var(--m2s-radius) * 1.8);
+  --radius-3xl: calc(var(--m2s-radius) * 2.2);
+  --radius-4xl: calc(var(--m2s-radius) * 2.6);
+}
+
+.m2s-root { @M2S_LIGHT@ }
+.m2s-root.m2s-dark { @M2S_DARK@ }
+/* Fixed themes ignore the host's tokens. */
+.m2s-root:not(.m2s-host) { @M2S_OWN@ }
+
+@layer base {
+  .m2s-root * { @apply border-border outline-ring/50; }
+  .m2s-root { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  .m2s-root ::-webkit-scrollbar { width: 10px; height: 10px; }
+  .m2s-root ::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--color-muted-foreground) 35%, transparent); border-radius: 10px; border: 2px solid var(--color-background); }
+  .m2s-root textarea::selection { background: rgba(96, 165, 250, 0.35); }
+  .m2s-root :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+}
+
+/* Markdown highlighting for a light studio (the editor's colours are --m2s-hl-* with dark fallbacks). */
+.m2s-root:not(.m2s-dark) { --m2s-hl-2dd4bf: #0f766e; --m2s-hl-4ade80: #15803d; --m2s-hl-52525b: #a1a1aa; --m2s-hl-60a5fa: #2563eb; --m2s-hl-67e8f9: #0e7490; --m2s-hl-71717a: #71717a; --m2s-hl-93c5fd: #1d4ed8; --m2s-hl-94a3b8: #475569; --m2s-hl-a1a1aa: #52525b; --m2s-hl-a78bfa: #7c3aed; --m2s-hl-c084fc: #9333ea; --m2s-hl-d4d4d8: #3f3f46; --m2s-hl-e4e4e7: #27272a; --m2s-hl-f472b6: #db2777; --m2s-hl-f9a8d4: #be185d; --m2s-hl-fafafa: #18181b; --m2s-hl-fb923c: #c2410c; --m2s-hl-fbbf24: #b45309; }
+
+/* Mermaid diagrams scale with the slide (they are sized in px by Mermaid). */
+.m2s-mermaid svg { width: 100%; max-width: 100% !important; height: auto; max-height: 30cqw; }

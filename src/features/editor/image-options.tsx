@@ -24,9 +24,9 @@ export function ImageOptions({ block }: { block: Block }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2">
-        <Input placeholder="https://…/image.jpg" defaultValue={live.src ?? ""} onChange={(e) => actions.setImageSrc(block.line, e.target.value)} className="h-8 border-zinc-800 text-xs" />
+        <Input placeholder="https://…/image.jpg" defaultValue={live.src ?? ""} onChange={(e) => actions.setImageSrc(block.line, e.target.value)} className="h-8 border-border text-xs" />
         <RepoImagePicker onSelect={(url) => actions.setImageSrc(block.line, url)} />
-        <label className="flex h-8 cursor-pointer items-center rounded-md border border-zinc-800 px-3 text-xs whitespace-nowrap hover:bg-zinc-900" title="Upload to repo assets/">
+        <label className="flex h-8 cursor-pointer items-center rounded-md border border-border px-3 text-xs whitespace-nowrap hover:bg-accent" title="Upload to repo assets/">
           Upload
           <input
             type="file"
@@ -40,7 +40,7 @@ export function ImageOptions({ block }: { block: Block }) {
             }}
           />
         </label>
-        <label className="flex h-8 cursor-pointer items-center rounded-md border border-zinc-800 px-2.5 text-xs text-zinc-400 whitespace-nowrap hover:bg-zinc-900" title="Embed raw Base64 into deck">
+        <label className="flex h-8 cursor-pointer items-center rounded-md border border-border px-2.5 text-xs text-muted-foreground whitespace-nowrap hover:bg-accent" title="Embed raw Base64 into deck">
           Base64
           <input
             type="file"
@@ -57,7 +57,7 @@ export function ImageOptions({ block }: { block: Block }) {
       </div>
       {GROUPS.map(([label, key, opts, def]) => (
         <div key={key} className="flex flex-wrap items-center gap-1.5">
-          <span className="w-16 text-xs text-zinc-400">{label}</span>
+          <span className="w-16 text-xs text-muted-foreground">{label}</span>
           {opts.map((v) => (
             <Chip key={v} active={(a[key] || def) === v} onClick={() => upd(key, v === def ? "" : v)}>
               {v}

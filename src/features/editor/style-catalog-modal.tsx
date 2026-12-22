@@ -53,9 +53,9 @@ export function StyleCatalogModal({ open, onOpenChange }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto border-zinc-800 bg-zinc-950 sm:max-w-3xl">
+      <DialogContent className="max-h-[85vh] overflow-y-auto border-border bg-background sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-base font-semibold text-white">
+          <DialogTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
             <Icon name="palette" className="text-blue-400" />
             <span>Block Styles & Templates Catalog</span>
           </DialogTitle>
@@ -63,7 +63,7 @@ export function StyleCatalogModal({ open, onOpenChange }: Props) {
 
         <div className="flex gap-4 pt-2">
           {/* Category sidebar */}
-          <div className="flex w-48 shrink-0 flex-col gap-1 border-r border-zinc-800/80 pr-3">
+          <div className="flex w-48 shrink-0 flex-col gap-1 border-r border-border/80 pr-3">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
@@ -73,7 +73,7 @@ export function StyleCatalogModal({ open, onOpenChange }: Props) {
                   "flex items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors",
                   selectedCat === cat.id
                     ? "bg-blue-600/20 text-blue-400 ring-1 ring-blue-500/40"
-                    : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
+                    : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 )}
               >
                 <Icon name={cat.icon} />
@@ -85,11 +85,11 @@ export function StyleCatalogModal({ open, onOpenChange }: Props) {
           {/* Style items grid */}
           <div className="flex-1">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Available <code className="font-mono text-blue-400">style=</code> options for :::
                 {selectedCat}
               </span>
-              <span className="text-[11px] text-zinc-500">Click any style to insert</span>
+              <span className="text-[11px] text-muted-foreground">Click any style to insert</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -98,15 +98,15 @@ export function StyleCatalogModal({ open, onOpenChange }: Props) {
                   key={style}
                   type="button"
                   onClick={() => handleInsert(selectedCat, style)}
-                  className="group flex flex-col items-start rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 text-left transition-all hover:border-blue-500/50 hover:bg-zinc-800/80 hover:shadow-lg"
+                  className="group flex flex-col items-start rounded-xl border border-border bg-muted/60 p-3 text-left transition-all hover:border-blue-500/50 hover:bg-muted/80 hover:shadow-lg"
                 >
                   <div className="flex w-full items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-zinc-200 group-hover:text-blue-400">
+                    <span className="font-mono text-xs font-semibold text-foreground group-hover:text-blue-400">
                       {style}
                     </span>
-                    <Icon name="plus" className="text-xs text-zinc-500 opacity-0 group-hover:opacity-100" />
+                    <Icon name="plus" className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100" />
                   </div>
-                  <span className="mt-1 text-[11px] text-zinc-500 line-clamp-1">
+                  <span className="mt-1 text-[11px] text-muted-foreground line-clamp-1">
                     :::
                     {selectedCat} style={style}
                   </span>
@@ -115,8 +115,8 @@ export function StyleCatalogModal({ open, onOpenChange }: Props) {
             </div>
 
             {selectedCat === "anim" && (
-              <div className="mt-6 border-t border-zinc-800/80 pt-4">
-                <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+              <div className="mt-6 border-t border-border/80 pt-4">
+                <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                   Preset <code className="font-mono text-purple-400">template=</code> Options
                 </span>
                 <div className="mt-2.5 grid grid-cols-3 gap-2">
@@ -128,7 +128,7 @@ export function StyleCatalogModal({ open, onOpenChange }: Props) {
                         actions.insertInline(`:::anim style=shimmer template=${tpl}\n- sparkle | Title | Description\n:::\n`);
                         onOpenChange(false);
                       }}
-                      className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-2.5 text-left text-xs font-mono text-zinc-300 transition-colors hover:border-purple-500/40 hover:bg-zinc-800 hover:text-purple-300"
+                      className="rounded-lg border border-border bg-muted/40 p-2.5 text-left text-xs font-mono text-foreground/85 transition-colors hover:border-purple-500/40 hover:bg-accent hover:text-purple-300"
                     >
                       template={tpl}
                     </button>

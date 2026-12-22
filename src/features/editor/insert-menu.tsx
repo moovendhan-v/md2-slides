@@ -66,12 +66,12 @@ export function InsertMenu() {
     <>
       <div className="fixed inset-0 z-40" onClick={close} />
       <div
-        className="fixed z-50 flex h-[380px] overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl"
+        className="fixed z-50 flex h-[380px] overflow-hidden rounded-xl border border-border bg-background shadow-2xl"
         style={{ left: Math.max(12, Math.min(insertAt.x, width - w - 12)), top: Math.min(insertAt.y, window.innerHeight - 392), width: w }}
       >
-        <div className="flex w-56 shrink-0 flex-col border-r border-zinc-800">
-          <div className="flex items-center gap-2 border-b border-zinc-800 px-3">
-            <Icon name="magnifying-glass" className="text-zinc-500" />
+        <div className="flex w-56 shrink-0 flex-col border-r border-border">
+          <div className="flex items-center gap-2 border-b border-border px-3">
+            <Icon name="magnifying-glass" className="text-muted-foreground" />
             <input
               autoFocus
               value={query}
@@ -83,14 +83,14 @@ export function InsertMenu() {
               onKeyDown={onSearchKey}
               placeholder="Search blocks, diagrams…"
               aria-label="Search blocks"
-              className="h-9 min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-zinc-600"
+              className="h-9 min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground/70"
             />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto py-1.5">
-          {!order.length && <p className="px-3 py-4 text-xs text-zinc-500">No blocks match “{query}”</p>}
+          {!order.length && <p className="px-3 py-4 text-xs text-muted-foreground">No blocks match “{query}”</p>}
           {groups.map((g) => (
             <div key={g.cat}>
-              <div className="px-3 pt-2 pb-1 text-[10px] tracking-wider text-zinc-500 uppercase">{g.cat}</div>
+              <div className="px-3 pt-2 pb-1 text-[10px] tracking-wider text-muted-foreground uppercase">{g.cat}</div>
               {g.items.map((it) => (
                 <button
                   key={it.i}
@@ -98,9 +98,9 @@ export function InsertMenu() {
                   type="button"
                   onMouseEnter={() => set({ snipHover: it.i })}
                   onClick={() => insert(it.i)}
-                  className={cn("flex h-7 w-full items-center gap-2 px-3 text-left text-[13px] text-zinc-300", it.i === snipHover && "bg-zinc-800/70 text-zinc-50")}
+                  className={cn("flex h-7 w-full items-center gap-2 px-3 text-left text-[13px] text-foreground/85", it.i === snipHover && "bg-muted/70 text-foreground")}
                 >
-                  <Icon name={it.icon} className="text-zinc-400" />
+                  <Icon name={it.icon} className="text-muted-foreground" />
                   {it.label}
                 </button>
               ))}
@@ -110,9 +110,9 @@ export function InsertMenu() {
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-3 p-3">
           {preview && <SlideView slide={preview} index={0} total={1} look={thumbLook(look)} />}
-          <pre className="min-h-0 flex-1 overflow-auto rounded-md bg-zinc-900/70 p-2 font-mono text-[11px] leading-4 text-zinc-400">{snip.md}</pre>
-          <Button size="sm" className="self-end bg-zinc-50 text-zinc-950 hover:bg-zinc-200" onClick={() => insert(snipHover)}>
-            Insert {snip.label} <span className="ml-1 text-zinc-500">↵</span>
+          <pre className="min-h-0 flex-1 overflow-auto rounded-md bg-muted/70 p-2 font-mono text-[11px] leading-4 text-muted-foreground">{snip.md}</pre>
+          <Button size="sm" className="self-end bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => insert(snipHover)}>
+            Insert {snip.label} <span className="ml-1 text-muted-foreground">↵</span>
           </Button>
         </div>
       </div>
