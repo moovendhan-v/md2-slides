@@ -1,6 +1,6 @@
 name: React package
 
-# PRs: build the @md2slides/react package. Tags `react-v*`: publish it to npm.
+# PRs: build the @cybertechmind/md2slides-react package. Tags `react-v*`: publish it to npm.
 on:
   pull_request:
     paths: ["packages/react/**", "src/**", "public/wasm/**"]
