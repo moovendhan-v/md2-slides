@@ -1,5 +1,6 @@
 import type { Slide } from "@/engine/types";
 import type { Look } from "./look";
+import { LAYOUT_HEAD, LAYOUT_SCRIPT } from "./layout-runtime";
 
 /** Slot data handed to HTML + Tailwind layouts (`<!-- layout: custom:id -->`). */
 export interface SlotData {
@@ -33,18 +34,7 @@ export function slideData(sl: Slide): SlotData {
 
 export type SlotFiller = (html: string, data: SlotData) => string;
 
-const FONT_CSS =
-  "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&family=Space+Grotesk:wght@500;700&family=Instrument+Serif&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono&display=swap";
-
-/**
- * PDF export can't read this sandboxed iframe, so on a `m2s-capture` message it posts back its
- * own HTML, with the Tailwind styles already generated, for the exporter to render script-free.
- */
-const CAPTURE =
-  `addEventListener("message",function(e){var m=e.data;if(!m||m.type!=="m2s-capture")return;` +
-  `document.fonts.ready.then(function(){parent.postMessage({type:"m2s-captured",id:m.id,html:"<!doctype html>"+document.documentElement.outerHTML},"*")})});`;
-
-/** Full iframe document: Tailwind Play CDN themed with the deck's tokens. */
+/** Full iframe document: the layout's Tailwind themed with the deck's tokens. */
 export function customDocument(html: string, data: SlotData, look: Look, fill: SlotFiller): string {
   const vars = [
     ["accent", look.accent], ["fg", look.fg], ["muted", look.muted], ["bg", look.bgSolid], ["panel", look.panel],
@@ -52,14 +42,11 @@ export function customDocument(html: string, data: SlotData, look: Look, fill: S
   ].map(([k, v]) => `--${k}:${v}`).join(";");
   const colors = ["accent", "fg", "muted", "bg", "panel", "rule", "chip"].map((c) => `${c}:"var(--${c})"`).join(",");
   const tw = `tailwind.config={darkMode:"class",theme:{extend:{colors:{${colors}},fontFamily:{head:"var(--head)",body:"var(--body)",mono:"var(--mono)"}}}}`;
-  const close = "</scr" + "ipt>";
   return (
     `<!doctype html><html class="${look.mode}"><head><meta charset="utf-8">` +
-    `<script src="https://cdn.tailwindcss.com">${close}<script>${tw}${close}` +
-    `<link rel="stylesheet" crossorigin="anonymous" href="${FONT_CSS}">` +
-    `<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">` +
+    LAYOUT_HEAD(tw) +
     `<style>:root{${vars}}html{font-size:calc(100vw / 80)}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--body)}#slide{width:100vw;height:100vh;position:relative;overflow:hidden}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>` +
-    `</head><body><div id="slide">${fill(html, data)}</div><script>${CAPTURE}${close}</body></html>`
+    `</head><body><div id="slide">${fill(html, data)}</div>${LAYOUT_SCRIPT}</body></html>`
   );
 }
 

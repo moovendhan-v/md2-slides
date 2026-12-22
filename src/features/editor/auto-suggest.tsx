@@ -149,10 +149,10 @@ export function AutoSuggest({ textBeforeCaret, onSelect, position, onClose }: Pr
   return (
     <div
       ref={containerRef}
-      className="fixed z-50 flex max-h-56 w-64 flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/95 shadow-2xl backdrop-blur-md"
+      className="fixed z-50 flex max-h-56 w-64 flex-col overflow-hidden rounded-xl border border-border bg-muted/95 shadow-2xl backdrop-blur-md"
       style={{ left: Math.min(position.x, window.innerWidth - 270), top: position.y }}
     >
-      <div className="flex items-center gap-1.5 border-b border-zinc-800/80 px-3 py-1.5 text-[11px] font-semibold text-zinc-400">
+      <div className="flex items-center gap-1.5 border-b border-border/80 px-3 py-1.5 text-[11px] font-semibold text-muted-foreground">
         <Icon name="sparkle" className="text-blue-400 text-xs" />
         <span>Suggestions</span>
       </div>
@@ -167,12 +167,12 @@ export function AutoSuggest({ textBeforeCaret, onSelect, position, onClose }: Pr
             }}
             className={cn(
               "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors",
-              idx === selectedIdx ? "bg-blue-600 text-white font-medium" : "text-zinc-300 hover:bg-zinc-800"
+              idx === selectedIdx ? "bg-blue-600 text-white font-medium" : "text-foreground/85 hover:bg-accent"
             )}
           >
             <span className="font-mono">{item.label}</span>
             {item.detail && (
-              <span className={cn("text-[10px]", idx === selectedIdx ? "text-blue-100" : "text-zinc-500")}>
+              <span className={cn("text-[10px]", idx === selectedIdx ? "text-blue-100" : "text-muted-foreground")}>
                 {item.detail}
               </span>
             )}

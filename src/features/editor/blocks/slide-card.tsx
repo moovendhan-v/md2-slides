@@ -63,7 +63,7 @@ export const SlideCard = memo(function SlideCard({ index, slide, active, actions
       >
         <Icon name="dots-six-vertical" className="text-amber-500/60" />
         <span className="shrink-0">--- SLIDE {String(index + 1).padStart(2, "0")}</span>
-        <span className="truncate font-sans font-medium tracking-normal text-zinc-300">{title}</span>
+        <span className="truncate font-sans font-medium tracking-normal text-foreground/85">{title}</span>
         <div className="flex-1" />
         <HeaderButton icon={raw ? "squares-four" : "code-simple"} label={raw ? "Show components" : "Edit slide as raw Markdown"} onClick={() => setRaw(!raw)} />
         <AddComponent onPick={(md) => actions.appendSegment(index, md)} />
@@ -85,7 +85,7 @@ export const SlideCard = memo(function SlideCard({ index, slide, active, actions
             <SegmentCard key={`${k}:${seg.lines[0]}`} slide={index} index={k} seg={seg} line={slide.line + seg.start} last={k === slide.segments.length - 1} actions={actions} />
           ))
         ) : (
-          <div className={cn("relative rounded-lg border border-dashed border-zinc-800 px-3 py-4 text-center text-xs text-zinc-500", endDrop && "border-blue-500/60 text-blue-300")}>
+          <div className={cn("relative rounded-lg border border-dashed border-border px-3 py-4 text-center text-xs text-muted-foreground", endDrop && "border-blue-500/60 text-blue-300")}>
             Empty slide · drop a component here or use <Icon name="plus" /> to add one
           </div>
         )}
@@ -123,7 +123,7 @@ function AddComponent({ onPick }: { onPick: (md: string) => void }) {
       <DropdownMenuContent align="end" className="max-h-80 w-56 overflow-y-auto">
         {BLOCK_SNIPPETS.map((s) => (
           <DropdownMenuItem key={s.label} onSelect={() => onPick(s.md)} className="gap-2 text-[13px]">
-            <Icon name={s.icon || "cube"} className="text-zinc-400" /> {s.label}
+            <Icon name={s.icon || "cube"} className="text-muted-foreground" /> {s.label}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

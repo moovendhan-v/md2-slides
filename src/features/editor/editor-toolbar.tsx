@@ -10,6 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { cn } from "@/lib/utils";
 import { useAi } from "@/stores/ai";
+import { EditModeSwitch, useStudioHost } from "./studio-host";
 import { useEditor } from "@/stores/editor";
 import { useIsNarrow, useUi } from "@/stores/ui";
 
@@ -20,7 +21,7 @@ function Tool({ icon, label, tip, onClick, active, children }: { icon: string; l
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <button type="button" onClick={onClick} className={cn("flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-zinc-300 hover:bg-zinc-900", active && "bg-zinc-900 text-zinc-50")}>
+        <button type="button" onClick={onClick} className={cn("flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-foreground/85 hover:bg-accent", active && "bg-card text-foreground")}>
           <Icon name={icon} />
           <span className="hidden lg:inline">{label}</span>
           {children}
@@ -33,7 +34,7 @@ function Tool({ icon, label, tip, onClick, active, children }: { icon: string; l
 
 function ViewToggle({ icon, label, on, onClick }: { icon: string; label: string; on: boolean; onClick: () => void }) {
   return (
-    <button type="button" title={label} aria-pressed={on} onClick={onClick} className={cn("flex h-7 items-center gap-1.5 rounded-md px-2 text-xs", on ? "bg-zinc-800 text-zinc-50" : "text-zinc-500 hover:text-zinc-200")}>
+    <button type="button" title={label} aria-pressed={on} onClick={onClick} className={cn("flex h-7 items-center gap-1.5 rounded-md px-2 text-xs", on ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground")}>
       <Icon name={icon} />
       <span className="hidden xl:inline">{label}</span>
     </button>
@@ -47,11 +48,13 @@ export function EditorToolbar() {
   const { previewOn, stripOn, customOpen, pane, set, openModal } = useUi();
   const { insertOpen, syntaxOpen, sourceView, set: setEditor } = useEditor();
   const [stylesOpen, setStylesOpen] = useState(false);
+  const host = useStudioHost();
   return (
-    <div className="flex h-11 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-zinc-800 px-2">
+    <div className="flex h-11 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border px-2">
       <StyleCatalogModal open={stylesOpen} onOpenChange={setStylesOpen} />
-      {(!narrow || pane === "editor") && (
-        <div className="mr-1 flex rounded-lg bg-zinc-900/60 p-0.5" role="group" aria-label="Source view">
+      <EditModeSwitch />
+      {host.editMode === "markdown" && (!narrow || pane === "editor") && (
+        <div className="mr-1 flex rounded-lg bg-muted/60 p-0.5" role="group" aria-label="Source view">
           <ViewToggle icon="code" label="Raw" on={sourceView === "raw"} onClick={() => setEditor({ sourceView: "raw" })} />
           <ViewToggle icon="squares-four" label="Components" on={sourceView === "blocks"} onClick={() => setEditor({ sourceView: "blocks", insertOpen: false })} />
         </div>
@@ -66,40 +69,40 @@ export function EditorToolbar() {
           setEditor({ insertOpen: !insertOpen, syntaxOpen: false, insertAt: { x: r.left, y: r.bottom + 6 } });
         }}
       >
-        <Icon name="caret-down" className="text-[10px] text-zinc-500" />
+        <Icon name="caret-down" className="text-[10px] text-muted-foreground" />
       </Tool>
       <Tool icon="palette" label="Styles" tip="Browse block styles & templates catalog" active={stylesOpen} onClick={() => setStylesOpen(true)} />
       <IconPicker onSelect={(name) => actions.insertInline(`:${name}:`)}>
-        <button type="button" title="Insert an icon at the cursor (:name:)" className="flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-zinc-300 hover:bg-zinc-900">
+        <button type="button" title="Insert an icon at the cursor (:name:)" className="flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-foreground/85 hover:bg-accent">
           <Icon name="smiley" />
           <span className="hidden lg:inline">Icon</span>
         </button>
       </IconPicker>
-      <Tool icon="sparkle" label="AI" tip="Generate slides with AI" onClick={() => { useAi.getState().set({ phase: "idle" }); openModal("ai"); }} />
+      {host.ai && <Tool icon="sparkle" label="AI" tip="Generate slides with AI" onClick={() => { useAi.getState().set({ phase: "idle" }); openModal("ai"); }} />}
       <Tool icon="plus" label="Slide" tip="Add slide after current" onClick={() => openModal("newSlide")} />
       <Tool icon="magic-wand" label="Format" tip="Clean whitespace" onClick={actions.format} />
       <Tool icon="book-open" label="Syntax" tip="Syntax reference" active={syntaxOpen} onClick={() => setEditor({ syntaxOpen: !syntaxOpen, insertOpen: false })} />
       <Tool icon="export" label="Export" tip="Export as HTML presentation, PDF or Markdown" onClick={() => openModal("export")} />
 
       <div className="flex-1" />
-      <span className="hidden px-2 font-mono text-xs text-zinc-500 md:inline">
+      <span className="hidden px-2 font-mono text-xs whitespace-nowrap text-muted-foreground md:inline">
         {sourceCount(deck)} slides{deck.slides.length > sourceCount(deck) ? ` · ${deck.slides.length} pages` : ""}
       </span>
-      {narrow ? (
-        <div className="flex rounded-lg bg-zinc-900/60 p-0.5">
+      {host.editMode === "slides" ? null : narrow ? (
+        <div className="flex rounded-lg bg-muted/60 p-0.5">
           <ViewToggle icon="code" label="Markdown" on={pane === "editor"} onClick={() => set({ pane: "editor" })} />
           <ViewToggle icon="presentation" label="Preview" on={pane === "preview"} onClick={() => set({ pane: "preview" })} />
         </div>
       ) : (
-        <div className="flex rounded-lg bg-zinc-900/60 p-0.5">
+        <div className="flex rounded-lg bg-muted/60 p-0.5">
           <ViewToggle icon="sidebar-simple" label="Preview" on={previewOn} onClick={() => set({ previewOn: !previewOn })} />
           <ViewToggle icon="film-strip" label="Strip" on={stripOn} onClick={() => set({ stripOn: !stripOn })} />
         </div>
       )}
-      <Button variant="ghost" size="sm" className="h-8 gap-1.5 border border-zinc-800 text-[13px]" title="Share a view-only link" onClick={() => openModal("share")}>
+      <Button variant="ghost" size="sm" className="h-8 gap-1.5 border border-border text-[13px]" title="Share a view-only link" onClick={() => openModal("share")}>
         <Icon name="share-network" /> <span className="hidden sm:inline">Share</span>
       </Button>
-      <Button variant="ghost" size="sm" className={cn("h-8 gap-1.5 border border-zinc-800 text-[13px]", customOpen && "bg-zinc-900")} onClick={() => set({ customOpen: !customOpen })}>
+      <Button variant="ghost" size="sm" className={cn("h-8 gap-1.5 border border-border text-[13px]", customOpen && "bg-card")} onClick={() => set({ customOpen: !customOpen })}>
         <Icon name="sliders-horizontal" /> <span className="hidden sm:inline">Customize</span>
       </Button>
       <Button size="sm" className="h-8 gap-1.5 bg-blue-600 text-[13px] font-semibold text-white hover:bg-blue-500" onClick={() => actions.present()}>

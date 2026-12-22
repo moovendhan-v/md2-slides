@@ -1,0 +1,48 @@
+{
+  "name": "@md2slides/react",
+  "version": "0.1.0",
+  "description": "md2slides' slide studio as a React component: Markdown slides with live preview, editing on the slides, customizer, layout gallery and presenter",
+  "keywords": ["markdown", "slides", "presentation", "deck", "md2slides", "react", "editor"],
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepublishOnly": "node build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/moovendhan-v/md2-slides.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/moovendhan-v/md2-slides/tree/main/packages/react",
+  "license": "MIT",
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "class-variance-authority": "^0.7.1",
+    "cmdk": "^1.1.1",
+    "cn": "^0.4.0",
+    "dompurify": "^3.5.1",
+    "idb-keyval": "^6.3.0",
+    "katex": "^0.16.11",
+    "lucide-react": "^1.48.0",
+    "mermaid": "^12.0.0",
+    "next-themes": "^0.4.6",
+    "radix-ui": "^1.6.7",
+    "sonner": "^2.0.8",
+    "zustand": "^5.0.15"
+  }
+}

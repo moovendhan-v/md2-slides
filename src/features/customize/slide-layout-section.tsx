@@ -39,12 +39,12 @@ export function LayoutSection() {
         <div className="grid grid-cols-3 gap-2">
           {LAYOUTS.map(([id, label, l, t, w, h, r, clip, tx]) => (
             <button key={id || "auto"} type="button" onClick={() => actions.setLayout(id)} className="flex flex-col gap-1">
-              <span className={cn("relative aspect-video w-full overflow-hidden rounded-md bg-zinc-900 ring-1", lay === id ? "ring-zinc-50" : "ring-zinc-800")}>
+              <span className={cn("relative aspect-video w-full overflow-hidden rounded-md bg-card ring-1", lay === id ? "ring-foreground" : "ring-border")}>
                 {w !== "0" && <span className="absolute bg-blue-500/60" style={{ left: l, top: t, width: w, height: h, borderRadius: r, clipPath: clip }} />}
-                <span className="absolute top-[35%] h-[8%] w-[28%] rounded-sm bg-zinc-300" style={{ left: tx }} />
-                <span className="absolute top-[52%] h-[5%] w-[20%] rounded-sm bg-zinc-600" style={{ left: tx }} />
+                <span className="absolute top-[35%] h-[8%] w-[28%] rounded-sm bg-muted-foreground/60" style={{ left: tx }} />
+                <span className="absolute top-[52%] h-[5%] w-[20%] rounded-sm bg-muted-foreground/50" style={{ left: tx }} />
               </span>
-              <span className={cn("text-[11px]", lay === id ? "text-zinc-50" : "text-zinc-400")}>{label}</span>
+              <span className={cn("text-[11px]", lay === id ? "text-foreground" : "text-muted-foreground")}>{label}</span>
             </button>
           ))}
         </div>
@@ -52,9 +52,9 @@ export function LayoutSection() {
       {isMediaLayout(lay) && (
         <Section title="Image">
           <div className="flex gap-2">
-            <Input key={current} defaultValue={dir.image || ""} placeholder="https://…/photo.jpg" onChange={(e) => actions.setLayoutImage(e.target.value)} className="h-8 border-zinc-800 text-xs" />
+            <Input key={current} defaultValue={dir.image || ""} placeholder="https://…/photo.jpg" onChange={(e) => actions.setLayoutImage(e.target.value)} className="h-8 border-border text-xs" />
             <RepoImagePicker onSelect={(url) => actions.setLayoutImage(url)} />
-            <label className="flex h-8 cursor-pointer items-center rounded-md border border-zinc-800 px-3 text-xs hover:bg-zinc-900" title="Upload to repo assets/">
+            <label className="flex h-8 cursor-pointer items-center rounded-md border border-border px-3 text-xs hover:bg-accent" title="Upload to repo assets/">
               Upload
               <input
                 type="file"
@@ -68,7 +68,7 @@ export function LayoutSection() {
                 }}
               />
             </label>
-            <label className="flex h-8 cursor-pointer items-center rounded-md border border-zinc-800 px-2.5 text-xs text-zinc-400 hover:bg-zinc-900" title="Embed raw Base64 data into deck">
+            <label className="flex h-8 cursor-pointer items-center rounded-md border border-border px-2.5 text-xs text-muted-foreground hover:bg-accent" title="Embed raw Base64 data into deck">
               Base64
               <input
                 type="file"
@@ -85,7 +85,7 @@ export function LayoutSection() {
           </div>
           {IMG_OPTS.map(([label, key, opts, def]) => (
             <div key={key} className="flex flex-wrap items-center gap-1.5">
-              <span className="w-12 text-[11px] text-zinc-500">{label}</span>
+              <span className="w-12 text-[11px] text-muted-foreground">{label}</span>
               {opts.map((v) => (
                 <Chip key={v} active={(dir[key] || def) === v} onClick={() => actions.setDirective(key, v === def ? null : v)}>
                   {v}
@@ -94,7 +94,7 @@ export function LayoutSection() {
             </div>
           ))}
           <div className="flex items-center gap-3">
-            <span className="w-12 text-[11px] text-zinc-500">Focus</span>
+            <span className="w-12 text-[11px] text-muted-foreground">Focus</span>
             <div className="grid grid-cols-3 gap-1">
               {POS.map((p) => (
                 <button
@@ -102,7 +102,7 @@ export function LayoutSection() {
                   type="button"
                   title={p}
                   onClick={() => actions.setDirective("pos", p === "center" ? null : p)}
-                  className={cn("size-4 rounded-sm border", (dir.pos || "center") === p ? "border-zinc-50 bg-zinc-50" : "border-zinc-600")}
+                  className={cn("size-4 rounded-sm border", (dir.pos || "center") === p ? "border-foreground bg-primary" : "border-ring")}
                 />
               ))}
             </div>

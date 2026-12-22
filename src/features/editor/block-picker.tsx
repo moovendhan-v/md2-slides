@@ -26,6 +26,8 @@ function currentVariant(b: Block, glass: boolean) {
 }
 
 /** Restyle / transform / edit a block chosen in the preview. */
+import { BlockText } from "./studio-host";
+
 export function BlockPicker() {
   const engine = useEngine();
   const pick = useEditor((s) => s.pick);
@@ -49,26 +51,27 @@ export function BlockPicker() {
   const close = () => set({ pick: null });
   return (
     <Dialog open onOpenChange={(o) => !o && close()}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto border-zinc-800 bg-zinc-950 sm:max-w-2xl">
+      <DialogContent className="max-h-[85vh] overflow-y-auto border-border bg-background sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-[15px]">
-            {pick.type} block <span className="font-mono text-xs font-normal text-zinc-500 normal-case">line {pick.line + 1}</span>
+            {pick.type} block <span className="font-mono text-xs font-normal text-muted-foreground normal-case">line {pick.line + 1}</span>
           </DialogTitle>
         </DialogHeader>
+        <BlockText key={pick.line} block={pick} />
         {variants.length > 0 && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {variants.map(({ v, slide }) => (
               <button key={v} type="button" onClick={() => actions.setVariant(pick, v)} className="flex flex-col gap-1.5 text-left">
-                <div className={cn("overflow-hidden rounded-lg ring-1", v === cur ? "ring-2 ring-blue-500" : "ring-zinc-800 hover:ring-zinc-600")}>
+                <div className={cn("overflow-hidden rounded-lg ring-1", v === cur ? "ring-2 ring-blue-500" : "ring-border hover:ring-ring")}>
                   {slide && <SlideView slide={slide} index={0} total={1} look={lk} />}
                 </div>
-                <span className={cn("text-xs", v === cur ? "text-zinc-50" : "text-zinc-400")}>{label(v)}</span>
+                <span className={cn("text-xs", v === cur ? "text-foreground" : "text-muted-foreground")}>{label(v)}</span>
               </button>
             ))}
           </div>
         )}
         {pick.type === "cards" && (
-          <div className="flex items-center gap-3 text-xs text-zinc-400">
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
             Columns
             <Seg size="sm" value={pick.args?.cols ?? ""} onChange={(v) => actions.setFenceArg(pick, "cols", String(v))} options={["1", "2", "3", "4"].map((id) => ({ id, label: id }))} />
           </div>
@@ -77,7 +80,7 @@ export function BlockPicker() {
         {pick.type === "image" && <ImageOptions block={pick} />}
         {canTransform(pick) && (
           <div className="flex flex-col gap-2">
-            <span className="text-xs text-zinc-400">Transform into</span>
+            <span className="text-xs text-muted-foreground">Transform into</span>
             <div className="flex flex-wrap gap-1.5">
               {TRANSFORMS.filter((t) => t !== pick.type).map((t) => (
                 <Chip key={t} active={false} onClick={() => actions.transformBlock(pick, t)}>
@@ -87,14 +90,14 @@ export function BlockPicker() {
             </div>
           </div>
         )}
-        <div className="flex gap-2 border-t border-zinc-800 pt-3">
-          <button type="button" onClick={() => { close(); useEditor.getState().jumpTo(pick.line); }} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs hover:bg-zinc-900">
+        <div className="flex gap-2 border-t border-border pt-3">
+          <button type="button" onClick={() => { close(); useEditor.getState().jumpTo(pick.line); }} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs hover:bg-accent">
             <Icon name="code" /> Edit source
           </button>
-          <button type="button" onClick={() => actions.duplicateBlock(pick)} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs hover:bg-zinc-900">
+          <button type="button" onClick={() => actions.duplicateBlock(pick)} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs hover:bg-accent">
             <Icon name="copy" /> Duplicate
           </button>
-          <button type="button" onClick={() => actions.removeBlock(pick)} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-red-400 hover:bg-zinc-900">
+          <button type="button" onClick={() => actions.removeBlock(pick)} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-red-400 hover:bg-accent">
             <Icon name="trash" /> Delete
           </button>
         </div>

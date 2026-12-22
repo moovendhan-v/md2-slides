@@ -28,10 +28,10 @@ export function DeckTab() {
   return (
     <>
       <Section title="Footer">
-        <Input defaultValue={o.footer} placeholder="Acme · Confidential" onChange={(e) => setOption("footer", e.target.value)} className="h-8 border-zinc-800 text-xs" />
+        <Input defaultValue={o.footer} placeholder="Acme · Confidential" onChange={(e) => setOption("footer", e.target.value)} className="h-8 border-border text-xs" />
       </Section>
       <Section title="Logo">
-        <Input defaultValue={o.logo} placeholder="ACME" onChange={(e) => setOption("logo", e.target.value)} className="h-8 border-zinc-800 text-xs" />
+        <Input defaultValue={o.logo} placeholder="ACME" onChange={(e) => setOption("logo", e.target.value)} className="h-8 border-border text-xs" />
       </Section>
       <div className="flex flex-col gap-2">
         <ToggleRow label="Click-to-reveal" sub="Blocks appear one per click when presenting" checked={o.clicks} onChange={(v) => setOption("clicks", v)} />
@@ -41,17 +41,17 @@ export function DeckTab() {
       <Section title="Variables" hint="click to insert">
         <div className="flex flex-col gap-1">
           {Object.entries(deck.meta).map(([k, v]) => (
-            <button key={k} type="button" onClick={() => insertAtCaret(`\${${k}}`)} className="flex items-center justify-between rounded-md px-2 py-1 text-xs hover:bg-zinc-900">
+            <button key={k} type="button" onClick={() => insertAtCaret(`\${${k}}`)} className="flex items-center justify-between rounded-md px-2 py-1 text-xs hover:bg-accent">
               <code className="font-mono text-orange-400">{`\${${k}}`}</code>
-              <span className="max-w-[55%] truncate text-zinc-500">{v}</span>
+              <span className="max-w-[55%] truncate text-muted-foreground">{v}</span>
             </button>
           ))}
         </div>
       </Section>
-      <Button variant="outline" className="gap-1.5 border-zinc-800" onClick={() => saveAsTemplate()}>
+      <Button variant="outline" className="gap-1.5 border-border" onClick={() => saveAsTemplate()}>
         <Icon name="bookmark-simple" /> Save deck as template
       </Button>
-      <Button variant="outline" className="gap-1.5 border-zinc-800" onClick={submitToCommunity}>
+      <Button variant="outline" className="gap-1.5 border-border" onClick={submitToCommunity}>
         <Icon name="git-pull-request" /> Submit to community
       </Button>
     </>

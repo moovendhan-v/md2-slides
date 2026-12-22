@@ -30,33 +30,35 @@ export function highlightCode(line: string, look: Look): ColorSeg[] {
   return out.length ? out : [{ t: " ", c: look.fg }];
 }
 
+// Editor colours are CSS variables with the dark theme as fallback, so a light studio (the React
+// package) can swap them.
 const MD = {
-  h: "#fafafa", k: "#fbbf24", f: "#c084fc", c: "#4ade80", q: "#2dd4bf", b: "#60a5fa",
-  t: "#67e8f9", m: "#52525b", n: "#f472b6", tx: "#d4d4d8", v: "#fb923c",
+  h: "var(--m2s-hl-fafafa, #fafafa)", k: "var(--m2s-hl-fbbf24, #fbbf24)", f: "var(--m2s-hl-c084fc, #c084fc)", c: "var(--m2s-hl-4ade80, #4ade80)", q: "var(--m2s-hl-2dd4bf, #2dd4bf)", b: "var(--m2s-hl-60a5fa, #60a5fa)",
+  t: "var(--m2s-hl-67e8f9, #67e8f9)", m: "var(--m2s-hl-52525b, #52525b)", n: "var(--m2s-hl-f472b6, #f472b6)", tx: "var(--m2s-hl-d4d4d8, #d4d4d8)", v: "var(--m2s-hl-fb923c, #fb923c)",
 };
 
 function markdownSegs(t: string, inFrontMatter: boolean): ColorSeg[] {
   const l = t.trimStart();
   if (l === "---" || l === "|||") return [{ t, c: MD.m }];
   if (/^#{1,2}\s/.test(l)) return [{ t, c: MD.h }];
-  if (/^#{3,6}\s/.test(l)) return [{ t, c: "#e4e4e7" }];
+  if (/^#{3,6}\s/.test(l)) return [{ t, c: "var(--m2s-hl-e4e4e7, #e4e4e7)" }];
   if (/^\^\s/.test(l)) return [{ t, c: MD.k }];
   if (l.startsWith(":::")) {
     const sp = t.indexOf(" ");
-    return [{ t: sp < 0 ? t : t.slice(0, sp), c: MD.f }, { t: sp < 0 ? "" : t.slice(sp), c: "#a78bfa" }];
+    return [{ t: sp < 0 ? t : t.slice(0, sp), c: MD.f }, { t: sp < 0 ? "" : t.slice(sp), c: "var(--m2s-hl-a78bfa, #a78bfa)" }];
   }
   if (l.startsWith("```")) return [{ t, c: MD.c }];
-  if (l.startsWith("> [!")) return [{ t, c: "#fbbf24" }];
+  if (l.startsWith("> [!")) return [{ t, c: "var(--m2s-hl-fbbf24, #fbbf24)" }];
   if (l.startsWith(">") || /^[—–]\s/.test(l)) return [{ t, c: MD.q }];
   if (l.startsWith("|")) return [{ t, c: MD.t }];
   if (l.startsWith("<!--")) return [{ t, c: MD.m }];
   if (/^note:/i.test(l)) return [{ t, c: MD.n }];
-  if (l.startsWith("![")) return [{ t, c: "#f9a8d4" }];
+  if (l.startsWith("![")) return [{ t, c: "var(--m2s-hl-f9a8d4, #f9a8d4)" }];
   const li = t.match(/^(\s*(?:[-*]|\d+\.)\s(?:\[[ x]\]\s)?)(.*)$/i);
   if (li && /^([-*]|\d+\.)\s/.test(l)) {
     return [{ t: li[1], c: MD.b }, ...li[2].split(/(\|)/).map((p) => ({ t: p, c: p === "|" ? MD.m : MD.tx }))];
   }
-  return [{ t, c: /^\w[\w-]*:\s/.test(l) && inFrontMatter ? "#93c5fd" : "#a1a1aa" }];
+  return [{ t, c: /^\w[\w-]*:\s/.test(l) && inFrontMatter ? "var(--m2s-hl-93c5fd, #93c5fd)" : "var(--m2s-hl-a1a1aa, #a1a1aa)" }];
 }
 
 /** Colour one line of deck Markdown for the editor overlay. */
@@ -74,16 +76,16 @@ export function highlightTemplateHtml(line: string): ColorSeg[] {
   const REGEX = /(\{\{[#^/]?\w+\}\})|(<!--[\s\S]*?-->)|(<\/?[A-Za-z0-9-]+)|([\w:-]+(?==))|("[^"]*"|'[^']*')|([<>/=])|(\s+)|([^<>{}"'\s=]+)/g;
   for (const m of line.matchAll(REGEX)) {
     const t = m[0];
-    let c = "#e4e4e7";
-    if (m[1]) c = "#f472b6";
-    else if (t.startsWith("<!--")) c = "#71717a";
-    else if (m[3]) c = "#60a5fa";
-    else if (m[4]) c = "#c084fc";
-    else if (m[5]) c = "#4ade80";
-    else if (m[6]) c = "#94a3b8";
+    let c = "var(--m2s-hl-e4e4e7, #e4e4e7)";
+    if (m[1]) c = "var(--m2s-hl-f472b6, #f472b6)";
+    else if (t.startsWith("<!--")) c = "var(--m2s-hl-71717a, #71717a)";
+    else if (m[3]) c = "var(--m2s-hl-60a5fa, #60a5fa)";
+    else if (m[4]) c = "var(--m2s-hl-c084fc, #c084fc)";
+    else if (m[5]) c = "var(--m2s-hl-4ade80, #4ade80)";
+    else if (m[6]) c = "var(--m2s-hl-94a3b8, #94a3b8)";
     push(out, t, c);
   }
-  return out.length ? out : [{ t: " ", c: "#e4e4e7" }];
+  return out.length ? out : [{ t: " ", c: "var(--m2s-hl-e4e4e7, #e4e4e7)" }];
 }
 
 /** Colour JSON config code. */
@@ -92,13 +94,13 @@ export function highlightJson(line: string): ColorSeg[] {
   const REGEX = /("(?:\\.|[^"\\])*"(?=\s*:))|("(?:\\.|[^"\\])*")|(\b(true|false|null|\d+(?:\.\d+)?)\b)|([{}[\],:])|(\s+)|([^"{}[\],:\s]+)/g;
   for (const m of line.matchAll(REGEX)) {
     const t = m[0];
-    let c = "#e4e4e7";
-    if (m[1]) c = "#60a5fa";
-    else if (m[2]) c = "#4ade80";
-    else if (m[3]) c = "#fbbf24";
-    else if (m[5]) c = "#71717a";
+    let c = "var(--m2s-hl-e4e4e7, #e4e4e7)";
+    if (m[1]) c = "var(--m2s-hl-60a5fa, #60a5fa)";
+    else if (m[2]) c = "var(--m2s-hl-4ade80, #4ade80)";
+    else if (m[3]) c = "var(--m2s-hl-fbbf24, #fbbf24)";
+    else if (m[5]) c = "var(--m2s-hl-71717a, #71717a)";
     push(out, t, c);
   }
-  return out.length ? out : [{ t: " ", c: "#e4e4e7" }];
+  return out.length ? out : [{ t: " ", c: "var(--m2s-hl-e4e4e7, #e4e4e7)" }];
 }
 

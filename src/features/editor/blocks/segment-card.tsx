@@ -20,7 +20,7 @@ function RawLines({ seg }: { seg: Segment }) {
         const plain = seg.kind === "code" && i > 0 && i < last;
         return (
           <div key={i}>
-            {plain ? <span className="text-zinc-300">{l || " "}</span> : highlightMarkdown(l, false).map((s, j) => <span key={j} style={{ color: s.c }}>{s.t}</span>)}
+            {plain ? <span className="text-foreground/85">{l || " "}</span> : highlightMarkdown(l, false).map((s, j) => <span key={j} style={{ color: s.c }}>{s.t}</span>)}
           </div>
         );
       })}
@@ -71,11 +71,11 @@ export const SegmentCard = memo(function SegmentCard({ slide, index, seg, line, 
     >
       {marker === index && <DropLine top />}
       <div
-        className={cn("group rounded-lg border border-l-2 border-zinc-800/80 bg-zinc-900/40 transition-colors hover:border-zinc-700", st.edge, editing && "border-blue-500/50")}
+        className={cn("group rounded-lg border border-l-2 border-border/80 bg-muted/40 transition-colors hover:border-input", st.edge, editing && "border-blue-500/50")}
         onClick={() => useEditor.getState().set({ curLine: line })}
       >
         <div className="flex h-8 items-center gap-1.5 px-2">
-          <span className="cursor-grab text-zinc-600 group-hover:text-zinc-400 active:cursor-grabbing" title="Drag to move">
+          <span className="cursor-grab text-muted-foreground/70 group-hover:text-muted-foreground active:cursor-grabbing" title="Drag to move">
             <Icon name="dots-six-vertical" />
           </span>
           <span className={cn("inline-flex max-w-[70%] items-center gap-1 truncate rounded border px-1.5 py-0.5 font-mono text-[11px]", st.chip)}>
@@ -116,7 +116,7 @@ function CardButton({ icon, label, onClick }: { icon: string; label: string; onC
         e.stopPropagation();
         onClick();
       }}
-      className="flex size-6 items-center justify-center rounded text-zinc-600 opacity-0 group-hover:opacity-100 hover:bg-zinc-800 hover:text-zinc-200 focus-visible:opacity-100"
+      className="flex size-6 items-center justify-center rounded text-muted-foreground/70 opacity-0 group-hover:opacity-100 hover:bg-accent hover:text-foreground focus-visible:opacity-100"
     >
       <Icon name={icon} />
     </button>

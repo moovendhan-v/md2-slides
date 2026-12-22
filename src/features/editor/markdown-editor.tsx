@@ -96,7 +96,7 @@ export function MarkdownEditor() {
 
   const mono = "font-mono text-[13px] leading-5";
   return (
-    <div className="relative flex min-h-0 flex-1 overflow-hidden bg-zinc-950">
+    <div className="relative flex min-h-0 flex-1 overflow-hidden bg-background">
       <AutoSuggest
         textBeforeCaret={textBeforeCaret}
         position={suggestPos}
@@ -106,7 +106,7 @@ export function MarkdownEditor() {
       <div className={`${mono} w-12 shrink-0 overflow-hidden pr-3 text-right select-none`} style={{ paddingTop: PAD }} aria-hidden>
         <div style={{ transform: `translateY(${-scroll.top}px)` }}>
           {lines.map((_, i) => (
-            <div key={i} className={errLines.has(i) ? "text-red-400" : i === curLine ? "text-zinc-300" : "text-zinc-700"}>
+            <div key={i} className={errLines.has(i) ? "text-red-400" : i === curLine ? "text-foreground/85" : "text-muted-foreground/60"}>
               {i + 1}
             </div>
           ))}
@@ -116,7 +116,7 @@ export function MarkdownEditor() {
         <div className={`${mono} pointer-events-none absolute inset-0 overflow-hidden whitespace-pre`} aria-hidden>
           <div style={{ transform: `translate(${-scroll.left}px, ${-scroll.top}px)`, padding: `${PAD}px ${PAD}px 200px 4px` }}>
             {lines.map((segs, i) => (
-              <div key={i} style={{ background: i === curLine ? "rgba(255,255,255,.045)" : undefined, minHeight: LINE }}>
+              <div key={i} style={{ background: i === curLine ? "color-mix(in oklab, var(--foreground) 5%, transparent)" : undefined, minHeight: LINE }}>
                 {segs.map((s, j) => (
                   <span key={j} style={{ color: s.c }}>
                     {s.t}
@@ -127,6 +127,7 @@ export function MarkdownEditor() {
           </div>
         </div>
         <textarea
+          data-m2s-source=""
           ref={ta}
           value={src}
           spellCheck={false}
@@ -141,7 +142,7 @@ export function MarkdownEditor() {
           onKeyDown={onKeyDown}
           onKeyUp={(e) => syncCaret(e.currentTarget)}
           onScroll={(e) => setScroll({ top: e.currentTarget.scrollTop, left: e.currentTarget.scrollLeft })}
-          className={`${mono} absolute inset-0 resize-none overflow-auto bg-transparent text-transparent caret-zinc-100 outline-none`}
+          className={`${mono} absolute inset-0 resize-none overflow-auto bg-transparent text-transparent caret-foreground outline-none`}
           style={{ padding: `${PAD}px ${PAD}px 200px 4px`, whiteSpace: "pre" }}
         />
       </div>

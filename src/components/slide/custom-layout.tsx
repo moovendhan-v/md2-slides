@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import type { Slide } from "@/engine/types";
 import type { Look } from "@/domain/deck/look";
 import { customDocument, slideData } from "@/domain/deck/custom-layout";
+import { LAYOUT_SANDBOX } from "@/domain/deck/layout-runtime";
 import { useEngine } from "@/engine/provider";
 import { useLayoutStore } from "@/stores/layouts";
 
@@ -20,7 +21,7 @@ export function CustomLayout({ id, slide, look, overrides }: { id: string; slide
     <iframe
       srcDoc={doc}
       title="Custom layout"
-      sandbox="allow-scripts"
+      sandbox={LAYOUT_SANDBOX}
       style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, pointerEvents: "none", background: "transparent" }}
     />
   );

@@ -69,7 +69,7 @@ export const SlideView = memo(function SlideView({ slide, index, total, look, op
                 {opts.edit && (
                   <div
                     onClick={() => opts.onJump?.(slide.titleLine)}
-                    title="Jump to source line"
+                    title={opts.titleHint ?? "Jump to source line"}
                     className="hover:shadow-[0_0_0_2px_rgba(96,165,250,.8)]"
                     style={{ position: "absolute", inset: "-.6cqw -1cqw", borderRadius: "1cqw", cursor: "text", zIndex: 3 }}
                   />

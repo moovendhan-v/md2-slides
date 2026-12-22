@@ -38,14 +38,14 @@ export function TransitionPicker() {
     <>
       <div className="fixed inset-0 z-40" onClick={() => set({ transitionPick: null })} />
       <div
-        className="fixed z-50 flex flex-col gap-3 rounded-xl border border-zinc-800 bg-zinc-950 p-3 shadow-2xl"
+        className="fixed z-50 flex flex-col gap-3 rounded-xl border border-border bg-background p-3 shadow-2xl"
         style={{ ...place, width: w }}
       >
         <div className="flex items-center justify-between text-[13px]">
           <span>
-            Transition <span className="text-zinc-500">into slide {pick.index + 1}</span>
+            Transition <span className="text-muted-foreground">into slide {pick.index + 1}</span>
           </span>
-          <button type="button" onClick={() => set({ transitionPick: null })} className="text-zinc-500 hover:text-zinc-100" aria-label="Close">
+          <button type="button" onClick={() => set({ transitionPick: null })} className="text-muted-foreground hover:text-foreground" aria-label="Close">
             <Icon name="x" />
           </button>
         </div>

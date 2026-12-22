@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Block } from "@/engine/types";
 import { Icon } from "@/components/common/icon";
 import { useBlockEnv } from "../render-context";
+import { sanitizeSvg } from "@/lib/sanitize";
 import { CodeBlock } from "./code-blocks";
 import { renderMermaid } from "../mermaid-render";
 
@@ -40,8 +41,8 @@ export function MermaidBlock({ block }: { block: Block }) {
       role="img"
       aria-label="Diagram"
       style={{ display: "flex", justifyContent: "center", width: "100%" }}
-      // Mermaid runs with securityLevel "strict" (sanitised SVG, no scripts or clicks).
-      dangerouslySetInnerHTML={{ __html: state.svg }}
+      // Mermaid runs with securityLevel "strict", and its SVG also goes through DOMPurify.
+      dangerouslySetInnerHTML={{ __html: sanitizeSvg(state.svg) }}
     />
   );
 }

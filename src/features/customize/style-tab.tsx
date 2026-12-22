@@ -13,7 +13,7 @@ export function StyleTab() {
     <>
       <Section title="Slide appearance">
         <Seg value={o.mode} onChange={(v) => setOption("mode", v)} options={[{ id: "dark", label: "Dark" }, { id: "light", label: "Light" }]} />
-        <p className="text-[11px] text-zinc-500">Affects slides only — the app stays dark.</p>
+        <p className="text-[11px] text-muted-foreground">Affects the slides only, not the editor.</p>
       </Section>
       <ToggleRow label="Glassmorphism" sub="Frosted cards, tables and stats" checked={o.glass} onChange={(v) => setOption("glass", v)} />
       <Section title="Palette">
@@ -25,14 +25,14 @@ export function StyleTab() {
                 key={id}
                 type="button"
                 onClick={() => setOption("theme", id)}
-                className={cn("flex flex-col gap-2 rounded-lg p-2 text-left ring-1", o.palette === id ? "ring-zinc-50" : "ring-zinc-800 hover:ring-zinc-600")}
+                className={cn("flex flex-col gap-2 rounded-lg p-2 text-left ring-1", o.palette === id ? "ring-foreground" : "ring-border hover:ring-ring")}
               >
                 <span className="flex h-6 overflow-hidden rounded">
                   {[q[0], q[3], q[1]].map((c, i) => (
                     <span key={i} className="flex-1" style={{ background: c }} />
                   ))}
                 </span>
-                <span className="text-xs text-zinc-300">{p.label}</span>
+                <span className="text-xs text-foreground/85">{p.label}</span>
               </button>
             );
           })}
@@ -43,7 +43,7 @@ export function StyleTab() {
           {ACCENTS.map((a) => (
             <Swatch key={a} color={a} active={o.accent === a} onClick={() => setOption("accent", a)} />
           ))}
-          <label className="relative size-7 cursor-pointer overflow-hidden rounded-full ring-1 ring-zinc-700" title="Custom colour">
+          <label className="relative size-7 cursor-pointer overflow-hidden rounded-full ring-1 ring-input" title="Custom colour">
             <span className="absolute inset-0" style={{ background: "conic-gradient(red, yellow, lime, aqua, blue, magenta, red)" }} />
             <input type="color" value={o.accent} onChange={(e) => setOption("accent", e.target.value)} className="absolute inset-0 opacity-0" />
           </label>

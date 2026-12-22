@@ -1,0 +1,25 @@
+// Package version of src/hooks/use-queries.ts: only the template queries (no repositories,
+// commits or AI in a host page).
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { TemplateFilter, TemplateRecord } from "@/engine/types";
+import { useServices } from "@/app-shell/services";
+
+export const queryKeys = {
+  templates: (f: TemplateFilter) => ["md2slides", "templates", f] as const,
+  templatesAll: ["md2slides", "templates"] as const,
+};
+
+/** Paged template search, executed by the Wasm store. */
+export function useTemplatesQuery(filter: TemplateFilter) {
+  const { templates } = useServices();
+  return useQuery({ queryKey: queryKeys.templates(filter), queryFn: () => templates.query(filter), placeholderData: keepPreviousData });
+}
+
+export function useSaveTemplate() {
+  const { templates } = useServices();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (t: TemplateRecord) => templates.save(t),
+    onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.templatesAll }),
+  });
+}

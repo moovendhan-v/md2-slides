@@ -10,6 +10,8 @@ export interface SlideRenderOptions {
   edit?: boolean;
   onPick?: (b: Block) => void;
   onJump?: (line: number) => void;
+  /** Tooltip on clickable titles (what a click does). */
+  titleHint?: string;
   onMedia?: (slideIndex: number) => void;
   selectedLine?: number;
   /** Play entrance animations; change `seed` to replay. */

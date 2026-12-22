@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
+import { portalRoot } from "@/lib/portal"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
@@ -22,7 +23,7 @@ function DialogTrigger({
 function DialogPortal({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
+  return <DialogPrimitive.Portal data-slot="dialog-portal" container={portalRoot()} {...props} />
 }
 
 function DialogClose({

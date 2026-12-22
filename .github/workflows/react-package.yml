@@ -1,0 +1,44 @@
+name: React package
+
+# PRs: build the @md2slides/react package. Tags `react-v*`: publish it to npm.
+on:
+  pull_request:
+    paths: ["packages/react/**", "src/**", "public/wasm/**"]
+  push:
+    tags: ["react-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run typecheck
+      # The build fails if GitHub, sign-in or AI code reaches the bundle.
+      - run: node packages/react/build.mjs
+      - name: Nothing loads from a CDN
+        run: |
+          ! grep -lE "cdn\.tailwindcss\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|unpkg\.com" packages/react/dist/*.js packages/react/dist/*.css
+      - name: Check tag matches the package version
+        if: startsWith(github.ref, 'refs/tags/react-v')
+        run: |
+          v=$(node -p "require('./packages/react/package.json').version")
+          [ "react-v$v" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} does not match version $v"; exit 1; }
+      - name: Publish to npm
+        if: startsWith(github.ref, 'refs/tags/react-v') && env.NPM_TOKEN != ''
+        working-directory: packages/react
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

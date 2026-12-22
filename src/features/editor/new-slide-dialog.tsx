@@ -45,21 +45,21 @@ export function NewSlideDialog() {
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close()}>
-      <DialogContent className="flex max-h-[85vh] flex-col border-zinc-800 bg-zinc-950 sm:max-w-4xl">
+      <DialogContent className="flex max-h-[85vh] flex-col border-border bg-background sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle>New slide</DialogTitle>
           <DialogDescription>Inserted after slide {current + 1}.</DialogDescription>
         </DialogHeader>
         <div className="flex flex-wrap items-center gap-2">
           <Seg pill size="sm" value={cat} onChange={setCat} options={CATS.map((id) => ({ id, label: id }))} />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search layouts…" className="ml-auto h-8 w-48 border-zinc-800 text-xs" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search layouts…" className="ml-auto h-8 w-48 border-border text-xs" />
         </div>
         <div className="grid min-h-0 flex-1 grid-cols-2 gap-4 overflow-y-auto pr-1 md:grid-cols-3">
           {list.map((t) => (
             <button key={t.name + t.cat} type="button" onClick={() => actions.insertSlide(t.md)} className="flex flex-col gap-1.5 text-left">
-              <div className="overflow-hidden rounded-lg ring-1 ring-zinc-800 hover:ring-blue-500">{t.slide && <SlideView slide={t.slide} index={0} total={1} look={lk} />}</div>
-              <span className="text-xs text-zinc-200">
-                {t.name} <span className="text-zinc-500">· {t.cat}</span>
+              <div className="overflow-hidden rounded-lg ring-1 ring-border hover:ring-blue-500">{t.slide && <SlideView slide={t.slide} index={0} total={1} look={lk} />}</div>
+              <span className="text-xs text-foreground">
+                {t.name} <span className="text-muted-foreground">· {t.cat}</span>
               </span>
             </button>
           ))}

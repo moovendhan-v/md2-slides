@@ -29,8 +29,8 @@ function IconGrid({ value, onSelect }: { value?: string; onSelect: (name: string
 
   return (
     <div className="flex w-[min(420px,calc(100vw-24px))] flex-col gap-2">
-      <div className="flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-950 px-2">
-        <Icon name="magnifying-glass" className="text-zinc-500" />
+      <div className="flex items-center gap-2 rounded-md border border-border bg-background px-2">
+        <Icon name="magnifying-glass" className="text-muted-foreground" />
         <input
           autoFocus
           value={q}
@@ -41,7 +41,7 @@ function IconGrid({ value, onSelect }: { value?: string; onSelect: (name: string
           onKeyDown={(e) => e.key === "Enter" && results[0] && onSelect(results[0].name)}
           placeholder={icons ? `Search ${icons.length} icons (name or tag)…` : "Loading icons…"}
           aria-label="Search icons"
-          className="h-8 min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-zinc-600"
+          className="h-8 min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground/70"
         />
       </div>
       <div className="flex gap-1 overflow-x-auto pb-1">
@@ -53,7 +53,7 @@ function IconGrid({ value, onSelect }: { value?: string; onSelect: (name: string
               setCat(c);
               setLimit(PAGE);
             }}
-            className={cn("shrink-0 rounded-full border px-2 py-0.5 text-[11px] capitalize", cat === c ? "border-blue-500 bg-blue-500/15 text-zinc-50" : "border-zinc-800 text-zinc-400 hover:text-zinc-200")}
+            className={cn("shrink-0 rounded-full border px-2 py-0.5 text-[11px] capitalize", cat === c ? "border-blue-500 bg-blue-500/15 text-foreground" : "border-border text-muted-foreground hover:text-foreground")}
           >
             {c ?? "all"}
           </button>
@@ -70,27 +70,27 @@ function IconGrid({ value, onSelect }: { value?: string; onSelect: (name: string
             onClick={() => onSelect(i.name)}
             onMouseEnter={() => setHover(i.name)}
             onFocus={() => setHover(i.name)}
-            className={cn("grid aspect-square place-items-center rounded-md text-xl text-zinc-300 hover:bg-zinc-800 hover:text-zinc-50", i.name === value && "bg-blue-500/20 text-blue-200 ring-1 ring-blue-500")}
+            className={cn("grid aspect-square place-items-center rounded-md text-xl text-foreground/85 hover:bg-accent hover:text-foreground", i.name === value && "bg-blue-500/20 text-blue-200 ring-1 ring-blue-500")}
           >
             <Icon name={i.name} />
           </button>
         ))}
-        {icons && !results.length && <p className="col-span-8 py-6 text-center text-xs text-zinc-500">No icons match “{q}”</p>}
+        {icons && !results.length && <p className="col-span-8 py-6 text-center text-xs text-muted-foreground">No icons match “{q}”</p>}
       </div>
       {results.length > limit && (
         <button type="button" onClick={() => setLimit(limit + PAGE)} className="text-xs text-blue-400 hover:text-blue-300">
           Show more ({results.length - limit} left)
         </button>
       )}
-      <div className="flex h-12 items-center gap-3 border-t border-zinc-800 pt-2">
+      <div className="flex h-12 items-center gap-3 border-t border-border pt-2">
         {shown && (
           <>
-            <span className="grid size-10 place-items-center rounded-lg bg-zinc-900 text-2xl text-zinc-50">
+            <span className="grid size-10 place-items-center rounded-lg bg-card text-2xl text-foreground">
               <Icon name={shown} />
             </span>
             <div className="min-w-0">
-              <div className="truncate font-mono text-xs text-zinc-200">{shown}</div>
-              <div className="font-mono text-[10px] text-zinc-500">
+              <div className="truncate font-mono text-xs text-foreground">{shown}</div>
+              <div className="font-mono text-[10px] text-muted-foreground">
                 inline: :{shown}: · rows: - {shown} | Title
               </div>
             </div>
@@ -124,7 +124,7 @@ export function IconPicker({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>{children}</PopoverTrigger>
-      <PopoverContent align={align} className="w-auto border-zinc-800 bg-zinc-950 p-3">
+      <PopoverContent align={align} className="w-auto border-border bg-background p-3">
         {open && (
           <IconGrid
             value={value}
