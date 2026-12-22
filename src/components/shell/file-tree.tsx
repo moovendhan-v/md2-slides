@@ -19,7 +19,7 @@ function Row({ depth, active, dirty, onClick, title, children }: { depth: number
       title={title}
       onClick={onClick}
       style={{ paddingLeft: 8 + depth * 14 }}
-      className={cn("flex h-7 w-full items-center gap-1.5 rounded-md pr-2 text-left text-[13px] hover:bg-zinc-900", active && "bg-slate-800/80 hover:bg-slate-800")}
+      className={cn("flex h-8 w-full items-center gap-1.5 rounded-md pr-2 text-left text-[13px] hover:bg-muted", active && "bg-accent hover:bg-accent")}
     >
       {children}
       {dirty && <span className="ml-auto size-1.5 shrink-0 rounded-full bg-amber-400" title="Modified" />}

@@ -243,7 +243,7 @@ export function AiDialog() {
                 Back
               </Button>
               <Button
-                className="bg-zinc-50 font-semibold text-zinc-950 hover:bg-zinc-200"
+                className="font-semibold"
                 onClick={apply}
               >
                 {st.task === "notes"

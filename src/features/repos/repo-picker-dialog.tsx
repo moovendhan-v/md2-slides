@@ -73,7 +73,7 @@ export function RepoPickerDialog() {
                 Cancel
               </Button>
             )}
-            <Button className="bg-zinc-50 font-semibold text-zinc-950 hover:bg-zinc-200" disabled={!picked.size} onClick={save}>
+            <Button className="font-semibold" disabled={!picked.size} onClick={save}>
               Use {picked.size || ""} {picked.size === 1 ? "repository" : "repositories"}
             </Button>
           </div>

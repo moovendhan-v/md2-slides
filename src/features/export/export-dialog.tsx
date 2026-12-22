@@ -87,7 +87,7 @@ export function ExportDialog() {
           <Button variant="outline" className="border-zinc-800" onClick={close}>
             Cancel
           </Button>
-          <Button className="gap-1.5 bg-zinc-50 font-semibold text-zinc-950 hover:bg-zinc-200" disabled={busy} onClick={run}>
+          <Button className="gap-1.5 font-semibold" disabled={busy} onClick={run}>
             <Icon name={busy ? "circle-notch" : "download-simple"} className={busy ? "animate-spin" : ""} />
             {busy ? "Exporting…" : `Export ${exporter.label}`}
           </Button>

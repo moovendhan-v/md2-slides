@@ -61,7 +61,7 @@ export function ShareDialog() {
         <div className="flex gap-2">
           <Input readOnly value={link?.url ?? "Building link…"} onFocus={(e) => e.currentTarget.select()} className="h-9 border-zinc-800 font-mono text-xs" aria-label="Share link" />
           <Button
-            className="h-9 gap-1.5 bg-zinc-50 text-zinc-950 hover:bg-zinc-200"
+            className="h-9 gap-1.5 "
             disabled={!link || link.health === "too-long"}
             onClick={() => {
               if (!link) return;

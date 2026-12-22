@@ -11,10 +11,11 @@ import { queryKeys } from "@/hooks/use-queries";
 import { cn } from "@/lib/utils";
 import { splitKey, useWorkspace } from "@/stores/workspace";
 
-export function BranchSwitcher({ className }: { className?: string }) {
+/** Branch menu for `repoId` (default: the open deck's repository). */
+export function BranchSwitcher({ className, repoId: forRepo }: { className?: string; repoId?: string }) {
   const { repo: activeRepo } = useDeck();
   const repos = useWorkspace((s) => s.repos);
-  const repo = repos.find((r) => r.id === activeRepo) || repos[0];
+  const repo = repos.find((r) => r.id === (forRepo || activeRepo)) || repos[0];
   const repoId = repo?.id ?? "";
   const currentBranch = repo?.branch ?? "main";
 

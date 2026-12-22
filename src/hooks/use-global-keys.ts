@@ -7,9 +7,9 @@ import { useEditor } from "@/stores/editor";
 import { pref, useSession } from "@/stores/session";
 import { usePresent } from "@/stores/present";
 import { useUi } from "@/stores/ui";
-import { usePresenterKeys } from "./use-presenter-keys";
+import { isTyping, usePresenterKeys } from "./use-presenter-keys";
 
-/** App-wide shortcuts: ⌘K palette, ⌘S commit, ⌘↵ present, Esc — plus the presenter keys. */
+/** App-wide shortcuts: ⌘K palette, ⌘S commit, ⌘↵ present, ? shortcuts, Esc — plus the presenter keys. */
 export function useGlobalKeys() {
   const { deck, current } = useDeck();
   const { push } = usePushChanges();
@@ -33,6 +33,7 @@ export function useGlobalKeys() {
         if (deck.slides.length) usePresent.getState().start(current);
         return;
       }
+      if (e.key === "?" && !ui.modal && !isTyping(e.target) && !usePresent.getState().active) return ui.openModal("shortcuts");
       if (e.key === "Escape" && !ui.modal) useEditor.getState().set({ pick: null, insertOpen: false, syntaxOpen: false, transitionPick: null });
     };
     window.addEventListener("keydown", onKey);

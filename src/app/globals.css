@@ -155,6 +155,33 @@
   }
 }
 
+/*
+ * The signed-in app (`/app`): layered surfaces, so panels, cards and slides separate from the
+ * canvas, brighter secondary text (WCAG AA) and one accent for primary actions. It is set on
+ * <body> because dialogs and menus render there. Slides use their own look, not these tokens.
+ */
+body:has(.m2s-app) {
+  --background: #131419;
+  --foreground: #f4f5f7;
+  --card: #1b1d24;
+  --popover: #1b1d24;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #23252e;
+  --muted: #1f2129;
+  --muted-foreground: #a3a8b5;
+  --accent: #282b35;
+  --border: #2b2e39;
+  --input: #383c49;
+  --color-zinc-950: #131419;
+  --color-zinc-900: #1f2129;
+  --color-zinc-800: #2b2e39;
+  --color-zinc-700: #3d4150;
+  --color-zinc-600: #7d8392;
+  --color-zinc-500: #969ba9;
+  --color-zinc-400: #b0b5c1;
+}
+
 /* Mermaid diagrams scale with the slide (they are sized in px by Mermaid). */
 .m2s-mermaid svg {
   width: 100%;

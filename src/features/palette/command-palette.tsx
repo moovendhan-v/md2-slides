@@ -61,9 +61,10 @@ export function CommandPalette() {
       { label: "Browse templates", icon: "squares-four", run: () => { closeModal(); setView("templates"); } },
       { label: "Save deck as template", icon: "bookmark-simple", run: () => file.saveAsTemplate() },
       { label: "Submit deck to community", icon: "git-pull-request", run: () => file.submitToCommunity() },
-      { label: "Show problems", icon: "warning", run: inEditor(() => { useEditor.getState().set({ problemsOpen: true }); closeModal(); }) },
-      { label: "Syntax reference", icon: "book-open", run: inEditor(() => { useEditor.getState().set({ syntaxOpen: true }); closeModal(); }) },
-      { label: "Customize theme", icon: "sliders-horizontal", run: inEditor(() => { set({ customOpen: true }); closeModal(); }) },
+      { label: "Show problems", icon: "warning", run: inEditor(() => { useEditor.getState().set({ problemsOpen: true }); set({ sourceOn: true, pane: "editor" }); closeModal(); }) },
+      { label: "Syntax reference", icon: "book-open", run: inEditor(() => { useEditor.getState().set({ syntaxOpen: true }); set({ sourceOn: true, pane: "editor" }); closeModal(); }) },
+      { label: "Keyboard shortcuts", icon: "keyboard", run: () => openModal("shortcuts"), hint: "?" },
+      { label: "Design: theme, fonts and motion", icon: "sliders-horizontal", run: inEditor(() => { set({ customOpen: true }); closeModal(); }) },
     ];
   }, [deck, file, options, openModal, closeModal, setView, set, sync]);
 

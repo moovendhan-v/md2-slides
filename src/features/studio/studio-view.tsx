@@ -264,7 +264,7 @@ export function StudioView() {
         <Button variant="outline" size="sm" className="h-8 gap-1.5 border-zinc-800" onClick={() => persist(false)}>
           <Icon name="floppy-disk" /> Save
         </Button>
-        <Button size="sm" className="h-8 gap-1.5 bg-zinc-50 font-semibold text-zinc-950 hover:bg-zinc-200" onClick={() => persist(true)}>
+        <Button size="sm" className="h-8 gap-1.5 font-semibold" onClick={() => persist(true)}>
           <Icon name="git-pull-request" /> Submit to community
         </Button>
       </div>
@@ -298,7 +298,7 @@ export function StudioView() {
               <p className="text-xs text-zinc-400 max-w-sm mb-4 leading-relaxed">
                 Contributor profiles are authenticated via GitHub. Sign in to view and manage your personal contributor space. You cannot edit other contributors&apos; JSON.
               </p>
-              <Button size="sm" className="gap-2 bg-zinc-50 text-zinc-950 hover:bg-zinc-200" onClick={() => auth.signIn()}>
+              <Button size="sm" className="gap-2 " onClick={() => auth.signIn()}>
                 <Icon name="github-logo" /> Sign in with GitHub
               </Button>
             </div>

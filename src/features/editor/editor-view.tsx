@@ -9,7 +9,7 @@ import { useWorkspace } from "@/stores/workspace";
 import { useEditor } from "@/stores/editor";
 import { BlockPicker } from "./block-picker";
 import { BlocksView } from "./blocks/blocks-view";
-import { EditorToolbar } from "./editor-toolbar";
+import { EditorToolbar, SourceHeader } from "./editor-toolbar";
 import { InsertMenu } from "./insert-menu";
 import { MarkdownEditor } from "./markdown-editor";
 import { PreviewPane } from "./preview-pane";
@@ -21,19 +21,19 @@ import { TitleEditor, useStudioHost } from "./studio-host";
 /** Markdown | live preview | customizer, with the slide strip underneath. */
 export function EditorView() {
   const narrow = useIsNarrow();
-  const { pane, previewOn, stripOn, customOpen } = useUi();
+  const { pane, sourceOn, previewOn, stripOn, customOpen } = useUi();
   const { editMode } = useStudioHost();
-  const showEditor = editMode === "markdown" && (!narrow || pane === "editor");
-  const showPreview = editMode === "slides" || (narrow ? pane === "preview" : previewOn);
+  const showEditor = editMode === "markdown" && (narrow ? pane === "editor" : sourceOn);
+  const showPreview = editMode === "slides" || (narrow ? pane === "preview" : previewOn || !sourceOn);
   const hasFile = useWorkspace((s) => !!s.activeKey);
   const blocks = useEditor((s) => s.sourceView === "blocks");
   const { newDeck } = useFileActions();
   const setView = useUi((s) => s.setView);
   if (!hasFile)
     return (
-      <EmptyState icon="note-pencil" title="No deck open" body="Open a .md file from a repository in the sidebar, or start a new deck — it is committed to GitHub on your next push.">
+      <EmptyState icon="note-pencil" title="No deck open" body="Pick one of your decks, or start a new one. Nothing reaches GitHub until you commit.">
         <div className="flex gap-2">
-          <Button variant="outline" className="border-border" onClick={() => setView("repo")}>Browse repositories</Button>
+          <Button variant="outline" className="border-border" onClick={() => setView("repo")}>Browse decks</Button>
           <Button className="bg-primary text-primary-foreground hover:bg-primary/90" onClick={newDeck}>New deck</Button>
         </div>
       </EmptyState>
@@ -44,6 +44,7 @@ export function EditorView() {
       <div className="relative flex min-h-0 flex-1">
         {showEditor && (
           <div className="relative flex min-w-0 flex-1 flex-col">
+            <SourceHeader />
             {blocks ? <BlocksView /> : <MarkdownEditor />}
             <ProblemsBar />
             <SyntaxPanel />
