@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
+import { useDrafts } from "@/stores/drafts";
 import { useUi } from "@/stores/ui";
 import { selectChanged, useWorkspace } from "@/stores/workspace";
 import { BranchSwitcher } from "./branch-switcher";
@@ -20,6 +21,7 @@ export function AppHeader() {
   const { view, repoView, setView, set, openModal } = useUi();
   const changes = useWorkspace((s) => selectChanged(s).length);
   const edited = useWorkspace((s) => !!s.activeKey && s.files[s.activeKey] !== s.orig[s.activeKey]);
+  const draft = useDrafts((s) => s.status);
   const actions = useDeckActions();
   const inDeck = view === "editor" && !!key;
   // While browsing a repository, show that one, not the repository of the deck left open.
@@ -41,6 +43,11 @@ export function AppHeader() {
             <Icon name="caret-right" className="hidden text-[11px] text-muted-foreground md:inline" />
             <span className="truncate font-medium" title={path}>{path.split("/").pop()}</span>
             {edited && <span className="size-2 shrink-0 rounded-full bg-amber-400" role="img" aria-label="Edited, not committed" title="Edited, not committed yet" />}
+            {edited && (
+              <span role="status" className={cn("hidden shrink-0 text-xs lg:inline", draft === "failed" ? "text-amber-400" : "text-muted-foreground")} title="Uncommitted edits are kept in this browser until you push them">
+                {draft === "failed" ? "Draft not saved" : draft === "saving" ? "Saving…" : "Draft saved"}
+              </span>
+            )}
           </>
         )}
         {!inDeck && repo && <span className="hidden truncate pl-2 text-muted-foreground lg:inline">{repo}</span>}

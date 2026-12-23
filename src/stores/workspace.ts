@@ -19,7 +19,7 @@ export type Discarded = Record<string, string>;
  * from GitHub: the repo list at sign-in, a repo's file tree when it is
  * expanded, and a file's content when it is opened.
  */
-interface WorkspaceState {
+export interface WorkspaceState {
   repos: Repo[];
   /** Working copy and last pushed content per loaded file. */
   files: Record<string, string>;

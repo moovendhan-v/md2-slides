@@ -11,6 +11,9 @@ import { BrandDialog } from "@/features/brand/brand-dialog";
 import { CommandPalette } from "@/features/palette/command-palette";
 import { CommitDialog } from "@/features/commit/commit-dialog";
 import { ContributeDialog } from "@/features/community/contribute-dialog";
+import { RestoreDialog } from "@/features/drafts/restore-dialog";
+import { SignOutDialog } from "@/features/drafts/sign-out-dialog";
+import { useDraftSaving } from "@/features/drafts/use-draft-saving";
 import { EditorView } from "@/features/editor/editor-view";
 import { NewSlideDialog } from "@/features/editor/new-slide-dialog";
 import { PrintRoot } from "@/features/present/print-root";
@@ -24,7 +27,7 @@ import { useSelectedRepos } from "@/hooks/use-selected-repos";
 import { StudioView } from "@/features/studio/studio-view";
 import { TemplatesView } from "@/features/templates/templates-view";
 import { useGlobalKeys } from "@/hooks/use-global-keys";
-import { useReposQuery } from "@/hooks/use-queries";
+import { useMeQuery, useReposQuery } from "@/hooks/use-queries";
 import { isSignedOut } from "@/services/git/github-provider";
 import { usePresent } from "@/stores/present";
 import { useUi, type View } from "@/stores/ui";
@@ -43,6 +46,7 @@ const VIEWS: Record<View, () => React.ReactNode> = {
 function Shell() {
   useGlobalKeys();
   useRepoHostRegistration();
+  useDraftSaving(useMeQuery().data?.user?.login ?? "");
   const view = useUi((s) => s.view);
   const presenting = usePresent((s) => s.active);
   const printing = useUi((s) => s.printing);
@@ -62,6 +66,8 @@ function Shell() {
       <ShareDialog />
       <ExportDialog />
       <BrandDialog />
+      <SignOutDialog />
+      <RestoreDialog />
       <ShortcutsDialog />
       {presenting && <Presenter />}
       {printing && <PrintRoot />}
