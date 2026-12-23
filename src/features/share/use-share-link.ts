@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useDeck } from "@/app-shell/deck-context";
+import { assetCandidates } from "@/domain/deck/assets";
 import { resolveRelative } from "@/domain/deck/queries";
 import { encodeShare, linkHealth } from "@/domain/share/codec";
 import { collectAssets, collectImports, expiresAt, relativeImages, type SharePayload } from "@/domain/share/payload";
 import type { ShareSettings } from "@/stores/session";
+import { useRepoHost } from "@/stores/repo-host";
 import { fileKey, useWorkspace } from "@/stores/workspace";
 
 export interface ShareLink {
@@ -17,8 +19,22 @@ export interface ShareLink {
   payload: SharePayload;
 }
 
-/** Build the payload for the active deck (imports and assets resolved from loaded files). */
-export function buildPayload(deck: { src: string; path: string; repo: string }, s: ShareSettings, now = Date.now()): SharePayload {
+/** Load the deck's images from its repository: ones on slides nobody opened yet are missing until then. */
+export async function loadDeckImages(deck: { src: string; path: string; repo: string }) {
+  const host = useRepoHost.getState().host;
+  if (!host) return;
+  const paths = useWorkspace.getState().paths[deck.repo] ?? [];
+  await Promise.all(
+    relativeImages(deck.src).map((ref) => {
+      const path = assetCandidates(deck.path, ref).find((p) => paths.includes(p));
+      return path && host.loadImage(fileKey(deck.repo, path));
+    }),
+  );
+}
+
+/** Build the payload for the active deck, with the files and images it uses. */
+export async function buildPayload(deck: { src: string; path: string; repo: string }, s: ShareSettings, now = Date.now()): Promise<SharePayload> {
+  await loadDeckImages(deck);
   const files = useWorkspace.getState().files;
   const imports = collectImports(
     deck.src,
@@ -27,7 +43,7 @@ export function buildPayload(deck: { src: string; path: string; repo: string }, 
   );
   const assets = collectAssets(
     deck.src,
-    (ref) => resolveRelative(deck.path, ref),
+    deck.path,
     (p) => files[fileKey(deck.repo, p)],
   );
   const name = (deck.path.split("/").pop() ?? "deck").replace(/\.md$/, "");
@@ -56,10 +72,10 @@ export function useShareLink(settings: ShareSettings, password: string, enabled:
     if (!enabled) return;
     let alive = true;
     const t = setTimeout(async () => {
-      const payload = buildPayload({ src, path, repo }, settings);
+      const payload = await buildPayload({ src, path, repo }, settings);
       const encoded = await encodeShare(payload, password || undefined);
       const url = `${location.origin}/v#${encoded}`;
-      if (alive) setLink({ url, bytes: url.length, health: linkHealth(url), missingImages: relativeImages(src), payload });
+      if (alive) setLink({ url, bytes: url.length, health: linkHealth(url), missingImages: relativeImages(src).filter((r) => !payload.assets?.[r]), payload });
     }, 150);
     return () => {
       alive = false;

@@ -64,7 +64,7 @@ export function LayoutSection() {
                   const f = e.target.files?.[0];
                   if (!f) return;
                   const res = await actions.uploadAsset(f, "repo");
-                  actions.setLayoutImage(res);
+                  if (res) actions.setLayoutImage(res);
                 }}
               />
             </label>
@@ -78,7 +78,7 @@ export function LayoutSection() {
                   const f = e.target.files?.[0];
                   if (!f) return;
                   const res = await actions.uploadAsset(f, "base64");
-                  actions.setLayoutImage(res);
+                  if (res) actions.setLayoutImage(res);
                 }}
               />
             </label>

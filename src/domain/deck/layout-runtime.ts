@@ -4,6 +4,8 @@
  * React package) replace this module with styles built ahead of time and a frame with no scripts.
  */
 
+import { googleFontUrl } from "./web-fonts";
+
 const close = "</scr" + "ipt>";
 
 const FONT_CSS =
@@ -21,9 +23,10 @@ const CAPTURE =
 export const LAYOUT_SANDBOX = "allow-scripts";
 
 /** `<head>` content: Tailwind (configured with `tailwindConfig`), fonts and icons. */
-export const LAYOUT_HEAD = (tailwindConfig: string): string =>
+export const LAYOUT_HEAD = (tailwindConfig: string, webFonts: string[]): string =>
   `<script src="https://cdn.tailwindcss.com">${close}<script>${tailwindConfig}${close}` +
   `<link rel="stylesheet" crossorigin="anonymous" href="${FONT_CSS}">` +
+  webFonts.map((f) => `<link rel="stylesheet" crossorigin="anonymous" href="${googleFontUrl(f)}">`).join("") +
   `<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">`;
 
 /** Script at the end of the frame's body. */

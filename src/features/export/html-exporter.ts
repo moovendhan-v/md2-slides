@@ -22,7 +22,7 @@ export const htmlExporter: Exporter = {
   description: "One offline .html file with the full presenter: transitions, reveals, code steps, overview, pen, laser, timer and speaker view.",
   uses: ["notes", "download", "present", "password"],
   async run({ deck, options, name }) {
-    const payload = buildPayload(deck, { exp: "never", notes: options.notes, download: options.download, present: options.present });
+    const payload = await buildPayload(deck, { exp: "never", notes: options.notes, download: options.download, present: options.present });
     payload.svg = await prerenderMermaid(deck.deck.slides, deck.look);
     const [encoded, js, css, app, wasm] = await Promise.all([
       encodeShare(payload, options.password || undefined),

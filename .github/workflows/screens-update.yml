@@ -1,0 +1,33 @@
+name: Update screen test pictures
+
+# Run by hand on a branch after changing how something looks on purpose: takes the pictures again and
+# commits them to that branch, where the pull request shows the old and new ones side by side.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run test:screens:build
+      - run: npm run test:screens -- --update-snapshots=changed
+      - name: Commit the new pictures
+        run: |
+          git add e2e/screens
+          git diff --cached --quiet && { echo "Nothing looks different."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update screen test pictures"
+          git push

@@ -1,4 +1,5 @@
-import type { Slide } from "@/engine/types";
+import type { Deck, Slide } from "@/engine/types";
+import { slideRange } from "./slides";
 
 /** Per-slide `<!-- key: value; … -->` directive editing. */
 
@@ -67,6 +68,44 @@ export function setLayoutImage(src: string, slide: Slide, url: string): string {
   map.image = url;
   L[at] = render(map) ?? L[at];
   return L.join("\n");
+}
+
+export interface AddedImage {
+  ref: string;
+  /** Attributes that give it its place, from `imageSize`. */
+  size: string;
+}
+
+/** Width and height of a slide's content area under a title, in percent of the slide's width. */
+const ROOM = { width: 86, height: 30 };
+
+/** Attributes that show a whole picture (the default crops to 16:9) at a size that leaves room for a title. */
+export function imageSize(width: number, height: number, columns = 1): string {
+  if (!width || !height) return "";
+  const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+  const d = gcd(width, height);
+  const w = Math.min(100, Math.max(10, Math.round((((ROOM.height * width) / height) * columns * 20) / ROOM.width) * 5));
+  return `{ar=${width / d}:${height / d}${w < 100 ? ` w=${w}` : ""}}`;
+}
+
+/**
+ * Add images to slide `i`: the first fills the picture area of a layout that has an empty one,
+ * the others go below the slide's content, above its notes.
+ */
+export function addImageToSlide(src: string, deck: Deck, i: number, images: AddedImage[]): string {
+  const slide = deck.slides[i];
+  if (!slide) return src;
+  const { L, start, end } = slideRange(src, deck, i);
+  const fill = hasMedia(slide.layout) && !slide.dir.image;
+  const rest = fill ? images.slice(1) : images;
+  if (rest.length) {
+    let at = L.findIndex((l, n) => n >= start && n <= end && /^Note:/.test(l));
+    if (at < 0) at = end + 1;
+    while (at > start && !L[at - 1].trim()) at--;
+    L.splice(at, 0, ...(at > start ? [""] : []), ...rest.map((r) => `![](${r.ref})${r.size}`), ...(L[at]?.trim() ? [""] : []));
+  }
+  const out = L.join("\n");
+  return fill ? setLayoutImage(out, slide, images[0].ref) : out;
 }
 
 export { hasMedia as isMediaLayout };

@@ -27,13 +27,8 @@ export function GET(req: Request) {
 
   if (isImage || format === "dataurl") {
     return withGitHub(async (gh) => {
-      const res = await gh.fileContent(repo, path, ref);
-      const mime = MIME_TYPES[ext] || "application/octet-stream";
-      if (res.encoding === "base64" && res.content) {
-        const cleanBase64 = res.content.replace(/\s+/g, "");
-        return Response.json({ dataUrl: `data:${mime};base64,${cleanBase64}` });
-      }
-      return new Response(res.content, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+      const data = Buffer.from(await gh.bytes(repo, path, ref)).toString("base64");
+      return Response.json({ dataUrl: `data:${MIME_TYPES[ext] || "application/octet-stream"};base64,${data}` }, { headers: { "cache-control": "no-store" } });
     });
   }
 

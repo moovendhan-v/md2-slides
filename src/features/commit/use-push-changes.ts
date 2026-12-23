@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { toast } from "sonner";
-import { formatSource } from "@/domain/source/slides";
+import { pushedText } from "./pushed-text";
 import { useCommitMutation } from "@/hooks/use-queries";
 import { pref, useSession } from "@/stores/session";
 import { selectChanged, splitKey, useWorkspace } from "@/stores/workspace";
@@ -24,11 +24,12 @@ export function usePushChanges() {
     try {
       for (const [repo, list = []] of Object.entries(byRepo)) {
         const branch = ws.repos.find((r) => r.id === repo)?.branch ?? "main";
-        const changes = list.map((k) => ({ path: splitKey(k).path, content: fmt ? formatSource(ws.files[k]) : ws.files[k] }));
+        const changes = list.map((k) => ({ path: splitKey(k).path, content: pushedText(k, ws.files[k], fmt) }));
         const res = await commit.mutateAsync({ repo, branch, message: commitMessage, asPullRequest, changes });
+        // Per repository: when a later one fails, these are still on GitHub.
+        ws.markPushed(Object.fromEntries(list.map((k) => [k, ws.files[k]])));
         if (res.pullRequest) toast(`Opened pull request #${res.pullRequest} on ${repo}`);
       }
-      ws.markPushed(keys);
       toast(`Pushed ${keys.length} file${keys.length > 1 ? "s" : ""} — “${commitMessage}”`);
       return true;
     } catch (e) {

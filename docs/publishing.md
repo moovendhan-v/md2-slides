@@ -9,7 +9,7 @@ Push to `main` (or merge a pull request) and everything that changed is publishe
 | `@cybertechmind/md2slides-react` | npm | `.github/workflows/publish.yml` |
 | VS Code extension | VS Code Marketplace, plus a GitHub release with the `.vsix`; Open VSX when `OVSX_PAT` is set | `.github/workflows/publish.yml` |
 
-Tests run first; if they fail, nothing is published. Then each package is built and compared with the published one. If nothing in it changed, it is skipped.
+Tests run first, including the [screen tests](screen-tests.md); if they fail, no package is published. (Cloudflare deploys the website from the push by itself. To hold that back too, see "Protect the website" there.) Then each package is built and compared with the published one. If nothing in it changed, it is skipped.
 
 ## Version numbers
 

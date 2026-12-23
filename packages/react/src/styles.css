@@ -32,13 +32,16 @@
 /* Fixed themes ignore the host's tokens. */
 .m2s-root:not(.m2s-host) { @M2S_OWN@ }
 
-@layer base {
+/* In `components`, which the build doesn't wrap in @scope: scoped rules reach what is inside the
+   studio but, in current browsers, not the .m2s-root element itself. */
+@layer components {
   .m2s-root * { @apply border-border outline-ring/50; }
-  .m2s-root { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  .m2s-root { font-family: var(--font-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .m2s-root:not(.m2s-portal) { box-sizing: border-box; position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; @apply bg-background text-foreground; }
   .m2s-root ::-webkit-scrollbar { width: 10px; height: 10px; }
-  .m2s-root ::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--color-muted-foreground) 35%, transparent); border-radius: 10px; border: 2px solid var(--color-background); }
+  .m2s-root ::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--muted-foreground, var(--m2s-muted-foreground)) 35%, transparent); border-radius: 10px; border: 2px solid var(--background, var(--m2s-background)); }
   .m2s-root textarea::selection { background: rgba(96, 165, 250, 0.35); }
-  .m2s-root :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+  .m2s-root :focus-visible { outline: 2px solid var(--ring, var(--m2s-ring)); outline-offset: 2px; }
 }
 
 /* Markdown highlighting for a light studio (the editor's colours are --m2s-hl-* with dark fallbacks). */

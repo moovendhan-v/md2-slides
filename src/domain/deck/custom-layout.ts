@@ -44,7 +44,7 @@ export function customDocument(html: string, data: SlotData, look: Look, fill: S
   const tw = `tailwind.config={darkMode:"class",theme:{extend:{colors:{${colors}},fontFamily:{head:"var(--head)",body:"var(--body)",mono:"var(--mono)"}}}}`;
   return (
     `<!doctype html><html class="${look.mode}"><head><meta charset="utf-8">` +
-    LAYOUT_HEAD(tw) +
+    LAYOUT_HEAD(tw, look.webFonts) +
     `<style>:root{${vars}}html{font-size:calc(100vw / 80)}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--body)}#slide{width:100vw;height:100vh;position:relative;overflow:hidden}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>` +
     `</head><body><div id="slide">${fill(html, data)}</div>${LAYOUT_SCRIPT}</body></html>`
   );

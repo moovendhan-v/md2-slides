@@ -1,13 +1,20 @@
 import { FONTS, PALETTES } from "./constants";
+import { cleanFont } from "./web-fonts";
 
 /** Deck-level options read from front-matter (with defaults). */
 export interface DeckOptions {
   palette: string;
   mode: "dark" | "light";
   accent: string;
+  /** Own background and text colours instead of the palette's ("" = palette). */
+  bgColor: string;
+  textColor: string;
   bg: string;
   glass: boolean;
   font: string;
+  /** Google Fonts instead of the font pair's ("" = the pair's). */
+  headingFont: string;
+  bodyFont: string;
   radius: number;
   density: "compact" | "normal" | "roomy";
   aspectKey: "16:9" | "4:3" | "1:1";
@@ -27,15 +34,21 @@ export interface DeckOptions {
 
 const ASPECTS = { "16:9": "16 / 9", "4:3": "4 / 3", "1:1": "1 / 1" } as const;
 
+const hexOr = (v: string | undefined) => (v && /^#[0-9a-f]{6}$/i.test(v) ? v : "");
+
 export function deckOptions(m: Record<string, string>): DeckOptions {
   const aspectKey = (m.aspect in ASPECTS ? m.aspect : "16:9") as DeckOptions["aspectKey"];
   return {
     palette: m.theme || "zinc",
     mode: m.mode === "light" ? "light" : "dark",
     accent: m.accent || "#60a5fa",
+    bgColor: hexOr(m.bgColor),
+    textColor: hexOr(m.textColor),
     bg: m.bg || "solid",
     glass: m.glass === "true",
     font: m.font || "geist",
+    headingFont: cleanFont(m.headingFont),
+    bodyFont: cleanFont(m.bodyFont),
     radius: m.radius != null ? +m.radius : 12,
     density: (["compact", "roomy"].includes(m.density) ? m.density : "normal") as DeckOptions["density"],
     aspectKey,
@@ -74,6 +87,8 @@ export interface Look {
   bgSolid: string;
   font: string;
   headFont: string;
+  /** Google Fonts to load for this deck. */
+  webFonts: string[];
   mono: string;
   headW: number;
   headLs: string;
@@ -105,6 +120,32 @@ export const hexA = (h: string, a: number) => {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 };
 
+const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+
+/** `a` with `t` (0–1) of `b` mixed in. */
+export const mixHex = (a: string, b: string, t: number) => {
+  const [x, y] = [rgb(a), rgb(b)];
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+};
+
+/** Perceived brightness, 0 (black) to 1 (white). */
+export const brightness = (h: string) => {
+  const [r, g, b] = rgb(h);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+};
+
+/** Palette colours with the deck's own background and text colours worked in. */
+function colours(o: DeckOptions): { dark: boolean; tones: [string, string, string, string] } {
+  const P = PALETTES[o.palette] || PALETTES.zinc;
+  // An own background decides whether the deck is dark, so rules, cards and text stay readable on it.
+  const dark = o.bgColor ? brightness(o.bgColor) < 0.5 : o.mode !== "light";
+  const [bg0, fg0, muted0, panel0] = dark ? P.dark : P.light;
+  const bg = o.bgColor || bg0;
+  const fg = o.textColor || fg0;
+  if (!o.bgColor && !o.textColor) return { dark, tones: [bg0, fg0, muted0, panel0] };
+  return { dark, tones: [bg, fg, mixHex(fg, bg, 0.35), o.bgColor ? mixHex(bg, fg, 0.06) : panel0] };
+}
+
 function background(id: string, bg: string, acc: string, dark: boolean, rule: string, ink: string) {
   const g = (a: number) => hexA(acc, a);
   const map: Record<string, string> = {
@@ -119,9 +160,7 @@ function background(id: string, bg: string, acc: string, dark: boolean, rule: st
 }
 
 export function buildLook(o: DeckOptions): Look {
-  const P = PALETTES[o.palette] || PALETTES.zinc;
-  const dark = o.mode !== "light";
-  const [bg, fg, muted, panel] = dark ? P.dark : P.light;
+  const { dark, tones: [bg, fg, muted, panel] } = colours(o);
   const F = FONTS[o.font] || FONTS.geist;
   const acc = o.accent || "#60a5fa";
   const d = { compact: 0.8, normal: 1, roomy: 1.2 }[o.density] || 1;
@@ -140,7 +179,10 @@ export function buildLook(o: DeckOptions): Look {
     accent: acc,
     bgCss: background(o.bg, bg, acc, dark, rule, ink),
     bgSolid: bg,
-    font: F.body, headFont: F.head, mono: F.mono, headW: F.w, headLs: F.ls,
+    font: o.bodyFont ? `"${o.bodyFont}", ${F.body}` : F.body,
+    headFont: o.headingFont ? `"${o.headingFont}", ${F.head}` : F.head,
+    webFonts: [...new Set([o.headingFont, o.bodyFont].filter(Boolean))],
+    mono: F.mono, headW: o.headingFont ? 700 : F.w, headLs: o.headingFont ? "-.02em" : F.ls,
     radius: o.radius > 0 ? "1.2cqw" : "0",
     r: o.radius / 10 + "cqw",
     pad: `${5.6 * d}cqw ${6.4 * d}cqw`,

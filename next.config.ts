@@ -1,7 +1,11 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
+// Commit of this build, named in crash reports (Cloudflare and GitHub each have their own variable).
+const commit = process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || "dev";
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_VERSION: commit.slice(0, 7) },
   output: "standalone",
   // Ship the Wasm engine and the syntax spec with the server functions that read them from disk.
   outputFileTracingIncludes: {

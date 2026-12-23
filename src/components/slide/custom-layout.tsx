@@ -7,14 +7,17 @@ import { customDocument, slideData } from "@/domain/deck/custom-layout";
 import { LAYOUT_SANDBOX } from "@/domain/deck/layout-runtime";
 import { useEngine } from "@/engine/provider";
 import { useLayoutStore } from "@/stores/layouts";
+import { useAsset } from "./use-asset";
 
 /** Sandboxed iframe rendering a `custom:<id>` HTML + Tailwind layout. */
 export function CustomLayout({ id, slide, look, overrides }: { id: string; slide: Slide; look: Look; overrides?: Record<string, { html: string }> }) {
   const engine = useEngine();
   const def = useLayoutStore((s) => overrides?.[id] ?? s.layouts[id]);
+  const data = useMemo(() => slideData(slide), [slide]);
+  const image = useAsset(data.image);
   const doc = useMemo(
-    () => (def ? customDocument(def.html, slideData(slide), look, (html, data) => engine.fillTemplate(html, data)) : ""),
-    [def, slide, look, engine],
+    () => (def ? customDocument(def.html, { ...data, image }, look, (html, d) => engine.fillTemplate(html, d)) : ""),
+    [def, data, image, look, engine],
   );
   if (!def) return null;
   return (

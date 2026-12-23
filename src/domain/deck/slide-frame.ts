@@ -1,4 +1,5 @@
 import type { Slide } from "@/engine/types";
+import { isRepoImage } from "./assets";
 import { ANIMS, MEDIA_LAYOUTS } from "./constants";
 import type { Look } from "./look";
 import { blockCount } from "./queries";
@@ -69,7 +70,7 @@ function mediaFrame(lay: string, dir: Record<string, string>, look: Look): Media
   return {
     left, top, width, height, clip,
     radius: dir.mr != null ? dir.mr + "cqw" : r,
-    src: dir.image && URLISH.test(dir.image) ? dir.image : "",
+    src: dir.image && (URLISH.test(dir.image) || isRepoImage(dir.image)) ? dir.image : "",
     fit: dir.fit || "cover",
     pos: dir.pos || "center",
     flip: dir.flip === "true" ? "scaleX(-1)" : "none",
@@ -101,7 +102,7 @@ export function slideFrame(sl: Slide, idx: number, look: Look, animate: boolean)
   const center = lay === "center";
   const multi = sl.groups.filter((g) => g.length).length > 1;
   const full = lay === "image-full";
-  const bg = dir.bg ? (/^(https?:|\.|\/)/.test(dir.bg) ? `linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url(${dir.bg}) center/cover` : dir.bg) : look.bgCss;
+  const bg = dir.bg ? ((/^(https?:|\.|\/|data:|blob:)/.test(dir.bg) || isRepoImage(dir.bg)) ? `linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url("${dir.bg.replace(/["\\\n]/g, encodeURIComponent)}") center/cover` : dir.bg) : look.bgCss;
   const base = !nb ? (lay === "statement" ? 5.6 : 6.6) : nb > 2 || multi ? 3.4 : 4.2;
   const anim = animate ? dir.animate || look.anim : "none";
   return {

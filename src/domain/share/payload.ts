@@ -1,3 +1,5 @@
+import { assetCandidates, isRepoImage } from "@/domain/deck/assets";
+
 /** Everything a viewer needs to show a deck, carried inside the share link itself. */
 export interface SharePayload {
   v: 1;
@@ -64,26 +66,25 @@ export function collectImports(md: string, resolve: (ref: string, kind: "src" | 
   return out;
 }
 
-/** Image paths that are local or relative to the repository. */
+/** Every image path in a deck that points into its repository. */
 export function relativeImages(md: string): string[] {
-  const urls: string[] = [];
-  // Markdown images ![alt](url)
-  for (const m of md.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) urls.push(m[1]);
-  // Directive images <!-- ... image: url ... -->
-  for (const m of md.matchAll(/<!--[\s\S]*?\bimage:\s*([^\s;>]+)[\s\S]*?-->/g)) urls.push(m[1]);
-  // Filter out external http/https and data URIs
-  return [...new Set(urls.filter((u) => u && !/^(https?:|data:|\/\/)/i.test(u)))];
+  const refs: string[] = [];
+  for (const m of md.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) refs.push(m[1]);
+  // Per-slide directives, which can hold several settings: <!-- layout: image-right; image: a.png -->
+  for (const c of md.matchAll(/<!--([\s\S]*?)-->/g)) for (const m of c[1].matchAll(/\b(?:image|bg):\s*([^\s;]+)/g)) refs.push(m[1]);
+  // Gallery and card rows, and front matter: - assets/a.png | Caption, logo: ../assets/logo.svg
+  for (const m of md.matchAll(/^\s*[-*]\s+([^\s|]+)\s*(?:\||$)/gm)) if (isRepoImage(m[1])) refs.push(m[1]);
+  const logo = md.match(/^---\n[\s\S]*?^logo:\s*(\S+)\s*$/m)?.[1];
+  if (isRepoImage(logo)) refs.push(logo);
+  return [...new Set(refs.filter((u) => isRepoImage(u) || /^\.?\.?\//.test(u)).filter((u) => !u.startsWith("//")))];
 }
 
-/**
- * Collects bundled assets from workspace for relative/local images.
- */
-export function collectAssets(md: string, resolve: (ref: string) => string, read: (path: string) => string | undefined): Record<string, string> {
+/** The deck's own images, by the path used in the deck, from the files at hand. */
+export function collectAssets(md: string, deckPath: string, read: (path: string) => string | undefined): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const img of relativeImages(md)) {
-    const path = resolve(img);
-    const content = read(path);
-    if (content != null) out[img] = content;
+  for (const ref of relativeImages(md)) {
+    const content = assetCandidates(deckPath, ref).map(read).find((c) => c?.startsWith("data:"));
+    if (content) out[ref] = content;
   }
   return out;
 }

@@ -4,6 +4,7 @@ import { ACCENTS, PALETTES } from "@/domain/deck/constants";
 import { useDeck } from "@/app-shell/deck-context";
 import { Section, Seg, Swatch, ToggleRow } from "@/components/common/controls";
 import { useDeckActions } from "@/hooks/use-deck-actions";
+import { BrandSection } from "@/features/brand/brand-section";
 import { cn } from "@/lib/utils";
 
 export function StyleTab() {
@@ -11,6 +12,7 @@ export function StyleTab() {
   const { setOption } = useDeckActions();
   return (
     <>
+      <BrandSection />
       <Section title="Slide appearance">
         <Seg value={o.mode} onChange={(v) => setOption("mode", v)} options={[{ id: "dark", label: "Dark" }, { id: "light", label: "Light" }]} />
         <p className="text-[11px] text-muted-foreground">Affects the slides only, not the editor.</p>

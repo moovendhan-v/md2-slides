@@ -93,7 +93,7 @@ function useTypewriter(
 }
 
 export function AnimBlock({ block }: { block: Block }) {
-  const { look } = useBlockEnv();
+  const { look, opts } = useBlockEnv();
   const args = block.args ?? {};
   const style = (args.style || (block.rows && block.rows.length > 1 ? "stagger" : "typewriter")).toLowerCase();
   const template = (args.template || "").toLowerCase();
@@ -117,7 +117,8 @@ export function AnimBlock({ block }: { block: Block }) {
   const textContent = block.text || rawRows.join(" ");
 
   // Typewriter hook
-  const { displayed } = useTypewriter(textContent, speedMs, loop);
+  const typed = useTypewriter(textContent, speedMs, loop);
+  const displayed = opts.still ? textContent : typed.displayed;
 
   // Determine template style wrapper
   const templateClasses = useMemo(() => {

@@ -11,6 +11,7 @@ import { useSession } from "@/stores/session";
 import { BlockPicker } from "./block-picker";
 import { BlocksView } from "./blocks/blocks-view";
 import { EditorToolbar, SourceHeader } from "./editor-toolbar";
+import { ImageDrop } from "./image-drop";
 import { InsertMenu } from "./insert-menu";
 import { MarkdownEditor } from "./markdown-editor";
 import { PaneDivider } from "./pane-divider";
@@ -43,7 +44,7 @@ export function EditorView() {
       </EmptyState>
     );
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <ImageDrop>
       <EditorToolbar />
       <div className="relative flex min-h-0 flex-1">
         {showEditor && (
@@ -62,6 +63,6 @@ export function EditorView() {
       <InsertMenu />
       <BlockPicker />
       <TitleEditor />
-    </div>
+    </ImageDrop>
   );
 }

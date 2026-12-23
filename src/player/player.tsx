@@ -12,6 +12,7 @@ import { Presenter } from "@/features/present/presenter";
 import { usePresenterKeys } from "@/hooks/use-presenter-keys";
 import { useViewportWidth } from "@/hooks/use-viewport-width";
 import { usePresent } from "@/stores/present";
+import { assetCandidates } from "@/domain/deck/assets";
 import { fileKey, useWorkspace } from "@/stores/workspace";
 import { useSlideSync } from "./use-slide-sync";
 
@@ -122,7 +123,7 @@ export function Player({ payload, speaker = false }: { payload: SharePayload; sp
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const key = fileKey(REPO, payload.path);
-    let md = payload.md;
+    const images: string[] = [];
     const files: Record<string, string> = {};
 
     for (const [p, text] of Object.entries(payload.files ?? {})) {
@@ -131,18 +132,19 @@ export function Player({ payload, speaker = false }: { payload: SharePayload; sp
 
     if (payload.assets) {
       for (const [ref, dataUrl] of Object.entries(payload.assets)) {
-        files[fileKey(REPO, ref)] = dataUrl;
-        const escaped = ref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        md = md.replace(new RegExp(`(\\bimage:\\s*|!\\[[^\\]]*\\]\\(|\\|\\s*)(\\./)?${escaped}`, "g"), `$1${dataUrl}`);
+        // Where `useAsset` looks first for this reference.
+        const path = assetCandidates(payload.path, ref)[0];
+        files[fileKey(REPO, path)] = dataUrl;
+        images.push(path);
       }
     }
 
-    files[key] = md;
+    files[key] = payload.md;
     seedMermaid(payload.svg);
     useWorkspace.setState({
       files,
       orig: files,
-      paths: { [REPO]: [payload.path, ...Object.keys(payload.files ?? {}), ...Object.keys(payload.assets ?? {})] },
+      paths: { [REPO]: [payload.path, ...Object.keys(payload.files ?? {}), ...images] },
       activeKey: key,
     });
     setReady(true);

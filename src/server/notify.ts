@@ -1,4 +1,5 @@
 import "server-only";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { env } from "./env";
 
 type Level = "info" | "warn" | "error";
@@ -13,6 +14,8 @@ export function notify(level: Level, title: string, fields: Record<string, strin
   if (!url) return;
   const body = {
     username: "md2slides",
+    // Some fields come from visitors: never let them ping anyone.
+    allowed_mentions: { parse: [] },
     embeds: [
       {
         title,
@@ -22,5 +25,11 @@ export function notify(level: Level, title: string, fields: Record<string, strin
       },
     ],
   };
-  void fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(4000) }).catch(() => undefined);
+  const sent = fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(4000) }).catch(() => undefined);
+  try {
+    // Workers stop when the response is sent, which would cut the alert off.
+    getCloudflareContext().ctx.waitUntil(sent);
+  } catch {
+    // Not running on Workers.
+  }
 }

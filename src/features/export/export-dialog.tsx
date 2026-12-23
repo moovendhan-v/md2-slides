@@ -10,12 +10,14 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
+import { loadDeckImages } from "@/features/share/use-share-link";
 import { EXPORTERS } from "./registry";
 import { saveBlob } from "./save-blob";
 import type { ExportOptions } from "./types";
 
 const TOGGLES: [keyof Omit<ExportOptions, "password">, string, string][] = [
-  ["notes", "Include speaker notes", "Shown in the speaker view and under each slide"],
+  ["editable", "Editable text, shapes and tables", "Turn off to get each slide as one exact picture"],
+  ["notes", "Include speaker notes", "Your notes for each slide, where the presenter can see them"],
   ["download", "Allow .md download", "Viewers can download the Markdown source"],
   ["present", "Open in present mode", "Starts full-screen on slide 1"],
 ];
@@ -26,7 +28,7 @@ export function ExportDialog() {
   const close = useUi((s) => s.closeModal);
   const deck = useDeck();
   const [id, setId] = useState(EXPORTERS[0].id);
-  const [options, setOptions] = useState<ExportOptions>({ notes: true, download: true, present: false, password: "" });
+  const [options, setOptions] = useState<ExportOptions>({ notes: true, download: true, present: false, password: "", editable: true });
   const [busy, setBusy] = useState(false);
   const exporter = EXPORTERS.find((e) => e.id === id) ?? EXPORTERS[0];
   const name = (deck.path.split("/").pop() ?? "deck").replace(/\.md$/, "") || "deck";
@@ -34,6 +36,7 @@ export function ExportDialog() {
   const run = async () => {
     setBusy(true);
     try {
+      await loadDeckImages(deck);
       const file = await exporter.run({ deck, options, name });
       if (file) {
         saveBlob(file.blob, file.filename);

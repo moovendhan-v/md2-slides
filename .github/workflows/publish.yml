@@ -28,9 +28,13 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
+  # The app and the React package in a real browser, compared with the pictures in e2e/screens.
+  screens:
+    uses: ./.github/workflows/screens.yml
+
   npm:
     name: npm (${{ matrix.package }})
-    needs: test
+    needs: [test, screens]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -76,7 +80,7 @@ jobs:
 
   vscode:
     name: VS Code extension
-    needs: test
+    needs: [test, screens]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

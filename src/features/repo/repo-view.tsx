@@ -9,6 +9,7 @@ import { useEngine } from "@/engine/provider";
 import { Icon } from "@/components/common/icon";
 import { Seg } from "@/components/common/controls";
 import { SlideView } from "@/components/slide/slide-view";
+import { DeckFileProvider } from "@/components/slide/use-asset";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -71,7 +72,9 @@ function DeckCard({ row, onOpen }: { row: DeckRow; onOpen: () => void }) {
       <div className="grid aspect-video w-full place-items-center overflow-hidden border-b border-border bg-muted">
         {row.cover ? (
           <div className="pointer-events-none w-full" inert>
-            <SlideView slide={row.cover.slide} index={0} total={1} look={row.cover.look} />
+            <DeckFileProvider value={row.key}>
+              <SlideView slide={row.cover.slide} index={0} total={1} look={row.cover.look} />
+            </DeckFileProvider>
           </div>
         ) : (
           <Icon name="presentation" className="text-3xl text-muted-foreground" />
@@ -160,7 +163,10 @@ export function RepoView() {
               {tree.isPending ? "Loading decks…" : `${rows.length} ${rows.length === 1 ? "deck" : "decks"}`} · pushed {timeAgo(repo.pushedAt)}
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" className="h-9 gap-1.5 border-input bg-transparent" onClick={() => useUi.getState().openModal("brand")}>
+              <Icon name="seal-check" /> Brand kit
+            </Button>
             <Button variant="outline" className="h-9 gap-1.5 border-input bg-transparent" onClick={() => setView("templates")}>
               <Icon name="squares-four" /> Use a template
             </Button>
