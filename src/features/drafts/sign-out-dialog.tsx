@@ -35,7 +35,7 @@ export function SignOutDialog() {
           <Button variant="outline" className="border-zinc-800" onClick={closeModal}>
             Cancel
           </Button>
-          <Button onClick={() => openModal("commit")}>Review changes</Button>
+          <Button autoFocus onClick={() => openModal("commit")}>Review changes</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

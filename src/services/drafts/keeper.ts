@@ -39,10 +39,10 @@ export class DraftKeeper {
     return run;
   }
 
-  private async sync(s: Files) {
-    const changed = new Set(selectChanged(s));
+  /** Edits that are not in the store yet. */
+  unsaved(s: Files): [id: string, draft: Draft][] {
     const put: [string, Draft][] = [];
-    for (const key of changed) {
+    for (const key of selectChanged(s)) {
       const content = s.files[key];
       const base = s.orig[key] ?? null;
       const w = this.written.get(key);
@@ -50,6 +50,12 @@ export class DraftKeeper {
       const branch = s.repos.find((r) => r.id === splitKey(key).repo)?.branch ?? "main";
       put.push([draftId({ login: this.login, tab: this.tab, key }), { login: this.login, tab: this.tab, key, content, base, branch, savedAt: this.now() }]);
     }
+    return put;
+  }
+
+  private async sync(s: Files) {
+    const changed = new Set(selectChanged(s));
+    const put = this.unsaved(s);
     // Only files this tab wrote: another tab's drafts, and ones not restored yet, are not ours to remove.
     const gone = [...this.written.keys()].filter((k) => !changed.has(k));
     if (put.length) await this.store.put(put);

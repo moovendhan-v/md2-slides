@@ -25,3 +25,32 @@ export async function openTabs(): Promise<Set<string>> {
   const held = (await navigator.locks?.query().catch(() => null))?.held ?? [];
   return new Set([TAB, ...held.flatMap((l) => (l.name?.startsWith(PREFIX) ? [l.name.slice(PREFIX.length)] : []))]);
 }
+
+/**
+ * The last edits before the page goes away. IndexedDB finishes writing later than the page lives, so
+ * they are also put in localStorage, which writes at once, and moved over on the next visit.
+ */
+const LAST = "md2slides-draft:";
+
+export function keepLast(edits: [string, Draft][]) {
+  // Images are too large for localStorage, and were saved when they were added.
+  const text = edits.filter(([, d]) => !d.content.startsWith("data:"));
+  try {
+    if (text.length) localStorage.setItem(LAST + TAB, JSON.stringify(text));
+    else localStorage.removeItem(LAST + TAB);
+  } catch {
+    // Full or blocked: the copy in IndexedDB is all there is.
+  }
+}
+
+/** Move the last edits of closed tabs into the store. */
+export async function collectLast(open: ReadonlySet<string>) {
+  for (const key of Object.keys(localStorage).filter((k) => k.startsWith(LAST) && !open.has(k.slice(LAST.length)))) {
+    try {
+      await browserDrafts.put(JSON.parse(localStorage.getItem(key) ?? "[]") as [string, Draft][]);
+    } catch (e) {
+      if (!(e instanceof SyntaxError)) throw e; // can't store now: leave them for next time
+    }
+    localStorage.removeItem(key);
+  }
+}

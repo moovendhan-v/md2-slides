@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { toast } from "sonner";
-import { announceTab, browserDrafts, openTabs, TAB } from "@/services/drafts/browser-store";
+import { announceTab, browserDrafts, collectLast, keepLast, openTabs, TAB } from "@/services/drafts/browser-store";
 import { DraftKeeper, recoverable } from "@/services/drafts/keeper";
 import { useDrafts } from "@/stores/drafts";
 import { selectChanged, useWorkspace } from "@/stores/workspace";
@@ -21,7 +21,11 @@ export function useDraftSaving(login: string) {
       clearTimeout(timer);
       timer = undefined;
       keeper.save(useWorkspace.getState).then(
-        () => timer === undefined && useDrafts.setState({ status: "saved" }),
+        () => {
+          if (timer !== undefined) return;
+          keepLast([]);
+          useDrafts.setState({ status: "saved" });
+        },
         () => {
           useDrafts.setState({ status: "failed" });
           if (!warned) toast.warning("This browser can't keep a copy of your edits. Commit them before you close this tab.", { duration: 12_000 });
@@ -38,7 +42,10 @@ export function useDraftSaving(login: string) {
     // Edits made before this ran (a new sign-in in the same page).
     flush();
     // Closing, refreshing or switching away: don't wait for the delay.
-    const now = () => timer !== undefined && flush();
+    const now = () => {
+      keepLast(keeper.unsaved(useWorkspace.getState()));
+      if (timer !== undefined) flush();
+    };
     const onHide = () => document.visibilityState === "hidden" && now();
     const onLeave = (e: BeforeUnloadEvent) => {
       if (useDrafts.getState().status === "failed" && selectChanged(useWorkspace.getState()).length) e.preventDefault();
@@ -49,8 +56,10 @@ export function useDraftSaving(login: string) {
     document.addEventListener("visibilitychange", onHide);
 
     let alive = true;
-    void Promise.all([browserDrafts.all(), openTabs()])
-      .then(([all, tabs]) => {
+    void openTabs()
+      .then(async (tabs) => {
+        await collectLast(tabs);
+        const all = await browserDrafts.all();
         const found = recoverable(all, login, tabs);
         if (alive && found.latest.length) useDrafts.setState({ found });
       })
