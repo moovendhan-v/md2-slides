@@ -28,7 +28,7 @@ AWS Cloud Developer · Full-Stack Engineer · Builder of CyberTechMind
 - clock | AWS Cloud Developer | 2026
 :::
 
-> [!NOTE] The journey started in 2022, with a stronger focus on building real-world systems from 2025 onward.`
+> [!NOTE] The journey started in 2022, with a stronger focus on building real-world systems from 2025 onward.
 
 ---
 
