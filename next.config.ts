@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -20,6 +21,13 @@ const nextConfig: NextConfig = {
     // server (Worker) bundle, which Cloudflare caps in size. They are only loaded from effects
     // and event handlers, never while rendering on the server.
     if (isServer) {
+      // The engine binary as a module for Cloudflare Workers (see src/engine/server.ts). An absolute
+      // path, because OpenNext bundles the server code from another folder.
+      config.plugins.push(
+        new webpack.DefinePlugin({
+          __ENGINE_WASM_MODULE__: JSON.stringify(`${path.resolve("public/wasm/slide_engine_bg.wasm")}?module`),
+        }),
+      );
       const browserOnly = ["jspdf", "pptxgenjs", "modern-screenshot", "mermaid", "@mlc-ai/web-llm"];
       config.resolve.alias = { ...config.resolve.alias, ...Object.fromEntries(browserOnly.map((m) => [m, false])) };
     }
