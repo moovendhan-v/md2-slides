@@ -9,21 +9,22 @@ import { useDeckActions } from "@/hooks/use-deck-actions";
 import { useFileActions } from "@/hooks/use-file-actions";
 import { useWorkspace } from "@/stores/workspace";
 
-/** Insert text at the textarea caret (variables). */
+/** Insert text at the textarea caret (variables). False when the Markdown pane is closed. */
 function insertAtCaret(text: string) {
   const ta = document.querySelector<HTMLTextAreaElement>('textarea[aria-label="Deck Markdown"]');
-  if (!ta) return;
+  if (!ta) return false;
   const a = ta.selectionStart;
   useWorkspace.getState().setSource(ta.value.slice(0, a) + text + ta.value.slice(ta.selectionEnd));
   requestAnimationFrame(() => {
     ta.focus();
     ta.setSelectionRange(a + text.length, a + text.length);
   });
+  return true;
 }
 
 export function DeckTab() {
   const { options: o, deck } = useDeck();
-  const { setOption } = useDeckActions();
+  const { setOption, insertInline } = useDeckActions();
   const { saveAsTemplate, submitToCommunity } = useFileActions();
   return (
     <>
@@ -41,7 +42,7 @@ export function DeckTab() {
       <Section title="Variables" hint="click to insert">
         <div className="flex flex-col gap-1">
           {Object.entries(deck.meta).map(([k, v]) => (
-            <button key={k} type="button" onClick={() => insertAtCaret(`\${${k}}`)} className="flex items-center justify-between rounded-md px-2 py-1 text-xs hover:bg-accent">
+            <button key={k} type="button" onClick={() => insertAtCaret(`\${${k}}`) || insertInline(`\${${k}}`)} className="flex items-center justify-between rounded-md px-2 py-1 text-xs hover:bg-accent">
               <code className="font-mono text-orange-400">{`\${${k}}`}</code>
               <span className="max-w-[55%] truncate text-muted-foreground">{v}</span>
             </button>

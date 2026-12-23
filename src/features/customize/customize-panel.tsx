@@ -12,13 +12,13 @@ import { StyleTab } from "./style-tab";
 import { TypeTab } from "./type-tab";
 
 /** Tab registry — add a customizer section by adding one entry. */
-const TABS: { id: CustomTab; label: string; C: ComponentType }[] = [
-  { id: "style", label: "Style", C: StyleTab },
-  { id: "canvas", label: "Canvas", C: CanvasTab },
-  { id: "type", label: "Type", C: TypeTab },
-  { id: "slide", label: "Slide", C: SlideTab },
-  { id: "motion", label: "Motion", C: MotionTab },
-  { id: "deck", label: "Deck", C: DeckTab },
+const TABS: { id: CustomTab; label: string; icon: string; C: ComponentType }[] = [
+  { id: "style", label: "Theme", icon: "palette", C: StyleTab },
+  { id: "canvas", label: "Canvas", icon: "frame-corners", C: CanvasTab },
+  { id: "type", label: "Fonts", icon: "text-aa", C: TypeTab },
+  { id: "slide", label: "Slide", icon: "layout", C: SlideTab },
+  { id: "motion", label: "Motion", icon: "film-strip", C: MotionTab },
+  { id: "deck", label: "Deck", icon: "stack", C: DeckTab },
 ];
 
 export function CustomizePanel({ overlay }: { overlay: boolean }) {
@@ -31,24 +31,26 @@ export function CustomizePanel({ overlay }: { overlay: boolean }) {
         overlay && "absolute inset-y-0 right-0 z-30 shadow-[0_0_0_9999px_rgba(0,0,0,.5)]",
       )}
     >
-      <div className="flex h-11 shrink-0 items-center justify-between px-3">
-        <span className="text-[13px] font-semibold">Customize</span>
+      <div className="flex h-11 shrink-0 items-center justify-between border-b border-border pr-2 pl-3">
+        <span className="text-[13px] font-semibold">Design</span>
         <span className="flex items-center gap-2 text-[11px] text-muted-foreground">
-          saved to front-matter
-          <button type="button" onClick={() => set({ customOpen: false })} className="text-muted-foreground hover:text-foreground" aria-label="Close customizer">
+          <span title="Design settings are written to the front matter of your Markdown file">Saved in the deck file</span>
+          <button type="button" onClick={() => set({ customOpen: false })} className="grid size-7 place-items-center rounded-md text-base text-muted-foreground hover:bg-accent hover:text-foreground" aria-label="Close design panel">
             <Icon name="x" />
           </button>
         </span>
       </div>
-      <div className="flex shrink-0 gap-0.5 px-2 pb-2">
+      <div className="flex shrink-0 gap-0.5 border-b border-border p-2">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => set({ customTab: t.id })}
-            className={cn("h-7 flex-1 rounded-md text-xs", customTab === t.id ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground")}
+            aria-pressed={customTab === t.id}
+            className={cn("flex h-12 flex-1 flex-col items-center justify-center gap-1 rounded-md text-[11px]", customTab === t.id ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground")}
           >
-            {t.label}
+            <Icon name={t.icon} className="text-lg" />
+            <span className="leading-none">{t.label}</span>
           </button>
         ))}
       </div>

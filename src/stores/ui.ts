@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 export type View = "editor" | "studio" | "templates" | "repo" | "profile";
-export type Modal = "palette" | "commit" | "ai" | "newSlide" | "share" | "export" | "repos" | null;
+export type Modal = "palette" | "commit" | "ai" | "newSlide" | "share" | "export" | "repos" | "shortcuts" | null;
 export type CustomTab = "style" | "canvas" | "type" | "slide" | "motion" | "deck";
 
 interface UiState {
@@ -12,6 +12,8 @@ interface UiState {
   customTab: CustomTab;
   /** Narrow screens show one pane at a time. */
   pane: "editor" | "preview";
+  /** Wide screens: which of the two panes are open (at least one always is). */
+  sourceOn: boolean;
   previewOn: boolean;
   stripOn: boolean;
   previewMode: "all" | "focus";
@@ -31,6 +33,7 @@ export const useUi = create<UiState>((set) => ({
   customOpen: true,
   customTab: "style",
   pane: "editor",
+  sourceOn: true,
   previewOn: true,
   stripOn: true,
   previewMode: "all",

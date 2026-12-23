@@ -49,7 +49,7 @@ export function SlideStrip() {
 
 
   return (
-    <nav aria-label="Slides" className="flex h-[92px] shrink-0 items-start gap-2 overflow-x-auto border-t border-border bg-background px-3 pt-2">
+    <nav aria-label="Slides" className="flex h-[98px] shrink-0 items-start gap-2 overflow-x-auto border-t border-border bg-background px-3 pt-2">
       {deck.slides.map((sl, i) => (
         <Fragment key={i}>
           {i > 0 && <TransitionChip i={i} value={sl.dir.transition || options.transition} own={!!sl.dir.transition} />}

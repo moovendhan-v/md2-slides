@@ -1,7 +1,6 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- GitHub avatar URL */
-import { toast } from "sonner";
 import { Icon } from "@/components/common/icon";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useMeQuery } from "@/hooks/use-queries";
@@ -20,6 +19,7 @@ export function Avatar({ size = 28 }: { size?: number }) {
 
 export function UserMenu() {
   const setView = useUi((s) => s.setView);
+  const openModal = useUi((s) => s.openModal);
   const me = useMeQuery().data?.user;
   const signOut = useSignOut();
   return (
@@ -36,7 +36,7 @@ export function UserMenu() {
         <DropdownMenuItem onClick={() => setView("templates")}>
           <Icon name="squares-four" /> Templates
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => toast("⌘K palette · ⌘S commit · ⌘↵ present · / insert")}>
+        <DropdownMenuItem onClick={() => openModal("shortcuts")}>
           <Icon name="keyboard" /> Keyboard shortcuts
         </DropdownMenuItem>
         <DropdownMenuSeparator />

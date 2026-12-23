@@ -22,9 +22,11 @@ export interface StudioHost {
   editModeSwitch: boolean;
   /** Show the AI tool in the toolbar. */
   ai: boolean;
+  /** The page around the studio has its own Export, Share and Present buttons. */
+  ownActions?: boolean;
 }
 
-const HostContext = createContext<StudioHost>({ editMode: "markdown", setEditMode: () => undefined, editModeSwitch: false, ai: true });
+const HostContext = createContext<StudioHost>({ editMode: "markdown", setEditMode: () => undefined, editModeSwitch: false, ai: true, ownActions: true });
 
 export const StudioHostProvider = HostContext.Provider;
 export const useStudioHost = () => useContext(HostContext);

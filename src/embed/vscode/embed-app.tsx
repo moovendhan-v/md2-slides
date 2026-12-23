@@ -60,7 +60,7 @@ function EmbedShell({ settings }: { settings: EmbedSettings }) {
           {path} · {sourceCount(deck)} slides
         </span>
         <button type="button" onClick={() => useUi.getState().set({ customOpen: !customOpen })} className={cn("flex h-8 items-center gap-1.5 rounded-md border border-zinc-800 px-2.5 text-[13px] text-zinc-300 hover:bg-zinc-900", customOpen && "bg-zinc-900")}>
-          <Icon name="sliders-horizontal" /> <span className="hidden sm:inline">Customize</span>
+          <Icon name="sliders-horizontal" /> <span className="hidden sm:inline">Design</span>
         </button>
         <button type="button" onClick={() => actions.present()} className="flex h-8 items-center gap-1.5 rounded-md bg-blue-600 px-3 text-[13px] font-semibold text-white hover:bg-blue-500">
           <Icon name="play" /> Present

@@ -9,12 +9,13 @@ import { useDeck } from "@/app-shell/deck-context";
 import { useServices } from "@/app-shell/services";
 import { queryKeys } from "@/hooks/use-queries";
 import { cn } from "@/lib/utils";
-import { splitKey, useWorkspace } from "@/stores/workspace";
+import { splitKey, useWorkspace, type ReloadResult } from "@/stores/workspace";
 
-export function BranchSwitcher({ className }: { className?: string }) {
+/** Branch menu for `repoId` (default: the open deck's repository). */
+export function BranchSwitcher({ className, repoId: forRepo }: { className?: string; repoId?: string }) {
   const { repo: activeRepo } = useDeck();
   const repos = useWorkspace((s) => s.repos);
-  const repo = repos.find((r) => r.id === activeRepo) || repos[0];
+  const repo = repos.find((r) => r.id === (forRepo || activeRepo)) || repos[0];
   const repoId = repo?.id ?? "";
   const currentBranch = repo?.branch ?? "main";
 
@@ -58,20 +59,21 @@ export function BranchSwitcher({ className }: { className?: string }) {
       ws.setPaths(repoId, treeData.paths);
       qc.setQueryData(queryKeys.tree(repoId, branchName), treeData);
 
-      // 2. If active file belongs to this repo, reload content from the new branch
+      // 2. If active file belongs to this repo, reload content from the new branch (uncommitted edits stay)
+      let result: ReloadResult = "updated";
       const activeKey = ws.activeKey;
       const { repo: fileRepo, path: filePath } = splitKey(activeKey);
       if (fileRepo === repoId && filePath) {
         try {
           const content = await git.readFile(repoId, filePath, branchName);
-          ws.reloadFile(activeKey, content);
+          result = ws.reloadFile(activeKey, content);
           qc.setQueryData(queryKeys.file(repoId, filePath, branchName), content);
         } catch (e) {
           console.warn("Could not reload file on new branch:", e);
         }
       }
 
-      toast.success(`Switched to branch ${branchName}`, { id: t });
+      toast.success(result === "updated" ? `Switched to branch ${branchName}` : `Switched to ${branchName}. Your uncommitted edits were kept.`, { id: t });
       setOpen(false);
     } catch (e) {
       toast.error(`Failed to switch branch: ${(e as Error).message}`, { id: t });

@@ -46,7 +46,7 @@ export function TemplatePreviewDialog({ template: t, onClose }: { template: Temp
             <Icon name="plus" /> Add to {current}
           </Button>
           <Button
-            className="gap-1.5 bg-zinc-50 font-semibold text-zinc-950 hover:bg-zinc-200"
+            className="gap-1.5 font-semibold"
             onClick={() => {
               createFromTemplate(t);
               onClose();

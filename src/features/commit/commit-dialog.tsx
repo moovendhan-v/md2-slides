@@ -20,6 +20,7 @@ export function CommitDialog() {
   const close = useUi((s) => s.closeModal);
   const files = useWorkspace((s) => s.files);
   const orig = useWorkspace((s) => s.orig);
+  const repos = useWorkspace((s) => s.repos);
   const { commitMessage, prefs, set } = useSession();
   const { openFile } = useFileActions();
   const { push: pushChanges, pending } = usePushChanges();
@@ -33,6 +34,8 @@ export function CommitDialog() {
         : [],
     [open, files, orig, fmt],
   );
+  // The branch each changed repository will be pushed to.
+  const branches = [...new Set(changes.map((c) => repos.find((r) => r.id === c.repo)?.branch ?? "main"))];
   const shown = openKey ?? (changes.length === 1 ? changes[0].key : null);
 
   const push = async () => {
@@ -45,11 +48,11 @@ export function CommitDialog() {
         <DialogHeader>
           <DialogTitle>Commit & push</DialogTitle>
           <DialogDescription className="flex items-center gap-1.5">
-            <Icon name="git-branch" /> main · {changes.length} changed file(s)
+            <Icon name="git-branch" /> {branches.length ? `${branches.join(", ")} · ` : ""}{changes.length} changed {changes.length === 1 ? "file" : "files"}
           </DialogDescription>
         </DialogHeader>
         {changes.length === 0 ? (
-          <p className="py-4 text-center text-[13px] text-zinc-400">Working tree clean — nothing to commit.</p>
+          <p className="py-4 text-center text-[13px] text-zinc-400">Everything is already on GitHub. Edit a deck and your changes show up here.</p>
         ) : (
           <div className="flex max-h-[55vh] flex-col overflow-y-auto rounded-lg border border-zinc-800">
             {changes.map((c) => (
@@ -92,13 +95,13 @@ export function CommitDialog() {
         )}
         <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
           Message
-          <Input value={commitMessage} onChange={(e) => set({ commitMessage: e.target.value })} onKeyDown={(e) => e.key === "Enter" && push()} className="h-9 border-zinc-800 text-[13px]" />
+          <Input value={commitMessage} onChange={(e) => set({ commitMessage: e.target.value })} onKeyDown={(e) => e.key === "Enter" && changes.length > 0 && push()} className="h-9 border-zinc-800 text-[13px]" />
         </label>
         <DialogFooter>
           <Button variant="outline" className="border-zinc-800" onClick={close}>
             Cancel
           </Button>
-          <Button className="gap-1.5 bg-zinc-50 font-semibold text-zinc-950 hover:bg-zinc-200" disabled={pending} onClick={push}>
+          <Button className="gap-1.5 font-semibold" disabled={pending || !changes.length} onClick={push}>
             <Icon name={pending ? "circle-notch" : "arrow-up"} className={pending ? "animate-spin" : ""} />
             {pref(prefs, "usePR", false) ? "Open pull request" : "Push to GitHub"}
           </Button>

@@ -18,7 +18,7 @@ import { useStudioHost } from "./studio-host";
 function SlideActions({ i }: { i: number }) {
   const actions = useDeckActions();
   const items: [string, string, () => void, string?][] = [
-    ["arrow-line-down-right", "Jump to source", () => actions.jumpToSlide(i)],
+    ["code", "Show in Markdown", () => { useUi.getState().set({ sourceOn: true, pane: "editor" }); actions.jumpToSlide(i); }],
     ["play", "Present from here", () => actions.present(i)],
     ["copy", "Duplicate slide", () => actions.duplicateSlide(i)],
     ["trash", "Delete slide", () => actions.deleteSlide(i), "hover:text-red-400"],
@@ -26,7 +26,7 @@ function SlideActions({ i }: { i: number }) {
   return (
     <div className="flex items-center gap-0.5">
       {items.map(([icon, tip, on, cls]) => (
-        <button key={icon} type="button" title={tip} onClick={on} className={cn("grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground", cls)}>
+        <button key={icon} type="button" title={tip} onClick={on} aria-label={tip} className={cn("grid size-8 place-items-center rounded-md text-base text-muted-foreground hover:bg-accent hover:text-foreground", cls)}>
           <Icon name={icon} />
         </button>
       ))}
@@ -83,18 +83,22 @@ function FocusSlide() {
     set({ focusSeed: seed + 1 });
   };
   return (
-    <div className="flex flex-col gap-3">
-      <div key={seed} style={{ animation: transitionCss(sl.dir.transition || options.transition) }}>
+    <div className="mx-auto flex w-full max-w-[max(320px,calc((100dvh-340px)*16/9))] flex-col gap-3">
+      <div className="flex h-8 items-center gap-2 text-[13px]">
+        <span className="min-w-0 flex-1 truncate font-medium">{slideLabel(sl, i)}</span>
+        <SlideActions i={i} />
+      </div>
+      <div key={seed} className="rounded-lg shadow-xl ring-1 shadow-black/30 ring-border" style={{ animation: transitionCss(sl.dir.transition || options.transition) }}>
         <SlideView slide={sl} index={i} total={deck.slides.length} look={look} opts={opts} />
       </div>
       <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-        <button type="button" onClick={() => go(i - 1)} className="grid size-8 place-items-center rounded-md border border-border hover:bg-accent" aria-label="Previous slide">
+        <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="grid size-9 place-items-center rounded-lg border border-border text-base hover:bg-accent disabled:opacity-40" aria-label="Previous slide">
           <Icon name="caret-left" />
         </button>
         <span className="w-16 text-center font-mono">
           {slideNumber(sl, i)} / {String(sl.sourceTotal ?? deck.slides.length).padStart(2, "0")}
         </span>
-        <button type="button" onClick={() => go(i + 1)} className="grid size-8 place-items-center rounded-md border border-border hover:bg-accent" aria-label="Next slide">
+        <button type="button" onClick={() => go(i + 1)} disabled={i === deck.slides.length - 1} className="grid size-9 place-items-center rounded-lg border border-border text-base hover:bg-accent disabled:opacity-40" aria-label="Next slide">
           <Icon name="caret-right" />
         </button>
         <button type="button" onClick={() => set({ focusSeed: seed + 1 })} className="ml-2 flex items-center gap-1 rounded-md px-2 py-1 hover:bg-accent">
@@ -110,20 +114,20 @@ export function PreviewPane() {
   const { previewMode, set } = useUi();
   return (
     <div className="flex min-h-0 flex-1 flex-col border-l border-border bg-muted/40">
-      <div className="flex shrink-0 items-center gap-3 px-6 pt-4 pb-3 text-xs text-muted-foreground">
+      <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-4 text-xs text-muted-foreground">
         <Icon name="cursor-click" className="text-base" />
-        <span className="flex-1">{useStudioHost().editMode === "slides" ? "Click any block to edit or restyle it · click a title to rename it" : "Click any block to restyle it · click a title to jump to its line"}</span>
+        <span className="min-w-0 flex-1 truncate">{useStudioHost().editMode === "slides" ? "Click any block to edit or restyle it · click a title to rename it" : "Click any block to restyle it"}</span>
         <Seg
           size="sm"
           value={previewMode}
           onChange={(v) => set({ previewMode: v })}
           options={[
-            { id: "all", label: "All", icon: "rows" },
-            { id: "focus", label: "Focus", icon: "frame-corners" },
+            { id: "all", label: "All slides", icon: "rows" },
+            { id: "focus", label: "One slide", icon: "frame-corners" },
           ]}
         />
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8">{previewMode === "focus" ? <FocusSlide /> : <AllSlides />}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-4 pb-8">{previewMode === "focus" ? <FocusSlide /> : <AllSlides />}</div>
     </div>
   );
 }

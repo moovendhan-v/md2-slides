@@ -90,7 +90,7 @@ claude mcp add md2slides -- npx -y md2slides-mcp
 ## Community templates
 
 - **Adding one:** community templates live in `community/templates/<id>/` as `deck.md` plus `meta.json`, with the author's GitHub username.
-- **From the app:** **Submit to community** (Template studio, or Customize → Deck) opens the pull request for you, forking the repo when needed.
+- **From the app:** **Submit to community** (Template studio, or Design → Deck) opens the pull request for you, forking the repo when needed.
 - **Validation:** `npm run community` validates them with the engine and regenerates `src/data/community.generated.json`. PR CI validates; after merge, CI (and every build) regenerates the catalog.
 - **Credit:** in the app and on the landing page, each template shows its author's avatar, name and a link to their GitHub profile. A contributors wall lists everyone, including people in `community/CONTRIBUTORS.json`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

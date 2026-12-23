@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { AppHeader } from "@/components/shell/app-header";
 import { AppSidebar } from "@/components/shell/app-sidebar";
+import { ShortcutsDialog } from "@/components/shell/shortcuts-dialog";
 import { BootScreen } from "@/components/shell/boot-screen";
 import { AiDialog } from "@/features/ai/ai-dialog";
 import { CommandPalette } from "@/features/palette/command-palette";
@@ -55,6 +56,7 @@ function Shell() {
       <RepoPickerDialog />
       <ShareDialog />
       <ExportDialog />
+      <ShortcutsDialog />
       {presenting && <Presenter />}
       {printing && <PrintRoot />}
     </div>

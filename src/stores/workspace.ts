@@ -8,6 +8,9 @@ export const splitKey = (key: string) => {
   return { repo, path };
 };
 
+/** `conflict`: edits kept, and the remote version changed underneath them. */
+export type ReloadResult = "updated" | "kept" | "conflict";
+
 /**
  * Local working copy of the user's repositories. Everything is loaded lazily
  * from GitHub: the repo list at sign-in, a repo's file tree when it is
@@ -27,8 +30,11 @@ interface WorkspaceState {
   setPaths: (repo: string, paths: string[]) => void;
   /** Add fetched content (never overwrites local edits). */
   loadFile: (key: string, content: string) => void;
-  /** Force reload file content with latest remote version. */
-  reloadFile: (key: string, content: string) => void;
+  /**
+   * Take the latest remote version of a file. Uncommitted edits are never replaced: the file keeps
+   * them and only its base moves, so the commit diff is against what is on GitHub now.
+   */
+  reloadFile: (key: string, content: string) => ReloadResult;
   setSource: (value: string) => void;
   updateSource: (fn: (src: string) => string) => void;
   openFile: (key: string) => void;
@@ -57,11 +63,14 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     }),
   loadFile: (key, content) =>
     set((s) => (s.files[key] != null ? s : { files: { ...s.files, [key]: content }, orig: { ...s.orig, [key]: content } })),
-  reloadFile: (key, content) =>
-    set((s) => ({
-      files: { ...s.files, [key]: content },
-      orig: { ...s.orig, [key]: content },
-    })),
+  reloadFile: (key, content) => {
+    const { files, orig } = get();
+    const local = files[key];
+    const edited = local != null && local !== orig[key] && local !== content;
+    set({ files: edited ? files : { ...files, [key]: content }, orig: { ...orig, [key]: content } });
+    if (!edited) return "updated";
+    return orig[key] === content ? "kept" : "conflict";
+  },
   setSource: (value) => set((s) => (s.activeKey ? { files: { ...s.files, [s.activeKey]: value } } : s)),
   updateSource: (fn) => set((s) => (s.activeKey ? { files: { ...s.files, [s.activeKey]: fn(s.files[s.activeKey] ?? "") } } : s)),
   openFile: (key) => set({ activeKey: key }),

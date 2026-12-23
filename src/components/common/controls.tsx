@@ -22,7 +22,7 @@ export function Seg<T extends string | number>({ options, value, onChange, class
   pill?: boolean;
 }) {
   return (
-    <div className={cn("flex flex-wrap gap-0.5", !pill && "rounded-lg bg-muted/60 p-0.5 ring-1 ring-border", className)}>
+    <div className={cn("flex flex-wrap", pill ? "gap-1.5" : "gap-0.5 rounded-lg bg-muted/60 p-0.5 ring-1 ring-border", className)}>
       {options.map((o) => {
         const on = String(o.id) === String(value);
         return (
