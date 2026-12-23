@@ -64,7 +64,7 @@ export function SupportSection() {
                 onClick={() => setSelectedContributor(c)}
                 className="group flex cursor-pointer items-center gap-3 rounded-full border border-zinc-800 py-1.5 pr-4 pl-1.5 text-[13px] text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-zinc-900"
               >
-                <AuthorCredit name={c.name || c.github} github={c.github} size={28} stopPropagation onClick={() => setSelectedContributor(c)} />
+                <AuthorCredit name={c.name || c.github} github={c.github} size={28} asText />
                 <span className="text-xs text-zinc-500 group-hover:text-zinc-400">
                   {c.role}
                   {c.templates ? ` · ${c.templates} template${c.templates > 1 ? "s" : ""}` : ""}

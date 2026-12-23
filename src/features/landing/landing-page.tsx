@@ -4,6 +4,7 @@ import { Features } from "./features";
 import { LandingFooter } from "./footer";
 import { Hero } from "./hero";
 import { McpSection } from "./mcp-section";
+import { VsCodeSection } from "./vscode-section";
 import { LandingNav } from "./nav";
 import { PainGrid, Workflow, WorksWith } from "./sections-a";
 import { CommunitySection, ExportStrip, Faq, FinalCta } from "./sections-b";
@@ -26,6 +27,7 @@ export function LandingPage() {
         <Workflow />
         <Features />
         <McpSection />
+        <VsCodeSection />
         <ExportStrip />
         <CommunitySection />
         <ContributorsSlides />

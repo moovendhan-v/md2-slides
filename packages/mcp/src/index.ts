@@ -1,6 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { exec } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -10,14 +8,18 @@ import snippets from "../../../src/data/snippets.json";
 import templates from "../../../src/data/templates.json";
 import community from "../../../src/data/community.generated.json";
 import spec from "../../../public/llms-full.txt";
+import { utcpConfig } from "../../../src/domain/utcp/manual";
 import { loadNodeEngine } from "../../../src/engine/node";
 import { BRAND } from "../../../src/lib/brand";
 import { previewLink, readDeck, validateDeck, writeDeck, type Context } from "./handlers";
 
 import { startLocalSlideServer } from "./local-server";
+import { initUtcp } from "./utcp";
+import pkg from "../package.json";
 import { defaultRoot, rootFromClient } from "./workspace";
 
-const VERSION = "0.1.5";
+/** From package.json, which the release workflow sets. */
+const VERSION = pkg.version;
 
 function arg(name: string, short?: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -37,6 +39,17 @@ const ctx: Context = {
   root: explicitRoot ?? defaultRoot(),
   appUrl: arg("app-url") ?? process.env.MD2SLIDES_APP_URL ?? BRAND.url,
 };
+
+// `md2slides-mcp utcp` prints a UTCP client config; `utcp init` writes it into this folder.
+if (process.argv[2] === "utcp") {
+  try {
+    console.log(process.argv[3] === "init" ? initUtcp(process.cwd(), ctx.appUrl) : JSON.stringify(utcpConfig(ctx.appUrl), null, 2));
+    process.exit(0);
+  } catch (e) {
+    console.error((e as Error).message);
+    process.exit(1);
+  }
+}
 
 // Check if user passed a file to open or preview directly via CLI
 const directFile =

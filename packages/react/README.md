@@ -64,5 +64,5 @@ npm run react:build        # packages/react/dist
 cd packages/react && npm pack
 ```
 
-Publishing: push a `react-v<version>` tag that matches `package.json`. The workflow publishes with
-npm provenance.
+Publishing: push to `main`. The workflow releases the package when it changed, with npm provenance
+(see `docs/publishing.md`).

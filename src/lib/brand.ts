@@ -8,6 +8,9 @@ export const BRAND = {
   url: "https://md2slides.cybertechmind.com",
   /** npm package that runs the MCP server: `npx -y md2slides-mcp`. */
   mcpPackage: "md2slides-mcp",
+  /** VS Code Marketplace page of the extension in vscode-extension/. */
+  vscode: "https://marketplace.visualstudio.com/items?itemName=moovendhan-the-cybertechmind.md2slides",
+  vscodeId: "moovendhan-the-cybertechmind.md2slides",
   support: {
     sponsors: "https://github.com/sponsors/moovendhan-v",
     buyMeACoffee: `https://buymeacoffee.com/${process.env.NEXT_PUBLIC_BMC_HANDLE || "moovendhan"}`,

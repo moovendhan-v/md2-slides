@@ -10,6 +10,7 @@ export function AuthorCredit({
   className,
   stopPropagation = false,
   onClick,
+  asText = false,
 }: {
   name: string;
   github?: string;
@@ -17,9 +18,19 @@ export function AuthorCredit({
   className?: string;
   stopPropagation?: boolean;
   onClick?: (e: React.MouseEvent) => void;
+  /** Avatar and name only, for use inside another button or link. */
+  asText?: boolean;
 }) {
   const p = githubProfile(github, size * 2);
   if (!p) return <span className={cn("truncate", className)}>{name}</span>;
+  if (asText) {
+    return (
+      <span className={cn("inline-flex min-w-0 items-center gap-1.5", className)}>
+        <img src={p.avatar} alt="" width={size} height={size} loading="lazy" className="shrink-0 rounded-full bg-zinc-800" />
+        <span className="truncate">{name}</span>
+      </span>
+    );
+  }
   if (onClick) {
     return (
       <button

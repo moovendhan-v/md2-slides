@@ -1,3 +1,5 @@
+import { BRAND } from "@/lib/brand";
+
 /** All landing-page copy, in one place (edit words here, not in components). */
 
 export const HERO = {
@@ -17,7 +19,7 @@ export const DEMO_SCRIPT = [
 export const WORKS_WITH: [string, string][] = [
   ["github-logo", "GitHub"],
   ["code", "VS Code"],
-  ["sparkle", "Claude (MCP)"],
+  ["sparkle", "Claude (MCP + UTCP)"],
   ["flow-arrow", "Mermaid"],
   ["cloud", "Cloudflare"],
   ["file-html", "Any browser"],
@@ -57,21 +59,70 @@ export const WORKFLOW: { n: string; title: string; text: string; code: string; s
   },
 ];
 
-export const MCP = {
+const MCP_JSON = '"md2slides": {\n  "command": "npx",\n  "args": ["-y", "md2slides-mcp"]\n}';
+
+export interface SetupClient {
+  name: string;
+  /** What to do with the code, in one line. */
+  how: string;
+  code: string;
+}
+
+export const AI_SETUP: { id: "mcp" | "utcp"; name: string; hint: string; about: string; clients: SetupClient[]; steps: [string, string][]; prompt: string; result: string[] }[] = [
+  {
+    id: "mcp",
+    name: "MCP",
+    hint: "Best for most people",
+    about: "Runs on your computer with npx. Claude writes the .md file straight into your project.",
+    clients: [
+      { name: "Claude Code", how: "Run this in your project folder.", code: "claude mcp add md2slides -- npx -y md2slides-mcp" },
+      { name: "Claude Desktop", how: "Settings → Developer → Edit Config, paste this, then restart Claude.", code: `{\n  "mcpServers": {\n    ${MCP_JSON.replace(/\n/g, "\n    ")}\n  }\n}` },
+      { name: "Cursor", how: "Put this in .cursor/mcp.json.", code: `{\n  "mcpServers": {\n    ${MCP_JSON.replace(/\n/g, "\n    ")}\n  }\n}` },
+      { name: "VS Code", how: "Put this in .vscode/mcp.json.", code: `{\n  "servers": {\n    ${MCP_JSON.replace(/\n/g, "\n    ")}\n  }\n}` },
+    ],
+    steps: [
+      ["chat-circle-text", "You ask Claude"],
+      ["check-circle", "Engine validates"],
+      ["file-md", "decks/acme-q3.md written"],
+      ["squares-four", "Shows in your dashboard"],
+    ],
+    prompt: "Make a 6-slide client update in decks/acme-q3.md: results as stats, the new architecture as a Mermaid diagram, and next quarter's plan.",
+    result: ["create_deck decks/acme-q3.md · 6 slides · 0 problems", "preview: md2slides.cybertechmind.com/v#AQBVj1F…"],
+  },
+  {
+    id: "utcp",
+    name: "UTCP",
+    hint: "For agents that use many tools",
+    about: "The Universal Tool Calling Protocol lets an agent call this website’s tools directly, next to your other UTCP tools. It can write files too.",
+    clients: [
+      { name: "Claude Code", how: "Run both lines in your project folder.", code: 'npx -y md2slides-mcp utcp init\nclaude mcp add utcp -e UTCP_CONFIG_FILE="$PWD/.utcp_config.json" -- npx -y @utcp/code-mode-mcp' },
+      { name: "Claude Desktop", how: "Run “npx -y md2slides-mcp utcp init” in a folder, then add this with the path it prints.", code: '{\n  "mcpServers": {\n    "utcp": {\n      "command": "npx",\n      "args": ["-y", "@utcp/code-mode-mcp"],\n      "env": {\n        "UTCP_CONFIG_FILE": "/path/to/.utcp_config.json"\n      }\n    }\n  }\n}' },
+      { name: "Config file", how: "Already using UTCP? Add this to manual_call_templates.", code: `{\n  "name": "md2slides",\n  "call_template_type": "http",\n  "http_method": "GET",\n  "url": "${BRAND.url}/utcp.json"\n}` },
+    ],
+    steps: [
+      ["chat-circle-text", "You ask Claude"],
+      ["plugs-connected", "It finds the tools in utcp.json"],
+      ["check-circle", "Engine validates"],
+      ["share-network", "You get a link to the deck"],
+    ],
+    prompt: "Make a 6-slide client update for Acme: results as stats, the new architecture as a Mermaid diagram, and next quarter's plan. Give me the link.",
+    result: ["md2slides.create_deck_link · 6 slides · 0 problems", "md2slides.cybertechmind.com/v#AQBVj1F…"],
+  },
+];
+
+export const AI_INTRO = {
   title: "Let Claude write the deck.",
-  sub: "Run the md2slides MCP server with npx. Claude reads the syntax, writes the .md into your repo, fixes anything the engine flags, and hands you a preview link.",
-  install: {
-    "Claude Code": "claude mcp add md2slides -- npx -y md2slides-mcp",
-    "Claude Desktop": '{\n  "mcpServers": {\n    "md2slides": {\n      "command": "npx",\n      "args": ["-y", "md2slides-mcp"]\n    }\n  }\n}',
-    "Cursor / VS Code": '"md2slides": {\n  "command": "npx",\n  "args": ["-y", "md2slides-mcp"]\n}',
-  } as Record<string, string>,
-  prompt: "Make a 6-slide client update in decks/acme-q3.md: results as stats, the new architecture as a Mermaid diagram, and next quarter's plan.",
-  steps: [
-    ["chat-circle-text", "You ask Claude"],
-    ["check-circle", "Engine validates"],
-    ["file-md", "decks/acme-q3.md written"],
-    ["squares-four", "Shows in your dashboard"],
-  ] as [string, string][],
+  sub: "Connect Claude once. It reads the syntax, writes the slides, fixes anything the engine flags, and hands you a link.",
+};
+
+export const VSCODE = {
+  title: "Slides next to your code.",
+  sub: "Open any .md file as slides without leaving VS Code. Edit the text or the slide; both stay in sync.",
+  points: [
+    ["squares-four", "The same editor as the web app", "Live preview, components, themes and layouts."],
+    ["presentation", "Present from VS Code", "Full presenter with notes, timer, pen and laser."],
+    ["wifi-slash", "Works offline", "Slides render on your computer. No sign-in needed."],
+  ] as [string, string, string][],
 };
 
 export const EXPORTS: [string, string, string][] = [
@@ -86,6 +137,6 @@ export const FAQ: [string, string][] = [
   ["Where are my decks stored?", "In your own GitHub repositories. md2slides reads and commits through the GitHub API; there is no md2slides database."],
   ["Do share links upload my deck?", "No. The deck is compressed into the link itself (the part after #, which browsers never send to servers). Add a password to encrypt it."],
   ["Is it just Markdown?", "Yes, plus a few readable extensions: :::cards, :::stats, :::timeline, Mermaid diagrams, <!-- layout: … --> and front matter for themes. See the syntax reference."],
-  ["Can AI generate decks?", "Yes. In the app, or from Claude with the md2slides MCP server (npx -y md2slides-mcp), which writes validated .md files into your repo."],
+  ["Can AI generate decks?", "Yes. In the app, or from Claude with the md2slides MCP server (npx -y md2slides-mcp), which writes validated .md files into your repo. Agents that use UTCP can call the tools at /utcp.json."],
   ["Does it work offline?", "The HTML export is a single offline file with the full presenter. The VS Code extension renders locally too."],
 ];

@@ -68,6 +68,9 @@ const layoutCount = buildLayoutCss({ root, pkg, out: join(pkg, "src/stubs/layout
 
 // 2. JavaScript. Chunks sit next to index.js so `new URL("./x", import.meta.url)` finds the assets.
 const result = await esbuild.build({
+  // Input paths below are relative to this, whichever folder the build is started from (npm publish
+  // starts it in the package).
+  absWorkingDir: root,
   entryPoints: [join(pkg, "src/index.ts")],
   outdir: out,
   entryNames: "index",
@@ -139,6 +142,7 @@ function scopeLayers(text, names) {
   }
   return outText + text.slice(i);
 }
+if (!/\.flex\s*\{/.test(readFileSync(join(gen, "studio.out.css"), "utf8"))) throw new Error("Tailwind found no classes in the bundled sources");
 writeFileSync(join(gen, "studio.scoped.css"), scopeLayers(readFileSync(join(gen, "studio.out.css"), "utf8"), ["base", "utilities"]));
 
 // Icons (class-based, so harmless outside the studio), KaTeX, motion and the studio styles.

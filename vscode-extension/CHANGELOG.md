@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-23
+
+- Redesigned editor with clearer buttons, larger text and simpler panels.
+- Long lines wrap in the Markdown editor, and you can drag the divider between text and slides.
+- A strip of slide thumbnails to jump between slides.
+- Undo after deleting or moving slides and components.
+- Fixed a crash on some speaker notes while typing.
+
 ## 0.2.0 — 2026-10-11
 
 - Syntax highlighting for md2slides directives, blocks, kickers and column breaks in Markdown files.
