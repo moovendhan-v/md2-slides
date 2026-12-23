@@ -48,12 +48,14 @@ export function EditModeSwitch() {
           type="button"
           role="radio"
           aria-checked={editMode === m.id}
+          aria-label={m.label}
           title={m.tip}
           onClick={() => setEditMode(m.id)}
           className={cn("flex h-7 items-center gap-1.5 rounded-md px-2 text-xs whitespace-nowrap", editMode === m.id ? "bg-blue-600 text-white" : "text-muted-foreground hover:text-foreground")}
         >
           <Icon name={m.icon} />
-          <span>{m.label}</span>
+          {/* In a narrow toolbar only the current mode keeps its label. */}
+          <span className={editMode === m.id ? undefined : "hidden @[40rem]/tb:inline"}>{m.label}</span>
         </button>
       ))}
     </div>

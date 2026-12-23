@@ -16,13 +16,21 @@ import { pref, useSession } from "@/stores/session";
 import { useIsNarrow, useUi } from "@/stores/ui";
 import { StyleCatalogModal } from "./style-catalog-modal";
 
-function Tool({ icon, label, tip, onClick, active, children }: { icon: string; label: string; tip: string; onClick: (e: React.MouseEvent<HTMLButtonElement>) => void; active?: boolean; children?: ReactNode }) {
+/**
+ * The toolbar is a size container (`@container/tb`): labels follow its width, not the window's, so
+ * the studio fits when a host page embeds it beside its own sidebar. Below 58rem only the main tools
+ * keep a label, and below 40rem only icons (each keeps its aria-label and tooltip).
+ */
+const LABEL = "hidden @[40rem]/tb:inline";
+const LABEL_WIDE = "hidden @[58rem]/tb:inline";
+
+function Tool({ icon, label, tip, onClick, active, wide, children }: { icon: string; label: string; tip: string; onClick: (e: React.MouseEvent<HTMLButtonElement>) => void; active?: boolean; wide?: boolean; children?: ReactNode }) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <button type="button" onClick={onClick} aria-label={label} className={cn("flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] whitespace-nowrap text-foreground/85 hover:bg-accent", active && "bg-accent text-foreground")}>
           <Icon name={icon} />
-          <span className="hidden sm:inline">{label}</span>
+          <span className={wide ? LABEL_WIDE : LABEL}>{label}</span>
           {children}
         </button>
       </TooltipTrigger>
@@ -35,7 +43,7 @@ function ViewToggle({ icon, label, on, onClick, labelled }: { icon: string; labe
   return (
     <button type="button" title={label} aria-label={label} aria-pressed={on} onClick={onClick} className={cn("flex h-7 items-center gap-1.5 rounded-md px-2 text-xs whitespace-nowrap", on ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground")}>
       <Icon name={icon} />
-      <span className={labelled ? undefined : "hidden lg:inline"}>{label}</span>
+      <span className={labelled ? undefined : LABEL_WIDE}>{label}</span>
     </button>
   );
 }
@@ -80,7 +88,7 @@ export function EditorToolbar() {
   const wrap = useSession((s) => pref(s.prefs, "wrapLines", true));
   const slides = deck.slides.length;
   return (
-    <div role="toolbar" aria-label="Editor" className="flex h-12 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border bg-background px-2">
+    <div role="toolbar" aria-label="Editor" className="@container/tb flex h-12 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border bg-background px-2">
       <StyleCatalogModal open={stylesOpen} onOpenChange={setStylesOpen} />
       <EditModeSwitch />
       <Tool icon="plus" label="Slide" tip="Add a slide after this one" onClick={() => openModal("newSlide")} />
@@ -99,14 +107,14 @@ export function EditorToolbar() {
       <IconPicker onSelect={(name) => actions.insertInline(`:${name}:`)}>
         <button type="button" title="Insert an icon at the cursor (:name:)" aria-label="Icon" className="flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-foreground/85 hover:bg-accent">
           <Icon name="smiley" />
-          <span className="hidden lg:inline">Icon</span>
+          <span className={LABEL_WIDE}>Icon</span>
         </button>
       </IconPicker>
-      {host.ai && <Tool icon="sparkle" label="AI" tip="Generate slides with AI" onClick={() => { useAi.getState().set({ phase: "idle" }); openModal("ai"); }} />}
+      {host.ai && <Tool icon="sparkle" wide label="AI" tip="Generate slides with AI" onClick={() => { useAi.getState().set({ phase: "idle" }); openModal("ai"); }} />}
       <DropdownMenu>
         <DropdownMenuTrigger aria-label="More tools" className="flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-foreground/85 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent">
           <Icon name="dots-three" className="text-lg" />
-          <span className="hidden lg:inline">More</span>
+          <span className={LABEL_WIDE}>More</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-60">
           <DropdownMenuItem onClick={() => setStylesOpen(true)}>
@@ -132,7 +140,7 @@ export function EditorToolbar() {
       </DropdownMenu>
 
       <div className="flex-1" />
-      <span className="hidden px-2 text-xs whitespace-nowrap text-muted-foreground lg:inline">
+      <span className="hidden px-2 text-xs whitespace-nowrap text-muted-foreground @[72rem]/tb:inline">
         {slides} {slides === 1 ? "slide" : "slides"}
       </span>
       {host.editMode !== "slides" && <PaneSwitch />}
@@ -140,7 +148,7 @@ export function EditorToolbar() {
       <Tool icon="paint-brush" label="Design" tip="Theme, fonts, backgrounds and motion" active={customOpen} onClick={() => set({ customOpen: !customOpen })} />
       {!host.ownActions && (
         <>
-          <Tool icon="share-network" label="Share" tip="Share a view-only link" onClick={() => openModal("share")} />
+          <Tool wide icon="share-network" label="Share" tip="Share a view-only link" onClick={() => openModal("share")} />
           <Button size="sm" className="ml-1 h-8 gap-1.5 bg-blue-600 text-[13px] font-semibold text-white hover:bg-blue-500" onClick={() => actions.present()}>
             <Icon name="play" /> Present
           </Button>
