@@ -13,7 +13,7 @@ import { CustomLayout } from "./custom-layout";
 import { SlideChrome } from "./slide-chrome";
 import { loadWebFont } from "./font-loader";
 import { useAsset } from "./use-asset";
-import { useFitToSlide } from "./use-fit";
+import { FIT_VAR, useFitToSlide } from "./use-fit";
 import { useLayoutStore } from "@/stores/layouts";
 
 interface Props {
@@ -61,7 +61,7 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
           <div
             ref={ref}
             style={{
-              position: "absolute", inset: 0, pointerEvents: "none", zoom: f.zoom * fit, padding: f.pad, display: customId ? "none" : "flex", flexDirection: "column",
+              [FIT_VAR as string]: fit, position: "absolute", inset: 0, pointerEvents: "none", zoom: f.zoom * fit, padding: f.pad, display: customId ? "none" : "flex", flexDirection: "column",
               justifyContent: f.justify, alignItems: f.align, textAlign: f.textAlign, gap: look.gap,
             }}
           >

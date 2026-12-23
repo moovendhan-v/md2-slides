@@ -7,6 +7,7 @@ import { Icon } from "@/components/common/icon";
 import { isRepoImage } from "@/domain/deck/assets";
 import { useBlockEnv } from "../render-context";
 import { useAsset } from "../use-asset";
+import { FIT_VAR } from "../use-fit";
 
 const URLISH = /^(https?:|\.|\/|data:|blob:)/;
 
@@ -62,7 +63,7 @@ export function ImageBlock({ block }: { block: Block }) {
   return (
     <div
       style={{
-        borderRadius: a.r != null ? +a.r / 10 + "cqw" : look.r, overflow: "hidden", width: (a.w || 100) + "%", height: a.h ? a.h + "cqw" : "auto",
+        borderRadius: a.r != null ? +a.r / 10 + "cqw" : look.r, overflow: "hidden", width: `calc(${+a.w || 100}% * var(${FIT_VAR}, 1))`, height: a.h ? a.h + "cqw" : "auto",
         aspectRatio: a.h ? "auto" : (a.ar || "16 / 9").replace(":", " / "), alignSelf: a.align || "stretch", margin: "0 auto",
         background: look.panel, boxShadow: `inset 0 0 0 1px ${look.rule}`, display: "grid", placeItems: "center",
       }}

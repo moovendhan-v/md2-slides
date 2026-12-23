@@ -6,8 +6,8 @@ import { useDeck } from "@/app-shell/deck-context";
 import { relativeRef } from "@/domain/deck/assets";
 import { frontMatterEnd } from "@/domain/source/frontmatter";
 import { insertAtLine } from "@/domain/source/slides";
-import { addImageToSlide } from "@/domain/source/directives";
-import { assetName, freePath, readImageFile, shrink } from "@/lib/image-file";
+import { addImageToSlide, imageSize } from "@/domain/source/directives";
+import { assetName, freePath, pixelSize, readImageFile, shrink } from "@/lib/image-file";
 import { useRepoHost } from "@/stores/repo-host";
 import { fileKey, splitKey, useWorkspace } from "@/stores/workspace";
 
@@ -48,10 +48,12 @@ export function useAddImages() {
       const target = "line" in where && where.line <= settings && active.deck.slides.length ? { slide: 0 } : where;
       const sl = "slide" in target ? active.deck.slides[target.slide] : undefined;
       if (sl?.imported) return void toast.error(`This slide comes from ${sl.imported}. Open that file to change it.`);
-      const added: { ref: string; key: string | null }[] = [];
+      const columns = sl?.groups.filter((g) => g.length).length || 1;
+      const added: { ref: string; key: string | null; size: string }[] = [];
       for (const f of files) {
         try {
-          added.push(await storeImage(f));
+          const [stored, px] = await Promise.all([storeImage(f), pixelSize(f)]);
+          added.push({ ...stored, size: imageSize(px.width, px.height, columns) });
         } catch (e) {
           toast.error((e as Error).message);
         }
@@ -60,8 +62,8 @@ export function useAddImages() {
       if (!added.length || ws.activeKey !== deckKey) return;
       const before = ws.files[deckKey] ?? "";
       let next = before;
-      if ("line" in target) next = insertAtLine(before, target.line, added.map((a) => `![](${a.ref})`).join("\n")).src;
-      else next = addImageToSlide(before, active.source, sl?.sourceIndex ?? target.slide, added.map((a) => a.ref));
+      if ("line" in target) next = insertAtLine(before, target.line, added.map((a) => `![](${a.ref})${a.size}`).join("\n")).src;
+      else next = addImageToSlide(before, active.source, sl?.sourceIndex ?? target.slide, added);
       ws.setSource(next);
       const created = added.flatMap((a) => (a.key ? [a.key] : []));
       toast.success(created.length ? `Saved to ${created.map((k) => splitKey(k).path).join(", ")}` : added.length === 1 ? "Image added" : `${added.length} images added`, {

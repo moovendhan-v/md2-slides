@@ -72,3 +72,18 @@ export function freePath(stem: string, ext: string, taken: (path: string) => boo
 
 /** Image files in a paste or drop. */
 export const imagesIn = (data: DataTransfer | null): File[] => [...(data?.files ?? [])].filter((f) => f.type.startsWith("image/"));
+
+/** Size in pixels, or zero when the browser can't tell. */
+export async function pixelSize(file: Blob): Promise<{ width: number; height: number }> {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  try {
+    img.src = url;
+    await img.decode();
+    return { width: img.naturalWidth, height: img.naturalHeight };
+  } catch {
+    return { width: 0, height: 0 };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}

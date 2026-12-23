@@ -22,7 +22,7 @@ test("a pasted screenshot is shown, saved to assets and committed", async ({ pag
   await openDeck(page, "decks/plan.md");
   await give(page, "body", "paste");
   const source = page.getByLabel("Deck Markdown");
-  await expect(source).toHaveValue(/What we do next\.\n\n!\[\]\(\.\.\/assets\/pasted-[\d-]+\.png\)\n\n---/);
+  await expect(source).toHaveValue(/What we do next\.\n\n!\[\]\(\.\.\/assets\/pasted-[\d-]+\.png\)\{ar=1:1 w=35\}\n\n---/);
   await expect(page.locator("[data-slide-frame] img").first()).toHaveAttribute("src", /^data:image\/png/);
   await page.getByRole("button", { name: "Commit 2 changes" }).click();
   await page.getByRole("button", { name: "Push to GitHub" }).click();
@@ -48,4 +48,20 @@ test("other files are turned down without leaving the page", async ({ page, gith
   await openDeck(page, "decks/plan.md");
   expect(await give(page, "[data-slide-drop] [data-slide-frame]", "drop", "report.pdf")).toBe(true);
   await expect(page.getByText("Only images can be dropped here")).toBeVisible();
+});
+
+test("a picture stays inside its slide, also after more edits", async ({ page, github }) => {
+  void github;
+  await openDeck(page, "decks/plan.md");
+  const source = page.getByLabel("Deck Markdown");
+  const inside = () =>
+    page.locator("[data-slide-drop] [data-slide-frame]").evaluate((f) => {
+      const [slide, img] = [f, f.querySelector("img")!].map((e) => e.getBoundingClientRect());
+      return img.height > 50 && img.bottom <= slide.bottom && img.top >= slide.top;
+    });
+  for (const text of ["One", "Two", "Three"]) {
+    await source.fill(`# Plan\n${text}\n\n![](../assets/logo.svg)\n`);
+    await expect(page.locator("[data-slide-drop] [data-slide-frame]")).toContainText(text);
+    await expect.poll(inside).toBe(true);
+  }
 });
