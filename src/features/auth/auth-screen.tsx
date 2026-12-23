@@ -3,8 +3,8 @@
 import { Logo } from "@/components/brand/logo";
 import { SignInPanel } from "./sign-in-panel";
 
-/** Split-screen GitHub sign-in: hero on the left, sign-in on the right. */
-export function AuthScreen() {
+/** Split-screen GitHub sign-in: hero on the left, sign-in on the right. `notice` says why the user is back here. */
+export function AuthScreen({ notice }: { notice?: string }) {
   return (
     <div className="grid min-h-dvh bg-zinc-950 md:grid-cols-2">
       <section
@@ -21,7 +21,7 @@ export function AuthScreen() {
         <p className="text-xs text-zinc-600">Your GitHub token stays in an encrypted, http-only cookie and is only used server-side.</p>
       </section>
       <section className="flex items-center justify-center p-6">
-        <SignInPanel />
+        <SignInPanel notice={notice} />
       </section>
     </div>
   );

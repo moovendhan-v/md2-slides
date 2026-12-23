@@ -8,6 +8,9 @@ export class ApiError extends Error {
   }
 }
 
+/** The session is missing or GitHub no longer accepts it: the user has to sign in again. */
+export const isSignedOut = (e: unknown) => e instanceof ApiError && e.status === 401;
+
 async function call<T>(url: string, init?: RequestInit, as: "json" | "text" = "json"): Promise<T> {
   const res = await fetch(url, { ...init, credentials: "same-origin" });
   if (!res.ok) throw new ApiError(res.status, (await res.text()) || res.statusText);

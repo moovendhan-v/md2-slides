@@ -16,7 +16,7 @@ function Gate() {
   useEffect(() => useUi.getState().set({ customOpen: false, previewMode: "focus" }), []);
   const me = useMeQuery();
   if (me.isPending) return <BootScreen label="Checking your GitHub session…" />;
-  if (me.isError) return <BootScreen label={`Could not reach the server: ${me.error.message}`} />;
+  if (me.isError) return <BootScreen label={`Could not reach the server: ${me.error.message}`} onRetry={() => void me.refetch()} retrying={me.isFetching} />;
   return me.data.user ? <Workspace /> : <AuthScreen />;
 }
 
