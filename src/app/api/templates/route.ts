@@ -5,9 +5,9 @@ import { serverTemplateStore } from "@/server/template-store";
 export const runtime = "nodejs";
 
 /** GET ?source&category&q&page&per — paged search in the Wasm store; ?categories=<source> lists categories. */
-export function GET(req: Request) {
+export async function GET(req: Request) {
   const u = new URL(req.url).searchParams;
-  const store = serverTemplateStore();
+  const store = await serverTemplateStore();
   const cats = u.get("categories");
   if (cats) return NextResponse.json(store.categories(cats as TemplateSource));
   return NextResponse.json(
@@ -25,7 +25,7 @@ export function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const t = (await req.json()) as TemplateRecord;
-    serverTemplateStore().upsert(t);
+    (await serverTemplateStore()).upsert(t);
     return NextResponse.json(t, { status: 201 });
   } catch (e) {
     return new NextResponse((e as Error).message, { status: 400 });

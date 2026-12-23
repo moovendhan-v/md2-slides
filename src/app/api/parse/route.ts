@@ -11,6 +11,6 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { src?: string; files?: Record<string, string> } | null;
   if (typeof body?.src !== "string") return new NextResponse("Body must be { src: string }", { status: 400 });
   const files = body.files ?? {};
-  const deck = getServerEngine().parse(body.src, (p) => files[p]);
+  const deck = (await getServerEngine()).parse(body.src, (p) => files[p]);
   return NextResponse.json(deck);
 }
