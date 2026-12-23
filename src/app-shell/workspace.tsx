@@ -5,6 +5,7 @@ import { AppHeader } from "@/components/shell/app-header";
 import { AppSidebar } from "@/components/shell/app-sidebar";
 import { ShortcutsDialog } from "@/components/shell/shortcuts-dialog";
 import { BootScreen } from "@/components/shell/boot-screen";
+import { AuthScreen } from "@/features/auth/auth-screen";
 import { AiDialog } from "@/features/ai/ai-dialog";
 import { CommandPalette } from "@/features/palette/command-palette";
 import { CommitDialog } from "@/features/commit/commit-dialog";
@@ -23,6 +24,7 @@ import { StudioView } from "@/features/studio/studio-view";
 import { TemplatesView } from "@/features/templates/templates-view";
 import { useGlobalKeys } from "@/hooks/use-global-keys";
 import { useReposQuery } from "@/hooks/use-queries";
+import { isSignedOut } from "@/services/git/github-provider";
 import { usePresent } from "@/stores/present";
 import { useUi, type View } from "@/stores/ui";
 import { DeckProvider } from "./deck-context";
@@ -74,7 +76,11 @@ export function Workspace() {
     else if (!ui.repoView || !selected.ids.includes(ui.repoView)) ui.set({ repoView: selected.ids[0] ?? null });
   }, [repos.data, selected.hasChosen, selected.ids]);
   if (repos.isPending) return <BootScreen label="Loading your GitHub repositories…" />;
-  if (repos.isError) return <BootScreen label={`Could not load repositories: ${repos.error.message}`} />;
+  // Only when nothing has loaded yet: a failed refresh must not replace the editor and hide unsaved edits.
+  if (repos.isError && !repos.data) {
+    if (isSignedOut(repos.error)) return <AuthScreen notice={repos.error.message} />;
+    return <BootScreen label={`Could not load repositories: ${repos.error.message}`} onRetry={() => void repos.refetch()} retrying={repos.isFetching} />;
+  }
   return (
     <DeckProvider>
       <Shell />

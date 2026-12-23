@@ -11,7 +11,7 @@ const SCOPES: [string, string, string][] = [
   ["x-circle", "Nothing is stored on our servers — only an encrypted session cookie", "text-zinc-500"],
 ];
 
-export function SignInPanel() {
+export function SignInPanel({ notice }: { notice?: string }) {
   const { auth } = useServices();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -30,6 +30,7 @@ export function SignInPanel() {
         <h2 className="text-2xl font-semibold tracking-tight">Welcome to md2slides</h2>
         <p className="text-[13px] text-zinc-500">One click — your GitHub account is your md2slides account.</p>
       </div>
+      {notice && !error && <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">{notice}</p>}
       {error && <p className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">{error}</p>}
       <Button
         className="h-11 gap-2 bg-zinc-50 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"

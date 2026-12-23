@@ -29,6 +29,9 @@ export function useSync() {
 
       // 1. Invalidate repo list query
       await qc.invalidateQueries({ queryKey: queryKeys.repos });
+      // A failed refetch does not throw, so check: otherwise an expired session would report "Synced".
+      const failed = qc.getQueryState(queryKeys.repos);
+      if (failed?.status === "error" && failed.error) throw failed.error;
 
       // 2. Fetch latest file trees for all connected repos
       for (const r of repos) {
