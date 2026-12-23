@@ -84,7 +84,7 @@ export async function startLocalSlideServer(ctx: Context, filePath: string, opts
   const initialMd = readFileSync(fullPath, "utf8");
   const validation = validateDeck(ctx, initialMd);
 
-  let port = opts.port ?? 4321;
+  const port = opts.port ?? 4321;
   let sseClients: ServerResponse[] = [];
 
   const server = createServer(async (req, res) => {
