@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServices } from "@/app-shell/services";
 import { queryKeys } from "@/hooks/use-queries";
-import { splitKey, useWorkspace } from "@/stores/workspace";
+import { splitKey, useWorkspace, type ReloadResult } from "@/stores/workspace";
 
 /**
  * Hook to sync/refresh the workspace and active deck with the latest
@@ -39,13 +39,14 @@ export function useSync() {
         } catch {}
       }
 
-      // 3. If there is an active file, fetch its fresh content from remote
+      // 3. If there is an active file, fetch its fresh content from remote (uncommitted edits stay)
+      let result: ReloadResult = "updated";
       if (activeRepoId && activePath) {
         const repoObj = repos.find((r) => r.id === activeRepoId);
         const branch = repoObj?.branch ?? "main";
         try {
           const freshContent = await git.readFile(activeRepoId, activePath, branch);
-          ws.reloadFile(activeKey, freshContent);
+          result = ws.reloadFile(activeKey, freshContent);
           qc.setQueryData(queryKeys.file(activeRepoId, activePath, branch), freshContent);
         } catch (e) {
           console.warn("Failed to reload active file:", e);
@@ -53,7 +54,9 @@ export function useSync() {
       }
 
       if (showToast && t) {
-        toast.success("Synced with GitHub", { id: t });
+        if (result === "conflict")
+          toast.warning("Synced. Your edits were kept, but this deck also changed on GitHub. Check the diff before you commit.", { id: t, duration: 10_000 });
+        else toast.success(result === "kept" ? "Synced. Your uncommitted edits were kept." : "Synced with GitHub", { id: t });
       }
     } catch (err) {
       if (showToast && t) {
