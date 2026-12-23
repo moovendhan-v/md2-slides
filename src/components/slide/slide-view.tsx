@@ -87,7 +87,7 @@ export const SlideView = memo(function SlideView({ slide, index, total, look, op
             {hasBlocks && <BlockGroups slide={slide} anim={f.anim} stagger={f.stagger} clicksOn={clicksOn} />}
           </div>
         </BlockEnvProvider>
-        <SlideChrome look={look} label={slideNumber(slide, index)} total={slide.sourceTotal ?? total} />
+        <SlideChrome look={look} label={slideNumber(index)} total={total} />
       </div>
     </div>
   );

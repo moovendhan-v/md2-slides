@@ -8,7 +8,7 @@ import { slideFocusLine } from "@/domain/deck/queries";
 import { duplicateBlock, insertAtOffset, removeBlock, setFenceArg, setImageArg, setImageSrc, setRowIcon, setVariant } from "@/domain/source/blocks";
 import { setDirective, setLayout, setLayoutImage } from "@/domain/source/directives";
 import { writeMeta } from "@/domain/source/frontmatter";
-import { appendSlides, deleteSlide, duplicateSlide, formatSource, insertAtLine, insertSlideAfter } from "@/domain/source/slides";
+import { appendSlides, deleteSlide, duplicateSlide, formatSource, insertAtLine, insertSlideAfter, splitAtHeadings } from "@/domain/source/slides";
 import { transformBlock } from "@/domain/source/transform";
 import { useDeck } from "@/app-shell/deck-context";
 import { useEditor } from "@/stores/editor";
@@ -27,6 +27,23 @@ export function useDeckActions() {
     const ws = () => useWorkspace.getState();
     const src = () => ws().files[ws().activeKey] ?? "";
     const apply = (next: string) => ws().setSource(next);
+    /** Apply an edit that is easy to regret, and offer to take it back. */
+    const applyWithUndo = (next: string, message: string) => {
+      const key = ws().activeKey;
+      const before = src();
+      apply(next);
+      toast(message, {
+        duration: 8000,
+        action: {
+          label: "Undo",
+          onClick: () => {
+            // Undo restores the whole deck, so it must not run over anything typed since.
+            if (ws().activeKey === key && src() === next) apply(before);
+            else toast("Can't undo: the deck has changed since");
+          },
+        },
+      });
+    };
     const editor = useEditor.getState;
     const slideAt = (i?: number) => active.deck.slides[i ?? active.current];
     /** Display index (parts included) → authored slide index. */
@@ -82,14 +99,20 @@ export function useDeckActions() {
       duplicateSlide: (i: number) => {
         const k = srcIndex(i);
         apply(duplicateSlide(src(), active.source, k));
-        toast(`Slide ${k + 1} duplicated`);
+        toast(`Slide ${i + 1} duplicated`);
       },
       deleteSlide: (i: number) => {
         const k = srcIndex(i);
         const next = deleteSlide(src(), active.source, k);
         if (next === src()) return;
-        apply(next);
-        toast(`Slide ${k + 1} deleted`);
+        const parts = active.deck.slides[i]?.parts ?? 1;
+        applyWithUndo(next, parts > 1 ? `Deleted, with all ${parts} parts` : `Slide ${i + 1} deleted`);
+      },
+      /** Can the long slide shown at `i` become one slide per section? */
+      canSplit: (i: number) => splitAtHeadings(src(), active.source, srcIndex(i)) !== src(),
+      splitSlide: (i: number) => {
+        const next = splitAtHeadings(src(), active.source, srcIndex(i));
+        if (next !== src()) applyWithUndo(next, "Split into one slide per section");
       },
       insertSlide: (md: string) => {
         const r = insertSlideAfter(src(), active.source, srcIndex(active.current), md);
@@ -153,9 +176,8 @@ export function useDeckActions() {
         toast("Block duplicated");
       },
       removeBlock: (b: Block) => {
-        apply(removeBlock(src(), b));
         editor().set({ pick: null });
-        toast("Block deleted");
+        applyWithUndo(removeBlock(src(), b), "Block deleted");
       },
       present: (from?: number, overview = false) => {
         useUi.getState().closeModal();

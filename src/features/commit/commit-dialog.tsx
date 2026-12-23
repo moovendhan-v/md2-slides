@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { toast } from "sonner";
 import { diffText } from "@/domain/source/diff";
 import { formatSource } from "@/domain/source/slides";
 import { Icon } from "@/components/common/icon";
@@ -10,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { useFileActions } from "@/hooks/use-file-actions";
 import { pref, useSession } from "@/stores/session";
 import { useUi } from "@/stores/ui";
-import { selectChanged, splitKey, useWorkspace } from "@/stores/workspace";
+import { selectChanged, splitKey, useWorkspace, type Discarded } from "@/stores/workspace";
 import { DiffView } from "./diff-view";
 import { usePushChanges } from "./use-push-changes";
 
@@ -26,6 +27,9 @@ export function CommitDialog() {
   const { push: pushChanges, pending } = usePushChanges();
   const fmt = pref(prefs, "fmtSave", true);
   const [openKey, setOpenKey] = useState<string | null>(null);
+  const [confirmAll, setConfirmAll] = useState(false);
+  /** Last discard, kept so it can be undone, even after closing and reopening this dialog. */
+  const [gone, setGone] = useState<Discarded | null>(null);
   // Diff exactly what will be pushed (formatted when "format on save" is on).
   const changes = useMemo(
     () =>
@@ -39,11 +43,27 @@ export function CommitDialog() {
   const shown = openKey ?? (changes.length === 1 ? changes[0].key : null);
 
   const push = async () => {
-    if (await pushChanges()) close();
+    if (!(await pushChanges())) return;
+    setGone(null);
+    close();
   };
+  const discard = (keys: string[]) => {
+    setGone(useWorkspace.getState().discard(keys));
+    setConfirmAll(false);
+  };
+  const undo = () => {
+    if (gone && !useWorkspace.getState().restore(gone)) toast("Can't undo: these files have changed since");
+    setGone(null);
+  };
+  const goneKeys = Object.keys(gone ?? {});
+  const added = changes.filter((c) => c.isNew).length;
 
   return (
-    <Dialog open={open} onOpenChange={(o) => !o && close()}>
+    <Dialog open={open} onOpenChange={(o) => {
+        if (o) return;
+        setConfirmAll(false);
+        close();
+      }}>
       <DialogContent className="border-zinc-800 bg-zinc-950 sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>Commit & push</DialogTitle>
@@ -83,6 +103,16 @@ export function CommitDialog() {
                   >
                     <Icon name="arrow-square-out" />
                   </button>
+                  <button
+                    type="button"
+                    title={c.isNew ? "Discard: delete this new file" : "Discard: go back to the version on GitHub"}
+                    aria-label={`Discard ${c.path}`}
+                    disabled={pending}
+                    onClick={() => discard([c.key])}
+                    className="mr-1 flex size-7 items-center justify-center rounded text-zinc-500 hover:bg-zinc-800 hover:text-red-400 disabled:opacity-40"
+                  >
+                    <Icon name="arrow-counter-clockwise" />
+                  </button>
                 </div>
                 {shown === c.key && (
                   <div className="border-t border-zinc-900">
@@ -93,19 +123,46 @@ export function CommitDialog() {
             ))}
           </div>
         )}
+        {goneKeys.length > 0 && (
+          <p role="status" className="flex items-center gap-2 rounded-lg bg-zinc-900 px-3 py-2 text-xs text-zinc-300">
+            <span className="min-w-0 flex-1 truncate">Discarded {goneKeys.length === 1 ? splitKey(goneKeys[0]).path : `${goneKeys.length} files`}</span>
+            <button type="button" onClick={undo} className="font-medium text-blue-400 hover:text-blue-300">
+              Undo
+            </button>
+          </p>
+        )}
         <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
           Message
           <Input value={commitMessage} onChange={(e) => set({ commitMessage: e.target.value })} onKeyDown={(e) => e.key === "Enter" && changes.length > 0 && push()} className="h-9 border-zinc-800 text-[13px]" />
         </label>
-        <DialogFooter>
-          <Button variant="outline" className="border-zinc-800" onClick={close}>
-            Cancel
-          </Button>
-          <Button className="gap-1.5 font-semibold" disabled={pending || !changes.length} onClick={push}>
-            <Icon name={pending ? "circle-notch" : "arrow-up"} className={pending ? "animate-spin" : ""} />
-            {pref(prefs, "usePR", false) ? "Open pull request" : "Push to GitHub"}
-          </Button>
-        </DialogFooter>
+        {confirmAll && changes.length > 0 ? (
+          <DialogFooter className="flex-col items-center">
+            <p role="alert" className="text-center text-[13px] text-zinc-300 sm:flex-1 sm:text-left">
+              Discard all {changes.length === 1 ? "changes" : `${changes.length} files`}?{added > 0 && ` ${added === 1 ? "1 new file" : `${added} new files`} will be deleted.`}
+            </p>
+            <Button variant="outline" className="border-zinc-800" autoFocus onClick={() => setConfirmAll(false)}>
+              Keep changes
+            </Button>
+            <Button variant="destructive" onClick={() => discard(changes.map((c) => c.key))}>
+              Discard all
+            </Button>
+          </DialogFooter>
+        ) : (
+          <DialogFooter>
+            {changes.length > 0 && (
+              <Button variant="ghost" className="text-red-400 hover:text-red-300 sm:mr-auto" disabled={pending} onClick={() => setConfirmAll(true)}>
+                Discard all
+              </Button>
+            )}
+            <Button variant="outline" className="border-zinc-800" onClick={close}>
+              Cancel
+            </Button>
+            <Button className="gap-1.5 font-semibold" disabled={pending || !changes.length} onClick={push}>
+              <Icon name={pending ? "circle-notch" : "arrow-up"} className={pending ? "animate-spin" : ""} />
+              {pref(prefs, "usePR", false) ? "Open pull request" : "Push to GitHub"}
+            </Button>
+          </DialogFooter>
+        )}
       </DialogContent>
     </Dialog>
   );

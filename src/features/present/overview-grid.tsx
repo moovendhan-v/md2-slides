@@ -34,7 +34,7 @@ export function OverviewGrid({ current }: { current: number }) {
               <SlideView slide={s} index={k} total={deck.slides.length} look={look} />
             </div>
             <span className="truncate text-xs text-zinc-400">
-              <span className="font-mono text-zinc-500">{slideNumber(s, k)}</span> {slideLabel(s, k)}
+              <span className="font-mono text-zinc-500">{slideNumber(k)}</span> {slideLabel(s, k)}
             </span>
           </button>
         ))}

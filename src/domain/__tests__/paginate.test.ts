@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Block, Deck, Slide } from "@/engine/types";
 import { deckOptions } from "@/domain/deck/look";
-import { paginate, partLetters, slideNumber, sourceCount } from "@/domain/deck/paginate";
+import { paginate, slideNumber, sourceCount } from "@/domain/deck/paginate";
 
 const o = deckOptions({});
 const para = (line: number, words = 40): Block => ({ type: "para", line, text: "lorem ipsum ".repeat(words) });
@@ -12,14 +12,14 @@ describe("paginate", () => {
   it("keeps slides that fit", () => {
     const d = paginate(deck(slide([[para(1, 5)]])), o);
     expect(d.slides).toHaveLength(1);
-    expect(slideNumber(d.slides[0], 0)).toBe("01");
+    expect(slideNumber(0)).toBe("01");
   });
 
-  it("splits long text into lettered continuation parts", () => {
+  it("splits long text into continuation parts, numbered in display order", () => {
     const d = paginate(deck(slide([Array.from({ length: 12 }, (_, i) => para(i + 1))]), slide([[para(20, 3)]])), o);
     expect(d.slides.length).toBeGreaterThan(2);
-    expect(d.slides.map((s, i) => slideNumber(s, i)).slice(0, 2)).toEqual(["01a", "01b"]);
-    expect(slideNumber(d.slides[d.slides.length - 1], d.slides.length - 1)).toBe("02");
+    expect(d.slides.map((_, i) => slideNumber(i)).slice(0, 2)).toEqual(["01", "02"]);
+    expect(d.slides[1]).toMatchObject({ sourceIndex: 0, part: 1 });
     expect(sourceCount(d)).toBe(2);
     expect(d.slides[1].notes).toBe("");
     expect(d.slides[1].title).toBe("Title");
@@ -40,10 +40,6 @@ describe("paginate", () => {
     const long = Array.from({ length: 12 }, (_, i) => para(i + 1));
     expect(paginate(deck(slide([long], { dir: { split: "false" } })), o).slides).toHaveLength(1);
     expect(paginate(deck(slide([long, [para(30)]])), o).slides).toHaveLength(1);
-  });
-
-  it("numbers parts past z as aa, ab …", () => {
-    expect([0, 25, 26, 27, 51, 52].map(partLetters)).toEqual(["a", "z", "aa", "ab", "az", "ba"]);
   });
 
   it("moves a section that would be split to a fresh page", () => {

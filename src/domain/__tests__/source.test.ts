@@ -6,7 +6,7 @@ import { searchSnippets } from "@/domain/deck/snippet-search";
 import { setDirective, setLayout } from "@/domain/source/directives";
 import { writeMeta } from "@/domain/source/frontmatter";
 import { diffText } from "@/domain/source/diff";
-import { deleteSlide, duplicateSlide, formatSource } from "@/domain/source/slides";
+import { deleteSlide, duplicateSlide, formatSource, splitAtHeadings } from "@/domain/source/slides";
 import { transformBlock } from "@/domain/source/transform";
 import { buildTree, isMarkdown } from "@/domain/workspace/tree";
 
@@ -60,6 +60,17 @@ describe("slides", () => {
   it("duplicates and deletes slides", () => {
     expect(duplicateSlide(src, deck, 1)).toBe("# One\n---\n# Two\n---\n# Two");
     expect(deleteSlide(src, deck, 1)).toBe("# One");
+  });
+
+  it("splits a long slide at its top section headings, not inside code or blocks", () => {
+    const one = (s: string, titleLine = 0) => splitAtHeadings(s, { meta: {}, problems: [], slides: [{ ...slide(0), titleLine }] }, 0);
+    expect(one("# T\ntext\n## A\n### a1\n\n## B\nx")).toBe("# T\ntext\n\n---\n\n## A\n### a1\n\n---\n\n## B\nx");
+    expect(one("# T\n```md\n## no\n```\n:::cards\n## no\n:::")).toBe("# T\n```md\n## no\n```\n:::cards\n## no\n:::");
+    expect(one("# T\njust text")).toBe("# T\njust text");
+    // Only the chosen slide changes.
+    const two = "# One\n---\n# Two\n\n## A";
+    expect(splitAtHeadings(two, { meta: {}, problems: [], slides: [slide(0), { ...slide(2), titleLine: 2 }] }, 1)).toBe("# One\n---\n# Two\n\n---\n\n## A");
+    expect(splitAtHeadings(two, { meta: {}, problems: [], slides: [slide(0), { ...slide(2), titleLine: 2 }] }, 0)).toBe(two);
   });
 
   it("formats and diffs", () => {

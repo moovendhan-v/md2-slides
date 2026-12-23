@@ -5,7 +5,6 @@ import { DeckProvider, useDeck } from "@/app-shell/deck-context";
 import { Providers } from "@/app-shell/providers";
 import { BootScreen } from "@/components/shell/boot-screen";
 import { Icon } from "@/components/common/icon";
-import { sourceCount } from "@/domain/deck/paginate";
 import { CustomizePanel } from "@/features/customize/customize-panel";
 import { BlockPicker } from "@/features/editor/block-picker";
 import { BlocksView } from "@/features/editor/blocks/blocks-view";
@@ -57,7 +56,7 @@ function EmbedShell({ settings }: { settings: EmbedSettings }) {
         </div>
         <InsertTools />
         <span className="min-w-0 flex-1 truncate font-mono text-xs text-zinc-500">
-          {path} · {sourceCount(deck)} slides
+          {path} · {deck.slides.length} slides
         </span>
         <button type="button" onClick={() => useUi.getState().set({ customOpen: !customOpen })} className={cn("flex h-8 items-center gap-1.5 rounded-md border border-zinc-800 px-2.5 text-[13px] text-zinc-300 hover:bg-zinc-900", customOpen && "bg-zinc-900")}>
           <Icon name="sliders-horizontal" /> <span className="hidden sm:inline">Design</span>

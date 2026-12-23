@@ -72,7 +72,7 @@ export function Presenter({ mode = { notes: true, share: true } }: { mode?: Pres
               <div className={cn("rounded-md", k === i ? "ring-2 ring-blue-500" : "ring-1 ring-zinc-800")}>
                 <SlideView slide={s} index={k} total={n} look={stripLook} />
               </div>
-              <span className="font-mono text-[10px] text-zinc-500">{slideNumber(s, k)}</span>
+              <span className="font-mono text-[10px] text-zinc-500">{slideNumber(k)}</span>
             </button>
           ))}
         </div>

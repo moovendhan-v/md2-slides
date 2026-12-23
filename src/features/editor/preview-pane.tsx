@@ -17,11 +17,13 @@ import { useStudioHost } from "./studio-host";
 
 function SlideActions({ i }: { i: number }) {
   const actions = useDeckActions();
+  const parts = useDeck().deck.slides[i]?.parts ?? 1;
+  const all = parts > 1 ? ` (all ${parts} parts)` : "";
   const items: [string, string, () => void, string?][] = [
     ["code", "Show in Markdown", () => { useUi.getState().set({ sourceOn: true, pane: "editor" }); actions.jumpToSlide(i); }],
     ["play", "Present from here", () => actions.present(i)],
-    ["copy", "Duplicate slide", () => actions.duplicateSlide(i)],
-    ["trash", "Delete slide", () => actions.deleteSlide(i), "hover:text-red-400"],
+    ["copy", `Duplicate slide${all}`, () => actions.duplicateSlide(i)],
+    ["trash", `Delete slide${all}`, () => actions.deleteSlide(i), "hover:text-red-400"],
   ];
   return (
     <div className="flex items-center gap-0.5">
@@ -47,9 +49,9 @@ function AllSlides() {
       {deck.slides.map((sl, i) => (
         <div key={i} ref={(el) => void (refs.current[i] = el)} className="flex flex-col gap-2">
           <div className="flex items-center gap-2 text-xs">
-            <span className={cn("font-mono", i === current ? "text-blue-400" : "text-muted-foreground")}>{slideNumber(sl, i)}</span>
+            <span className={cn("font-mono", i === current ? "text-blue-400" : "text-muted-foreground")}>{slideNumber(i)}</span>
             <span className="flex-1 truncate text-foreground/85">{slideLabel(sl, i)}</span>
-            {(sl.parts ?? 1) > 1 && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground" title="Content continues on the next slide automatically. Add <!-- split: false --> to keep it on one slide.">auto-split {(sl.part ?? 0) + 1}/{sl.parts}</span>}
+            {(sl.parts ?? 1) > 1 && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground" title="Too long for one slide, so it continues on the next. Add <!-- split: false --> to keep it on one slide.">part {(sl.part ?? 0) + 1} of {sl.parts}</span>}
             {sl.imported && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground">⎘ {sl.imported}</span>}
             {sl.notes.trim() && (
               <span className="flex items-center gap-1 text-pink-400">
@@ -68,6 +70,21 @@ function AllSlides() {
   );
 }
 
+/** Why one slide in the Markdown shows as several, and the way out of it. */
+function LongSlideNote({ i, parts }: { i: number; parts: number }) {
+  const actions = useDeckActions();
+  return (
+    <p className="flex min-h-8 flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-muted-foreground">
+      This slide is too long, so it continues over {parts} slides.
+      {actions.canSplit(i) && (
+        <button type="button" onClick={() => actions.splitSlide(i)} className="font-medium text-blue-400 hover:text-blue-300 hover:underline">
+          Make each section a slide
+        </button>
+      )}
+    </p>
+  );
+}
+
 function FocusSlide() {
   const { deck, look, current, options } = useDeck();
   const seed = useEditor((s) => s.focusSeed);
@@ -82,9 +99,12 @@ function FocusSlide() {
     actions.jumpToSlide(k);
     set({ focusSeed: seed + 1 });
   };
+  const parts = sl.parts ?? 1;
+  // Title row and buttons, plus the note (two lines on phones) when there is one.
+  const chrome = parts > 1 ? 148 : 96;
   return (
-    // As wide as the pane, but no taller than fits with the title row and the buttons below (92px with gaps).
-    <div className="mx-auto flex w-full flex-col gap-3" style={{ maxWidth: `max(280px, calc((100cqh - 96px) * ${look.aspect}))` }}>
+    // As wide as the pane, but no taller than fits with everything around the slide.
+    <div className="mx-auto flex min-h-full w-full flex-col justify-center gap-3" style={{ maxWidth: `max(280px, calc((100cqh - ${chrome}px) * ${look.aspect}))` }}>
       <div className="flex h-8 items-center gap-2 text-[13px]">
         <span className="min-w-0 flex-1 truncate font-medium">{slideLabel(sl, i)}</span>
         <SlideActions i={i} />
@@ -97,7 +117,7 @@ function FocusSlide() {
           <Icon name="caret-left" />
         </button>
         <span className="w-16 text-center font-mono">
-          {slideNumber(sl, i)} / {String(sl.sourceTotal ?? deck.slides.length).padStart(2, "0")}
+          {i + 1} / {deck.slides.length}
         </span>
         <button type="button" onClick={() => go(i + 1)} disabled={i === deck.slides.length - 1} className="grid size-9 place-items-center rounded-lg border border-border text-base hover:bg-accent disabled:opacity-40" aria-label="Next slide">
           <Icon name="caret-right" />
@@ -106,15 +126,17 @@ function FocusSlide() {
           <Icon name="arrow-counter-clockwise" /> Replay
         </button>
       </div>
+      {parts > 1 && <LongSlideNote i={i} parts={parts} />}
       {sl.notes.trim() && <p className="rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{sl.notes}</p>}
     </div>
   );
 }
 
-export function PreviewPane() {
+/** `grow` is its share of the width next to the Markdown pane, whose divider then draws the border. */
+export function PreviewPane({ grow }: { grow?: number }) {
   const { previewMode, set } = useUi();
   return (
-    <div className="flex min-h-0 flex-1 flex-col border-l border-border bg-muted/40">
+    <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col bg-muted/40", !grow && "border-l border-border")} style={grow ? { flexGrow: grow } : undefined}>
       <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-4 text-xs text-muted-foreground">
         <Icon name="cursor-click" className="text-base" />
         <span className="min-w-0 flex-1 truncate">{useStudioHost().editMode === "slides" ? "Click any block to edit or restyle it · click a title to rename it" : "Click any block to restyle it"}</span>
