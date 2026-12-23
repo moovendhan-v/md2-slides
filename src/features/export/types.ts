@@ -6,6 +6,8 @@ export interface ExportOptions {
   download: boolean;
   present: boolean;
   password: string;
+  /** PowerPoint: real text, shapes and tables instead of one picture per slide. */
+  editable: boolean;
 }
 
 export interface ExportContext {

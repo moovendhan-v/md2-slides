@@ -17,6 +17,8 @@ export interface SlideRenderOptions {
   /** Play entrance animations; change `seed` to replay. */
   animate?: boolean;
   seed?: number;
+  /** Exports: show animated text and counters in their finished state. */
+  still?: boolean;
   /** Click-to-reveal step while presenting (null = show all). */
   clicks?: number | null;
   codeStep?: number;

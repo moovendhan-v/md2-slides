@@ -3,6 +3,7 @@ import { useUi } from "@/stores/ui";
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Capture resolution: the print root is 1280px wide, so 2× gives 2560px slides (sharp on 4K screens). */
 const SCALE = 2;
+export const CAPTURE_SCALE = SCALE;
 
 /** Resolves once fonts, images and custom-layout iframes in the print root have loaded (or after `timeout`). */
 async function printRootReady(timeout = 5000) {
@@ -62,11 +63,11 @@ function inert(html: string): string {
 type Shot = { domToCanvas: typeof import("modern-screenshot").domToCanvas };
 
 /**
- * Render a custom layout to a canvas. Its HTML (Tailwind styles already generated) goes into a
- * temporary iframe with everything executable removed; the screenshot library then runs inside
- * that iframe, since capturing another document's nodes from the page renders them wrongly.
+ * Open a custom layout's rendered HTML (Tailwind styles already generated) in a temporary iframe
+ * with everything executable removed, and hand its slide element to `read`. The screenshot library
+ * runs inside that iframe, since capturing another document's nodes from the page renders them wrongly.
  */
-async function frameCanvas(frame: HTMLIFrameElement, width: number, height: number): Promise<HTMLCanvasElement | null> {
+export async function withFrame<T>(frame: HTMLIFrameElement, width: number, height: number, read: (el: HTMLElement, shot: Shot["domToCanvas"]) => Promise<T>): Promise<T | null> {
   const html = await frameHtml(frame);
   if (!html) return null;
   const tmp = document.createElement("iframe");
@@ -87,14 +88,7 @@ async function frameCanvas(frame: HTMLIFrameElement, width: number, height: numb
     });
     await Promise.race([doc.fonts.ready, wait(3000)]);
     const shot = (tmp.contentWindow as unknown as { modernScreenshot?: Shot }).modernScreenshot;
-    if (!shot) return null;
-    const shotCanvas = await shot.domToCanvas(el, { scale: SCALE });
-    // Copy out before the iframe (and the canvas it owns) goes away.
-    const copy = document.createElement("canvas");
-    copy.width = shotCanvas.width;
-    copy.height = shotCanvas.height;
-    copy.getContext("2d")?.drawImage(shotCanvas, 0, 0);
-    return copy;
+    return shot ? await read(el, shot.domToCanvas) : null;
   } catch {
     return null;
   } finally {
@@ -102,8 +96,21 @@ async function frameCanvas(frame: HTMLIFrameElement, width: number, height: numb
   }
 }
 
+/** Copy a canvas out of an iframe before the iframe (and the canvas it owns) goes away. */
+export function copyCanvas(from: HTMLCanvasElement): HTMLCanvasElement {
+  const copy = document.createElement("canvas");
+  copy.width = from.width;
+  copy.height = from.height;
+  copy.getContext("2d")?.drawImage(from, 0, 0);
+  return copy;
+}
+
+/** Render a custom layout to a canvas. */
+const frameCanvas = (frame: HTMLIFrameElement, width: number, height: number) =>
+  withFrame(frame, width, height, async (el, shot) => copyCanvas(await shot(el, { scale: SCALE })));
+
 /** Render one slide (the element with the slide's background) to a canvas. */
-async function slideCanvas(slide: HTMLElement): Promise<HTMLCanvasElement> {
+export async function slideCanvas(slide: HTMLElement): Promise<HTMLCanvasElement> {
   const { domToCanvas } = await import("modern-screenshot");
   const canvas = await domToCanvas(slide, {
     scale: SCALE,
@@ -123,10 +130,10 @@ async function slideCanvas(slide: HTMLElement): Promise<HTMLCanvasElement> {
 }
 
 /**
- * Render every slide of the active deck as it looks on screen, one canvas at a time (so a long
- * deck never holds all of them in memory), and hand each to `each`.
+ * Lay out every slide of the active deck off screen and hand each slide's element to `each`,
+ * one at a time.
  */
-export async function captureSlides(each: (canvas: HTMLCanvasElement, index: number, total: number) => Promise<void> | void): Promise<number> {
+export async function eachSlide(each: (slide: HTMLElement, index: number, total: number) => Promise<void> | void): Promise<number> {
   useUi.getState().set({ printing: true });
   try {
     const root = await printRootReady();
@@ -134,9 +141,16 @@ export async function captureSlides(each: (canvas: HTMLCanvasElement, index: num
       .map((pg) => pg.querySelector<HTMLElement>("[data-slide-frame]"))
       .filter((el): el is HTMLElement => !!el);
     if (!slides.length) throw new Error("This deck has no slides");
-    for (const [i, el] of slides.entries()) await each(await slideCanvas(el), i, slides.length);
+    for (const [i, el] of slides.entries()) await each(el, i, slides.length);
     return slides.length;
   } finally {
     useUi.getState().set({ printing: false });
   }
 }
+
+/**
+ * Render every slide of the active deck as it looks on screen, one canvas at a time (so a long
+ * deck never holds all of them in memory), and hand each to `each`.
+ */
+export const captureSlides = (each: (canvas: HTMLCanvasElement, index: number, total: number) => Promise<void> | void) =>
+  eachSlide(async (el, i, total) => each(await slideCanvas(el), i, total));

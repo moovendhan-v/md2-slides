@@ -31,7 +31,7 @@ export function TerminalBlock({ block }: { block: Block }) {
     );
   return (
     <Frame look={look} header={header}>
-      <div style={{ padding: "1.8cqw 2.2cqw", fontFamily: look.mono, fontSize: look.codeSize, lineHeight: 1.7, display: "flex", flexDirection: "column" }}>
+      <div data-export="lines" style={{ padding: "1.8cqw 2.2cqw", fontFamily: look.mono, fontSize: look.codeSize, lineHeight: 1.7, display: "flex", flexDirection: "column" }}>
         {(block.rows ?? []).map((r, i) => (
           <div key={i} style={{ whiteSpace: "pre", overflow: "hidden", textOverflow: "ellipsis" }}>
             {r.startsWith("$") ? (
@@ -68,7 +68,7 @@ export function CodeBlock({ block }: { block: Block }) {
     );
   return (
     <Frame look={look} header={header}>
-      <div style={{ padding: "1.6cqw 0", fontFamily: look.mono, fontSize: look.codeSize, lineHeight: 1.65 }}>
+      <div data-export="lines" style={{ padding: "1.6cqw 0", fontFamily: look.mono, fontSize: look.codeSize, lineHeight: 1.65 }}>
         {(block.code ?? []).map((ln, k) => {
           const n = (block.codeOffset ?? 0) + k + 1;
           const on = hl.has(n);
@@ -104,6 +104,7 @@ export function TableBlock({ block }: { block: Block }) {
   const cols = `repeat(${head.length},minmax(0,1fr))`;
   return (
     <div
+      data-export="table"
       style={{
         display: "flex", flexDirection: "column", fontSize: look.tableSize, borderRadius: look.r, overflow: "hidden",
         boxShadow: look.card.ring, background: look.card.bg, backdropFilter: look.card.blur,

@@ -87,7 +87,9 @@ function FlipDigit({ char }: { char: string }) {
 }
 
 function AnimatedNumber({ value, prefix, suffix, style }: { value: number; prefix: string; suffix: string; style: string }) {
-  const count = useCountUp(value);
+  const { opts } = useBlockEnv();
+  const counted = useCountUp(value);
+  const count = opts.still ? value : counted;
   const isFloat = !Number.isInteger(value);
   const formatted = isFloat
     ? count.toFixed(String(value).split(".")[1]?.length ?? 2)
