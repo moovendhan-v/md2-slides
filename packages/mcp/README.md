@@ -1,6 +1,6 @@
 # md2slides-mcp
 
-An [MCP](https://modelcontextprotocol.io) server for **md2slides**. It lets Claude (or any MCP client) write Markdown slide decks straight into your repo. Every deck is validated by the same Rust/Wasm engine the md2slides app uses.
+An [MCP](https://modelcontextprotocol.io) server for **md2slides**, with setup for [UTCP](https://utcp.io) clients. It lets Claude (or any MCP client) write Markdown slide decks straight into your repo. Every deck is validated by the same Rust/Wasm engine the md2slides app uses.
 
 ```bash
 npx -y md2slides-mcp
@@ -24,7 +24,7 @@ claude mcp add md2slides -- npx -y md2slides-mcp
 }
 ```
 
-**Cursor / VS Code:** add the same `command` and `args` to your MCP settings.
+**Cursor** (`.cursor/mcp.json`): the same as Claude Desktop. **VS Code** (`.vscode/mcp.json`): the same, with `servers` instead of `mcpServers`.
 
 No path to configure: decks go into the project the client has open (its working folder, or its MCP workspace roots). Claude Desktop has no project, so its decks go into `~/md2slides`; pass `--root /path/to/repo` to write into a repo instead. Every write reports the full path of the file.
 
@@ -48,6 +48,27 @@ Claude reads the syntax, writes `decks/q3.md` with `create_deck`, fixes anything
 
 The `new_deck` prompt runs the whole flow for a topic.
 
+## UTCP
+
+[UTCP](https://utcp.io) (Universal Tool Calling Protocol) lets an agent call tools directly, next to your other UTCP tools. In your project folder:
+
+```bash
+npx -y md2slides-mcp utcp init
+```
+
+```bash
+claude mcp add utcp -e UTCP_CONFIG_FILE="$PWD/.utcp_config.json" -- npx -y @utcp/code-mode-mcp
+```
+
+`utcp init` adds two entries to `.utcp_config.json` and keeps everything else in it. (`md2slides-mcp utcp` only prints them.)
+
+| Entry | What it gives the agent |
+| --- | --- |
+| `md2slides` | The website's tools, listed at [`/utcp.json`](https://md2slides.cybertechmind.com/utcp.json): `get_syntax`, `list_blocks`, `list_templates`, `validate_deck`, `create_deck_link`. The deck is sent to the website to be checked; it is not stored. |
+| `md2slides_files` | This package, for reading and writing `.md` files on your computer (all the tools above). Remove it if you only want links. |
+
+`@utcp/code-mode-mcp` is made by the UTCP project. It runs code that the agent writes, so only add tools you trust to its config.
+
 ## Options
 
 | Flag / env | Default | |
@@ -55,4 +76,4 @@ The `new_deck` prompt runs the whole flow for a topic.
 | `--root` / `MD2SLIDES_ROOT` | the client's project (MCP roots or working folder); `~/md2slides` when that is `/` or your home folder | Workspace the decks are written under |
 | `--app-url` / `MD2SLIDES_APP_URL` | `https://md2slides.cybertechmind.com` | App used for preview links (use your own deployment) |
 
-Everything runs locally and needs Node 18.17+.
+With MCP, everything runs locally. Needs Node 18.17+.

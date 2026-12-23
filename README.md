@@ -85,7 +85,8 @@ claude mcp add md2slides -- npx -y md2slides-mcp
 - **Where decks go:** no path to configure. The server writes into the project the client has open (its working folder or MCP workspace roots). Claude Desktop has no project, so its decks go into `~/md2slides`; `--root` overrides both.
 - **How decks are written:** each deck is validated by the same Wasm engine, then written inside the workspace. It refuses paths outside the workspace and won't overwrite by accident. Claude gets back a `/v#…` preview link.
 - **To the dashboard:** push the file and it appears in the dashboard.
-- **Build and release:** `npm run mcp:build` builds it. Pushing an `mcp-v*` tag publishes to npm when the `NPM_TOKEN` secret is set. Details are in [packages/mcp/README.md](packages/mcp/README.md).
+- **UTCP:** the website lists its tools at `/utcp.json` (`src/domain/utcp/manual.ts`, routes in `src/app/api/tools/`), and `npx md2slides-mcp utcp init` sets up a [UTCP](https://utcp.io) client.
+- **Build:** `npm run mcp:build`. Details are in [packages/mcp/README.md](packages/mcp/README.md).
 
 ## Community templates
 
@@ -128,12 +129,10 @@ claude mcp add md2slides -- npx -y md2slides-mcp
 | `./scripts/vscode-dev.sh [deck.md]` | Build and open an Extension Development Host for testing (or press F5 in VS Code) |
 | `./scripts/vscode-dev.sh --install` | Package a `.vsix` and install it into your VS Code |
 | `npm run vscode:test` | Headless integration test in a downloaded VS Code |
-| `./scripts/vscode-release.sh patch "notes"` | Bump the version, update CHANGELOG, commit and tag `vscode-vX.Y.Z` |
 
-Pushing a `vscode-v*` tag runs `.github/workflows/vscode-extension.yml`:
-- It builds, tests and packages the extension, then attaches the `.vsix` to a GitHub release.
-- It publishes to the VS Code Marketplace when the `VSCE_PAT` secret is set, and to Open VSX when `OVSX_PAT` is set.
-- The `publisher` in `vscode-extension/package.json` must match your Marketplace publisher ID.
+## Publishing
+
+Pushing to `main` publishes whatever changed: the website, the npm packages and the VS Code extension. Versions go up by themselves. One-time setup and details: [docs/publishing.md](docs/publishing.md).
 
 ## Architecture
 

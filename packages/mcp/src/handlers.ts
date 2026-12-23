@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import type { SlideEngine } from "../../../src/engine/engine";
-import { encodeShare } from "../../../src/domain/share/codec";
+import { previewLink, validateDeck, type Validation } from "../../../src/engine/deck-tools";
 
 /**
  * Pure(ish) tool implementations for the md2slides MCP server, kept apart
@@ -16,30 +16,7 @@ export interface Context {
   appUrl: string;
 }
 
-export interface Validation {
-  ok: boolean;
-  slides: number;
-  titles: string[];
-  problems: { line: number; severity: string; message: string }[];
-}
-
-export function validateDeck(ctx: Pick<Context, "engine">, markdown: string): Validation {
-  const deck = ctx.engine.parse(markdown);
-  const problems = deck.problems.map((p) => ({ line: p.line + 1, severity: p.sev, message: p.msg }));
-  return {
-    ok: deck.slides.length > 0 && !problems.some((p) => p.severity === "error"),
-    slides: deck.slides.length,
-    titles: deck.slides.map((s, i) => s.title || `Slide ${i + 1}`),
-    problems,
-  };
-}
-
-/** A view-only link that carries the deck itself (same format as the app's share links). */
-export async function previewLink(ctx: Pick<Context, "appUrl">, markdown: string, path = "deck.md"): Promise<string> {
-  const name = path.split("/").pop()!.replace(/\.md$/, "") || "deck";
-  const encoded = await encodeShare({ v: 1, md: markdown, path, name, created: Date.now(), opts: { notes: true, download: true, present: false } });
-  return `${ctx.appUrl.replace(/\/+$/, "")}/v#${encoded}`;
-}
+export { previewLink, validateDeck, type Validation };
 
 /** Resolve `path` inside `root`, refusing anything that escapes it or isn't a .md file. */
 export function resolveInRoot(root: string, path: string): string {

@@ -1,6 +1,6 @@
 {
   "name": "@cybertechmind/md2slides-react",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "md2slides' slide studio as a React component: Markdown slides with live preview, editing on the slides, customizer, layout gallery and presenter",
   "keywords": [
     "markdown",

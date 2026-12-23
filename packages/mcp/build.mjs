@@ -16,6 +16,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 await esbuild.build({
+  absWorkingDir: root,
   entryPoints: [join(pkg, "src/index.ts")],
   outfile: join(out, "index.js"),
   tsconfig: join(root, "tsconfig.json"),

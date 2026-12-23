@@ -1,0 +1,120 @@
+name: Publish
+
+# Every push to main: publish what changed. Each job builds its package, compares it with the
+# published one (scripts/release.mjs) and releases the next version only if they differ.
+# The website is deployed by Cloudflare from the same push. Setup: docs/publishing.md
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One release at a time; a newer push waits for the running one.
+concurrency:
+  group: publish
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  npm:
+    name: npm (${{ matrix.package }})
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [mcp, react]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      # The MCP server bundles the standalone player (public/player/, gitignored).
+      - run: npm run player:build
+      - name: Check for changes
+        id: release
+        run: node scripts/release.mjs ${{ matrix.package }}
+      - name: Build
+        if: steps.release.outputs.version
+        run: node packages/${{ matrix.package }}/build.mjs
+      - name: Smoke test the MCP server
+        if: steps.release.outputs.version && matrix.package == 'mcp'
+        run: |
+          echo "" | timeout 10 node packages/mcp/dist/index.js
+          node packages/mcp/dist/index.js utcp | grep -q utcp.json
+      - name: Nothing loads from a CDN
+        if: steps.release.outputs.version && matrix.package == 'react'
+        run: |
+          ! grep -lE "cdn\.tailwindcss\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|unpkg\.com" packages/react/dist/*.js packages/react/dist/*.css
+      # Publishes exactly what was built and checked above.
+      # npm uses trusted publishing when it is set up for this workflow, and NPM_TOKEN otherwise.
+      - name: Publish to npm
+        if: steps.release.outputs.version
+        working-directory: packages/${{ matrix.package }}
+        run: npm publish --ignore-scripts --access public --provenance || { echo "::error::npm did not accept the release. Set up publishing as described in docs/publishing.md"; exit 1; }
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  vscode:
+    name: VS Code extension
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # GitHub release with the .vsix
+      id-token: write # Marketplace trusted publishing
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check for changes
+        id: release
+        run: node scripts/release.mjs vscode
+      - name: Build and run the extension in VS Code
+        if: steps.release.outputs.version
+        run: xvfb-run -a npm run vscode:test
+      - name: Package
+        if: steps.release.outputs.version
+        run: npm run vscode:package
+      # Uses the VSCE_PAT secret when set, and trusted publishing otherwise.
+      - name: Publish to the VS Code Marketplace
+        if: steps.release.outputs.version
+        working-directory: vscode-extension
+        run: |
+          if [ -n "$VSCE_PAT" ]; then auth=(); else auth=(--oidc); fi
+          npx vsce publish "${auth[@]}" --packagePath ./*.vsix --skip-duplicate || { echo "::error::The Marketplace did not accept the release. Set up publishing as described in docs/publishing.md"; exit 1; }
+      - name: GitHub release with the .vsix
+        if: steps.release.outputs.version
+        run: gh release create "vscode-v$RELEASE" vscode-extension/*.vsix --target "$GITHUB_SHA" --title "VS Code extension $RELEASE" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ steps.release.outputs.version }}
+      - name: Publish to Open VSX
+        if: steps.release.outputs.version && env.OVSX_PAT != ''
+        working-directory: vscode-extension
+        run: npx --yes ovsx@1 publish ./*.vsix -p "$OVSX_PAT"

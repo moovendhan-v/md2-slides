@@ -14,7 +14,8 @@ export function LandingNav({ signedIn }: { signedIn: boolean }) {
           <Link href="/#demo" className="hover:text-zinc-100">Demo</Link>
           <Link href="/#how" className="hover:text-zinc-100">How it works</Link>
           <Link href="/#features" className="hover:text-zinc-100">Features</Link>
-          <Link href="/#mcp" className="hover:text-zinc-100">MCP</Link>
+          <Link href="/#mcp" className="hover:text-zinc-100">AI setup</Link>
+          <Link href="/#vscode" className="hover:text-zinc-100">VS Code</Link>
           <Link href="/#templates" className="hover:text-zinc-100">Templates</Link>
           <Link href="/contributors" className="hover:text-zinc-100">Contributors</Link>
           <Link href="/#contribute" className="hover:text-zinc-100">Contribute</Link>
