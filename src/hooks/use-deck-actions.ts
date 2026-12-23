@@ -7,7 +7,7 @@ import type { TransformTarget } from "@/domain/deck/constants";
 import { slideFocusLine } from "@/domain/deck/queries";
 import { duplicateBlock, insertAtOffset, removeBlock, setFenceArg, setImageArg, setImageSrc, setRowIcon, setVariant } from "@/domain/source/blocks";
 import { setDirective, setLayout, setLayoutImage } from "@/domain/source/directives";
-import { writeMeta } from "@/domain/source/frontmatter";
+import { removeMeta, writeMeta } from "@/domain/source/frontmatter";
 import { appendSlides, deleteSlide, duplicateSlide, formatSource, insertAtLine, insertSlideAfter, splitAtHeadings } from "@/domain/source/slides";
 import { transformBlock } from "@/domain/source/transform";
 import { useDeck } from "@/app-shell/deck-context";
@@ -15,6 +15,8 @@ import { useEditor } from "@/stores/editor";
 import { usePresent } from "@/stores/present";
 import { useUi } from "@/stores/ui";
 import { fileKey, useWorkspace } from "@/stores/workspace";
+
+const OWN: Record<string, string[]> = { mode: ["bgColor", "textColor"], theme: ["bgColor", "textColor"], font: ["headingFont", "bodyFont"] };
 
 /**
  * Every edit the UI can make to the active deck. Each action is a pure source
@@ -51,7 +53,9 @@ export function useDeckActions() {
     const focus = (line: number) => setTimeout(() => editor().jumpTo(line), 30);
 
     return {
-      setOption: (key: string, value: string | number | boolean) => apply(writeMeta(src(), key, String(value))),
+      setOption: (key: string, value: string | number | boolean) =>
+        // A theme or font picked now replaces the deck's own colours or fonts, which would hide it.
+        apply(writeMeta((OWN[key] ?? []).reduce(removeMeta, src()), key, String(value))),
       setDirective: (key: string, value: string | null, index?: number) => {
         const sl = slideAt(index);
         if (sl) apply(setDirective(src(), sl, key, value));

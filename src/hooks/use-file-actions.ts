@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { buildPdf } from "@/features/export/pdf-exporter";
 import { saveBlob } from "@/features/export/save-blob";
 import type { TemplateRecord } from "@/engine/types";
+import { applyKit } from "@/domain/brand/kit";
+import { readBrandKit } from "@/features/brand/use-brand-kit";
 import { buildFrontMatter, stripFrontMatter } from "@/domain/source/frontmatter";
 import { useDeck } from "@/app-shell/deck-context";
 import { useEditor } from "@/stores/editor";
@@ -45,12 +47,14 @@ export function useFileActions() {
       ui().set({ view: "editor", pane: "editor", modal: null, sidebarOpen: ui().width > 760 ? ui().sidebarOpen : false });
     };
 
-    const createFromTemplate = (t: Pick<TemplateRecord, "id" | "name" | "md" | "look">) => {
+    const createFromTemplate = async (t: Pick<TemplateRecord, "id" | "name" | "md" | "look">) => {
       const look = Object.fromEntries(Object.entries(t.look ?? {}).map(([k, v]) => [k === "palette" ? "theme" : k, v]));
       const content = `${buildFrontMatter({ title: t.name, ...look })}\n${t.md}\n`;
       const repo = targetRepo();
       if (!repo) return toast.error("Connect a repository first");
-      const key = useWorkspace.getState().createFile(repo, `decks/${t.id}`, content);
+      // A kit that can't be read must not stop the deck from being created.
+      const kit = await readBrandKit(repo).catch(() => null);
+      const key = useWorkspace.getState().createFile(repo, `decks/${t.id}`, kit?.auto ? applyKit(content, kit, "decks/new.md") : content);
       void openFile(key);
       toast(`Created ${key.split("::")[1]} from “${t.name}”`);
     };

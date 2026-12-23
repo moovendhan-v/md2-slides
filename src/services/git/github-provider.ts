@@ -52,6 +52,10 @@ export class GitHubProvider implements GitProvider, AuthProvider {
     return call<string>(`/api/github/file?${q({ repo, path, ref })}`, undefined, "text");
   }
 
+  async readImage(repo: string, path: string, ref: string) {
+    return (await call<{ dataUrl: string }>(`/api/github/file?${q({ repo, path, ref, format: "dataurl" })}`)).dataUrl;
+  }
+
   commit(req: CommitRequest) {
     return call<CommitResult>("/api/github/commit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(req) });
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useMemo } from "react";
+import { memo, useEffect, useMemo } from "react";
 import type { Slide } from "@/engine/types";
 import type { Look } from "@/domain/deck/look";
 import { animCss, slideFrame } from "@/domain/deck/slide-frame";
@@ -11,6 +11,8 @@ import { BlockGroups } from "./block-groups";
 import { MediaLayer } from "./media-layer";
 import { CustomLayout } from "./custom-layout";
 import { SlideChrome } from "./slide-chrome";
+import { loadWebFont } from "./font-loader";
+import { useAsset } from "./use-asset";
 import { useFitToSlide } from "./use-fit";
 import { useLayoutStore } from "@/stores/layouts";
 
@@ -25,7 +27,16 @@ interface Props {
 const NO_OPTS: SlideRenderOptions = {};
 
 /** Renders one slide at any size: every measure is in container query units. */
-export const SlideView = memo(function SlideView({ slide, index, total, look, opts = NO_OPTS }: Props) {
+export const SlideView = memo(function SlideView({ slide: authored, index, total, look, opts = NO_OPTS }: Props) {
+  // Images given as repository paths are shown from the loaded files.
+  const image = useAsset(authored.dir.image);
+  const bgImage = useAsset(authored.dir.bg);
+  const slide = useMemo(() => {
+    const { image: i = "", bg = "" } = authored.dir;
+    if (image === i && bgImage === bg) return authored;
+    return { ...authored, dir: { ...authored.dir, ...(i ? { image } : {}), ...(bg ? { bg: bgImage } : {}) } };
+  }, [authored, image, bgImage]);
+  useEffect(() => look.webFonts.forEach(loadWebFont), [look.webFonts]);
   const f = useMemo(() => slideFrame(slide, index, look, !!opts.animate), [slide, index, look, opts.animate]);
   const env = useMemo(() => ({ look: slide.dir.accent ? { ...look, accent: slide.dir.accent } : look, opts }), [look, opts, slide.dir.accent]);
   const hasBlocks = slide.groups.some((g) => g.length);

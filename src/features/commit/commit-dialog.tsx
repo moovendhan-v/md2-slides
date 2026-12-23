@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { diffText } from "@/domain/source/diff";
-import { formatSource } from "@/domain/source/slides";
 import { Icon } from "@/components/common/icon";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -13,6 +12,7 @@ import { pref, useSession } from "@/stores/session";
 import { useUi } from "@/stores/ui";
 import { selectChanged, splitKey, useWorkspace, type Discarded } from "@/stores/workspace";
 import { DiffView } from "./diff-view";
+import { pushedText } from "./pushed-text";
 import { usePushChanges } from "./use-push-changes";
 
 /** Review changed files (click one for its git-style diff) and push them as one commit per repo. */
@@ -34,7 +34,12 @@ export function CommitDialog() {
   const changes = useMemo(
     () =>
       open
-        ? selectChanged({ files, orig }).map((k) => ({ key: k, ...splitKey(k), isNew: orig[k] == null, ...diffText(orig[k], fmt ? formatSource(files[k]) : files[k]) }))
+        ? selectChanged({ files, orig }).map((k) => ({
+            key: k, ...splitKey(k), isNew: orig[k] == null,
+            // Pictures are shown, not compared line by line.
+            image: files[k].startsWith("data:") ? files[k] : "",
+            ...(files[k].startsWith("data:") ? { add: 0, del: 0, hunks: [] } : diffText(orig[k], pushedText(k, files[k], fmt))),
+          }))
         : [],
     [open, files, orig, fmt],
   );
@@ -88,10 +93,16 @@ export function CommitDialog() {
                     <span className={`w-3 font-mono font-bold ${c.isNew ? "text-green-400" : "text-amber-400"}`}>{c.isNew ? "A" : "M"}</span>
                     <span className="text-zinc-500">{c.repo.split("/")[1]}/</span>
                     <span className="flex-1 truncate text-zinc-200">{c.path}</span>
-                    <span className="font-mono text-green-400">+{c.add}</span>
-                    <span className="font-mono text-red-400">−{c.del}</span>
+                    {c.image ? (
+                      <span className="text-zinc-500">Image</span>
+                    ) : (
+                      <>
+                        <span className="font-mono text-green-400">+{c.add}</span>
+                        <span className="font-mono text-red-400">−{c.del}</span>
+                      </>
+                    )}
                   </button>
-                  <button
+                  {c.path.endsWith(".md") && <button
                     type="button"
                     title="Open in editor"
                     aria-label={`Open ${c.path} in editor`}
@@ -102,7 +113,7 @@ export function CommitDialog() {
                     className="mr-1 flex size-7 items-center justify-center rounded text-zinc-500 hover:bg-zinc-800 hover:text-zinc-100"
                   >
                     <Icon name="arrow-square-out" />
-                  </button>
+                  </button>}
                   <button
                     type="button"
                     title={c.isNew ? "Discard: delete this new file" : "Discard: go back to the version on GitHub"}
@@ -116,7 +127,12 @@ export function CommitDialog() {
                 </div>
                 {shown === c.key && (
                   <div className="border-t border-zinc-900">
-                    <DiffView hunks={c.hunks} />
+                    {c.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- a data URL
+                      <img src={c.image} alt={c.path} className="mx-auto my-3 max-h-60 rounded bg-[repeating-conic-gradient(#a1a1aa_0_25%,#d4d4d8_0_50%)] bg-[length:16px_16px] object-contain" />
+                    ) : (
+                      <DiffView hunks={c.hunks} />
+                    )}
                   </div>
                 )}
               </div>

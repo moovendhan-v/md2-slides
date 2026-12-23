@@ -19,6 +19,13 @@ export function writeMeta(src: string, key: string, value: string): string {
   return `---\n${key}: ${value}\n---\n${src}`;
 }
 
+/** Take a key out of the front matter. */
+export function removeMeta(src: string, key: string): string {
+  const L = src.split("\n");
+  const end = frontMatterEnd(L);
+  return end < 0 ? src : L.filter((l, i) => i === 0 || i >= end || !l.startsWith(key + ":")).join("\n");
+}
+
 /** Body without the front-matter block. */
 export const stripFrontMatter = (src: string) => src.replace(/^---\n[\s\S]*?\n---\n/, "");
 

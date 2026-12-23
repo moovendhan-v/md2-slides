@@ -64,6 +64,7 @@ export function CommandPalette() {
       { label: "Show problems", icon: "warning", run: inEditor(() => { useEditor.getState().set({ problemsOpen: true }); set({ sourceOn: true, pane: "editor" }); closeModal(); }) },
       { label: "Syntax reference", icon: "book-open", run: inEditor(() => { useEditor.getState().set({ syntaxOpen: true }); set({ sourceOn: true, pane: "editor" }); closeModal(); }) },
       { label: "Keyboard shortcuts", icon: "keyboard", run: () => openModal("shortcuts"), hint: "?" },
+      { label: "Brand kit: logo, colours and fonts", icon: "seal-check", run: () => openModal("brand") },
       { label: "Design: theme, fonts and motion", icon: "sliders-horizontal", run: inEditor(() => { set({ customOpen: true }); closeModal(); }) },
     ];
   }, [deck, file, options, openModal, closeModal, setView, set, sync]);

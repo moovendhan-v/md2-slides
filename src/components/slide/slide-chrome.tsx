@@ -1,4 +1,20 @@
+"use client";
+
+/* eslint-disable @next/next/no-img-element -- the deck's own logo */
+import { isImage } from "@/domain/deck/assets";
 import type { Look } from "@/domain/deck/look";
+import { useAsset } from "./use-asset";
+
+function Logo({ look }: { look: Look }) {
+  const src = useAsset(look.logo);
+  if (isImage(look.logo))
+    return src ? <img src={src} alt="" style={{ position: "absolute", right: "4cqw", top: "2.4cqw", height: "3.4cqw", maxWidth: "18cqw", objectFit: "contain", objectPosition: "right center" }} /> : null;
+  return (
+    <div style={{ position: "absolute", right: "4cqw", top: "3cqw", fontSize: "1.3cqw", fontWeight: 700, letterSpacing: ".02em", color: look.fg, opacity: 0.8, fontFamily: look.headFont }}>
+      {look.logo}
+    </div>
+  );
+}
 
 /** Footer, logo and slide counter drawn over every slide. */
 export function SlideChrome({ look, label, total }: { look: Look; label: string; total: number }) {
@@ -10,11 +26,7 @@ export function SlideChrome({ look, label, total }: { look: Look; label: string;
           <span>{look.footer}</span>
         </div>
       )}
-      {look.logo && (
-        <div style={{ position: "absolute", right: "4cqw", top: "3cqw", fontSize: "1.3cqw", fontWeight: 700, letterSpacing: ".02em", color: look.fg, opacity: 0.8, fontFamily: look.headFont }}>
-          {look.logo}
-        </div>
-      )}
+      {look.logo && <Logo look={look} />}
       {look.nums && (
         <div
           style={{

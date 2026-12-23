@@ -66,6 +66,8 @@ export interface GitProvider {
   listBranches(repo: string): Promise<string[]>;
   listPaths(repo: string, branch: string): Promise<RepoTree>;
   readFile(repo: string, path: string, ref: string): Promise<string>;
+  /** An image file as a data URL. */
+  readImage(repo: string, path: string, ref: string): Promise<string>;
   commit(req: CommitRequest): Promise<CommitResult>;
   /** Open a pull request adding a community template to the md2slides repo. */
   submitCommunity(s: CommunitySubmission): Promise<ContributeResult>;

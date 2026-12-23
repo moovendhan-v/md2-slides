@@ -7,6 +7,7 @@ import { ShortcutsDialog } from "@/components/shell/shortcuts-dialog";
 import { BootScreen } from "@/components/shell/boot-screen";
 import { AuthScreen } from "@/features/auth/auth-screen";
 import { AiDialog } from "@/features/ai/ai-dialog";
+import { BrandDialog } from "@/features/brand/brand-dialog";
 import { CommandPalette } from "@/features/palette/command-palette";
 import { CommitDialog } from "@/features/commit/commit-dialog";
 import { ContributeDialog } from "@/features/community/contribute-dialog";
@@ -28,6 +29,7 @@ import { isSignedOut } from "@/services/git/github-provider";
 import { usePresent } from "@/stores/present";
 import { useUi, type View } from "@/stores/ui";
 import { DeckProvider } from "./deck-context";
+import { useRepoHostRegistration } from "./use-repo-host";
 
 /** View registry: adding a screen means adding one entry here. */
 const VIEWS: Record<View, () => React.ReactNode> = {
@@ -40,6 +42,7 @@ const VIEWS: Record<View, () => React.ReactNode> = {
 
 function Shell() {
   useGlobalKeys();
+  useRepoHostRegistration();
   const view = useUi((s) => s.view);
   const presenting = usePresent((s) => s.active);
   const printing = useUi((s) => s.printing);
@@ -58,6 +61,7 @@ function Shell() {
       <RepoPickerDialog />
       <ShareDialog />
       <ExportDialog />
+      <BrandDialog />
       <ShortcutsDialog />
       {presenting && <Presenter />}
       {printing && <PrintRoot />}

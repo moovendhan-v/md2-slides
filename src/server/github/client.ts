@@ -32,7 +32,7 @@ const API = "https://api.github.com";
 export class GitHubClient {
   constructor(private token: string) {}
 
-  private async req<T>(path: string, init: RequestInit & { raw?: boolean } = {}): Promise<T> {
+  private async send(path: string, init: RequestInit & { raw?: boolean }): Promise<Response> {
     const res = await fetch(API + path, {
       ...init,
       headers: {
@@ -48,6 +48,11 @@ export class GitHubClient {
       const msg = await res.json().then((j: { message?: string }) => j.message, () => res.statusText);
       throw new GitHubError(res.status, msg || `GitHub ${res.status}`);
     }
+    return res;
+  }
+
+  private async req<T>(path: string, init: RequestInit & { raw?: boolean } = {}): Promise<T> {
+    const res = await this.send(path, init);
     return (init.raw ? res.text() : res.json()) as Promise<T>;
   }
 
@@ -77,11 +82,11 @@ export class GitHubClient {
     return this.req<string>(`/repos/${repo}/contents/${p}?ref=${encodeURIComponent(ref)}`, { raw: true });
   }
 
-  /** Fetch file metadata and content (handles base64 binary files). */
-  async fileContent(repo: string, path: string, ref: string): Promise<{ content: string; encoding?: string }> {
+  /** A binary file's bytes (the JSON form leaves out the content of files over 1 MB). */
+  async bytes(repo: string, path: string, ref: string): Promise<Uint8Array> {
     const p = path.split("/").map(encodeURIComponent).join("/");
-    const res = await this.req<{ content?: string; encoding?: string }>(`/repos/${repo}/contents/${p}?ref=${encodeURIComponent(ref)}`);
-    return { content: res.content ?? "", encoding: res.encoding };
+    const res = await this.send(`/repos/${repo}/contents/${p}?ref=${encodeURIComponent(ref)}`, { raw: true });
+    return new Uint8Array(await res.arrayBuffer());
   }
 
   /** One commit containing every change, via the Git Data API. */

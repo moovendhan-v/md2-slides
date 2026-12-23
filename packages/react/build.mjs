@@ -33,6 +33,7 @@ const STUBS = {
   "engine/client": "engine-client.ts",
   "features/editor/repo-image-picker": "repo-image-picker.tsx",
   "components/slide/blocks/katex-loader": "katex-loader.ts",
+  "components/slide/font-loader": "font-loader.ts",
   "domain/deck/layout-runtime": "layout-runtime.ts",
   "services/local-ai/index": "local-ai.ts",
 };

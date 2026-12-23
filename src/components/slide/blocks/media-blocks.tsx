@@ -4,16 +4,29 @@
 import type { Block } from "@/engine/types";
 import { rowCells } from "@/domain/deck/rows";
 import { Icon } from "@/components/common/icon";
+import { isRepoImage } from "@/domain/deck/assets";
 import { useBlockEnv } from "../render-context";
+import { useAsset } from "../use-asset";
 
 const URLISH = /^(https?:|\.|\/|data:|blob:)/;
+
+function GalleryImage({ src, alt }: { src: string; alt: string }) {
+  const { look } = useBlockEnv();
+  const url = useAsset(src);
+  if (url) return <img src={url} alt={alt} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />;
+  return (
+    <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: look.muted }}>
+      <Icon name="image" style={{ fontSize: "3cqw" }} />
+    </div>
+  );
+}
 
 export function GalleryBlock({ block }: { block: Block }) {
   const { look } = useBlockEnv();
   const s = block.args?.style || "grid";
   const items = (block.rows ?? []).map((r) => {
     const [src, cap] = rowCells(r);
-    const ok = URLISH.test(src || "");
+    const ok = URLISH.test(src || "") || isRepoImage(src);
     return { src: ok ? src : "", cap: ok ? cap || "" : src || cap || "" };
   });
   const n = items.length;
@@ -32,13 +45,7 @@ export function GalleryBlock({ block }: { block: Block }) {
               borderRadius: s === "circles" ? "50%" : look.r, overflow: "hidden", background: look.panel, boxShadow: `inset 0 0 0 1px ${look.rule}`,
             }}
           >
-            {g.src ? (
-              <img src={g.src} alt={g.cap} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-            ) : (
-              <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: look.muted }}>
-                <Icon name="image" style={{ fontSize: "3cqw" }} />
-              </div>
-            )}
+            <GalleryImage src={g.src} alt={g.cap} />
           </div>
           {g.cap && <span style={{ fontSize: "1.3cqw", color: look.muted, textAlign: "center" }}>{g.cap}</span>}
         </div>
@@ -49,6 +56,7 @@ export function GalleryBlock({ block }: { block: Block }) {
 
 export function ImageBlock({ block }: { block: Block }) {
   const { look } = useBlockEnv();
+  const src = useAsset(block.src);
   const a = block.args ?? {};
   const filter = a.filter === "grayscale" ? "grayscale(1)" : a.filter === "blur" ? "blur(.4cqw)" : "none";
   return (
@@ -59,8 +67,8 @@ export function ImageBlock({ block }: { block: Block }) {
         background: look.panel, boxShadow: `inset 0 0 0 1px ${look.rule}`, display: "grid", placeItems: "center",
       }}
     >
-      {block.src ? (
-        <img src={block.src} alt={block.alt || "Image"} style={{ width: "100%", height: "100%", objectFit: (a.fit as "cover") || "cover", objectPosition: a.pos || "center", filter }} />
+      {src ? (
+        <img src={src} alt={block.alt || "Image"} style={{ width: "100%", height: "100%", objectFit: (a.fit as "cover") || "cover", objectPosition: a.pos || "center", filter }} />
       ) : (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1cqw", color: look.muted, fontSize: "1.4cqw" }}>
           <Icon name="image" style={{ fontSize: "3.4cqw" }} />

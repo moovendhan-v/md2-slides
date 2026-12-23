@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
+import { loadDeckImages } from "@/features/share/use-share-link";
 import { EXPORTERS } from "./registry";
 import { saveBlob } from "./save-blob";
 import type { ExportOptions } from "./types";
@@ -35,6 +36,7 @@ export function ExportDialog() {
   const run = async () => {
     setBusy(true);
     try {
+      await loadDeckImages(deck);
       const file = await exporter.run({ deck, options, name });
       if (file) {
         saveBlob(file.blob, file.filename);

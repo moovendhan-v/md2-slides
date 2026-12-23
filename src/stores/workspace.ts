@@ -42,7 +42,10 @@ interface WorkspaceState {
   updateSource: (fn: (src: string) => string) => void;
   openFile: (key: string) => void;
   createFile: (repo: string, path: string, content: string) => string;
-  markPushed: (keys: string[]) => void;
+  /** Add or replace a file that is not the open deck (an image, the brand kit). */
+  putFile: (key: string, content: string) => void;
+  /** `pushed`: the content that was sent, by key. Edits made during the push stay uncommitted. */
+  markPushed: (pushed: Record<string, string>) => void;
   /** Go back to the last version from GitHub. Files that were never pushed are removed. */
   discard: (keys: string[]) => Discarded;
   /** Undo `discard`. Files edited or created again since are left alone. Returns how many came back. */
@@ -97,7 +100,13 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     });
     return key;
   },
-  markPushed: (keys) => set((s) => ({ orig: { ...s.orig, ...Object.fromEntries(keys.map((k) => [k, s.files[k]])) } })),
+  putFile: (key, content) =>
+    set((s) => {
+      const { repo, path } = splitKey(key);
+      const paths = s.paths[repo] ?? [];
+      return { files: { ...s.files, [key]: content }, paths: paths.includes(path) ? s.paths : { ...s.paths, [repo]: [...paths, path] } };
+    }),
+  markPushed: (pushed) => set((s) => ({ orig: { ...s.orig, ...pushed } })),
   discard: (keys) => {
     const s = get();
     const gone: Discarded = {};

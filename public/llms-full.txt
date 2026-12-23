@@ -16,6 +16,10 @@ mode: dark             # dark | light   (slides only)
 accent: #60a5fa        # any hex
 bg: mesh               # solid | gradient | mesh | grid | dots | spotlight
 font: geist            # geist | grotesk | plex | editorial | mono
+bgColor: #0b1120       # optional: own background instead of the theme's (hex)
+textColor: #f8fafc     # optional: own text colour (hex)
+headingFont: Poppins   # optional: any Google Font for headings
+bodyFont: Inter        # optional: any Google Font for text
 glass: true            # frosted cards
 radius: 12             # 0–30
 density: normal        # compact | normal | roomy
@@ -54,7 +58,7 @@ One HTML comment line at the top of a slide, `key: value` pairs separated by `;`
 ```
 
 - layout: left | center | statement
-- bg: hex, CSS gradient, or image URL (darkened automatically)
+- bg: hex, CSS gradient, or an image URL or path (darkened automatically)
 - color / titleColor / accent: hex
 - align: left | center | right
 - pad: "vertical horizontal" in cqw (e.g. `4 6`)
@@ -279,7 +283,8 @@ Built-in ids: hero-split, bento, metric-wall.
 - `clicks: true` (front-matter or slide directive) reveals blocks one per → press.
 - `<!-- zoom: 0.8 -->` scales dense slides.
 - `<!-- src: ./appendix.md -->` imports another file's slides (relative to this file).
-- `logo: ACME` front-matter adds a brand mark top-right.
+- `logo: ACME` front-matter adds a brand mark top-right. It can also be an image: `logo: ../assets/logo.svg` or a full URL.
+- Image paths can point into the deck's repository, relative to the deck (`../assets/photo.png`).
 - Presenter keys: → next/reveal, O overview grid, D pen, C clear, L laser, B blackout, F fullscreen, Z zoom, T strip.
 - Export: toolbar PDF button prints one slide per page.
 
