@@ -83,7 +83,8 @@ function FocusSlide() {
     set({ focusSeed: seed + 1 });
   };
   return (
-    <div className="mx-auto flex w-full max-w-[max(320px,calc((100dvh-340px)*16/9))] flex-col gap-3">
+    // As wide as the pane, but no taller than fits with the title row and the buttons below (92px with gaps).
+    <div className="mx-auto flex w-full flex-col gap-3" style={{ maxWidth: `max(280px, calc((100cqh - 96px) * ${look.aspect}))` }}>
       <div className="flex h-8 items-center gap-2 text-[13px]">
         <span className="min-w-0 flex-1 truncate font-medium">{slideLabel(sl, i)}</span>
         <SlideActions i={i} />
@@ -127,7 +128,7 @@ export function PreviewPane() {
           ]}
         />
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-4 pb-8">{previewMode === "focus" ? <FocusSlide /> : <AllSlides />}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-4 pb-6 [container-type:size]">{previewMode === "focus" ? <FocusSlide /> : <AllSlides />}</div>
     </div>
   );
 }
