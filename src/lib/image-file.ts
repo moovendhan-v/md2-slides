@@ -25,3 +25,50 @@ export async function readImageFile(file: File): Promise<ImageFile> {
   });
   return { dataUrl, ext };
 }
+
+const SHRINK_ABOVE = 1.2 * 1024 * 1024;
+/** Twice a full-HD slide: sharp on 4K screens. */
+const MAX_SIDE = 3840;
+
+/** Re-encode large photos and screenshots, which otherwise make the repository and share links heavy. Never makes one bigger. */
+export async function shrink(image: ImageFile): Promise<ImageFile> {
+  if (!["png", "jpg"].includes(image.ext) || image.dataUrl.length * 0.75 < SHRINK_ABOVE) return image;
+  try {
+    const bitmap = await createImageBitmap(await (await fetch(image.dataUrl)).blob());
+    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL("image/webp", 0.9);
+    // Browsers without WebP encoding return a PNG.
+    if (dataUrl.startsWith("data:image/webp") && dataUrl.length < image.dataUrl.length) return { dataUrl, ext: "webp" };
+  } catch {
+    // Keep the original.
+  }
+  return image;
+}
+
+/** File name (without extension) for an image: its own when it has a telling one, the time for pasted ones. */
+export function assetName(file: Pick<File, "name">, now: Date): string {
+  const own = file.name
+    .replace(/\.[^.]+$/, "")
+    .normalize("NFKD")
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .toLowerCase()
+    .slice(0, 60);
+  if (own && own !== "image") return own;
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `pasted-${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}-${two(now.getHours())}${two(now.getMinutes())}${two(now.getSeconds())}`;
+}
+
+/** `stem.ext`, or `stem-2.ext` and so on when that is another image. */
+export function freePath(stem: string, ext: string, taken: (path: string) => boolean): string {
+  let path = `${stem}.${ext}`;
+  for (let n = 2; taken(path); n++) path = `${stem}-${n}.${ext}`;
+  return path;
+}
+
+/** Image files in a paste or drop. */
+export const imagesIn = (data: DataTransfer | null): File[] => [...(data?.files ?? [])].filter((f) => f.type.startsWith("image/"));

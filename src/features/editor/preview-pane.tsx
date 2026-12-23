@@ -12,6 +12,7 @@ import { useDeckActions } from "@/hooks/use-deck-actions";
 import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
 import { useUi } from "@/stores/ui";
+import { slideDrop } from "./image-drop";
 import { useEditRenderOpts } from "./use-edit-render-opts";
 import { useStudioHost } from "./studio-host";
 
@@ -60,7 +61,7 @@ function AllSlides() {
             )}
             <SlideActions i={i} />
           </div>
-          <div className={cn("rounded-[14px] p-0.5", i === current && "ring-1 ring-blue-500")}>
+          <div {...slideDrop(i)} className={cn("rounded-[14px] p-0.5", i === current && "ring-1 ring-blue-500")}>
             <SlideView slide={sl} index={i} total={deck.slides.length} look={look} opts={opts} />
           </div>
           {sl.notes.trim() && <p className="rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{sl.notes}</p>}
@@ -109,7 +110,7 @@ function FocusSlide() {
         <span className="min-w-0 flex-1 truncate font-medium">{slideLabel(sl, i)}</span>
         <SlideActions i={i} />
       </div>
-      <div key={seed} className="rounded-lg shadow-xl ring-1 shadow-black/30 ring-border" style={{ animation: transitionCss(sl.dir.transition || options.transition) }}>
+      <div key={seed} {...slideDrop(i)} className="rounded-lg shadow-xl ring-1 shadow-black/30 ring-border" style={{ animation: transitionCss(sl.dir.transition || options.transition) }}>
         <SlideView slide={sl} index={i} total={deck.slides.length} look={look} opts={opts} />
       </div>
       <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">

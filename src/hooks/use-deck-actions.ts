@@ -14,7 +14,8 @@ import { useDeck } from "@/app-shell/deck-context";
 import { useEditor } from "@/stores/editor";
 import { usePresent } from "@/stores/present";
 import { useUi } from "@/stores/ui";
-import { fileKey, useWorkspace } from "@/stores/workspace";
+import { splitKey, useWorkspace } from "@/stores/workspace";
+import { storeImage } from "./use-add-images";
 
 const OWN: Record<string, string[]> = { mode: ["bgColor", "textColor"], theme: ["bgColor", "textColor"], font: ["headingFont", "bodyFont"] };
 
@@ -68,30 +69,16 @@ export function useDeckActions() {
         const sl = slideAt();
         if (sl) apply(setLayoutImage(src(), sl, url));
       },
-      uploadAsset: async (file: File, mode: "repo" | "base64" = "repo"): Promise<string> => {
-        return new Promise<string>((resolve) => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const dataUrl = reader.result as string;
-            const repo = active.repo || ws().repos[0]?.id || "";
-            if (mode === "repo" && repo) {
-              const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").toLowerCase();
-              const assetPath = `assets/${cleanName}`;
-              const key = fileKey(repo, assetPath);
-              const currentPaths = ws().paths[repo] ?? [];
-              useWorkspace.setState({
-                files: { ...ws().files, [key]: dataUrl },
-                paths: { ...ws().paths, [repo]: currentPaths.includes(assetPath) ? currentPaths : [...currentPaths, assetPath] },
-              });
-              toast.success(`Saved to ${assetPath} — ready to commit to GitHub`);
-              resolve(assetPath);
-            } else {
-              toast.success("Image embedded into deck");
-              resolve(dataUrl);
-            }
-          };
-          reader.readAsDataURL(file);
-        });
+      /** Store a chosen image and return how to refer to it, or null when it can't be used. */
+      uploadAsset: async (file: File, mode: "repo" | "base64" = "repo"): Promise<string | null> => {
+        try {
+          const { ref, key } = await storeImage(file, mode === "base64");
+          toast.success(key ? `Saved to ${splitKey(key).path}. Commit to send it to GitHub.` : ref.startsWith("data:") ? "Image embedded in the deck" : "Image added");
+          return ref;
+        } catch (e) {
+          toast.error((e as Error).message);
+          return null;
+        }
       },
       resetSlide: () => {
         const sl = slideAt();

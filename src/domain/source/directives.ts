@@ -1,4 +1,5 @@
-import type { Slide } from "@/engine/types";
+import type { Deck, Slide } from "@/engine/types";
+import { slideRange } from "./slides";
 
 /** Per-slide `<!-- key: value; … -->` directive editing. */
 
@@ -67,6 +68,26 @@ export function setLayoutImage(src: string, slide: Slide, url: string): string {
   map.image = url;
   L[at] = render(map) ?? L[at];
   return L.join("\n");
+}
+
+/**
+ * Add images to slide `i`: the first fills the picture area of a layout that has an empty one,
+ * the others go below the slide's content, above its notes.
+ */
+export function addImageToSlide(src: string, deck: Deck, i: number, refs: string[]): string {
+  const slide = deck.slides[i];
+  if (!slide) return src;
+  const { L, start, end } = slideRange(src, deck, i);
+  const fill = hasMedia(slide.layout) && !slide.dir.image;
+  const rest = fill ? refs.slice(1) : refs;
+  if (rest.length) {
+    let at = L.findIndex((l, n) => n >= start && n <= end && /^Note:/.test(l));
+    if (at < 0) at = end + 1;
+    while (at > start && !L[at - 1].trim()) at--;
+    L.splice(at, 0, ...(at > start ? [""] : []), ...rest.map((r) => `![](${r})`), ...(L[at]?.trim() ? [""] : []));
+  }
+  const out = L.join("\n");
+  return fill ? setLayoutImage(out, slide, refs[0]) : out;
 }
 
 export { hasMedia as isMediaLayout };

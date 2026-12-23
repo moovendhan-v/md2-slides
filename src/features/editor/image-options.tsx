@@ -36,7 +36,7 @@ export function ImageOptions({ block }: { block: Block }) {
               const f = e.target.files?.[0];
               if (!f) return;
               const res = await actions.uploadAsset(f, "repo");
-              actions.setImageSrc(block.line, res);
+              if (res) actions.setImageSrc(block.line, res);
             }}
           />
         </label>
@@ -50,7 +50,7 @@ export function ImageOptions({ block }: { block: Block }) {
               const f = e.target.files?.[0];
               if (!f) return;
               const res = await actions.uploadAsset(f, "base64");
-              actions.setImageSrc(block.line, res);
+              if (res) actions.setImageSrc(block.line, res);
             }}
           />
         </label>
