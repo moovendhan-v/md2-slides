@@ -16,6 +16,7 @@ const WORKFLOW: [string, string, string, string, boolean][] = [
   ["git-pull-request", "Open pull request instead of pushing", "For protected branches", "usePR", false],
   ["sparkle", "Format on save", "Trim whitespace before commit", "fmtSave", true],
   ["eye", "Live preview while typing", "Turn off for very large decks", "live", true],
+  ["bug", "Send crash reports", "Only where the app failed, never anything from your decks", "crashReports", true],
 ];
 
 function Card({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
