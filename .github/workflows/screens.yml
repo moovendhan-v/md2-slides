@@ -1,0 +1,33 @@
+name: Screen tests
+
+# Opens the built app and the React package in a real browser and compares them with the pictures in
+# e2e/screens. Runs on pull requests, and before every release (publish.yml). See docs/screen-tests.md.
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run test:screens:build
+      - run: npm run test:screens
+      - name: Keep the report, with the before, after and difference pictures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screen-test-report
+          path: playwright-report
+          retention-days: 14

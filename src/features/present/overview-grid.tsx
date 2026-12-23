@@ -19,7 +19,7 @@ export function OverviewGrid({ current }: { current: number }) {
           <Icon name="x" />
         </button>
       </div>
-      <div className="grid min-h-0 flex-1 grid-cols-2 gap-5 overflow-y-auto md:grid-cols-3 xl:grid-cols-4">
+      <div className="grid min-h-0 flex-1 grid-cols-2 content-start gap-5 overflow-y-auto md:grid-cols-3 xl:grid-cols-4">
         {deck.slides.map((s, k) => (
           <button
             key={k}
