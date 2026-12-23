@@ -41,4 +41,23 @@ describe("reloadFile", () => {
     expect(ws().reloadFile(K, "remote")).toBe("conflict");
     expect(ws().files[K]).toBe("new");
   });
+
+  it("discards edits and new files, and restores them", () => {
+    ws().loadFile("a/b::x.md", "remote");
+    ws().openFile("a/b::x.md");
+    ws().setSource("edited");
+    const added = ws().createFile("a/b", "new.md", "# New");
+    const gone = ws().discard(["a/b::x.md", added]);
+    expect(ws().files["a/b::x.md"]).toBe("remote");
+    expect(ws().files[added]).toBeUndefined();
+    expect(ws().paths["a/b"]).not.toContain("new.md");
+    expect(ws().activeKey).toBe("");
+    // A file edited again since is left alone; the other one comes back.
+    ws().openFile("a/b::x.md");
+    ws().setSource("newer");
+    expect(ws().restore(gone)).toBe(1);
+    expect(ws().files["a/b::x.md"]).toBe("newer");
+    expect(ws().files[added]).toBe("# New");
+    expect(ws().paths["a/b"]).toContain("new.md");
+  });
 });

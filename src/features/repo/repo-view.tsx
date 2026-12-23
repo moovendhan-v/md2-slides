@@ -2,7 +2,8 @@
 
 import { createColumnHelper, createSortedRowModel, rowSortingFeature, tableFeatures, useTable } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
-import { lookFromMeta, thumbLook, type Look } from "@/domain/deck/look";
+import { deckOptions, lookFromMeta, thumbLook, type Look } from "@/domain/deck/look";
+import { paginate } from "@/domain/deck/paginate";
 import type { Slide } from "@/engine/types";
 import { useEngine } from "@/engine/provider";
 import { Icon } from "@/components/common/icon";
@@ -122,7 +123,8 @@ export function RepoView() {
             dir: p.includes("/") ? p.slice(0, p.lastIndexOf("/") + 1) : "",
             name: p.split("/").pop() ?? p,
             title: loaded ? deck.meta.title || deck.slides[0]?.title || "Untitled" : "…",
-            slides: loaded ? deck.slides.length : 0,
+            // As the editor counts them: a long slide continues over several.
+            slides: loaded ? paginate(deck, deckOptions(deck.meta)).slides.length : 0,
             status: orig[key] == null ? "New" : files[key] !== orig[key] ? "Modified" : "Synced",
             cover: first ? { slide: first, look: thumbLook(lookFromMeta(deck.meta)) } : null,
           };

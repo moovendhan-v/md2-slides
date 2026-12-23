@@ -129,18 +129,8 @@ export function paginate(deck: Deck, o: DeckOptions): Deck {
   return { ...deck, slides };
 }
 
-/** Part suffix: a…z, then aa, ab … (spreadsheet-style). */
-export function partLetters(k: number): string {
-  let s = "";
-  for (let n = k + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(97 + ((n - 1) % 26)) + s;
-  return s;
-}
-
-/** "01", or "01a" / "01b" for continuation parts. */
-export function slideNumber(sl: Slide, i: number) {
-  const n = String((sl.sourceIndex ?? i) + 1).padStart(2, "0");
-  return (sl.parts ?? 1) > 1 ? n + partLetters(sl.part ?? 0) : n;
-}
+/** "01", "02" … in the order slides are shown. Continuation parts count too, as the audience sees them. */
+export const slideNumber = (i: number) => String(i + 1).padStart(2, "0");
 
 /** Number of authored slides (continuations excluded). */
 export const sourceCount = (deck: Deck) => deck.slides[0]?.sourceTotal ?? deck.slides.length;

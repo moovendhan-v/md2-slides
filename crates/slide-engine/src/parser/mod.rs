@@ -90,6 +90,11 @@ fn front_matter(lines: &[&str]) -> (BTreeMap<String, String>, usize) {
     }
 }
 
+/// Text after a leading `Note:` (any case). `get`, not `[..5]`: byte 5 can be inside a non-Latin letter.
+fn note_start(l: &str) -> Option<&str> {
+    l.get(..5).filter(|h| h.eq_ignore_ascii_case("note:")).map(|_| &l[5..])
+}
+
 pub fn parse(src: &str, resolver: &dyn Resolver) -> Deck {
     let lines: Vec<&str> = src.split('\n').collect();
     let (meta, start) = front_matter(&lines);
@@ -108,9 +113,9 @@ pub fn parse(src: &str, resolver: &dyn Resolver) -> Deck {
                 s.notes.push('\n');
             }
             s.notes.push_str(raw);
-        } else if l.len() >= 5 && l[..5].eq_ignore_ascii_case("note:") {
+        } else if let Some(first) = note_start(l) {
             in_notes = true;
-            cx.cur().notes = l[5..].trim_start().to_string();
+            cx.cur().notes = first.trim_start().to_string();
         } else if !l.is_empty() {
             i = line(&mut cx, i, l);
         }
@@ -176,7 +181,7 @@ pub(super) fn is_plain_text(l: &str) -> bool {
         || l.starts_with('>')
         || l.starts_with('|')
         || l.starts_with("![")
-        || (l.len() >= 5 && l[..5].eq_ignore_ascii_case("note:"))
+        || note_start(l).is_some()
         || l.strip_prefix('^').is_some_and(|r| r.starts_with(char::is_whitespace))
         || text::heading(l, 1, 6).is_some()
         || text::list_marker(l)

@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 import { useDeck } from "@/app-shell/deck-context";
-import { sourceCount } from "@/domain/deck/paginate";
 import { Icon } from "@/components/common/icon";
 import { IconPicker } from "@/components/common/icon-picker";
 import { Button } from "@/components/ui/button";
@@ -13,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { useAi } from "@/stores/ai";
 import { EditModeSwitch, useStudioHost } from "./studio-host";
 import { useEditor } from "@/stores/editor";
+import { pref, useSession } from "@/stores/session";
 import { useIsNarrow, useUi } from "@/stores/ui";
 import { StyleCatalogModal } from "./style-catalog-modal";
 
@@ -77,7 +77,8 @@ export function EditorToolbar() {
   const { insertOpen, syntaxOpen, set: setEditor } = useEditor();
   const [stylesOpen, setStylesOpen] = useState(false);
   const host = useStudioHost();
-  const slides = sourceCount(deck);
+  const wrap = useSession((s) => pref(s.prefs, "wrapLines", true));
+  const slides = deck.slides.length;
   return (
     <div role="toolbar" aria-label="Editor" className="flex h-12 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border bg-background px-2">
       <StyleCatalogModal open={stylesOpen} onOpenChange={setStylesOpen} />
@@ -118,6 +119,9 @@ export function EditorToolbar() {
             <Icon name="magic-wand" /> Tidy up whitespace
           </DropdownMenuItem>
           <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={() => useSession.getState().togglePref("wrapLines", true)}>
+            <Icon name="text-align-left" /> {wrap ? "Don't wrap" : "Wrap"} long lines
+          </DropdownMenuItem>
           <DropdownMenuItem onClick={() => set({ stripOn: !stripOn })}>
             <Icon name="film-strip" /> {stripOn ? "Hide" : "Show"} slide strip
           </DropdownMenuItem>
@@ -129,7 +133,7 @@ export function EditorToolbar() {
 
       <div className="flex-1" />
       <span className="hidden px-2 text-xs whitespace-nowrap text-muted-foreground lg:inline">
-        {slides} {slides === 1 ? "slide" : "slides"}{deck.slides.length > slides ? ` · ${deck.slides.length} pages` : ""}
+        {slides} {slides === 1 ? "slide" : "slides"}
       </span>
       {host.editMode !== "slides" && <PaneSwitch />}
       <Divider />

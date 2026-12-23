@@ -32,6 +32,31 @@ export function insertSlideAfter(src: string, deck: Deck, i: number, md: string)
   return { src: L.join("\n"), focus: at + 1 };
 }
 
+/**
+ * Give every section of slide `i` its own slide: a `---` before each heading of the highest level
+ * below the title. Headings inside code or `:::` blocks are left alone. Returns `src` if there are none.
+ */
+export function splitAtHeadings(src: string, deck: Deck, i: number): string {
+  const { L, start, end } = slideRange(src, deck, i);
+  const titleLine = deck.slides[i].titleLine;
+  const found: { line: number; level: number }[] = [];
+  let fence = "";
+  for (let n = start; n <= end; n++) {
+    const mark = L[n].match(/^\s*(`{3,}|~{3,}|:{3,})(.*)$/);
+    if (fence) {
+      if (mark && mark[1][0] === fence[0] && mark[1].length >= fence.length && !mark[2].trim()) fence = "";
+    } else if (mark) fence = mark[1];
+    else {
+      const h = L[n].match(/^(#{1,6})\s+\S/);
+      if (h && n > titleLine && n > start) found.push({ line: n, level: h[1].length });
+    }
+  }
+  const level = Math.min(...found.map((h) => h.level));
+  const at = found.filter((h) => h.level === level).reverse();
+  for (const { line } of at) L.splice(line, 0, ...(L[line - 1].trim() ? [""] : []), "---", "");
+  return at.length ? L.join("\n") : src;
+}
+
 /** Replace a lone `/` or blank line, or insert below the caret line. */
 export function insertAtLine(src: string, line: number, txt: string) {
   const L = src.split("\n");

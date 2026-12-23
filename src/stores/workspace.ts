@@ -11,6 +11,9 @@ export const splitKey = (key: string) => {
 /** `conflict`: edits kept, and the remote version changed underneath them. */
 export type ReloadResult = "updated" | "kept" | "conflict";
 
+/** Working copies taken away by `discard`, to put back with `restore`. */
+export type Discarded = Record<string, string>;
+
 /**
  * Local working copy of the user's repositories. Everything is loaded lazily
  * from GitHub: the repo list at sign-in, a repo's file tree when it is
@@ -40,6 +43,10 @@ interface WorkspaceState {
   openFile: (key: string) => void;
   createFile: (repo: string, path: string, content: string) => string;
   markPushed: (keys: string[]) => void;
+  /** Go back to the last version from GitHub. Files that were never pushed are removed. */
+  discard: (keys: string[]) => Discarded;
+  /** Undo `discard`. Files edited or created again since are left alone. Returns how many came back. */
+  restore: (gone: Discarded) => number;
   toggleExpanded: (id: string, value?: boolean) => void;
 }
 
@@ -91,6 +98,35 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     return key;
   },
   markPushed: (keys) => set((s) => ({ orig: { ...s.orig, ...Object.fromEntries(keys.map((k) => [k, s.files[k]])) } })),
+  discard: (keys) => {
+    const s = get();
+    const gone: Discarded = {};
+    const files = { ...s.files };
+    const paths = { ...s.paths };
+    for (const k of keys) {
+      if (files[k] == null || files[k] === s.orig[k]) continue;
+      gone[k] = files[k];
+      if (s.orig[k] != null) files[k] = s.orig[k];
+      else {
+        delete files[k];
+        const { repo, path } = splitKey(k);
+        paths[repo] = (paths[repo] ?? []).filter((p) => p !== path);
+      }
+    }
+    set({ files, paths, activeKey: files[s.activeKey] == null ? "" : s.activeKey });
+    return gone;
+  },
+  restore: (gone) => {
+    const s = get();
+    const back = Object.keys(gone).filter((k) => s.files[k] === s.orig[k]);
+    const paths = { ...s.paths };
+    for (const k of back) {
+      const { repo, path } = splitKey(k);
+      if (!(paths[repo] ?? []).includes(path)) paths[repo] = [...(paths[repo] ?? []), path];
+    }
+    set({ files: { ...s.files, ...Object.fromEntries(back.map((k) => [k, gone[k]])) }, paths });
+    return back.length;
+  },
   toggleExpanded: (id, value) => set((s) => ({ expanded: { ...s.expanded, [id]: value ?? !s.expanded[id] } })),
 }));
 

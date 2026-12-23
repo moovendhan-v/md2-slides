@@ -7,11 +7,13 @@ import { useFileActions } from "@/hooks/use-file-actions";
 import { useIsNarrow, useUi } from "@/stores/ui";
 import { useWorkspace } from "@/stores/workspace";
 import { useEditor } from "@/stores/editor";
+import { useSession } from "@/stores/session";
 import { BlockPicker } from "./block-picker";
 import { BlocksView } from "./blocks/blocks-view";
 import { EditorToolbar, SourceHeader } from "./editor-toolbar";
 import { InsertMenu } from "./insert-menu";
 import { MarkdownEditor } from "./markdown-editor";
+import { PaneDivider } from "./pane-divider";
 import { PreviewPane } from "./preview-pane";
 import { ProblemsBar } from "./problems-bar";
 import { SlideStrip } from "./slide-strip";
@@ -27,6 +29,8 @@ export function EditorView() {
   const showPreview = editMode === "slides" || (narrow ? pane === "preview" : previewOn || !sourceOn);
   const hasFile = useWorkspace((s) => !!s.activeKey);
   const blocks = useEditor((s) => s.sourceView === "blocks");
+  const splitPct = useSession((s) => s.splitPct);
+  const split = showEditor && showPreview;
   const { newDeck } = useFileActions();
   const setView = useUi((s) => s.setView);
   if (!hasFile)
@@ -43,14 +47,15 @@ export function EditorView() {
       <EditorToolbar />
       <div className="relative flex min-h-0 flex-1">
         {showEditor && (
-          <div className="relative flex min-w-0 flex-1 flex-col">
+          <div className="relative flex min-w-0 flex-1 flex-col" style={split ? { flexGrow: splitPct } : undefined}>
             <SourceHeader />
             {blocks ? <BlocksView /> : <MarkdownEditor />}
             <ProblemsBar />
             <SyntaxPanel />
           </div>
         )}
-        {showPreview && <PreviewPane />}
+        {split && <PaneDivider />}
+        {showPreview && <PreviewPane grow={split ? 100 - splitPct : undefined} />}
         {customOpen && <CustomizePanel overlay={narrow} />}
       </div>
       {stripOn && <SlideStrip />}

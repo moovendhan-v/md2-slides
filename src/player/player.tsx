@@ -92,7 +92,7 @@ function PlayerShell({ payload, speaker }: { payload: SharePayload; speaker: boo
         {deck.slides.map((sl, i) => (
           <section key={i} className="flex flex-col gap-2" id={`slide-${i + 1}`}>
             <div className="flex items-center gap-2 text-xs text-zinc-500">
-              <span className="font-mono">{slideNumber(sl, i)}</span>
+              <span className="font-mono">{slideNumber(i)}</span>
               <span className="truncate">{slideLabel(sl, i)}</span>
               <button type="button" onClick={() => usePresent.getState().start(i)} className="ml-auto flex items-center gap-1 hover:text-zinc-200">
                 <Icon name="play" /> Present from here

@@ -56,7 +56,7 @@ export function PresenterToolbar({ index, total, share = true }: { index: number
         {timer.label}
       </span>
       <span className="text-xs whitespace-nowrap text-zinc-400">
-        Slide {slideNumber(deck.slides[index], index).replace(/^0/, "")} of {deck.slides[index]?.sourceTotal ?? total}
+        Slide {index + 1} of {total}
         {clicks ? ` · click ${p.click}/${clicks}` : ""}
       </span>
       <div className="flex-1" />

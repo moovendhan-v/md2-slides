@@ -112,3 +112,12 @@ fn mermaid_fence_is_kept_for_client_rendering() {
     assert_eq!(b.lang.as_deref(), Some("mermaid"));
     assert_eq!(b.code.as_ref().unwrap(), &vec!["sequenceDiagram".to_string(), "  A->>B: hi".to_string()]);
 }
+
+#[test]
+fn non_latin_lines_do_not_panic() {
+    for line in ["தமிழ் வரி", "हिन्दी पंक्ति", "日本語の行", "🎉🎉", "- தமிழ்", "1. 日本語", "# தமிழ்", "| அ | ஆ |", ":::cards\nமின்னல் | வேகம்\n:::", "Note: தமிழ்", "NOTE: x", "[!தமிழ்] x", "abcd😀"] {
+        for src in [line.to_string(), format!("# T\n\n{line}"), format!("# T\n\n{line}\n---\n{line}")] {
+            p(&src);
+        }
+    }
+}
