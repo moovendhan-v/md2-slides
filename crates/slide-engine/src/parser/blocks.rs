@@ -174,14 +174,16 @@ fn code_fence(cx: &mut Ctx, start: usize, header: &str) -> usize {
         cx.problem(start, Severity::Error, "Unclosed code fence");
     }
     let end = i.min(cx.lines.len() - 1);
-    if spec.lang.eq_ignore_ascii_case("mermaid") {
-        // Rendered by the Mermaid library on the client; kept whole (never split or highlighted).
+    let arch = spec.lang.eq_ignore_ascii_case("arch") || spec.lang.eq_ignore_ascii_case("architecture");
+    if arch || spec.lang.eq_ignore_ascii_case("mermaid") {
+        // Diagrams are drawn on the client (Mermaid by its library); kept whole (never split or highlighted).
         if code.iter().all(|l| l.trim().is_empty()) {
-            cx.problem(start, Severity::Warn, "Empty mermaid diagram");
+            cx.problem(start, Severity::Warn, if arch { "Empty architecture diagram" } else { "Empty mermaid diagram" });
             return end;
         }
-        let mut b = make_code(start, "mermaid", String::new(), code, None, false, false, None);
-        b.mermaid = true;
+        let mut b = make_code(start, if arch { "arch" } else { "mermaid" }, String::new(), code, None, false, false, None);
+        b.mermaid = !arch;
+        b.arch = arch;
         cx.push(b);
         return end;
     }

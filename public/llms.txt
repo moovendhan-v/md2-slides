@@ -11,6 +11,7 @@
 - [Charts](/llms-full.txt#chart): column, bar, line, donut, pie, rings
 
 - [Gallery](/llms-full.txt#gallery): grid, strip, circles, mosaic
+- [Architecture diagrams](/llms-full.txt#architecture-diagrams): systems and cloud stacks as text, drawn with logos, boxes and arrows
 - [Diagrams](/llms-full.txt#more-diagrams): pipeline, steps, stack, hub, cycle, funnel, pyramid, Mermaid (all diagram types)
 - [Media layouts](/llms-full.txt#media-layouts): image-left, image-right, image-full, image-top, diagonal, circle, arch
 - [Presenting](/llms-full.txt#presenting): click reveals, zoom, imports, logo

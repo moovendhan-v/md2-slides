@@ -1,3 +1,4 @@
+import { logosSettled } from "@/components/slide/arch-logos";
 import { useUi } from "@/stores/ui";
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -8,6 +9,7 @@ export const CAPTURE_SCALE = SCALE;
 /** Resolves once fonts, images and custom-layout iframes in the print root have loaded (or after `timeout`). */
 async function printRootReady(timeout = 5000) {
   await wait(100); // let React mount the print root
+  await Promise.race([logosSettled(), wait(timeout)]);
   const root = document.querySelector("[data-print-root]");
   const loaded = (el: HTMLImageElement | HTMLIFrameElement) =>
     new Promise<void>((resolve) => {

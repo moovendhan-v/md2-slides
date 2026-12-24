@@ -63,6 +63,8 @@ pub struct Block {
     pub bare: bool,
     #[serde(skip_serializing_if = "is_false")]
     pub mermaid: bool,
+    #[serde(skip_serializing_if = "is_false")]
+    pub arch: bool,
 }
 
 fn is_false(b: &bool) -> bool {

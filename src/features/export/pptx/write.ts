@@ -36,6 +36,16 @@ export function writeScene(slide: Slide, scene: SceneObject[], scale: number, pi
         fill: o.fill ? { color: o.fill.color, transparency: alpha(o.fill.alpha) } : { type: "none" },
         ...(o.line ? { line: { color: o.line.color, transparency: alpha(o.line.alpha), width: Math.max(0.25, o.line.width * pt) } } : {}),
       });
+    } else if (o.kind === "arrow") {
+      const [xs, ys] = [o.points.map((p) => p[0]), o.points.map((p) => p[1])];
+      const [x, y] = [Math.min(...xs), Math.min(...ys)];
+      const line = { color: o.color, width: Math.max(0.5, o.width * pt), endArrowType: "triangle" as const, ...(o.both ? { beginArrowType: "triangle" as const } : {}), ...(o.dashed ? { dashType: "dash" as const } : {}) };
+      // One shape per arrow, so it can be recoloured or removed as a whole.
+      slide.addShape("custGeom" as Parameters<Slide["addShape"]>[0], {
+        x: x * scale, y: y * scale, w: Math.max(0.001, (Math.max(...xs) - x) * scale), h: Math.max(0.001, (Math.max(...ys) - y) * scale),
+        points: o.points.map((p, i) => ({ x: (p[0] - x) * scale, y: (p[1] - y) * scale, ...(i ? {} : { moveTo: true }) })),
+        line,
+      });
     } else if (o.kind === "picture") {
       const data = picture(o.box);
       if (data) slide.addImage({ data, ...at(o.box) });

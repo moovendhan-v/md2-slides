@@ -5,6 +5,7 @@ import type { Block } from "@/engine/types";
 import { Icon } from "@/components/common/icon";
 import { useBlockEnv } from "../render-context";
 import { sanitizeSvg } from "@/lib/sanitize";
+import { ArchBlock } from "./arch-block";
 import { CodeBlock } from "./code-blocks";
 import { renderMermaid } from "../mermaid-render";
 
@@ -47,7 +48,8 @@ export function MermaidBlock({ block }: { block: Block }) {
   );
 }
 
-/** Registry entry for `code`: Mermaid fences become diagrams, everything else stays a code block. */
+/** Registry entry for `code`: Mermaid and architecture fences become diagrams, everything else stays a code block. */
 export function CodeOrDiagramBlock({ block }: { block: Block }) {
+  if (block.arch) return <ArchBlock block={block} />;
   return block.mermaid ? <MermaidBlock block={block} /> : <CodeBlock block={block} />;
 }

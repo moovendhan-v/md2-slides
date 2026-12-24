@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { DeckProvider, useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
+import { seedLogos } from "@/components/slide/arch-logos";
 import { seedMermaid } from "@/components/slide/mermaid-render";
 import { SlideView } from "@/components/slide/slide-view";
 import { slideLabel } from "@/domain/deck/queries";
@@ -141,6 +142,7 @@ export function Player({ payload, speaker = false }: { payload: SharePayload; sp
 
     files[key] = payload.md;
     seedMermaid(payload.svg);
+    seedLogos(payload.logos);
     useWorkspace.setState({
       files,
       orig: files,

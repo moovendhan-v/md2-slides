@@ -169,6 +169,13 @@ export const SNIPPET_REGISTRY: SnippetDef[] = [
     snippet: "![${1:Description}](${2:https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe}){w=${3:80}}\n",
   },
   {
+    id: "arch",
+    isBlock: false,
+    detail: "Architecture Diagram — Systems and cloud stacks with logos",
+    doc: "### Architecture Diagram\nWrite what talks to what: `A -> B: label`, `A => B` (main path), `A --> B` (dashed). `AWS {` … `}` draws a box.",
+    snippet: "```arch\nUser => ${1:Next.js}: HTTPS\n${2:Vercel} {\n  ${1:Next.js} | frontend\n  ${3:Hono} | api\n}\n${1:Next.js} => ${3:Hono} => ${4:PostgreSQL}\n```\n",
+  },
+  {
     id: "mermaid",
     isBlock: false,
     detail: "Mermaid Diagram — Flowchart, sequence, class, state diagram",

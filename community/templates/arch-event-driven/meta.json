@@ -1,0 +1,14 @@
+{
+  "name": "Event-driven diagram",
+  "description": "Services that talk through events: who sends what, who listens, and what to do when a message fails.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#10b981",
+    "font": "space"
+  }
+}

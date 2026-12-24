@@ -114,6 +114,17 @@ fn mermaid_fence_is_kept_for_client_rendering() {
 }
 
 #[test]
+fn arch_fence_is_kept_for_client_rendering() {
+    for lang in ["arch", "architecture", "Arch"] {
+        let d = p(&format!("# T\n```{lang}\nUser -> API: HTTPS\nAWS {{\n  API | ${{x}}\n}}\n```\nafter"));
+        let b = &d.slides[0].groups[0][0];
+        assert!(b.arch && !b.mermaid);
+        assert_eq!(b.lang.as_deref(), Some("arch"));
+        assert_eq!(b.code.as_ref().unwrap().len(), 4);
+    }
+}
+
+#[test]
 fn non_latin_lines_do_not_panic() {
     for line in ["தமிழ் வரி", "हिन्दी पंक्ति", "日本語の行", "🎉🎉", "- தமிழ்", "1. 日本語", "# தமிழ்", "| அ | ஆ |", ":::cards\nமின்னல் | வேகம்\n:::", "Note: தமிழ்", "NOTE: x", "[!தமிழ்] x", "abcd😀"] {
         for src in [line.to_string(), format!("# T\n\n{line}"), format!("# T\n\n{line}\n---\n{line}")] {

@@ -1,4 +1,5 @@
 import type * as Bindings from "./wasm/pkg/slide_engine";
+import { parseArch } from "@/domain/arch/parse";
 import type { Deck, FileResolver, TemplateFilter, TemplatePage, TemplateRecord } from "./types";
 
 /**
@@ -44,10 +45,18 @@ function wrapStore(raw: Bindings.TemplateStore): TemplateStoreApi {
   };
 }
 
+/** Mistakes in architecture diagrams, next to the engine's own problems. */
+function withArchProblems(deck: Deck): Deck {
+  for (const b of deck.slides.flatMap((s) => s.groups.flat())) {
+    if (b.arch) for (const p of parseArch(b.code ?? []).problems) deck.problems.push({ line: b.line + 1 + p.line, sev: "warn", msg: p.msg });
+  }
+  return deck;
+}
+
 export function createEngine(b: Raw): SlideEngine {
   return {
     version: b.engineVersion(),
-    parse: (src, resolve) => JSON.parse(b.parseDeck(src, resolve ?? null)) as Deck,
+    parse: (src, resolve) => withArchProblems(JSON.parse(b.parseDeck(src, resolve ?? null)) as Deck),
     fillTemplate: (html, data) => b.fillTemplate(html, JSON.stringify(data ?? {})),
     createStore: (snapshot) => wrapStore(snapshot ? b.TemplateStore.fromSnapshot(snapshot) : new b.TemplateStore()),
   };

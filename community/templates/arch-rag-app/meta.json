@@ -1,0 +1,14 @@
+{
+  "name": "AI search diagram",
+  "description": "How an AI assistant answers from your own documents: loading, searching and answering, with its checks.",
+  "category": "AI",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#d97757",
+    "font": "manrope"
+  }
+}

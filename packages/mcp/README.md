@@ -30,7 +30,7 @@ No path to configure: decks go into the project the client has open (its working
 
 ## Then ask
 
-> Make a 6-slide deck about our Q3 platform migration in decks/q3.md, with a Mermaid diagram and a stats slide.
+> Make a 6-slide deck about our Q3 platform migration in decks/q3.md, with an architecture diagram and a stats slide.
 
 Claude reads the syntax, writes `decks/q3.md` with `create_deck`, fixes anything the engine reports, and gives you a **preview link**. Commit and push, and the deck shows up in the md2slides dashboard and the VS Code extension.
 
@@ -39,7 +39,7 @@ Claude reads the syntax, writes `decks/q3.md` with `create_deck`, fixes anything
 | Tool | What it does |
 | --- | --- |
 | `get_syntax` | The full md2slides Markdown spec |
-| `list_blocks` | Ready-made blocks (cards, stats, flows, code, charts, Mermaid…) |
+| `list_blocks` | Ready-made blocks (cards, stats, flows, code, charts, architecture, Mermaid…) |
 | `list_templates` | Built-in and community templates, with author GitHub profiles |
 | `validate_deck` | Parse with the engine: slide count, titles, problems |
 | `create_deck` / `update_deck` | Validate, then write the `.md` inside the workspace (never outside it, never overwriting by accident) |

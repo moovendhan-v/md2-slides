@@ -95,6 +95,29 @@ claude mcp add md2slides -- npx -y md2slides-mcp
 - **Validation:** `npm run community` validates them with the engine and regenerates `src/data/community.generated.json`. PR CI validates; after merge, CI (and every build) regenerates the catalog.
 - **Credit:** in the app and on the landing page, each template shows its author's avatar, name and a link to their GitHub profile. A contributors wall lists everyone, including people in `community/CONTRIBUTORS.json`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Architecture diagrams
+
+An ```` ```arch ```` block draws a system from a few lines of text, with logos, boxes and arrows:
+
+````
+```arch
+User => Next.js: HTTPS
+Vercel {
+  Next.js | frontend
+  Hono | api routes
+}
+Next.js => Hono => PostgreSQL: SQL
+Hono -> Stripe: payments
+GitHub Actions --> Vercel: deploy
+```
+````
+
+- `=>` is the main path, `->` a normal arrow, `-->` a dashed one, `<->` goes both ways. The text after the colon is the label.
+- `Name { … }` draws a box, `Name | text` adds a small line underneath, and `Name [logo]` picks a logo or [Phosphor](https://phosphoricons.com) icon.
+- **Code:** `src/domain/arch` reads the text (`parse.ts`), places everything (`layout.ts`) and finds the arrows' ways (`route.ts`). The slide component is `src/components/slide/blocks/arch-block.tsx`.
+- **Logos:** `node scripts/arch-logos.mjs` builds them from [gilbarbara/logos](https://github.com/gilbarbara/logos) and [Simple Icons](https://simpleicons.org) (both CC0). The logos are trademarks of their owners and only name the products in a diagram.
+- The look is inspired by [stack-diagram](https://github.com/caru-ini/stack-diagram).
+
 ## Share links (no server storage)
 
 **Share** (editor toolbar, presenter, ⌘K) creates a view-only link that carries the deck itself:
