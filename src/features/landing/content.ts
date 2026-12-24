@@ -75,7 +75,7 @@ export const AI_SETUP: { id: "mcp" | "utcp"; name: string; hint: string; about: 
     hint: "Best for most people",
     about: "Runs on your computer with npx. Claude writes the .md file straight into your project.",
     clients: [
-      { name: "Claude Code", how: "Run this in your project folder.", code: "claude mcp add md2slides -- npx -y md2slides-mcp" },
+      { name: "Claude Code", how: "Install the plugin. Then ask for a deck, or type /md2slides:deck or /md2slides:architecture.", code: "claude plugin marketplace add moovendhan-v/md2-slides\nclaude plugin install md2slides@md2slides" },
       { name: "Claude Desktop", how: "Settings → Developer → Edit Config, paste this, then restart Claude.", code: `{\n  "mcpServers": {\n    ${MCP_JSON.replace(/\n/g, "\n    ")}\n  }\n}` },
       { name: "Cursor", how: "Put this in .cursor/mcp.json.", code: `{\n  "mcpServers": {\n    ${MCP_JSON.replace(/\n/g, "\n    ")}\n  }\n}` },
       { name: "VS Code", how: "Put this in .vscode/mcp.json.", code: `{\n  "servers": {\n    ${MCP_JSON.replace(/\n/g, "\n    ")}\n  }\n}` },

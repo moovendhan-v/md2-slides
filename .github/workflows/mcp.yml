@@ -3,7 +3,7 @@ name: MCP server
 # PRs: build and test the md2slides-mcp package. publish.yml releases it from main.
 on:
   pull_request:
-    paths: ["packages/mcp/**", "src/engine/**", "src/domain/share/**", "src/domain/utcp/**", "public/llms-full.txt", "src/data/**"]
+    paths: ["packages/mcp/**", "plugins/**", ".claude-plugin/**", "src/engine/**", "src/domain/share/**", "src/domain/utcp/**", "public/llms-full.txt", "src/data/**"]
   workflow_dispatch:
 
 jobs:
