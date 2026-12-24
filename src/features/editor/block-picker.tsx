@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
 import { ImageOptions } from "./image-options";
 import { RowIcons } from "./row-icons";
+import { useStudioHost } from "./studio-host";
 
 const label = (v: string) => (v === "iconLeft" ? "icon left" : v === "h" ? "horizontal" : v === "v" ? "vertical" : v.toLowerCase());
 
@@ -25,15 +26,14 @@ function currentVariant(b: Block, glass: boolean) {
   return b.args?.style || (b.type === "cards" ? (glass ? "glass" : "grid") : VARIANTS[b.type]?.[0] ?? "");
 }
 
-/** Restyle / transform / edit a block chosen in the preview. */
-import { BlockText } from "./studio-host";
-
+/** Restyle, transform, copy or delete a block chosen in the preview. Its text is edited in the Markdown. */
 export function BlockPicker() {
   const engine = useEngine();
   const pick = useEditor((s) => s.pick);
   const set = useEditor((s) => s.set);
   const { src, look } = useDeck();
   const actions = useDeckActions();
+  const { editSource } = useStudioHost();
 
   const variants = useMemo(() => {
     if (!pick || !VARIANTS[pick.type]) return [];
@@ -57,7 +57,6 @@ export function BlockPicker() {
             {pick.type} block <span className="font-mono text-xs font-normal text-muted-foreground normal-case">line {pick.line + 1}</span>
           </DialogTitle>
         </DialogHeader>
-        <BlockText key={pick.line} block={pick} />
         {variants.length > 0 && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {variants.map(({ v, slide }) => (
@@ -91,8 +90,8 @@ export function BlockPicker() {
           </div>
         )}
         <div className="flex gap-2 border-t border-border pt-3">
-          <button type="button" onClick={() => { close(); useEditor.getState().jumpTo(pick.line); }} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs hover:bg-accent">
-            <Icon name="code" /> Edit source
+          <button type="button" onClick={() => { close(); editSource(pick.line); }} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs hover:bg-accent">
+            <Icon name="code" /> Edit in Markdown
           </button>
           <button type="button" onClick={() => actions.duplicateBlock(pick)} className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs hover:bg-accent">
             <Icon name="copy" /> Duplicate

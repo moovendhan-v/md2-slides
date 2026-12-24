@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { highlightMarkdown } from "@/domain/deck/highlight";
+import { highlightDeck } from "@/domain/deck/highlight";
 import { frontMatterEnd } from "@/domain/source/frontmatter";
 import { lineOffset } from "@/domain/source/slides";
 import { useDeck } from "@/app-shell/deck-context";
@@ -56,8 +56,7 @@ export function MarkdownEditor() {
 
   const lines = useMemo(() => {
     const L = src.split("\n");
-    const fm = frontMatterEnd(L);
-    return L.map((t, i) => highlightMarkdown(t, i > 0 && i < fm));
+    return highlightDeck(L, frontMatterEnd(L));
   }, [src]);
   const errLines = useMemo(() => new Set(deck.problems.filter((p) => p.sev === "error").map((p) => p.line)), [deck.problems]);
 

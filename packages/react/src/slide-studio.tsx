@@ -13,7 +13,7 @@ import { encodeShare } from "@/domain/share/codec";
 import { EngineProvider } from "@/engine/provider";
 import { EditorView } from "@/features/editor/editor-view";
 import { NewSlideDialog } from "@/features/editor/new-slide-dialog";
-import { StudioHostProvider, type EditMode } from "@/features/editor/studio-host";
+import { StudioHostProvider, showSource, type EditMode } from "@/features/editor/studio-host";
 import { Presenter } from "@/features/present/presenter";
 import { PrintRoot } from "@/features/present/print-root";
 import { useDeckActions } from "@/hooks/use-deck-actions";
@@ -261,8 +261,13 @@ function Studio({ readOnly, editMode: controlled, defaultEditMode = "markdown", 
     onEditModeChange?.(mode);
   };
 
+  const editSource = (line: number) => {
+    if (editMode !== "markdown") setEditMode("markdown");
+    showSource(line);
+  };
+
   return (
-    <StudioHostProvider value={{ editMode, setEditMode, editModeSwitch: true, ai: false }}>
+    <StudioHostProvider value={{ editMode, setEditMode, editModeSwitch: true, ai: false, editSource }}>
       {readOnly ? <ReadOnlySlides /> : <EditorView />}
       {!readOnly && <NewSlideDialog />}
       <ExportDialog open={exportOpen} onOpenChange={setExportOpen} formats={exportFormats} onExport={runExport} />

@@ -56,8 +56,8 @@ export interface Arch {
   problems: ArchProblem[];
 }
 
-const ARROW = /\s+(<-->|<->|<=>|-->|->|==>|=>|<--|<-)\s+/;
-const COMMENT = /^(#|\/\/|%%)/;
+export const ARROW = /\s+(<-->|<->|<=>|-->|->|==>|=>|<--|<-)\s+/;
+export const COMMENT = /^(#|\/\/|%%)/;
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
 

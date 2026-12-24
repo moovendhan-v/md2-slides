@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5 — 2026-12-24
+
+- The slides panel no longer has its own Markdown boxes. "Edit in Markdown" on a slide or component puts the cursor at that line in the text editor, so there is one place to edit the text.
+- Colours in architecture diagrams: names, boxes, logos, arrows and labels each have their own.
+
 ## 0.3.0 — 2026-12-23
 
 - Redesigned editor with clearer buttons, larger text and simpler panels.

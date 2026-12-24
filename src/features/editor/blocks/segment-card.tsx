@@ -1,29 +1,28 @@
 "use client";
 
 import { memo } from "react";
-import { highlightMarkdown } from "@/domain/deck/highlight";
+import { highlightDeck } from "@/domain/deck/highlight";
 import type { Segment } from "@/domain/source/outline";
 import { Icon } from "@/components/common/icon";
 import type { OutlineActions } from "@/hooks/use-outline-actions";
 import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
+import { useStudioHost } from "../studio-host";
 import { upperHalf, useBlocksState } from "./blocks-state";
 import { RawEditor } from "./raw-editor";
 import { SEGMENT_STYLE } from "./segment-style";
 
-/** Raw lines with the editor's syntax colours (code bodies stay plain). */
+/** Raw lines with the editor's syntax colours. */
 function RawLines({ seg }: { seg: Segment }) {
-  const last = seg.lines.length - 1;
   return (
     <pre className="overflow-x-auto font-mono text-[13px] leading-5 whitespace-pre-wrap break-words">
-      {seg.lines.map((l, i) => {
-        const plain = seg.kind === "code" && i > 0 && i < last;
-        return (
-          <div key={i}>
-            {plain ? <span className="text-foreground/85">{l || " "}</span> : highlightMarkdown(l, false).map((s, j) => <span key={j} style={{ color: s.c }}>{s.t}</span>)}
-          </div>
-        );
-      })}
+      {highlightDeck(seg.lines).map((line, i) => (
+        <div key={i}>
+          {line.map((s, j) => (
+            <span key={j} style={{ color: s.c }}>{s.t}</span>
+          ))}
+        </div>
+      ))}
     </pre>
   );
 }
@@ -39,14 +38,16 @@ interface Props {
   actions: OutlineActions;
 }
 
-/** One draggable component: kind chip, raw Markdown, click to edit in place. */
+/** One draggable component: kind chip and raw Markdown, edited in place or in the host's own editor. */
 export const SegmentCard = memo(function SegmentCard({ slide, index, seg, line, last, actions }: Props) {
   const id = `${slide}:${index}`;
-  const editing = useBlocksState((s) => s.editing === id);
+  const { sourceElsewhere, editSource } = useStudioHost();
+  const editing = useBlocksState((s) => s.editing === id) && !sourceElsewhere;
   const dragging = useBlocksState((s) => s.item?.type === "segment" && s.item.slide === slide && s.item.seg === index);
   const marker = useBlocksState((s) => (s.item?.type === "segment" && s.over?.slide === slide ? s.over.at : undefined));
   const set = useBlocksState((s) => s.set);
   const st = SEGMENT_STYLE[seg.kind];
+  const edit = () => (sourceElsewhere ? editSource(line) : set({ editing: id }));
   const label = seg.label === seg.kind ? st.name : seg.label;
 
   return (
@@ -83,10 +84,10 @@ export const SegmentCard = memo(function SegmentCard({ slide, index, seg, line, 
             <span className="truncate">{label}</span>
           </span>
           <div className="flex-1" />
-          <CardButton icon="pencil-simple" label="Edit raw" onClick={() => set({ editing: id })} />
+          <CardButton icon="pencil-simple" label={sourceElsewhere ? "Edit in Markdown" : "Edit raw"} onClick={edit} />
           <CardButton icon="trash" label="Delete" onClick={() => actions.removeSegment(slide, index)} />
         </div>
-        <div className="px-3 pb-2.5" onDoubleClick={() => set({ editing: id })}>
+        <div className="px-3 pb-2.5" onDoubleClick={edit}>
           {editing ? (
             <RawEditor
               value={seg.lines.join("\n")}
