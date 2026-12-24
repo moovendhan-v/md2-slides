@@ -8,7 +8,14 @@ npx -y md2slides-mcp
 
 ## Connect it
 
-**Claude Code**
+**Claude Code**: install the [plugin](https://github.com/moovendhan-v/md2-slides/tree/main/plugins/md2slides), which brings this server and two skills (`/md2slides:deck`, `/md2slides:architecture`):
+
+```bash
+claude plugin marketplace add moovendhan-v/md2-slides
+claude plugin install md2slides@md2slides
+```
+
+Or add only the server:
 
 ```bash
 claude mcp add md2slides -- npx -y md2slides-mcp

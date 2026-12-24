@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "md2slides": {
+      "command": "npx",
+      "args": ["-y", "md2slides-mcp@0.2.6"]
+    }
+  }
+}

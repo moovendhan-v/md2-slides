@@ -74,6 +74,17 @@ The full Markdown syntax is in [`public/llms-full.txt`](public/llms-full.txt).
   - The logo is `public/logo.svg`. `node scripts/brand-icons.mjs` regenerates the favicon set and the VS Code icon.
   - `node scripts/landing-assets.mjs` regenerates the workflow slide images and the demo link from `src/features/landing/showcase.md`.
 
+## Claude plugin (`plugins/md2slides`)
+
+The MCP server plus two skills, `/md2slides:deck` and `/md2slides:architecture`. This repository is its own marketplace (`.claude-plugin/marketplace.json`):
+
+```bash
+claude plugin marketplace add moovendhan-v/md2-slides
+claude plugin install md2slides@md2slides
+```
+
+How to release it and submit it to Anthropic's directory: [docs/publishing.md](docs/publishing.md#claude-plugin).
+
 ## MCP server (`npx -y md2slides-mcp`)
 
 `packages/mcp` is an MCP server that lets Claude write decks into your repo:
