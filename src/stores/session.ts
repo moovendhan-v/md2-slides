@@ -17,7 +17,7 @@ migrateLocalStorageKey("slidewise-prefs", "md2slides-prefs");
 const DEFAULT_SHARE: ShareSettings = { exp: "7d", notes: false, download: true, present: false };
 
 /** The slide gets a little more room than the text. */
-export const DEFAULT_SPLIT = 45;
+export const DEFAULT_SPLIT = 40;
 
 interface SessionState {
   /** User preferences (repo visibility, workflow toggles). */
@@ -26,6 +26,8 @@ interface SessionState {
   selectedRepos: Record<string, string[]>;
   /** Width of the Markdown pane in Split view, in percent. */
   splitPct: number;
+  /** Text size in the Markdown pane, in percent. */
+  textPct: number;
   share: ShareSettings;
   commitMessage: string;
   set: (patch: Partial<Omit<SessionState, "set" | "togglePref" | "setShare" | "selectRepos">>) => void;
@@ -44,6 +46,7 @@ export const useSession = create<SessionState>()(
       prefs: {},
       selectedRepos: {},
       splitPct: DEFAULT_SPLIT,
+      textPct: 100,
       share: DEFAULT_SHARE,
       commitMessage: "Update slides",
       set: (patch) => set(patch),
@@ -54,7 +57,7 @@ export const useSession = create<SessionState>()(
     {
       name: "md2slides-prefs",
       version: 1,
-      partialize: (s) => ({ prefs: s.prefs, share: s.share, selectedRepos: s.selectedRepos, splitPct: s.splitPct }),
+      partialize: (s) => ({ prefs: s.prefs, share: s.share, selectedRepos: s.selectedRepos, splitPct: s.splitPct, textPct: s.textPct }),
       // v0 stored settings for the old mock share dialog.
       migrate: (state, version) => ({ ...(state as object), ...(version < 1 ? { share: DEFAULT_SHARE } : {}) }) as SessionState,
     },

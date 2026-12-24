@@ -7,6 +7,7 @@ import { transitionCss } from "@/domain/deck/slide-frame";
 import { slideNumber } from "@/domain/deck/paginate";
 import { useDeck } from "@/app-shell/deck-context";
 import { SlideView } from "@/components/slide/slide-view";
+import type { SlideRenderOptions } from "@/components/slide/render-context";
 import { cn } from "@/lib/utils";
 import { usePresent } from "@/stores/present";
 import { InkCanvas } from "./ink-canvas";
@@ -23,7 +24,7 @@ export interface PresenterMode {
 }
 
 /** Full-screen presenter view: current slide, next slide, notes, timer, tools. */
-export function Presenter({ mode = { notes: true, share: true } }: { mode?: PresenterMode }) {
+export function Presenter({ mode = { notes: true, share: true }, onCheck }: { mode?: PresenterMode; onCheck?: SlideRenderOptions["onCheck"] }) {
   const { deck, look, options } = useDeck();
   const p = usePresent();
   const [laserAt, setLaserAt] = useState<{ x: number; y: number } | null>(null);
@@ -32,8 +33,8 @@ export function Presenter({ mode = { notes: true, share: true } }: { mode?: Pres
   const sl = deck.slides[i];
   const tr = sl?.dir.transition || options.transition;
   const opts = useMemo(
-    () => ({ animate: true, seed: i, clicks: clickCount(sl, options) ? p.click : null, codeStep: p.click, prevCode: codeLines(deck.slides[i - 1]) }),
-    [i, sl, options, p.click, deck.slides],
+    () => ({ animate: true, seed: i, clicks: clickCount(sl, options) ? p.click : null, codeStep: p.click, prevCode: codeLines(deck.slides[i - 1]), links: true, onCheck }),
+    [i, sl, options, p.click, deck.slides, onCheck],
   );
   const stripLook = useMemo(() => thumbLook(look), [look]);
   if (!sl) return null;

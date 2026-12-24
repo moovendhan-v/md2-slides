@@ -15,6 +15,7 @@ import { EditorView } from "@/features/editor/editor-view";
 import { NewSlideDialog } from "@/features/editor/new-slide-dialog";
 import { StudioHostProvider, showSource, type EditMode } from "@/features/editor/studio-host";
 import { Presenter } from "@/features/present/presenter";
+import { EditorPresenter } from "@/features/present/editor-presenter";
 import { PrintRoot } from "@/features/present/print-root";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { usePresenterKeys } from "@/hooks/use-presenter-keys";
@@ -271,7 +272,7 @@ function Studio({ readOnly, editMode: controlled, defaultEditMode = "markdown", 
       {readOnly ? <ReadOnlySlides /> : <EditorView />}
       {!readOnly && <NewSlideDialog />}
       <ExportDialog open={exportOpen} onOpenChange={setExportOpen} formats={exportFormats} onExport={runExport} />
-      {presenting && <Presenter mode={{ notes: true, share: !readOnly }} />}
+      {presenting && (readOnly ? <Presenter mode={{ notes: true, share: false }} /> : <EditorPresenter />)}
       {printing && <PrintRoot />}
     </StudioHostProvider>
   );

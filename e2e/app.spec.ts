@@ -121,3 +121,124 @@ test("presenter", async ({ page, github }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByLabel("Deck Markdown")).toBeVisible();
 });
+
+test("suggestions while typing, like a code editor", async ({ page, github }) => {
+  await openDeck(page, "decks/plan.md");
+  void github;
+  const source = page.getByLabel("Deck Markdown");
+  const list = page.getByRole("listbox", { name: "Suggestions" });
+  await source.fill("");
+  // A block by loose letters; Tab takes it and selects the first thing to fill in.
+  await source.pressSequentially("tmln");
+  await expect(list.getByRole("option").first()).toContainText("timeline");
+  await expectNothingCutOff(page);
+  await source.press("Tab");
+  await expect(source).toHaveValue(/^:::timeline style=h\n- Q1 2025/);
+  await expect(list).toHaveCount(0);
+  // The browser's own undo takes it back.
+  await source.press("ControlOrMeta+z");
+  await expect(source).toHaveValue("tmln");
+  // Enter takes what is clearly meant…
+  await source.fill("");
+  await source.pressSequentially(":::flow style=ppl");
+  await expect(list.getByRole("option").first()).toContainText("pipeline");
+  await source.press("Enter");
+  await expect(source).toHaveValue(":::flow style=pipeline");
+  // …and is a new line otherwise.
+  await source.fill("");
+  await source.pressSequentially("cards");
+  await expect(list).toBeVisible();
+  await source.press("Enter");
+  await expect(source).toHaveValue("cards\n");
+  await source.fill("");
+  await source.pressSequentially("Just some prose about cards");
+  await expect(list).toHaveCount(0);
+  // Inside a diagram: tools, arrows, and names already in it. Arrow keys choose, Escape closes.
+  await source.fill("```arch\n\n```");
+  await source.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(8, 8));
+  await source.pressSequentially("nex");
+  await expect(list.getByRole("option").first()).toContainText("Next.js");
+  await source.press("Tab");
+  await source.pressSequentially(" ");
+  await expect(list.getByRole("option").first()).toContainText("->");
+  await source.press("ArrowDown");
+  await source.press("ArrowDown");
+  await source.press("Enter");
+  await expect(source).toHaveValue("```arch\nNext.js => \n```");
+  await expect(list).toBeVisible();
+  await source.press("Escape");
+  await expect(list).toHaveCount(0);
+  await source.pressSequentially("pgs");
+  await source.press("ControlOrMeta+Space");
+  await list.getByRole("option", { name: /PostgreSQL/ }).click();
+  await expect(source).toHaveValue("```arch\nNext.js => PostgreSQL\n```");
+});
+
+test("ticking a checklist on the slide, in the editor and while presenting", async ({ page, github }) => {
+  await openDeck(page, "decks/plan.md");
+  void github;
+  const source = page.getByLabel("Deck Markdown");
+  await source.fill("");
+  // Enter goes on with the list.
+  await source.pressSequentially("# Release\n- [ ] Tests pass");
+  await source.press("Enter");
+  await source.pressSequentially("Notes [written](https://example.com/notes)");
+  await expect(source).toHaveValue("# Release\n- [ ] Tests pass\n- [ ] Notes [written](https://example.com/notes)");
+  const preview = page.locator("[data-slide-frame]");
+  await preview.getByRole("checkbox", { name: "Tests pass" }).first().click();
+  await expect(source).toHaveValue(/- \[x\] Tests pass/);
+  await expect(preview.getByRole("checkbox", { name: "Tests pass" }).first()).toHaveAttribute("aria-checked", "true");
+  // The block's own dialog stays closed.
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "Present", exact: true }).click();
+  const shown = page.locator(".fixed.inset-0 [data-slide-frame]").first();
+  await expect(shown.getByRole("link", { name: "written" })).toHaveAttribute("href", "https://example.com/notes");
+  await shown.getByRole("checkbox", { name: /Notes/ }).click();
+  await expect(shown.getByRole("checkbox", { name: /Notes/ })).toHaveAttribute("aria-checked", "true");
+  await page.keyboard.press("Escape");
+  await expect(source).toHaveValue(/- \[x\] Tests pass\n- \[x\] Notes/);
+});
+
+test("the editor's layout: folded sidebar, slide pager and sizes", async ({ page, github }) => {
+  void github;
+  await page.goto("/app");
+  const side = page.getByRole("complementary", { name: "Navigation" });
+  await expect(side.getByText("Repositories")).toBeVisible();
+  // Opening a deck folds the sidebar to icons; it opens again on request, and by itself outside the editor.
+  await page.locator("main").getByText("decks/tour.md").first().click();
+  await expect(page.getByLabel("Deck Markdown")).toBeVisible();
+  await expect(side.getByText("Repositories")).toHaveCount(0);
+  await side.getByRole("button", { name: "Show files" }).click();
+  await expect(side.getByText("Repositories")).toBeVisible();
+  await side.getByRole("button", { name: "Fold to icons" }).click();
+  // The pager moves the slide and the text.
+  const slides = page.getByRole("toolbar", { name: "Slides" });
+  await expect(slides).toContainText("1 / ");
+  await slides.getByRole("button", { name: "Next slide" }).click();
+  await expect(slides).toContainText("2 / ");
+  const frame = page.locator("main [data-slide-frame]");
+  await expect(frame).toHaveCount(1);
+  const width = async () => Math.round((await frame.boundingBox())!.width);
+  const fit = await width();
+  await slides.getByRole("button", { name: /Slide size/ }).click();
+  await page.getByRole("menuitemradio", { name: "50%", exact: true }).click();
+  await expect.poll(width).toBeLessThan(fit * 0.55);
+  await slides.getByRole("button", { name: "All slides" }).click();
+  await expect.poll(() => frame.count()).toBeGreaterThan(2);
+  await slides.getByRole("button", { name: "All slides" }).click();
+  // Along the bottom: thumbnails (remembered), the caret's place and the size of the text.
+  const status = page.getByRole("region", { name: "Status" });
+  await expect(status).toContainText(/Ln \d+, Col \d+/);
+  await expect(page.getByRole("navigation", { name: "Slides" })).toHaveCount(0);
+  await status.getByRole("button", { name: "Slide thumbnails" }).click();
+  await status.getByRole("button", { name: /Text size/ }).click();
+  await page.getByRole("menuitemradio", { name: "150%" }).click();
+  await expect(page.getByLabel("Deck Markdown")).toHaveCSS("font-size", "19.5px");
+  await page.reload();
+  await page.locator("main").getByText("decks/tour.md").first().click();
+  await expect(page.getByRole("navigation", { name: "Slides" })).toBeVisible();
+  await expect(page.getByLabel("Deck Markdown")).toHaveCSS("font-size", "19.5px");
+  // Leaving the deck brings the full sidebar back.
+  await side.getByRole("button", { name: "Decks", exact: true }).click();
+  await expect(side.getByText("Repositories")).toBeVisible();
+});

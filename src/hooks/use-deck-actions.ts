@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import type { Block } from "@/engine/types";
 import type { TransformTarget } from "@/domain/deck/constants";
 import { slideFocusLine } from "@/domain/deck/queries";
-import { duplicateBlock, insertAtOffset, removeBlock, setFenceArg, setImageArg, setImageSrc, setRowIcon, setVariant } from "@/domain/source/blocks";
+import { duplicateBlock, insertAtOffset, removeBlock, setFenceArg, setImageArg, setImageSrc, setRowIcon, setVariant, toggleCheck } from "@/domain/source/blocks";
 import { setDirective, setLayout, setLayoutImage } from "@/domain/source/directives";
 import { removeMeta, writeMeta } from "@/domain/source/frontmatter";
 import { appendSlides, deleteSlide, duplicateSlide, formatSource, insertAtLine, insertSlideAfter, splitAtHeadings } from "@/domain/source/slides";
@@ -126,6 +126,11 @@ export function useDeckActions() {
       jumpToSlide: (i: number) => {
         const sl = active.deck.slides[i];
         if (sl) editor().jumpTo(slideFocusLine(sl));
+      },
+      toggleCheck: (shown: Block, row: number) => {
+        const from = active.deck.slides.find((s) => s.groups.some((g) => g.includes(shown)))?.imported;
+        if (from) toast(`This slide comes from ${from}. Tick it there.`);
+        else apply(toggleCheck(src(), shown, row));
       },
       pickBlock: (chunk: Block) => {
         const b = chunk.source ?? chunk;

@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, type CSSProperties } from "react";
 import type { Block } from "@/engine/types";
 import { archDiagram, FRAME, NAME, ROLE, TILE } from "@/domain/arch";
 import { boxIcon, tileIcon, vendorColor, type TileIcon } from "@/domain/arch/icon";
-import { hexA } from "@/domain/deck/look";
+import { hexA, type Look } from "@/domain/deck/look";
 import { Icon } from "@/components/common/icon";
 import { loadLogos, logoUrl, useLogos } from "../arch-logos";
 import { useBlockEnv } from "../render-context";
@@ -31,9 +31,24 @@ function rounded(points: [number, number][]): string {
 /** An ```arch fence: an architecture diagram with logos, boxes and arrows, laid out by itself. */
 export function ArchBlock({ block }: { block: Block }) {
   const { look } = useBlockEnv();
+  const code = (block.code ?? []).join("\n");
+  const room = Math.min(block.room ?? FRAME.h, 46);
+  return <ArchView code={code} look={look} size={(h) => `${Math.min(FRAME.max, room / Math.max(1, h)) * 10}cqw`} noteSize="1.2cqw" />;
+}
+
+interface ArchViewProps {
+  code: string;
+  look: Pick<Look, "mode" | "accent" | "fg" | "muted" | "mono">;
+  /** Font size for a diagram of height `h`: ten of its pixels. It shrinks from there to fit the width. */
+  size: (h: number) => string;
+  /** Font size of the note about a mistake. */
+  noteSize: string;
+}
+
+/** The drawing itself, on a slide or on its own (the React package's ArchDiagram). */
+export function ArchView({ code, look, size, noteSize }: ArchViewProps) {
   const logos = useLogos();
   const id = useId().replace(/[^\w-]/g, "");
-  const code = (block.code ?? []).join("\n");
   const d = useMemo(() => archDiagram(code.split("\n")), [code]);
   const icons = useMemo(() => ({ nodes: d.nodes.map((n) => tileIcon(n.node)), groups: d.groups.map((g) => boxIcon(g.group)) }), [d]);
   const branded = [...icons.nodes, ...icons.groups].some((i) => i && "logo" in i);
@@ -55,10 +70,9 @@ export function ArchBlock({ block }: { block: Block }) {
   const abs = (x: number, y: number, w: number, h: number): CSSProperties => ({ position: "absolute", left: em(x), top: em(y), width: em(w), height: em(h) });
   const label: CSSProperties = { whiteSpace: "nowrap", textAlign: "center" };
   const problem = d.problems[0];
-  const room = Math.min(block.room ?? FRAME.h, 46);
 
   return (
-    <div style={{ fontSize: `${Math.min(FRAME.max, room / Math.max(1, d.h)) * 10}cqw`, width: "100%" }}>
+    <div style={{ fontSize: size(d.h), width: "100%" }}>
       {/* A container of its own: the diagram is never wider than its column. */}
       <div style={{ containerType: "inline-size", width: "100%" }}>
         {d.nodes.length + d.groups.length > 0 && (
@@ -131,7 +145,7 @@ export function ArchBlock({ block }: { block: Block }) {
         )}
       </div>
       {problem && (
-        <div style={{ fontSize: "1.2cqw", lineHeight: 1.5, marginTop: ".8cqw", color: dark ? "#fbbf24" : "#b45309", display: "flex", alignItems: "center", justifyContent: "center", gap: ".6cqw", fontFamily: look.mono }}>
+        <div style={{ fontSize: noteSize, lineHeight: 1.5, marginTop: ".7em", color: dark ? "#fbbf24" : "#b45309", display: "flex", alignItems: "center", justifyContent: "center", gap: ".5em", fontFamily: look.mono }}>
           <Icon name="warning" />
           <span>
             Line {problem.line + 1}: {problem.msg}

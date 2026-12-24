@@ -4,7 +4,7 @@ import type { Look } from "./look";
 
 /** Inline-formatted text segment (`**b**`, `==mark==`, `:icon:` …). */
 export type RichSeg =
-  | { kind: "text"; t: string; style?: CSSProperties }
+  | { kind: "text"; t: string; style?: CSSProperties; href?: string }
   | { kind: "icon"; icon: string; color: string };
 
 const INLINE = /(\*\*[^*]+\*\*|==[^=]+==|`[^`]+`|\*[^*\s][^*]*\*|_[^_\s][^_]*_|\[[^\]]+\]\([^)]*\)|:[a-z][a-z0-9-]+:|~~[^~]+~~)/g;
@@ -22,7 +22,9 @@ function styled(x: string, look: Look): RichSeg {
   if (x.startsWith("~~")) return { kind: "text", t: x.slice(2, -2), style: { textDecoration: "line-through", color: look.muted } };
   if (x.startsWith("[")) {
     const label = x.match(/^\[([^\]]+)\]/)?.[1] ?? x;
-    return { kind: "text", t: label, style: { color: look.accent, textDecoration: "underline" } };
+    // Only addresses that open a page or a mail; anything else (javascript:, data:) stays text.
+    const href = x.match(/\]\(\s*((?:https?:\/\/|mailto:)[^\s)]+)/i)?.[1];
+    return { kind: "text", t: label, style: { color: look.accent, textDecoration: "underline" }, ...(href ? { href } : {}) };
   }
   if (x.startsWith(":")) return { kind: "icon", icon: "ph-" + x.slice(1, -1), color: look.accent };
   return { kind: "text", t: x.slice(1, -1), style: { fontStyle: "italic" } };

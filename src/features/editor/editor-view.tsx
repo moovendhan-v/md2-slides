@@ -16,16 +16,19 @@ import { InsertMenu } from "./insert-menu";
 import { MarkdownEditor } from "./markdown-editor";
 import { PaneDivider } from "./pane-divider";
 import { PreviewPane } from "./preview-pane";
-import { ProblemsBar } from "./problems-bar";
+import { ProblemsList } from "./problems-bar";
 import { SlideStrip } from "./slide-strip";
+import { StatusBar } from "./status-bar";
 import { SyntaxPanel } from "./syntax-panel";
 import { TitleEditor, useStudioHost } from "./studio-host";
+import { useFullscreen } from "./use-fullscreen";
 
 /** Markdown | live preview | customizer, with the slide strip underneath. */
 export function EditorView() {
   const narrow = useIsNarrow();
   const { pane, sourceOn, previewOn, stripOn, customOpen } = useUi();
-  const { editMode } = useStudioHost();
+  const full = useFullscreen();
+  const { editMode, ownActions } = useStudioHost();
   const showEditor = editMode === "markdown" && (narrow ? pane === "editor" : sourceOn);
   const showPreview = editMode === "slides" || (narrow ? pane === "preview" : previewOn || !sourceOn);
   const hasFile = useWorkspace((s) => !!s.activeKey);
@@ -45,13 +48,13 @@ export function EditorView() {
     );
   return (
     <ImageDrop>
-      <EditorToolbar />
+      {!ownActions && <EditorToolbar />}
       <div className="relative flex min-h-0 flex-1">
         {showEditor && (
           <div className="relative flex min-w-0 flex-1 flex-col" style={split ? { flexGrow: splitPct } : undefined}>
             <SourceHeader />
             {blocks ? <BlocksView /> : <MarkdownEditor />}
-            <ProblemsBar />
+            <ProblemsList />
             <SyntaxPanel />
           </div>
         )}
@@ -60,6 +63,7 @@ export function EditorView() {
         {customOpen && <CustomizePanel overlay={narrow} />}
       </div>
       {stripOn && <SlideStrip />}
+      {!full && <StatusBar />}
       <InsertMenu />
       <BlockPicker />
       <TitleEditor />

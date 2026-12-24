@@ -9,6 +9,10 @@ export interface SlideRenderOptions {
   /** Editor mode: blocks are clickable and titles jump to source. */
   edit?: boolean;
   onPick?: (b: Block) => void;
+  /** Checklist boxes can be ticked. */
+  onCheck?: (b: Block, row: number) => void;
+  /** Links can be followed. */
+  links?: boolean;
   onJump?: (line: number) => void;
   /** Tooltip on clickable titles (what a click does). */
   titleHint?: string;
@@ -35,6 +39,9 @@ export interface BlockEnv {
 const Ctx = createContext<BlockEnv | null>(null);
 
 export const BlockEnvProvider = Ctx.Provider;
+
+/** Like `useBlockEnv`, for text that may also be outside a slide. */
+export const useSlideOptions = () => useContext(Ctx)?.opts;
 
 export function useBlockEnv(): BlockEnv {
   const v = useContext(Ctx);

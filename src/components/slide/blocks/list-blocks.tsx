@@ -1,5 +1,6 @@
 "use client";
 
+import type { HTMLAttributes } from "react";
 import type { Block } from "@/engine/types";
 import { Icon } from "@/components/common/icon";
 import { listText, rowCells } from "@/domain/deck/rows";
@@ -8,7 +9,7 @@ import { useBlockEnv } from "../render-context";
 import { surface } from "./styles";
 
 export function ListBlock({ block }: { block: Block }) {
-  const { look } = useBlockEnv();
+  const { look, opts } = useBlockEnv();
   const style = block.args?.style || "dot";
   const boxed = style === "boxed";
   const isCheck = style === "check";
@@ -33,7 +34,14 @@ export function ListBlock({ block }: { block: Block }) {
             )}
             {(isCheck || style === "number") && (
               <span
+                {...(isCheck && opts.onCheck ? {
+                  role: "checkbox", tabIndex: 0, "aria-checked": on, "aria-label": text, title: on ? "Untick" : "Tick",
+                  onClick: (e) => { e.stopPropagation(); opts.onCheck!(block, k); },
+                  onKeyDown: (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); e.stopPropagation(); opts.onCheck!(block, k); },
+                } satisfies HTMLAttributes<HTMLSpanElement> : {})}
                 style={{
+                  // Above the layer that makes the whole block clickable in the editor.
+                  ...(isCheck && opts.onCheck ? { position: "relative", zIndex: 4, cursor: "pointer" } : {}),
                   flex: "none", minWidth: "2.8cqw", height: "2.8cqw", borderRadius: ".7cqw", display: "grid", placeItems: "center",
                   fontSize: "1.35cqw", fontWeight: 600, fontFamily: look.mono,
                   background: isCheck ? (on ? look.accent : "transparent") : look.chip,

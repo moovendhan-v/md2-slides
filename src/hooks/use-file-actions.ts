@@ -44,7 +44,7 @@ export function useFileActions() {
       }
       useWorkspace.getState().openFile(key);
       useEditor.getState().set({ curLine: 0, pick: null, jump: { line: 0, nonce: Date.now() } });
-      ui().set({ view: "editor", pane: "editor", modal: null, sidebarOpen: ui().width > 760 ? ui().sidebarOpen : false });
+      ui().set({ view: "editor", pane: "editor", modal: null, sidebarOpen: false });
     };
 
     const createFromTemplate = async (t: Pick<TemplateRecord, "id" | "name" | "md" | "look">) => {

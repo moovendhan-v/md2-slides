@@ -2,7 +2,8 @@
 /**
  * Builds @cybertechmind/md2slides-react from the app's own sources (src/), like the VS Code extension:
  *   dist/index.js (+ chunks)   ESM; npm dependencies stay imports, so the host dedupes them
- *   dist/index.d.ts            the public types (src/public-types.ts)
+ *   dist/diagram.js            architecture diagrams on their own, without the slide engine
+ *   dist/*.d.ts                the public types (src/public-types.ts, src/diagram-types.ts)
  *   dist/styles.css            Tailwind for the studio, scoped to .m2s-root, plus icons and KaTeX
  *   dist/*.wasm, fonts         the slide engine and fonts, served by the host's bundler
  *
@@ -72,9 +73,9 @@ const result = await esbuild.build({
   // Input paths below are relative to this, whichever folder the build is started from (npm publish
   // starts it in the package).
   absWorkingDir: root,
-  entryPoints: [join(pkg, "src/index.ts")],
+  entryPoints: { index: join(pkg, "src/index.ts"), diagram: join(pkg, "src/diagram-entry.ts") },
   outdir: out,
-  entryNames: "index",
+  entryNames: "[name]",
   chunkNames: "[name]-[hash]",
   splitting: true,
   bundle: true,
@@ -100,6 +101,16 @@ const inputs = Object.keys(result.metafile.inputs).filter((f) => /\.(tsx?|jsx?)$
 // The package must not reach GitHub, sign-in or AI code: fail the build if a change pulls it in.
 const appOnly = inputs.filter((f) => /^src\/(services\/(git\/(?!types)|ai\/|local-ai\/(?!config|models))|features\/(ai|auth|commit|repo|repos)\/|workers\/)/.test(f));
 if (appOnly.length) throw new Error(`App-only modules in the package bundle:\n${appOnly.join("\n")}`);
+// Diagrams alone must stay small: no slide engine, Mermaid or studio.
+const outputs = result.metafile.outputs;
+const needs = (file, seen = new Set()) => {
+  if (seen.has(file)) return seen;
+  seen.add(file);
+  for (const i of outputs[file]?.imports ?? []) if (i.kind === "import-statement") needs(i.path, seen);
+  return seen;
+};
+const heavy = [...needs(Object.keys(outputs).find((f) => f.endsWith("/diagram.js")))].flatMap((f) => Object.keys(outputs[f]?.inputs ?? {})).filter((f) => /slide-engine|engine-client|features\/|mermaid-block|katex/.test(f));
+if (heavy.length) throw new Error(`The diagram entry pulls in the studio:\n${heavy.join("\n")}`);
 if (process.env.M2S_LIST_INPUTS) writeFileSync(process.env.M2S_LIST_INPUTS, inputs.join("\n"));
 
 // 3. Studio CSS: Tailwind with md2slides' tokens, then scoped to the studio.
@@ -169,6 +180,8 @@ copyFileSync(join(root, "node_modules/@phosphor-icons/web/src/regular/Phosphor.w
 
 // 5. Types.
 copyFileSync(join(pkg, "src/public-types.ts"), join(out, "index.d.ts"));
+copyFileSync(join(pkg, "src/diagram-types.ts"), join(out, "diagram.d.ts"));
+writeFileSync(join(out, "diagram.d.ts"), readFileSync(join(out, "diagram.d.ts"), "utf8").replace("./public-types", "./index"));
 
 rmSync(gen, { recursive: true, force: true });
 console.log(`@cybertechmind/md2slides-react built in ${Date.now() - t0} ms → ${relative(root, out)} (${inputs.length} modules, ${layoutCount} layouts)`);

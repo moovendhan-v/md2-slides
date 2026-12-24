@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { Block, Deck, Slide } from "@/engine/types";
-import { hasRowIcons, insertAtOffset, setVariant, removeBlock, setImageArg, setRowIcon } from "@/domain/source/blocks";
+import { hasRowIcons, insertAtOffset, setVariant, removeBlock, setImageArg, setRowIcon, toggleCheck } from "@/domain/source/blocks";
 import { searchIcons } from "@/domain/icons/search";
 import { searchSnippets } from "@/domain/deck/snippet-search";
 import { setDirective, setLayout } from "@/domain/source/directives";
 import { writeMeta } from "@/domain/source/frontmatter";
 import { diffText } from "@/domain/source/diff";
 import { deleteSlide, duplicateSlide, formatSource, splitAtHeadings } from "@/domain/source/slides";
+import { continueList } from "@/domain/source/typing";
 import { transformBlock } from "@/domain/source/transform";
 import { buildTree, isMarkdown } from "@/domain/workspace/tree";
 
@@ -142,5 +143,44 @@ describe("snippet search", () => {
     expect(searchSnippets(S, "sequencediagram")).toEqual([1]);
     expect(searchSnippets(S, "grid")).toEqual([0]);
     expect(searchSnippets(S, "zzz")).toEqual([]);
+  });
+});
+
+describe("ticking a checklist on a slide", () => {
+  const md = "# T\n- [ ] a\n- [x] b\n- c";
+  const list: Block = { type: "list", line: 1, bare: true, args: { style: "check" }, rows: ["- [ ] a", "- [x] b", "- c"] };
+  it("ticks and unticks the row's own line", () => {
+    expect(toggleCheck(md, list, 0)).toBe("# T\n- [x] a\n- [x] b\n- c");
+    expect(toggleCheck(md, list, 1)).toBe("# T\n- [ ] a\n- [ ] b\n- c");
+    // Without a box it is shown as done.
+    expect(toggleCheck(md, list, 2)).toBe("# T\n- [ ] a\n- [x] b\n- [ ] c");
+    expect(toggleCheck(toggleCheck(md, list, 0), list, 0)).toBe(md);
+  });
+  it("finds the row in a fenced list and in a list continued on the next slide", () => {
+    const fenced = ":::list style=check\n\n- [ ] a\n\n* [X] b\n:::";
+    const b: Block = { type: "list", line: 0, args: { style: "check" }, rows: ["- [ ] a", "* [X] b"] };
+    expect(toggleCheck(fenced, b, 1)).toBe(":::list style=check\n\n- [ ] a\n\n* [ ] b\n:::");
+    expect(toggleCheck(fenced, b, 5)).toBe(fenced);
+    expect(toggleCheck(md, { ...list, rows: ["- [x] b"], rowOffset: 1, source: list }, 0)).toBe("# T\n- [ ] a\n- [ ] b\n- c");
+  });
+});
+
+describe("Enter in a list", () => {
+  const enter = (text: string) => {
+    const at = text.indexOf("‸");
+    const src = text.replace("‸", "");
+    const e = continueList(src, at);
+    return e && src.slice(0, e.from) + e.text + src.slice(e.to);
+  };
+  it("starts the next item", () => {
+    expect(enter("- a‸")).toBe("- a\n- ");
+    expect(enter("- [x] a‸\nrest")).toBe("- [x] a\n- [ ] \nrest");
+    expect(enter("  9. a‸")).toBe("  9. a\n  10. ");
+    expect(enter("- a‸b")).toBe("- a\n- b");
+  });
+  it("ends the list on an empty item, and is itself elsewhere", () => {
+    expect(enter("- a\n- ‸")).toBe("- a\n");
+    expect(enter("- [ ] ‸\nx")).toBe("\nx");
+    for (const t of ["text‸", "---‸", "‸- a", "", "**b** x‸"]) expect(enter(t + (t.includes("‸") ? "" : "‸")), t).toBeNull();
   });
 });
