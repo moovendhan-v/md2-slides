@@ -23,7 +23,7 @@ exports.run = async function run() {
   await until(() => ext.isActive, "activation on a Markdown file");
 
   const commands = await vscode.commands.getCommands(true);
-  for (const c of ["slidewise.openPreview", "slidewise.present", "slidewise.openInEditor", "slidewise.insertSlide", "slidewise.insertBlock", "slidewise.insertIcon"]) assert.ok(commands.includes(c), `${c} is registered`);
+  for (const c of ["slidewise.openPreview", "slidewise.present", "slidewise.openInEditor", "slidewise.insertSlide", "slidewise.insertBlock", "slidewise.insertIcon", "slidewise.openText", "slidewise.refreshDecks"]) assert.ok(commands.includes(c), `${c} is registered`);
 
   await vscode.commands.executeCommand("slidewise.openPreview");
   await until(() => tabs().some((t) => t.label === "Slides · demo.md"), "the slides panel");
@@ -35,5 +35,12 @@ exports.run = async function run() {
 
   await vscode.commands.executeCommand("slidewise.openInEditor", file);
   await until(() => tabs().some((t) => t.input instanceof vscode.TabInputCustom && t.input.viewType === "slidewise.editor"), "the custom slides editor");
+  // The sidebar opens, and its rows (not addresses) work as targets of its buttons.
+  await vscode.commands.executeCommand("workbench.view.extension.md2slides");
+  await vscode.commands.executeCommand("slidewise.openText", { kind: "file", uri: file });
+  await until(() => vscode.window.activeTextEditor?.document.uri.toString() === file.toString(), "the Markdown from a sidebar row");
+  for (const t of tabs().filter((t) => t.label === "Slides · demo.md")) await vscode.window.tabGroups.close(t);
+  await vscode.commands.executeCommand("slidewise.openPreview", { kind: "file", uri: file });
+  await until(() => tabs().some((t) => t.label === "Slides · demo.md"), "slides from a sidebar row");
   console.log("md2slides VS Code integration tests passed");
 };

@@ -40,7 +40,7 @@ Powered by a high-performance **Rust / Wasm engine**, md2slides gives you live t
 ## 🚀 Quick Start
 
 1. Open any `.md` Markdown file.
-2. Click the **Slides** preview button in the editor title bar (or press `Ctrl+K Shift+S` / `Cmd+K Shift+S`).
+2. Click the **Open as Slides** icon at the top right of the editor (or press `Ctrl+K Shift+S` / `Cmd+K Shift+S`), or pick a file from the **md2slides** icon in the sidebar.
 3. Start authoring slides!
 
 ---

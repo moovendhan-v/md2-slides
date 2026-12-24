@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.6 — 2026-12-24
+
+- An md2slides icon in the sidebar lists the file you are editing, your slide decks and your other Markdown files. Click one to open it as slides; its buttons open the Markdown or present it.
+- The "Open as Slides" button at the top right of a Markdown file has its own icon, comes first and shows for every Markdown file.
+
 ## 0.3.5 — 2026-12-24
 
 - The slides panel no longer has its own Markdown boxes. "Edit in Markdown" on a slide or component puts the cursor at that line in the text editor, so there is one place to edit the text.
