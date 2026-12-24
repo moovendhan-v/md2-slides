@@ -1,0 +1,20 @@
+{
+  "name": "Word definition",
+  "description": "A dictionary entry for a key term: pronunciation in the kicker, the word as the title, its meaning as the body, examples as rows.",
+  "category": "Education",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title]"
+  ],
+  "look": {
+    "theme": "stone",
+    "accent": "#f59e0b",
+    "font": "editorial"
+  }
+}

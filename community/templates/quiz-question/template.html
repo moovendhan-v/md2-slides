@@ -1,0 +1,19 @@
+<div class="h-full flex flex-col gap-10 p-16">
+  <div>
+    {{#kicker}}<div class="text-sm font-semibold uppercase tracking-widest text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head text-5xl font-bold leading-tight tracking-tight mt-2">{{title}}</h2>
+    {{#body}}<p class="text-xl text-muted mt-3 max-w-3xl">{{body}}</p>{{/body}}
+  </div>
+  <div class="flex-1 grid grid-cols-2 auto-rows-fr gap-6 [counter-reset:answer]">
+    {{#items}}
+    <div data-i="{{icon}}" class="group flex items-center gap-7 rounded-3xl border-2 border-rule bg-panel px-8 [counter-increment:answer] data-[i=ph-check-circle]:border-accent data-[i=ph-check-circle]:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]">
+      <span class="size-16 shrink-0 rounded-2xl bg-chip grid place-items-center font-head text-3xl font-bold before:content-[counter(answer,upper-alpha)] group-data-[i=ph-check-circle]:bg-accent group-data-[i=ph-check-circle]:text-[#0a0a0c]"></span>
+      <div class="min-w-0 flex-1">
+        <div class="text-3xl font-semibold leading-tight">{{title}}</div>
+        {{#text}}<div class="text-lg text-muted mt-1">{{text}}</div>{{/text}}
+      </div>
+      <i class="ph ph-check-circle text-5xl text-accent hidden group-data-[i=ph-check-circle]:block"></i>
+    </div>
+    {{/items}}
+  </div>
+</div>

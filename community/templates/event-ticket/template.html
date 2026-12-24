@@ -1,0 +1,23 @@
+<div class="h-full grid place-items-center p-14">
+  <div class="relative w-full h-[30rem] grid grid-cols-[1fr_17rem] rounded-[2rem] bg-accent text-[#0a0a0c]">
+    <div class="p-12 flex flex-col justify-between">
+      <div>
+        {{#kicker}}<div class="text-base font-semibold uppercase tracking-[0.3em]">{{kicker}}</div>{{/kicker}}
+        <h2 class="font-head text-7xl font-black leading-none tracking-tight mt-4">{{title}}</h2>
+        {{#body}}<p class="text-2xl mt-5 max-w-2xl">{{body}}</p>{{/body}}
+      </div>
+      <div class="grid grid-flow-col auto-cols-fr gap-6 border-t-2 border-[#0a0a0c]/30 pt-6">
+        {{#items}}
+        <div><div class="text-base font-medium opacity-70">{{title}}</div><div class="text-2xl font-bold">{{text}}</div></div>
+        {{/items}}
+      </div>
+    </div>
+    <div class="border-l-4 border-dashed border-[#0a0a0c]/40 flex flex-col items-center justify-center gap-6">
+      <i class="ph ph-ticket text-8xl"></i>
+      <div class="font-head text-3xl font-black uppercase tracking-widest">Admit one</div>
+      <div class="h-14 w-44 bg-[repeating-linear-gradient(90deg,#0a0a0c_0_3px,transparent_3px_7px,#0a0a0c_7px_9px,transparent_9px_14px)]"></div>
+    </div>
+    <span class="absolute right-[17rem] translate-x-1/2 -top-6 size-12 rounded-full bg-bg"></span>
+    <span class="absolute right-[17rem] translate-x-1/2 -bottom-6 size-12 rounded-full bg-bg"></span>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+{
+  "name": "Business model canvas",
+  "description": "The nine-block canvas on one slide. Nine rows in order: partners, activities, resources, value, relationships, channels, segments, costs, revenue.",
+  "category": "Strategy",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "accent": "#f97316"
+  }
+}

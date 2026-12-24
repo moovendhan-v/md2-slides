@@ -1,0 +1,30 @@
+<div class="h-full flex flex-col gap-6 px-16 pt-12">
+  <div class="text-center">
+    {{#kicker}}<div class="text-sm font-semibold uppercase tracking-widest text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head text-5xl font-bold tracking-tight mt-2">{{title}}</h2>
+  </div>
+  <div class="relative flex-1 grid grid-cols-[1fr_1fr] gap-x-[25rem] grid-rows-2 pb-10">
+    {{#items}}
+    <div class="flex flex-col justify-center gap-2 odd:items-end odd:text-right">
+      <span class="size-14 rounded-2xl bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] text-accent grid place-items-center"><i class="ph {{icon}} text-3xl"></i></span>
+      <div class="text-2xl font-bold">{{title}}</div>
+      <div class="text-lg text-muted leading-snug max-w-xs">{{text}}</div>
+    </div>
+    {{/items}}
+    <div class="absolute left-1/2 top-0 -translate-x-1/2 w-[18rem] h-[37rem] rounded-[3rem] border-[10px] border-[#1f2937] bg-[#1f2937]">
+      <div class="relative h-full rounded-[2.3rem] overflow-hidden bg-bg">
+        {{#image}}<img src="{{image}}" class="h-full w-full object-cover object-top">{{/image}}
+        {{^image}}
+        <div class="h-full bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] px-5 pt-16 flex flex-col gap-4">
+          <div class="h-6 w-28 rounded-full bg-accent"></div>
+          <div class="h-32 rounded-2xl bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]"></div>
+          <div class="h-16 rounded-2xl bg-panel border border-rule"></div>
+          <div class="h-16 rounded-2xl bg-panel border border-rule"></div>
+          <div class="h-16 rounded-2xl bg-panel border border-rule"></div>
+        </div>
+        {{/image}}
+        <span class="absolute top-3 left-1/2 -translate-x-1/2 h-6 w-24 rounded-full bg-[#1f2937]"></span>
+      </div>
+    </div>
+  </div>
+</div>

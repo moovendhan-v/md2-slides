@@ -1,0 +1,22 @@
+{
+  "name": "Newspaper front page",
+  "description": "An announcement as front-page news: paper name in the kicker, headline as the title, lead as the body, up to three short stories as rows.",
+  "category": "Title",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "image",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#dc2626",
+    "font": "editorial"
+  }
+}

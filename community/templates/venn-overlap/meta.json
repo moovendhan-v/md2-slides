@@ -1,0 +1,18 @@
+{
+  "name": "Venn diagram",
+  "description": "Two overlapping circles. Exactly three rows: the left side, the right side, then what they share.",
+  "category": "Comparison",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "accent": "#06b6d4"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Certificate",
+  "description": "A certificate of completion: the award in the kicker, the name as the title, the reason as the body, date and signature as rows.",
+  "category": "Education",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#b45309",
+    "font": "editorial"
+  }
+}

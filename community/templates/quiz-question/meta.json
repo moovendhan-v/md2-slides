@@ -1,0 +1,18 @@
+{
+  "name": "Quiz question",
+  "description": "A multiple-choice question with lettered answers. Use circle as the icon, and check-circle on the right answer to reveal it. Best with 4 answers.",
+  "category": "Education",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "accent": "#22c55e"
+  }
+}

@@ -1,0 +1,25 @@
+<div class="h-full grid grid-cols-[1fr_2.6fr] gap-10 p-12">
+  <div class="flex flex-col justify-center gap-4">
+    {{#kicker}}<div class="text-sm font-semibold uppercase tracking-widest text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head text-4xl font-bold leading-tight tracking-tight">{{title}}</h2>
+    {{#body}}<p class="text-lg text-muted">{{body}}</p>{{/body}}
+  </div>
+  <div class="relative grid grid-cols-3 grid-rows-3 gap-8
+    [&>*:nth-child(3)]:col-start-2 [&>*:nth-child(3)]:row-start-2
+    [&>*:nth-child(4)]:col-start-2 [&>*:nth-child(4)]:row-start-1
+    [&>*:nth-child(5)]:col-start-1 [&>*:nth-child(5)]:row-start-2
+    [&>*:nth-child(6)]:col-start-3 [&>*:nth-child(6)]:row-start-2
+    [&>*:nth-child(7)]:col-start-2 [&>*:nth-child(7)]:row-start-3">
+    <span class="absolute left-[16%] right-[16%] top-1/2 h-0.5 bg-accent"></span>
+    <span class="absolute top-[16%] bottom-[16%] left-1/2 w-0.5 bg-accent"></span>
+    {{#items}}
+    <div class="relative rounded-2xl border border-rule bg-bg flex">
+      <div class="w-full rounded-2xl bg-panel p-5 flex flex-col items-center justify-center text-center gap-2">
+        <i class="ph {{icon}} text-3xl text-accent"></i>
+        <div class="text-lg font-bold leading-tight">{{title}}</div>
+        <div class="text-base text-muted leading-snug">{{text}}</div>
+      </div>
+    </div>
+    {{/items}}
+  </div>
+</div>

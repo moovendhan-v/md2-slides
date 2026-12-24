@@ -1,0 +1,20 @@
+{
+  "name": "Phone mockup",
+  "description": "An app screenshot in a phone frame with features on both sides. Put the screenshot in image. Four rows work best.",
+  "category": "Product",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "image",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "accent": "#a855f7",
+    "bg": "mesh"
+  }
+}

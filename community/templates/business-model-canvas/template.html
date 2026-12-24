@@ -1,0 +1,24 @@
+<div class="h-full flex flex-col gap-6 p-12">
+  <div class="flex items-baseline justify-between gap-8">
+    <h2 class="font-head text-4xl font-bold tracking-tight">{{title}}</h2>
+    {{#kicker}}<div class="text-sm font-semibold uppercase tracking-widest text-accent">{{kicker}}</div>{{/kicker}}
+  </div>
+  <div class="flex-1 min-h-0 grid grid-cols-10 grid-rows-3 gap-3
+    [&>*]:col-span-2
+    [&>*:nth-child(1)]:row-span-2 [&>*:nth-child(1)]:col-start-1 [&>*:nth-child(1)]:row-start-1
+    [&>*:nth-child(2)]:col-start-3 [&>*:nth-child(2)]:row-start-1
+    [&>*:nth-child(3)]:col-start-3 [&>*:nth-child(3)]:row-start-2
+    [&>*:nth-child(4)]:row-span-2 [&>*:nth-child(4)]:col-start-5 [&>*:nth-child(4)]:row-start-1
+    [&>*:nth-child(5)]:col-start-7 [&>*:nth-child(5)]:row-start-1
+    [&>*:nth-child(6)]:col-start-7 [&>*:nth-child(6)]:row-start-2
+    [&>*:nth-child(7)]:row-span-2 [&>*:nth-child(7)]:col-start-9 [&>*:nth-child(7)]:row-start-1
+    [&>*:nth-child(8)]:col-start-1 [&>*:nth-child(8)]:row-start-3 [&>*:nth-child(8)]:col-span-5
+    [&>*:nth-child(9)]:col-start-6 [&>*:nth-child(9)]:row-start-3 [&>*:nth-child(9)]:col-span-5">
+    {{#items}}
+    <div class="min-w-0 overflow-hidden rounded-xl border border-rule bg-panel p-5 flex flex-col gap-3 [&:nth-child(4)]:border-accent [&:nth-child(4)]:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]">
+      <div class="flex items-center gap-2 text-base font-semibold text-accent"><i class="ph {{icon}} text-xl"></i>{{title}}</div>
+      <div class="text-lg leading-snug">{{text}}</div>
+    </div>
+    {{/items}}
+  </div>
+</div>

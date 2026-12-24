@@ -1,0 +1,19 @@
+{
+  "name": "Event ticket",
+  "description": "An invitation as an admission ticket with a tear-off stub. Rows hold the details: date, time, place, dress code.",
+  "category": "Events",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "accent": "#eab308",
+    "bg": "spotlight"
+  }
+}

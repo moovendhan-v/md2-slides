@@ -1,0 +1,15 @@
+{
+  "name": "ML experiment report",
+  "description": "Report a machine learning experiment: question, data, models compared, errors, and whether to ship it.",
+  "category": "Data",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#2dd4bf",
+    "font": "mono",
+    "bg": "grid"
+  }
+}

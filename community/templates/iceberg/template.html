@@ -1,0 +1,20 @@
+<div class="relative h-full">
+  <div class="absolute inset-x-0 bottom-0 top-[36%] bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] border-t-2 border-accent"></div>
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M44 16.2 L49 7.5 L54 4 L59 6 L62 10.5 L67 16.2 Z" fill="var(--fg)" fill-opacity=".92"></path>
+    <path d="M37 16.2 H74 L76 25 L71 36 L59 43 L44 41 L36 33 L34 23 Z" fill="var(--accent)" fill-opacity=".35"></path>
+  </svg>
+  <div class="absolute left-14 top-12 w-[26rem]">
+    {{#kicker}}<div class="text-sm font-semibold uppercase tracking-widest text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head text-4xl font-bold leading-tight tracking-tight mt-2">{{title}}</h2>
+  </div>
+  {{#body}}<p class="absolute left-14 top-[21rem] w-[17rem] text-xl leading-relaxed text-muted">{{body}}</p>{{/body}}
+  <div class="absolute left-[39.5rem] top-[9rem] w-[32rem]">
+    {{#items}}
+    <div class="flex items-center gap-5 first:h-[6rem] first:justify-center first:text-bg first:mb-8 [&:not(:first-child)]:h-[5.2rem] [&:not(:first-child)]:pl-5">
+      <i class="ph {{icon}} text-4xl"></i>
+      <div><div class="text-2xl font-bold leading-tight">{{title}}</div><div class="text-lg opacity-80 leading-snug">{{text}}</div></div>
+    </div>
+    {{/items}}
+  </div>
+</div>

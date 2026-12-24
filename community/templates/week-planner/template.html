@@ -1,0 +1,18 @@
+<div class="h-full flex flex-col gap-10 p-14">
+  <div>
+    {{#kicker}}<div class="text-sm font-semibold uppercase tracking-widest text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head text-5xl font-bold leading-tight tracking-tight mt-2">{{title}}</h2>
+    {{#body}}<p class="text-xl text-muted mt-3 max-w-3xl">{{body}}</p>{{/body}}
+  </div>
+  <div class="flex-1 grid grid-flow-col auto-cols-fr rounded-3xl border border-rule overflow-hidden bg-panel">
+    {{#items}}
+    <div class="flex flex-col border-l border-rule first:border-l-0">
+      <div class="bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] border-b-2 border-accent px-6 py-4 text-xl font-bold">{{title}}</div>
+      <div class="flex-1 p-6 flex flex-col gap-5">
+        <i class="ph {{icon}} text-5xl text-accent"></i>
+        <div class="text-xl leading-relaxed">{{text}}</div>
+      </div>
+    </div>
+    {{/items}}
+  </div>
+</div>

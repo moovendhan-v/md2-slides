@@ -1,0 +1,17 @@
+{
+  "name": "Fishbone diagram",
+  "description": "Causes branching off a spine that leads to the problem (Ishikawa). The title is the problem. Six rows, one per cause.",
+  "category": "Process",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "items[title,text]"
+  ],
+  "look": {
+    "accent": "#ef4444"
+  }
+}

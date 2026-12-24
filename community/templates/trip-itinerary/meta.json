@@ -1,0 +1,14 @@
+{
+  "name": "Trip itinerary",
+  "description": "Share a travel plan with friends or family: days, places to stay, budget and a packing list.",
+  "category": "Personal",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#0ea5e9",
+    "font": "editorial"
+  }
+}

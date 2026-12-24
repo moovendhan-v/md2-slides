@@ -1,0 +1,14 @@
+{
+  "name": "Nonprofit impact report",
+  "description": "Show donors what their money did: the need, results, one personal story, where the money went and how to help.",
+  "category": "Nonprofit",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#22c55e",
+    "bg": "gradient"
+  }
+}

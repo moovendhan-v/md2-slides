@@ -1,0 +1,18 @@
+{
+  "name": "Empathy map",
+  "description": "What a user says, thinks, does and feels, around who they are. Four rows in that order; the title is the person.",
+  "category": "Design",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "accent": "#ec4899"
+  }
+}
