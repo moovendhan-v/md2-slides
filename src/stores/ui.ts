@@ -8,6 +8,8 @@ interface UiState {
   view: View;
   repoView: string | null;
   sidebarOpen: boolean;
+  /** Outside the editor: what the user last chose. A deck always starts with the icons only. */
+  sidebarWide: boolean;
   customOpen: boolean;
   customTab: CustomTab;
   /** Narrow screens show one pane at a time. */
@@ -17,19 +19,23 @@ interface UiState {
   previewOn: boolean;
   stripOn: boolean;
   previewMode: "all" | "focus";
+  /** Size of the one slide shown, in percent of the pane. 100 fits. */
+  slideZoom: number;
   modal: Modal;
   width: number;
   printing: boolean;
   setView: (view: View, repoView?: string | null) => void;
-  set: (patch: Partial<Omit<UiState, "set" | "setView" | "openModal" | "closeModal">>) => void;
+  set: (patch: Partial<Omit<UiState, "set" | "setView" | "openModal" | "closeModal" | "toggleSidebar">>) => void;
   openModal: (m: Exclude<Modal, null>) => void;
   closeModal: () => void;
+  toggleSidebar: () => void;
 }
 
 export const useUi = create<UiState>((set) => ({
   view: "repo",
   repoView: null,
   sidebarOpen: true,
+  sidebarWide: true,
   customOpen: true,
   customTab: "style",
   pane: "editor",
@@ -37,10 +43,12 @@ export const useUi = create<UiState>((set) => ({
   previewOn: true,
   stripOn: true,
   previewMode: "all",
+  slideZoom: 100,
   modal: null,
   width: 1400,
   printing: false,
-  setView: (view, repoView) => set((s) => ({ view, repoView: repoView === undefined ? s.repoView : repoView, sidebarOpen: s.width > 760 ? s.sidebarOpen : false })),
+  setView: (view, repoView) => set((s) => ({ view, repoView: repoView === undefined ? s.repoView : repoView, sidebarOpen: s.width > 760 && view !== "editor" && s.sidebarWide })),
+  toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen, ...(s.view !== "editor" && s.width > 760 ? { sidebarWide: !s.sidebarOpen } : {}) })),
   set: (patch) => set(patch),
   openModal: (modal) => set({ modal }),
   closeModal: () => set({ modal: null }),

@@ -6,6 +6,7 @@ import { Logo } from "@/components/brand/logo";
 import { Kbd } from "@/components/common/controls";
 import { Icon } from "@/components/common/icon";
 import { Button } from "@/components/ui/button";
+import { PaneSwitch } from "@/features/editor/editor-toolbar";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -18,7 +19,7 @@ import { UserMenu } from "./user-menu";
 /** Where you are on the left; what you can do with the deck (export, share, commit, present) on the right. */
 export function AppHeader() {
   const { key, repo: activeRepo, path } = useDeck();
-  const { view, repoView, setView, set, openModal } = useUi();
+  const { view, repoView, setView, toggleSidebar, openModal } = useUi();
   const changes = useWorkspace((s) => selectChanged(s).length);
   const edited = useWorkspace((s) => !!s.activeKey && s.files[s.activeKey] !== s.orig[s.activeKey]);
   const draft = useDrafts((s) => s.status);
@@ -27,11 +28,11 @@ export function AppHeader() {
   // While browsing a repository, show that one, not the repository of the deck left open.
   const repo = (view === "repo" ? repoView || activeRepo : activeRepo || repoView) ?? "";
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3">
-      <Button variant="ghost" size="icon" className="size-9 text-muted-foreground" onClick={() => set({ sidebarOpen: !useUi.getState().sidebarOpen })} aria-label="Toggle sidebar" title="Toggle sidebar">
+    <header className="relative flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3">
+      <Button variant="ghost" size="icon" className="size-9 text-muted-foreground min-[761px]:hidden" onClick={toggleSidebar} aria-label="Toggle sidebar" title="Toggle sidebar">
         <Icon name="sidebar-simple" className="text-lg" />
       </Button>
-      <Link href="/" title={`${BRAND.name} home`} className={cn("shrink-0 items-center", inDeck ? "hidden sm:flex" : "flex")}>
+      <Link href="/" title={`${BRAND.name} home`} className={cn("shrink-0 items-center px-1.5", inDeck ? "hidden sm:flex" : "flex")}>
         <Logo size={26} wordmark={!inDeck} />
       </Link>
       <div className="flex min-w-0 items-center gap-1.5 text-[13px]">
@@ -40,33 +41,40 @@ export function AppHeader() {
             <button type="button" onClick={() => setView("repo", activeRepo)} title={`Back to all decks in ${activeRepo}`} className="hidden h-8 shrink-0 items-center rounded-md px-2 text-muted-foreground hover:bg-accent hover:text-foreground md:flex">
               {activeRepo.split("/")[1]}
             </button>
-            <Icon name="caret-right" className="hidden text-[11px] text-muted-foreground md:inline" />
+            <span aria-hidden className="hidden text-muted-foreground/60 md:inline">/</span>
             <span className="truncate font-medium" title={path}>{path.split("/").pop()}</span>
-            {edited && <span className="size-2 shrink-0 rounded-full bg-amber-400" role="img" aria-label="Edited, not committed" title="Edited, not committed yet" />}
-            {edited && (
-              <span role="status" className={cn("hidden shrink-0 text-xs lg:inline", draft === "failed" ? "text-amber-400" : "text-muted-foreground")} title="Uncommitted edits are kept in this browser until you push them">
-                {draft === "failed" ? "Draft not saved" : draft === "saving" ? "Saving…" : "Draft saved"}
-              </span>
-            )}
+            <span
+              role="status"
+              className={cn("hidden shrink-0 items-center gap-1.5 pl-1.5 text-xs lg:flex", edited && draft === "failed" ? "text-amber-400" : "text-muted-foreground")}
+              title={edited ? "Uncommitted edits are kept in this browser until you push them" : "Nothing to commit"}
+            >
+              {edited && draft === "failed" ? <><Icon name="warning" /> Draft not saved</> : edited && draft === "saving" ? "Saving…" : <><Icon name="check" /> {edited ? "Draft saved" : "Saved"}</>}
+            </span>
           </>
         )}
         {!inDeck && repo && <span className="hidden truncate pl-2 text-muted-foreground lg:inline">{repo}</span>}
-        {repo && <BranchSwitcher repoId={repo} className="ml-1 hidden h-7 rounded-md bg-muted lg:inline-flex" />}
+        {!inDeck && repo && <BranchSwitcher repoId={repo} className="ml-1 hidden h-7 rounded-md bg-muted lg:inline-flex" />}
       </div>
       <div className="flex-1" />
-      <button
+      {inDeck && (
+        // In the middle of the window where there is room, else in the row.
+        <div className="shrink-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+          <PaneSwitch />
+        </div>
+      )}
+      {!inDeck && <button
         type="button"
         onClick={() => openModal("palette")}
         aria-label="Search files and commands"
-        className={cn("hidden h-9 items-center gap-2 rounded-lg bg-muted px-3 text-[13px] whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground md:flex", !inDeck && "w-64")}
+        className={cn("hidden h-9 items-center gap-2 rounded-lg bg-muted px-3 text-[13px] whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground md:flex", "w-64")}
       >
         <Icon name="magnifying-glass" />
         <span className="flex-1 text-left">Search</span>
         <Kbd>⌘K</Kbd>
-      </button>
+      </button>}
       {inDeck && (
         <>
-          <Button variant="ghost" className="hidden h-9 gap-1.5 px-2.5 text-[13px] md:inline-flex" title="Export as HTML presentation, PDF, PowerPoint or Markdown" onClick={() => openModal("export")}>
+          <Button variant="ghost" className="hidden h-9 gap-1.5 px-2.5 text-[13px] md:inline-flex" aria-label="Export" title="Export as HTML presentation, PDF, PowerPoint or Markdown" onClick={() => openModal("export")}>
             <Icon name="export" /> <span className="hidden xl:inline">Export</span>
           </Button>
           <Button variant="ghost" className="h-9 gap-1.5 px-2.5 text-[13px]" title="Share a view-only link" aria-label="Share" onClick={() => openModal("share")}>
@@ -90,9 +98,11 @@ export function AppHeader() {
           <Icon name="play" /> <span className="hidden sm:inline">Present</span>
         </Button>
       )}
-      <span className="ml-1 flex">
-        <UserMenu />
-      </span>
+      {!inDeck && (
+        <span className="ml-1 flex">
+          <UserMenu />
+        </span>
+      )}
     </header>
   );
 }

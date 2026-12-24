@@ -7,6 +7,7 @@
 - Suggestions while you type, from a few loose letters: `tmln` finds a timeline, `:::flow style=ppl` finds pipeline, and `API -> postg` in a diagram finds PostgreSQL.
 - Click a box of a checklist on a slide to tick it, also while presenting. The `[x]` is saved in the Markdown.
 - Links on slides open while presenting.
+- The slides panel has previous and next buttons, a slide size and full screen in one bar.
 
 ## 0.3.5 — 2026-12-24
 

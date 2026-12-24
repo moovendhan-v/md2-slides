@@ -13,10 +13,7 @@ import { caretPoint } from "@/components/editor/caret-point";
 import { typeInto, useSuggestions } from "@/components/editor/use-suggestions";
 import { continueList } from "@/domain/source/typing";
 
-const LINE = 20;
 const PAD = 12;
-/** Line-number column. */
-const GUTTER = 48;
 
 /**
  * Plain `<textarea>` over a syntax-coloured mirror. Keeps native editing,
@@ -29,6 +26,10 @@ export function MarkdownEditor() {
   const { deck } = useDeck();
   const { curLine, jump, set } = useEditor();
   const wrap = useSession((s) => pref(s.prefs, "wrapLines", true));
+  const size = useSession((s) => s.textPct) / 100;
+  const LINE = Math.round(20 * size);
+  /** Line-number column. */
+  const GUTTER = Math.round(48 * size);
   const ta = useRef<HTMLTextAreaElement>(null);
   const rows = useRef<(HTMLDivElement | null)[]>([]);
   const [scroll, setScroll] = useState({ top: 0, left: 0 });
@@ -48,6 +49,8 @@ export function MarkdownEditor() {
     el.focus({ preventScroll: true });
     el.setSelectionRange(start, end);
     el.scrollTop = Math.max(0, (rows.current[jump.line]?.parentElement?.offsetTop ?? jump.line * LINE) - 120);
+    // The size of a line only matters for the jump itself.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [jump]);
 
   const syncCaret = (el: HTMLTextAreaElement) => {
@@ -86,8 +89,8 @@ export function MarkdownEditor() {
   };
 
   // The textarea and its mirror must break lines at exactly the same places.
-  const flow: React.CSSProperties = wrap ? { whiteSpace: "pre-wrap", overflowWrap: "break-word" } : { whiteSpace: "pre" };
-  const mono = "font-mono text-[13px] leading-5";
+  const flow: React.CSSProperties = { fontSize: 13 * size, lineHeight: `${LINE}px`, ...(wrap ? { whiteSpace: "pre-wrap", overflowWrap: "break-word" } : { whiteSpace: "pre" }) };
+  const mono = "font-mono";
   return (
     <div className="relative flex min-h-0 flex-1 overflow-hidden bg-background">
       {suggestions.list}

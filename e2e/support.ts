@@ -52,7 +52,7 @@ export class FakeGitHub {
     });
     await page.addInitScript(() => {
       // Sandboxed layout frames have no storage.
-      if (location.protocol.startsWith("http")) localStorage.setItem("md2slides-prefs", JSON.stringify({ state: { selectedRepos: { demo: ["acme/decks"] } }, version: 1 }));
+      if (location.protocol.startsWith("http") && !localStorage.getItem("md2slides-prefs")) localStorage.setItem("md2slides-prefs", JSON.stringify({ state: { selectedRepos: { demo: ["acme/decks"] } }, version: 1 }));
     });
   }
 }
@@ -106,7 +106,9 @@ export { expect };
 export async function openDeck(page: Page, path = "decks/tour.md") {
   await page.goto("/app");
   await page.locator("main").getByText(path).first().click();
-  await expect(page.locator("[data-slide-frame]").first()).toBeVisible();
+  await expect(page.getByLabel("Deck Markdown")).toBeVisible();
+  // Phones show one pane at a time, so there may be no slide yet.
+  if ((page.viewportSize()?.width ?? 1280) >= 1000) await expect(page.locator("[data-slide-frame]").first()).toBeVisible();
   await settled(page);
 }
 

@@ -94,5 +94,7 @@ test("an exported HTML file shows diagrams and logos offline", async ({ page, gi
 
 test("mistakes are pointed out under the diagram and in the editor's list", async ({ page, github }) => {
   await open(page, github);
-  await expect(page.getByText('Line 1: "AWS" is not closed. Add a line with }').first()).toBeVisible();
+  await page.getByRole("button", { name: /^Problems/ }).click();
+  await page.getByRole("button", { name: /"AWS" is not closed/ }).click();
+  await expect(page.locator("[data-slide-frame]").getByText('Line 1: "AWS" is not closed. Add a line with }')).toBeVisible();
 });

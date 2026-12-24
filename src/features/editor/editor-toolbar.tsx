@@ -1,11 +1,10 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
 import { IconPicker } from "@/components/common/icon-picker";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { cn } from "@/lib/utils";
@@ -14,6 +13,7 @@ import { EditModeSwitch, useStudioHost } from "./studio-host";
 import { useEditor } from "@/stores/editor";
 import { pref, useSession } from "@/stores/session";
 import { useIsNarrow, useUi } from "@/stores/ui";
+import { useStrip } from "./use-strip";
 import { StyleCatalogModal } from "./style-catalog-modal";
 
 /**
@@ -24,13 +24,13 @@ import { StyleCatalogModal } from "./style-catalog-modal";
 const LABEL = "hidden @[40rem]/tb:inline";
 const LABEL_WIDE = "hidden @[58rem]/tb:inline";
 
-function Tool({ icon, label, tip, onClick, active, wide, children }: { icon: string; label: string; tip: string; onClick: (e: React.MouseEvent<HTMLButtonElement>) => void; active?: boolean; wide?: boolean; children?: ReactNode }) {
+function Tool({ icon, label, tip, onClick, active, wide, labelClass, children }: { icon: string; label: string; tip: string; onClick: (e: React.MouseEvent<HTMLButtonElement>) => void; active?: boolean; wide?: boolean; labelClass?: string; children?: ReactNode }) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <button type="button" onClick={onClick} aria-label={label} className={cn("flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] whitespace-nowrap text-foreground/85 hover:bg-accent", active && "bg-accent text-foreground")}>
           <Icon name={icon} />
-          <span className={wide ? LABEL_WIDE : LABEL}>{label}</span>
+          <span className={labelClass ?? (wide ? LABEL_WIDE : LABEL)}>{label}</span>
           {children}
         </button>
       </TooltipTrigger>
@@ -39,62 +39,50 @@ function Tool({ icon, label, tip, onClick, active, wide, children }: { icon: str
   );
 }
 
-function ViewToggle({ icon, label, on, onClick, labelled }: { icon: string; label: string; on: boolean; onClick: () => void; labelled?: boolean }) {
+function ViewToggle({ icon, label, on, onClick, inHeader }: { icon: string; label: string; on: boolean; onClick: () => void; inHeader?: boolean }) {
   return (
-    <button type="button" title={label} aria-label={label} aria-pressed={on} onClick={onClick} className={cn("flex h-7 items-center gap-1.5 rounded-md px-2 text-xs whitespace-nowrap", on ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground")}>
-      <Icon name={icon} />
-      <span className={labelled ? undefined : LABEL_WIDE}>{label}</span>
+    <button type="button" title={label} aria-label={label} aria-pressed={on} onClick={onClick} className={cn("flex h-7 items-center gap-1.5 rounded-md px-2 text-xs whitespace-nowrap", inHeader && "h-8 lg:px-4 lg:text-[13px]", on ? "bg-blue-500/20 text-foreground" : "text-muted-foreground hover:text-foreground")}>
+      <Icon name={icon} className={inHeader ? "lg:hidden" : undefined} />
+      <span className={inHeader ? "hidden lg:inline" : LABEL_WIDE}>{label}</span>
     </button>
   );
 }
 
-/** Top of the Markdown pane: edit it as text or as draggable blocks. */
-export function SourceHeader() {
-  const { sourceView, set } = useEditor();
-  return (
-    <div className="flex h-11 shrink-0 items-center border-b border-border px-3">
-      <div className="flex rounded-lg bg-muted/60 p-0.5" role="group" aria-label="Source view">
-        <ViewToggle labelled icon="code" label="Markdown" on={sourceView === "raw"} onClick={() => set({ sourceView: "raw" })} />
-        <ViewToggle labelled icon="squares-four" label="Components" on={sourceView === "blocks"} onClick={() => set({ sourceView: "blocks", insertOpen: false })} />
-      </div>
-    </div>
-  );
-}
-
 /** Write / Split / Slides: one switch for which panes are open (phones show one at a time). */
-function PaneSwitch() {
+export function PaneSwitch() {
   const narrow = useIsNarrow();
+  const inHeader = useStudioHost().ownActions;
   const { sourceOn, previewOn, pane, set } = useUi();
   const mode = narrow ? pane : !sourceOn ? "preview" : previewOn ? "split" : "editor";
   return (
-    <div className="flex shrink-0 rounded-lg bg-muted/60 p-0.5" role="group" aria-label="Layout">
-      <ViewToggle icon="text-align-left" label="Write" on={mode === "editor"} onClick={() => set({ sourceOn: true, previewOn: false, pane: "editor" })} />
-      {!narrow && <ViewToggle icon="columns" label="Split" on={mode === "split"} onClick={() => set({ sourceOn: true, previewOn: true })} />}
-      <ViewToggle icon="presentation" label="Slides" on={mode === "preview"} onClick={() => set({ sourceOn: false, previewOn: true, pane: "preview" })} />
+    <div className="flex shrink-0 rounded-lg p-0.5 ring-1 ring-border ring-inset" role="group" aria-label="Layout">
+      <ViewToggle inHeader={inHeader} icon="text-align-left" label="Write" on={mode === "editor"} onClick={() => set({ sourceOn: true, previewOn: false, pane: "editor" })} />
+      {!narrow && <ViewToggle inHeader={inHeader} icon="columns" label="Split" on={mode === "split"} onClick={() => set({ sourceOn: true, previewOn: true })} />}
+      <ViewToggle inHeader={inHeader} icon="presentation" label="Slides" on={mode === "preview"} onClick={() => set({ sourceOn: false, previewOn: true, pane: "preview" })} />
     </div>
   );
 }
 
 const Divider = () => <span className="mx-1.5 h-5 w-px shrink-0 bg-border" />;
 
-/** Add content on the left, change the view on the right; occasional tools are under More. */
-export function EditorToolbar() {
-  const { deck } = useDeck();
+/** Things to add, and the occasional tools under "More". */
+function EditTools({ compact }: { compact?: boolean }) {
   const actions = useDeckActions();
-  const { stripOn, customOpen, set, openModal } = useUi();
+  const openModal = useUi((s) => s.openModal);
   const { insertOpen, syntaxOpen, set: setEditor } = useEditor();
   const [stylesOpen, setStylesOpen] = useState(false);
-  const host = useStudioHost();
+  const { ai } = useStudioHost();
+  const { on: strip, toggle: toggleStrip } = useStrip();
   const wrap = useSession((s) => pref(s.prefs, "wrapLines", true));
-  const slides = deck.slides.length;
+  const label = compact ? "sr-only" : LABEL_WIDE;
   return (
-    <div role="toolbar" aria-label="Editor" className="@container/tb flex h-12 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border bg-background px-2">
+    <>
       <StyleCatalogModal open={stylesOpen} onOpenChange={setStylesOpen} />
-      <EditModeSwitch />
-      <Tool icon="plus" label="Slide" tip="Add a slide after this one" onClick={() => openModal("newSlide")} />
+      <Tool icon={compact ? "file-plus" : "plus"} label="Slide" wide={compact} tip="Add a slide after this one" onClick={() => openModal("newSlide")} />
       <Tool
-        icon="plus-square"
+        icon={compact ? "plus" : "plus-square"}
         label="Insert"
+        labelClass={compact ? "hidden @[28rem]/tb:inline" : undefined}
         tip="Insert a block (or type / on an empty line)"
         active={insertOpen}
         onClick={(e) => {
@@ -107,20 +95,20 @@ export function EditorToolbar() {
       <IconPicker onSelect={(name) => actions.insertInline(`:${name}:`)}>
         <button type="button" title="Insert an icon at the cursor (:name:)" aria-label="Icon" className="flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-foreground/85 hover:bg-accent">
           <Icon name="smiley" />
-          <span className={LABEL_WIDE}>Icon</span>
+          <span className={label}>Icon</span>
         </button>
       </IconPicker>
-      {host.ai && <Tool icon="sparkle" wide label="AI" tip="Generate slides with AI" onClick={() => { useAi.getState().set({ phase: "idle" }); openModal("ai"); }} />}
+      {ai && <Tool icon="sparkle" wide label="AI" tip="Generate slides with AI" onClick={() => { useAi.getState().set({ phase: "idle" }); openModal("ai"); }} />}
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="More tools" className="flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-foreground/85 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent">
+        <DropdownMenuTrigger aria-label="More tools" title="More tools" className="flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-foreground/85 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent">
           <Icon name="dots-three" className="text-lg" />
-          <span className={LABEL_WIDE}>More</span>
+          <span className={label}>More</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-60">
+        <DropdownMenuContent align={compact ? "end" : "start"} className="w-60">
           <DropdownMenuItem onClick={() => setStylesOpen(true)}>
             <Icon name="palette" /> Block styles gallery
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => { set({ sourceOn: true, pane: "editor" }); setEditor({ syntaxOpen: !syntaxOpen, insertOpen: false }); }}>
+          <DropdownMenuItem onClick={() => { useUi.getState().set({ sourceOn: true, pane: "editor" }); setEditor({ syntaxOpen: !syntaxOpen, insertOpen: false }); }}>
             <Icon name="book-open" /> {syntaxOpen ? "Hide" : "Show"} Markdown syntax help
           </DropdownMenuItem>
           <DropdownMenuItem onClick={actions.format}>
@@ -130,30 +118,68 @@ export function EditorToolbar() {
           <DropdownMenuItem onClick={() => useSession.getState().togglePref("wrapLines", true)}>
             <Icon name="text-align-left" /> {wrap ? "Don't wrap" : "Wrap"} long lines
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => set({ stripOn: !stripOn })}>
-            <Icon name="film-strip" /> {stripOn ? "Hide" : "Show"} slide strip
+          <DropdownMenuItem onClick={toggleStrip}>
+            <Icon name="film-strip" /> {strip ? "Hide" : "Show"} slide thumbnails
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => openModal("export")}>
             <Icon name="export" /> Export…
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+    </>
+  );
+}
 
+const SOURCE_VIEWS = [
+  { id: "raw", label: "Markdown", icon: "code" },
+  { id: "blocks", label: "Components", icon: "squares-four" },
+] as const;
+
+/** Top of the Markdown pane: edit it as text or as draggable blocks, and (in the app) add to it. */
+export function SourceHeader() {
+  const { sourceView, set } = useEditor();
+  const { ownActions } = useStudioHost();
+  const now = SOURCE_VIEWS.find((v) => v.id === sourceView)!;
+  return (
+    <div role={ownActions ? "toolbar" : undefined} aria-label={ownActions ? "Editor" : undefined} className="@container/tb flex h-12 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border px-2">
+      <DropdownMenu>
+        <DropdownMenuTrigger aria-label={`Edit as ${now.label}`} title="Edit as text, or as components you can drag" className="flex h-8 shrink-0 items-center gap-2 rounded-md px-2.5 text-[13px] font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
+          <Icon name={now.icon} className="text-muted-foreground" /> {now.label}
+          <Icon name="caret-down" className="text-[10px] text-muted-foreground" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="w-64">
+          <DropdownMenuRadioGroup value={sourceView} onValueChange={(v) => set({ sourceView: v as "raw" | "blocks", insertOpen: false })}>
+            {SOURCE_VIEWS.map((v) => (
+              <DropdownMenuRadioItem key={v.id} value={v.id}>
+                <Icon name={v.icon} /> {v.label}
+                <span className="ml-auto text-xs text-muted-foreground">{v.id === "raw" ? "Text" : "Drag and drop"}</span>
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <div className="flex-1" />
-      <span className="hidden px-2 text-xs whitespace-nowrap text-muted-foreground @[72rem]/tb:inline">
-        {slides} {slides === 1 ? "slide" : "slides"}
-      </span>
-      {host.editMode !== "slides" && <PaneSwitch />}
+      {ownActions && <EditTools compact />}
+    </div>
+  );
+}
+
+/** Where the studio is embedded in another page: everything in one bar, as there is no header of ours above it. */
+export function EditorToolbar() {
+  const actions = useDeckActions();
+  const openModal = useUi((s) => s.openModal);
+  const { editMode } = useStudioHost();
+  return (
+    <div role="toolbar" aria-label="Editor" className="@container/tb flex h-12 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border bg-background px-2">
+      <EditModeSwitch />
+      <EditTools />
+      <div className="flex-1" />
+      {editMode !== "slides" && <PaneSwitch />}
       <Divider />
-      <Tool icon="paint-brush" label="Design" tip="Theme, fonts, backgrounds and motion" active={customOpen} onClick={() => set({ customOpen: !customOpen })} />
-      {!host.ownActions && (
-        <>
-          <Tool wide icon="share-network" label="Share" tip="Share a view-only link" onClick={() => openModal("share")} />
-          <Button size="sm" className="ml-1 h-8 gap-1.5 bg-blue-600 text-[13px] font-semibold text-white hover:bg-blue-500" onClick={() => actions.present()}>
-            <Icon name="play" /> Present
-          </Button>
-        </>
-      )}
+      <Tool wide icon="share-network" label="Share" tip="Share a view-only link" onClick={() => openModal("share")} />
+      <Button size="sm" className="ml-1 h-8 gap-1.5 bg-blue-600 text-[13px] font-semibold text-white hover:bg-blue-500" onClick={() => actions.present()}>
+        <Icon name="play" /> Present
+      </Button>
     </div>
   );
 }

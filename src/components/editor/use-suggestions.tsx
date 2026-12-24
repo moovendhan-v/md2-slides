@@ -77,7 +77,8 @@ export function useSuggestions({ source, row, lineHeight, arch }: Config): {
     // The coloured copy shows the new text one frame later.
     requestAnimationFrame(() => {
       const r = row(line);
-      if (!r || document.activeElement !== el) return close();
+      // A key pressed in between may have moved the caret: the list would be for another place.
+      if (!r || document.activeElement !== el || el.selectionStart !== before.length) return close();
       const p = caretPoint(r, found.from, lineHeight);
       const up = p.y + HEIGHT > window.innerHeight && p.y - lineHeight > HEIGHT;
       setAt(0);
