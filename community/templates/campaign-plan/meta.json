@@ -1,0 +1,14 @@
+{
+  "name": "Campaign plan",
+  "description": "Plan a marketing campaign: goal, audience, message, channels, budget and how you measure it.",
+  "category": "Marketing",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#f97316",
+    "bg": "mesh"
+  }
+}

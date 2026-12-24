@@ -1,0 +1,19 @@
+<div class="h-full p-10">
+  <div class="h-full border-4 border-accent p-3">
+    <div class="h-full border border-accent flex flex-col items-center justify-between text-center px-20 py-10">
+      <i class="ph ph-medal text-7xl text-accent"></i>
+      <div class="flex flex-col items-center gap-5">
+        {{#kicker}}<div class="text-lg font-semibold uppercase tracking-[0.35em] text-accent">{{kicker}}</div>{{/kicker}}
+        <div class="text-xl italic text-muted">presented to</div>
+        <h2 class="font-head text-7xl font-bold tracking-tight">{{title}}</h2>
+        <span class="h-px w-96 bg-accent"></span>
+        {{#body}}<p class="text-2xl leading-relaxed max-w-3xl">{{body}}</p>{{/body}}
+      </div>
+      <div class="w-full flex justify-around">
+        {{#items}}
+        <div class="w-64 flex flex-col gap-1"><span class="font-head text-2xl italic">{{text}}</span><span class="border-t border-muted pt-2 text-base text-muted">{{title}}</span></div>
+        {{/items}}
+      </div>
+    </div>
+  </div>
+</div>

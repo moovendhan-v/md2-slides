@@ -1,0 +1,15 @@
+<div class="h-full flex flex-col gap-10 p-14">
+  <div>
+    {{#kicker}}<div class="text-sm font-semibold uppercase tracking-widest text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head text-5xl font-bold leading-tight tracking-tight mt-2">{{title}}</h2>
+    {{#body}}<p class="text-xl text-muted mt-3 max-w-3xl">{{body}}</p>{{/body}}
+  </div>
+  <div class="flex-1 grid grid-flow-col auto-cols-fr gap-4">
+    {{#items}}
+    <div class="flex flex-col gap-4 first:col-span-2">
+      <div class="flex-1 rounded-3xl border border-rule" style="background: {{text}}"></div>
+      <div><div class="text-xl font-semibold">{{title}}</div><div class="font-mono text-lg text-muted uppercase">{{text}}</div></div>
+    </div>
+    {{/items}}
+  </div>
+</div>

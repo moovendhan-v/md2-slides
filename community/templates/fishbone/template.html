@@ -1,0 +1,20 @@
+<div class="h-full flex flex-col p-12">
+  {{#kicker}}<div class="text-sm font-semibold uppercase tracking-widest text-accent">{{kicker}}</div>{{/kicker}}
+  <div class="flex-1 grid grid-cols-[1fr_19rem] items-center">
+    <div class="relative h-full grid grid-cols-3 grid-rows-2 gap-x-6">
+      <span class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1.5 rounded-l-full bg-accent"></span>
+      {{#items}}
+      <div class="relative flex flex-col py-6 pr-8 [&:nth-child(n+5)]:justify-end [&:nth-child(n+5)>.fin]:-scale-y-100">
+        <svg class="fin absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M62 4 L96 100" stroke="var(--accent)" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"></path></svg>
+        <div class="relative w-[11.5rem] flex flex-col gap-2">
+          <div class="self-start rounded-lg bg-accent px-3 py-1 text-lg font-bold text-[#0a0a0c]">{{title}}</div>
+          <div class="text-lg leading-snug text-muted">{{text}}</div>
+        </div>
+      </div>
+      {{/items}}
+    </div>
+    <div class="rounded-3xl bg-accent text-[#0a0a0c] p-8 min-h-56 flex items-center">
+      <h2 class="font-head text-4xl font-bold leading-tight tracking-tight">{{title}}</h2>
+    </div>
+  </div>
+</div>

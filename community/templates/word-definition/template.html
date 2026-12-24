@@ -1,0 +1,12 @@
+<div class="h-full flex flex-col justify-center gap-10 px-24 py-16">
+  <div class="flex items-baseline gap-8 border-b-2 border-accent pb-8">
+    <h2 class="font-head text-8xl font-bold tracking-tight">{{title}}</h2>
+    {{#kicker}}<span class="text-2xl italic text-muted">{{kicker}}</span>{{/kicker}}
+  </div>
+  {{#body}}<p class="font-head text-4xl leading-snug max-w-5xl">{{body}}</p>{{/body}}
+  <ul class="flex flex-col gap-4">
+    {{#items}}
+    <li class="flex gap-5 text-2xl text-muted"><span class="font-mono text-accent">{{index}}</span><span>{{title}}</span></li>
+    {{/items}}
+  </ul>
+</div>

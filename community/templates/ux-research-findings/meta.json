@@ -1,0 +1,14 @@
+{
+  "name": "UX research findings",
+  "description": "Share what you learned from user interviews or tests: who you met, key findings, quotes and what to change.",
+  "category": "Design",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#fb7185",
+    "bg": "gradient"
+  }
+}

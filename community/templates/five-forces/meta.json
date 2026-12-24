@@ -1,0 +1,18 @@
+{
+  "name": "Five forces",
+  "description": "Porter's five forces around the rivalry in your market. Five rows: rivalry first, then new entrants, suppliers, buyers and substitutes.",
+  "category": "Strategy",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "accent": "#8b5cf6"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Recipe card",
+  "description": "A recipe with a photo, servings and time in the kicker, and ingredients with amounts as rows. Put the photo in image.",
+  "category": "Personal",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "image",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "accent": "#ea580c",
+    "font": "editorial"
+  }
+}
