@@ -19,9 +19,13 @@ function edit(src: string, fn: (o: Outline) => boolean | void): string {
   return fn(o) === false ? src : serializeOutline(o);
 }
 
-/** Tidy a slide's padding so it sits cleanly between `---` lines. */
+/** Tidy a slide's padding so it sits cleanly between `---` lines. What is written inside stays as it is. */
 function tidy(o: Outline, i: number) {
-  o.slides[i] = build(o.slides[i].segments, leads(o, i));
+  const L = o.slides[i].lines;
+  const first = L.findIndex((l) => l.trim());
+  const body = first < 0 ? [] : L.slice(first, L.findLastIndex((l) => l.trim()) + 1);
+  const lines = [...(leads(o, i) ? [""] : []), ...body, ""];
+  o.slides[i] = { line: 0, lines, segments: segmentSlide(lines) };
 }
 
 export function moveSlide(src: string, from: number, to: number): string {
@@ -32,6 +36,16 @@ export function moveSlide(src: string, from: number, to: number): string {
     o.slides.splice(to, 0, s);
     for (const i of new Set([from, to, 0, n - 1])) tidy(o, i);
   });
+}
+
+/** Move the slide written at line `from` to the place of the one at line `to`. Also says where it starts now. */
+export function moveSlideAt(src: string, from: number, to: number): { src: string; line: number } {
+  const at = (o: Outline, line: number) => o.slides.findLastIndex((s) => s.line <= line);
+  const o = parseOutline(src);
+  const dest = at(o, to);
+  const next = moveSlide(src, at(o, from), dest);
+  const slide = parseOutline(next).slides[dest];
+  return { src: next, line: slide ? slide.line + Math.max(0, slide.lines.findIndex((l) => l.trim())) : from };
 }
 
 /** Keep speaker notes last: they swallow everything below them. */

@@ -41,7 +41,8 @@ export function DeckProvider({ children }: { children: ReactNode }) {
   // Live: re-parse every keystroke at low priority. Off: wait for a typing pause (large decks).
   const raw = useWorkspace((s) => s.files[s.activeKey] ?? "");
   const src = useDebounced(useDeferredValue(raw), live ? 0 : 600);
-  const curLine = useEditor((s) => s.curLine);
+  // Behind the same delay as the text, so the slide in view is never looked up in an older deck.
+  const curLine = useDeferredValue(useEditor((s) => s.curLine));
   const { repo, path } = splitKey(key);
 
   const parsed = useMemo(() => {

@@ -43,6 +43,7 @@ const NAV: [string, string, View][] = [
   ["Decks", "files", "repo"],
   ["Editor", "note-pencil", "editor"],
   ["Templates", "squares-four", "templates"],
+  ["Diagram playground", "tree-structure", "playground"],
   ["Template studio", "code-block", "studio"],
 ];
 
@@ -62,7 +63,7 @@ export function AppSidebar() {
       {overlay && <div className="fixed inset-x-0 top-14 bottom-0 z-30 bg-black/60" onClick={() => set({ sidebarOpen: false })} />}
       <aside
         aria-label="Navigation"
-        className={cn("flex shrink-0 flex-col border-r border-border bg-background", rail ? "w-[60px] items-center" : "w-60", overlay && "fixed top-14 bottom-0 left-0 z-40 w-72 shadow-2xl")}
+        className={cn("flex shrink-0 flex-col overflow-hidden border-r border-border bg-background transition-[width] duration-200 ease-out motion-reduce:transition-none", rail ? "w-[60px] items-center" : "w-60", overlay && "fixed top-14 bottom-0 left-0 z-40 w-72 shadow-2xl")}
       >
         {!rail && (
           <div className="p-2.5">

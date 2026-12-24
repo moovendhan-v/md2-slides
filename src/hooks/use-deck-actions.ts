@@ -9,6 +9,7 @@ import { duplicateBlock, insertAtOffset, removeBlock, setFenceArg, setImageArg, 
 import { setDirective, setLayout, setLayoutImage } from "@/domain/source/directives";
 import { removeMeta, writeMeta } from "@/domain/source/frontmatter";
 import { appendSlides, deleteSlide, duplicateSlide, formatSource, insertAtLine, insertSlideAfter, splitAtHeadings } from "@/domain/source/slides";
+import { moveSlideAt } from "@/domain/source/outline-edit";
 import { transformBlock } from "@/domain/source/transform";
 import { useDeck } from "@/app-shell/deck-context";
 import { useEditor } from "@/stores/editor";
@@ -98,6 +99,18 @@ export function useDeckActions() {
         if (next === src()) return;
         const parts = active.deck.slides[i]?.parts ?? 1;
         applyWithUndo(next, parts > 1 ? `Deleted, with all ${parts} parts` : `Slide ${i + 1} deleted`);
+      },
+      /** Move a slide (with all its parts) to the place of another. `jump`: also go to it in the text. */
+      moveSlide: (from: number, to: number, jump = true): boolean => {
+        const [a, b] = [active.deck.slides[from], active.deck.slides[to]];
+        if (!a || !b || a.startLine === b.startLine) return false;
+        const moved = moveSlideAt(src(), a.startLine, b.startLine);
+        if (moved.src === src()) return false;
+        applyWithUndo(moved.src, `Slide ${from + 1} moved to ${to + 1}`);
+        // Together with the new text, so the slide in view stays the same one.
+        editor().set({ curLine: moved.line });
+        if (jump) focus(moved.line);
+        return true;
       },
       /** Can the long slide shown at `i` become one slide per section? */
       canSplit: (i: number) => splitAtHeadings(src(), active.source, srcIndex(i)) !== src(),

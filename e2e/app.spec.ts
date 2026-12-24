@@ -216,27 +216,31 @@ test("the editor's layout: folded sidebar, slide pager and sizes", async ({ page
   await expect(slides).toContainText("1 / ");
   await slides.getByRole("button", { name: "Next slide" }).click();
   await expect(slides).toContainText("2 / ");
-  const frame = page.locator("main [data-slide-frame]");
+  const frame = page.locator("main [data-current-slide] [data-slide-frame], main [data-glide]:not([data-unit]) [data-slide-frame]");
   await expect(frame).toHaveCount(1);
   const width = async () => Math.round((await frame.boundingBox())!.width);
   const fit = await width();
   await slides.getByRole("button", { name: /Slide size/ }).click();
   await page.getByRole("menuitemradio", { name: "50%", exact: true }).click();
   await expect.poll(width).toBeLessThan(fit * 0.55);
-  await slides.getByRole("button", { name: "All slides" }).click();
-  await expect.poll(() => frame.count()).toBeGreaterThan(2);
-  await slides.getByRole("button", { name: "All slides" }).click();
-  // Along the bottom: thumbnails (remembered), the caret's place and the size of the text.
+  // Along the bottom: the pages (remembered), the caret's place and the size of the text.
   const status = page.getByRole("region", { name: "Status" });
   await expect(status).toContainText(/Ln \d+, Col \d+/);
-  await expect(page.getByRole("navigation", { name: "Slides" })).toHaveCount(0);
-  await status.getByRole("button", { name: "Slide thumbnails" }).click();
+  const pages = page.getByRole("navigation", { name: "Slides" });
+  await expect(pages).toBeVisible();
+  // Without the pages, all slides are below each other.
+  await status.getByRole("button", { name: "Pages" }).click();
+  await expect(pages).toHaveCount(0);
+  await expect.poll(() => frame.count()).toBeGreaterThan(2);
   await status.getByRole("button", { name: /Text size/ }).click();
   await page.getByRole("menuitemradio", { name: "150%" }).click();
   await expect(page.getByLabel("Deck Markdown")).toHaveCSS("font-size", "19.5px");
   await page.reload();
   await page.locator("main").getByText("decks/tour.md").first().click();
-  await expect(page.getByRole("navigation", { name: "Slides" })).toBeVisible();
+  await expect.poll(() => frame.count()).toBeGreaterThan(2);
+  await expect(pages).toHaveCount(0);
+  await status.getByRole("button", { name: "Pages" }).click();
+  await expect(pages).toBeVisible();
   await expect(page.getByLabel("Deck Markdown")).toHaveCSS("font-size", "19.5px");
   // Leaving the deck brings the full sidebar back.
   await side.getByRole("button", { name: "Decks", exact: true }).click();

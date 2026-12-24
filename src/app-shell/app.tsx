@@ -14,7 +14,7 @@ function Gate() {
   useViewportWidth();
   // Start with room for the slide: one large preview, with the design panel a click away.
   // Set here, not in the store, so the VS Code panel and the React package keep their defaults.
-  useEffect(() => useUi.getState().set({ customOpen: false, previewMode: "focus", stripOn: pref(useSession.getState().prefs, "slideStrip", false) }), []);
+  useEffect(() => useUi.getState().set({ customOpen: false, pagesOn: pref(useSession.getState().prefs, "pages", true) }), []);
   const me = useMeQuery();
   if (me.isPending) return <BootScreen label="Checking your GitHub session…" />;
   if (me.isError) return <BootScreen label={`Could not reach the server: ${me.error.message}`} onRetry={() => void me.refetch()} retrying={me.isFetching} />;

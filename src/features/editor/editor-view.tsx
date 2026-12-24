@@ -17,16 +17,16 @@ import { MarkdownEditor } from "./markdown-editor";
 import { PaneDivider } from "./pane-divider";
 import { PreviewPane } from "./preview-pane";
 import { ProblemsList } from "./problems-bar";
-import { SlideStrip } from "./slide-strip";
+import { Pages } from "./slide-strip";
 import { StatusBar } from "./status-bar";
 import { SyntaxPanel } from "./syntax-panel";
 import { TitleEditor, useStudioHost } from "./studio-host";
 import { useFullscreen } from "./use-fullscreen";
 
-/** Markdown | live preview | customizer, with the slide strip underneath. */
+/** Markdown | live preview | customizer, with the pages underneath. */
 export function EditorView() {
   const narrow = useIsNarrow();
-  const { pane, sourceOn, previewOn, stripOn, customOpen } = useUi();
+  const { pane, sourceOn, previewOn, pagesOn, customOpen } = useUi();
   const full = useFullscreen();
   const { editMode, ownActions } = useStudioHost();
   const showEditor = editMode === "markdown" && (narrow ? pane === "editor" : sourceOn);
@@ -62,7 +62,8 @@ export function EditorView() {
         {showPreview && <PreviewPane grow={split ? 100 - splitPct : undefined} />}
         {customOpen && <CustomizePanel overlay={narrow} />}
       </div>
-      {stripOn && <SlideStrip />}
+      {/* Phones: only below the slide, the text needs the room. */}
+      <Pages on={pagesOn && (showPreview || !narrow)} />
       {!full && <StatusBar />}
       <InsertMenu />
       <BlockPicker />

@@ -6,19 +6,34 @@ import { Icon } from "@/components/common/icon";
 import { SlideView } from "@/components/slide/slide-view";
 import { useTemplateDeck } from "./use-template-look";
 
+/** As large as a card, until its template is loaded. */
+export function TemplateSkeleton({ pageStart }: { pageStart?: number }) {
+  return (
+    <div data-page-start={pageStart} aria-hidden className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3">
+      <div className="aspect-video w-full animate-pulse rounded-lg bg-gradient-to-br from-muted to-accent motion-reduce:animate-none" />
+      <div className="flex h-[38px] flex-col justify-center gap-2 px-1">
+        <div className="h-3 w-2/5 rounded bg-muted" />
+        <div className="h-2.5 w-3/5 rounded bg-muted" />
+      </div>
+    </div>
+  );
+}
+
 export function TemplateCard({
   template: t,
+  pageStart,
   onOpen,
   onAuthorClick,
 }: {
   template: TemplateRecord;
+  pageStart?: number;
   onOpen: () => void;
   onAuthorClick?: (github?: string) => void;
 }) {
   const parsed = useTemplateDeck(t);
   const first = parsed?.deck.slides[0];
   return (
-    <div role="button" tabIndex={0} onClick={onOpen} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())} className="group flex cursor-pointer flex-col gap-3 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-blue-500">
+    <div role="button" tabIndex={0} data-page-start={pageStart} onClick={onOpen} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())} className="ui-fade group flex cursor-pointer flex-col gap-3 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-blue-500">
       <div className="overflow-hidden rounded-lg ring-1 ring-border">{first && parsed && <SlideView slide={first} index={0} total={1} look={parsed.look} />}</div>
       <div className="flex items-start justify-between gap-2 px-1">
         <div className="flex min-w-0 flex-col">

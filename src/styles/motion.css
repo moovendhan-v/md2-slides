@@ -119,3 +119,14 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-track { animation: none; }
 }
+
+/* The editor itself: panels rise, sink, slide and fade in. */
+@keyframes ui-rise { from { transform: translateY(100%) } }
+@keyframes ui-sink { to { transform: translateY(100%) } }
+@keyframes ui-from-right { from { opacity: 0; transform: translateX(24px) } }
+@keyframes ui-fade { from { opacity: 0 } }
+.ui-rise { animation: ui-rise .28s cubic-bezier(.2,.8,.2,1) }
+.ui-sink { animation: ui-sink .22s cubic-bezier(.4,0,1,1) both }
+.ui-from-right { animation: ui-from-right .24s cubic-bezier(.2,.8,.2,1) }
+.ui-fade { animation: ui-fade .22s ease-out }
+@media (prefers-reduced-motion: reduce) { .ui-rise, .ui-sink, .ui-from-right, .ui-fade { animation: none } }

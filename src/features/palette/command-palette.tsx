@@ -58,6 +58,7 @@ export function CommandPalette() {
       { label: "Export PDF", icon: "file-pdf", run: file.exportPdf },
       { label: "Slide overview", icon: "grid-nine", run: () => deck.present(undefined, true) },
       { label: "Open template studio (HTML + Tailwind)", icon: "code-block", run: () => { closeModal(); setView("studio"); } },
+      { label: "Open diagram playground", icon: "tree-structure", run: () => { closeModal(); setView("playground"); } },
       { label: "Browse templates", icon: "squares-four", run: () => { closeModal(); setView("templates"); } },
       { label: "Save deck as template", icon: "bookmark-simple", run: () => file.saveAsTemplate() },
       { label: "Submit deck to community", icon: "git-pull-request", run: () => file.submitToCommunity() },

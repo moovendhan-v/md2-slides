@@ -13,7 +13,7 @@ import { EditModeSwitch, useStudioHost } from "./studio-host";
 import { useEditor } from "@/stores/editor";
 import { pref, useSession } from "@/stores/session";
 import { useIsNarrow, useUi } from "@/stores/ui";
-import { useStrip } from "./use-strip";
+import { usePages } from "./use-pages";
 import { StyleCatalogModal } from "./style-catalog-modal";
 
 /**
@@ -72,7 +72,7 @@ function EditTools({ compact }: { compact?: boolean }) {
   const { insertOpen, syntaxOpen, set: setEditor } = useEditor();
   const [stylesOpen, setStylesOpen] = useState(false);
   const { ai } = useStudioHost();
-  const { on: strip, toggle: toggleStrip } = useStrip();
+  const { on: pages, toggle: togglePages } = usePages();
   const wrap = useSession((s) => pref(s.prefs, "wrapLines", true));
   const label = compact ? "sr-only" : LABEL_WIDE;
   return (
@@ -118,8 +118,8 @@ function EditTools({ compact }: { compact?: boolean }) {
           <DropdownMenuItem onClick={() => useSession.getState().togglePref("wrapLines", true)}>
             <Icon name="text-align-left" /> {wrap ? "Don't wrap" : "Wrap"} long lines
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={toggleStrip}>
-            <Icon name="film-strip" /> {strip ? "Hide" : "Show"} slide thumbnails
+          <DropdownMenuItem onClick={togglePages}>
+            <Icon name={pages ? "rows" : "film-strip"} /> {pages ? "Show all slides below each other" : "Show pages along the bottom"}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => openModal("export")}>
             <Icon name="export" /> Export…

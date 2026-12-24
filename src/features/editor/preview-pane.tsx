@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { slideFocusLine, slideLabel } from "@/domain/deck/queries";
 import { transitionCss } from "@/domain/deck/slide-frame";
 import { slideNumber } from "@/domain/deck/paginate";
@@ -11,21 +11,27 @@ import { SizeMenu } from "@/components/common/size-menu";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { SlideView } from "@/components/slide/slide-view";
 import { useDeckActions } from "@/hooks/use-deck-actions";
+import { useSlideUnits } from "@/hooks/use-slide-units";
+import { calm, morph, useGlide } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
 import { useUi } from "@/stores/ui";
 import { slideDrop } from "./image-drop";
 import { useEditRenderOpts } from "./use-edit-render-opts";
 import { toggleFullscreen, useFullscreen } from "./use-fullscreen";
+import { takeSwitchedFrom } from "./use-pages";
 import { useStudioHost } from "./studio-host";
 
-function SlideActions({ i }: { i: number }) {
+/** `up` and `down`: the slides it can change places with. */
+function SlideActions({ i, up, down }: { i: number; up?: number; down?: number }) {
   const actions = useDeckActions();
   const { editSource } = useStudioHost();
   const sl = useDeck().deck.slides[i];
   const parts = sl?.parts ?? 1;
   const all = parts > 1 ? ` (all ${parts} parts)` : "";
-  const items: [string, string, () => void, string?][] = [
+  const items: [string, string, (() => void) | undefined, string?][] = [
+    ["caret-up", "Move slide up", up == null ? undefined : () => actions.moveSlide(i, up)],
+    ["caret-down", "Move slide down", down == null ? undefined : () => actions.moveSlide(i, down)],
     ["code", "Show in Markdown", () => sl && editSource(slideFocusLine(sl))],
     ["play", "Present from here", () => actions.present(i)],
     ["copy", `Duplicate slide${all}`, () => actions.duplicateSlide(i)],
@@ -34,7 +40,7 @@ function SlideActions({ i }: { i: number }) {
   return (
     <div className="flex items-center gap-0.5">
       {items.map(([icon, tip, on, cls]) => (
-        <button key={icon} type="button" title={tip} onClick={on} aria-label={tip} className={cn("grid size-8 place-items-center rounded-md text-base text-muted-foreground hover:bg-accent hover:text-foreground", cls)}>
+        <button key={icon} type="button" title={tip} onClick={on} disabled={!on} aria-label={tip} className={cn("grid size-8 place-items-center rounded-md text-base text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-30", cls)}>
           <Icon name={icon} />
         </button>
       ))}
@@ -44,32 +50,44 @@ function SlideActions({ i }: { i: number }) {
 
 function AllSlides() {
   const { deck, look, current } = useDeck();
+  const units = useSlideUnits();
   const opts = useEditRenderOpts();
+  const list = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
-  useEffect(() => {
-    refs.current[current]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  const arrived = useRef(false);
+  useGlide(list, units.map((u) => u.key).join(" "));
+  // Open at the slide in view, then follow it.
+  useLayoutEffect(() => {
+    refs.current[current]?.scrollIntoView({ block: arrived.current ? "nearest" : "center", behavior: arrived.current && !calm() ? "smooth" : "auto" });
+    arrived.current = true;
   }, [current]);
   return (
-
-    <div className="flex flex-col gap-6">
-      {deck.slides.map((sl, i) => (
-        <div key={i} ref={(el) => void (refs.current[i] = el)} className="flex flex-col gap-2">
-          <div className="flex items-center gap-2 text-xs">
-            <span className={cn("font-mono", i === current ? "text-blue-400" : "text-muted-foreground")}>{slideNumber(i)}</span>
-            <span className="flex-1 truncate text-foreground/85">{slideLabel(sl, i)}</span>
-            {(sl.parts ?? 1) > 1 && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground" title="Too long for one slide, so it continues on the next. Add <!-- split: false --> to keep it on one slide.">part {(sl.part ?? 0) + 1} of {sl.parts}</span>}
-            {sl.imported && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground">⎘ {sl.imported}</span>}
-            {sl.notes.trim() && (
-              <span className="flex items-center gap-1 text-pink-400">
-                <Icon name="note" /> Notes
-              </span>
-            )}
-            <SlideActions i={i} />
-          </div>
-          <div {...slideDrop(i)} className={cn("rounded-[14px] p-0.5", i === current && "ring-1 ring-blue-500")}>
-            <SlideView slide={sl} index={i} total={deck.slides.length} look={look} opts={opts} />
-          </div>
-          {sl.notes.trim() && <p className="rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{sl.notes}</p>}
+    <div ref={list} className="relative flex flex-col gap-10 pb-4">
+      {units.map((u, k) => (
+        <div key={u.key} data-glide={u.key} className="flex flex-col gap-10">
+          {deck.slides.slice(u.from, u.from + u.count).map((sl, part) => {
+            const i = u.from + part;
+            return (
+              <div key={part} ref={(el) => void (refs.current[i] = el)} className="flex scroll-my-4 flex-col gap-2.5">
+                <div className="flex items-center gap-2 text-xs">
+                  <span className={cn("font-mono transition-colors", i === current ? "text-blue-400" : "text-muted-foreground")}>{slideNumber(i)}</span>
+                  <span className="flex-1 truncate text-foreground/85">{slideLabel(sl, i)}</span>
+                  {u.count > 1 && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground" title="Too long for one slide, so it continues on the next. Add <!-- split: false --> to keep it on one slide.">part {part + 1} of {u.count}</span>}
+                  {sl.imported && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground">⎘ {sl.imported}</span>}
+                  {sl.notes.trim() && (
+                    <span className="flex items-center gap-1 text-pink-400">
+                      <Icon name="note" /> Notes
+                    </span>
+                  )}
+                  <SlideActions i={i} up={units[k - 1]?.from} down={units[k + 1]?.from} />
+                </div>
+                <div {...slideDrop(i)} data-current-slide={i === current || undefined} className={cn("rounded-[14px] ring-offset-4 ring-offset-background transition-shadow duration-200", i === current && "ring-2 ring-blue-500")}>
+                  <SlideView slide={sl} index={i} total={deck.slides.length} look={look} opts={opts} />
+                </div>
+                {sl.notes.trim() && <p className="rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{sl.notes}</p>}
+              </div>
+            );
+          })}
         </div>
       ))}
     </div>
@@ -98,14 +116,17 @@ function FocusSlide() {
   const i = Math.min(current, deck.slides.length - 1);
   const sl = deck.slides[i];
   const opts = useEditRenderOpts(true, seed);
-  if (!sl) return null;
+  // Another slide comes in with its own transition; editing this one doesn't replay it.
+  const units = useSlideUnits();
+  const unit = units.findLast((u) => u.from <= i);
+  if (!sl || !unit) return null;
   const parts = sl.parts ?? 1;
   // The note (two lines on phones) when there is one.
   const chrome = parts > 1 ? 52 : 0;
   return (
     // As wide as the pane, but no taller than fits with everything around the slide.
     <div className="mx-auto flex min-h-full flex-col justify-center gap-3" style={{ width: `calc(max(280px, min(100cqw, (100cqh - ${chrome}px) * ${look.aspect})) * ${zoom / 100})` }}>
-      <div key={seed} {...slideDrop(i)} className="rounded-lg shadow-xl ring-1 shadow-black/30 ring-border" style={{ animation: transitionCss(sl.dir.transition || options.transition) }}>
+      <div key={`${seed} ${unit.key} ${i - unit.from}`} data-current-slide {...slideDrop(i)} className="rounded-lg shadow-xl ring-1 shadow-black/30 ring-border" style={{ animation: transitionCss(sl.dir.transition || options.transition) }}>
         <SlideView slide={sl} index={i} total={deck.slides.length} look={look} opts={opts} />
       </div>
       {parts > 1 && <LongSlideNote i={i} parts={parts} />}
@@ -155,21 +176,16 @@ function SlideMenu({ i }: { i: number }) {
 function PreviewHeader() {
   const { deck, current } = useDeck();
   const actions = useDeckActions();
-  const { previewMode, slideZoom, customOpen, set } = useUi();
+  const { pagesOn, slideZoom, customOpen, set } = useUi();
   const full = useFullscreen();
   const n = deck.slides.length;
   const i = Math.min(current, n - 1);
-  const go = (k: number) => {
-    if (!deck.slides[k]) return;
-    actions.jumpToSlide(k);
-    useEditor.setState((s) => ({ focusSeed: s.focusSeed + 1 }));
-  };
-  const one = previewMode === "focus";
+  const go = (k: number) => deck.slides[k] && actions.jumpToSlide(k);
   return (
     <div role="toolbar" aria-label="Slides" className="@container/ph grid h-12 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-border px-2">
-      <button type="button" aria-pressed={!one} title={one ? "Show all slides below each other" : "Show one slide"} aria-label="All slides" onClick={() => set({ previewMode: one ? "all" : "focus" })} className={cn("flex h-8 items-center gap-1.5 justify-self-start rounded-md px-2.5 text-[13px] text-muted-foreground hover:bg-accent hover:text-foreground", !one && "bg-accent text-foreground")}>
-        <Icon name="rows" />
-        <span className="hidden @[34rem]/ph:inline">All slides</span>
+      <button type="button" aria-pressed={customOpen} aria-label="Design" title="Design: theme, fonts, backgrounds and motion" onClick={() => set({ customOpen: !customOpen })} className={cn("flex h-8 items-center gap-1.5 justify-self-start rounded-md px-2 text-[13px] text-muted-foreground hover:bg-accent hover:text-foreground", customOpen && "bg-accent text-foreground")}>
+        <Icon name="paint-brush" className="text-base" />
+        <span className="hidden @[34rem]/ph:inline">Design</span>
       </button>
       <div className="flex items-center gap-1 text-[13px]">
         <button type="button" onClick={() => go(i - 1)} disabled={i <= 0} aria-label="Previous slide" title="Previous slide" className={cn(TOOL, "ring-1 ring-border ring-inset")}>
@@ -183,11 +199,7 @@ function PreviewHeader() {
         </button>
       </div>
       <div className="flex min-w-0 items-center justify-self-end">
-        <button type="button" aria-pressed={customOpen} aria-label="Design" title="Design: theme, fonts, backgrounds and motion" onClick={() => set({ customOpen: !customOpen })} className={cn("flex h-8 items-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground hover:bg-accent hover:text-foreground", customOpen && "bg-accent text-foreground")}>
-          <Icon name="paint-brush" className="text-base" />
-          <span className="hidden @[34rem]/ph:inline">Design</span>
-        </button>
-        {one && <SizeMenu label="Slide size" value={slideZoom} sizes={ZOOMS} names={{ 100: "Fit" }} onChange={(v) => set({ slideZoom: v })} className="hidden h-8 items-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring @[26rem]/ph:flex" />}
+        {pagesOn && <SizeMenu label="Slide size" value={slideZoom} sizes={ZOOMS} names={{ 100: "Fit" }} onChange={(v) => set({ slideZoom: v })} className="hidden h-8 items-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring @[26rem]/ph:flex" />}
         <button type="button" aria-label={full ? "Leave full screen" : "Full screen"} title={full ? "Leave full screen (Esc)" : "Full screen"} onClick={() => void toggleFullscreen().catch(() => toast("This page can't go full screen here"))} className={cn(TOOL, "hidden @[26rem]/ph:grid")}>
           <Icon name={full ? "corners-in" : "corners-out"} />
         </button>
@@ -199,11 +211,18 @@ function PreviewHeader() {
 
 /** `grow` is its share of the width next to the Markdown pane, whose divider then draws the border. */
 export function PreviewPane({ grow }: { grow?: number }) {
-  const focus = useUi((s) => s.previewMode === "focus");
+  const one = useUi((s) => s.pagesOn);
+  const pane = useRef<HTMLDivElement>(null);
+  // Switching Pages: the current slide grows or shrinks into its new place, the others fade in.
+  useLayoutEffect(() => {
+    const from = takeSwitchedFrom();
+    const now = pane.current?.querySelector<HTMLElement>("[data-current-slide]");
+    if (from && now) morph(now, from);
+  }, [one]);
   return (
     <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col bg-muted/40", !grow && "border-l border-border")} style={grow ? { flexGrow: grow } : undefined}>
       <PreviewHeader />
-      <div className="min-h-0 flex-1 overflow-auto px-5 py-4 [container-type:size]">{focus ? <FocusSlide /> : <AllSlides />}</div>
+      <div ref={pane} className="min-h-0 flex-1 overflow-auto px-5 py-4 [container-type:size]">{one ? <FocusSlide /> : <AllSlides />}</div>
     </div>
   );
 }

@@ -13,6 +13,7 @@ export function LandingFooter() {
         <div className="flex-1" />
         <div className="flex flex-wrap gap-5 text-[13px] text-zinc-400">
           <Link href="/app" className="hover:text-zinc-100">Open app</Link>
+          <Link href="/playground" className="hover:text-zinc-100">Diagram playground</Link>
           <Link href="/contributors" className="hover:text-zinc-100">Contributors</Link>
           <a href="/llms-full.txt" className="hover:text-zinc-100">Syntax reference</a>
           <a href={`${BRAND.repo}/tree/main/packages/mcp`} className="hover:text-zinc-100">MCP server</a>

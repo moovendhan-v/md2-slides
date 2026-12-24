@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useServices } from "@/app-shell/services";
 import { Icon } from "@/components/common/icon";
@@ -52,6 +53,9 @@ export function SignInPanel({ notice }: { notice?: string }) {
           </span>
         ))}
       </div>
+      <p className="text-xs text-zinc-500">
+        Just looking? <Link href="/playground" className="font-medium text-blue-400 hover:underline">Try the diagram playground</Link> without an account.
+      </p>
     </div>
   );
 }
