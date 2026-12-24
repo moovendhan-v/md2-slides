@@ -1,4 +1,4 @@
-import type { Deck, Slide } from "@/engine/types";
+import type { Block, Deck, Slide } from "@/engine/types";
 import type { DeckOptions } from "./look";
 
 /** Read-only questions about a parsed deck. */
@@ -37,6 +37,9 @@ export function slideAtLine(deck: Deck, line: number): number {
 export const slideFocusLine = (sl: Slide) => sl.anchorLine ?? (sl.titleLine >= 0 ? sl.titleLine : sl.startLine);
 
 export const slideLabel = (sl: Slide, i: number) => sl.title || sl.kicker || sl.groups[0]?.[0]?.type || `Slide ${i + 1}`;
+
+/** The number a list starts with: `3. Like this`. */
+export const listStart = (b: Block) => +(b.rows?.[0]?.match(/^\s*(\d+)[.)]\s/)?.[1] ?? 1);
 
 /** Resolve `a/b/../c.md` relative paths inside a repo. */
 export function resolveRelative(fromFile: string, rel: string): string {

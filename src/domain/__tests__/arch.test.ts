@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { archDiagram, parseArch, TILE, type Diagram } from "@/domain/arch";
+import { drawioFile } from "@/domain/arch/drawio";
 import { boxIcon, tileIcon } from "@/domain/arch/icon";
 import type { ArchGroup } from "@/domain/arch/parse";
 import snippets from "@/data/snippets.json";
@@ -142,5 +143,32 @@ describe("logos and icons", () => {
   it("has a picture for every name it knows, and no scripts in any", () => {
     for (const key of Object.values(names)) expect(logos).toHaveProperty(key);
     expect(JSON.stringify(logos)).not.toMatch(/<script|<foreignObject|\son\w+=|javascript:|https?:\/\/(?!www\.w3\.org)/i);
+  });
+});
+
+describe("a diagram as a draw.io file", () => {
+  const code = ["User -> Shop: buys <now>", "AWS {", "  Private & \"safe\" {", "    Shop [node]", "    Orders | PostgreSQL 16", "  }", "}", "Shop => Orders", "Orders <--> User"];
+  const d = archDiagram(code);
+  const xml = drawioFile(d, "A & B", { mode: "light", accent: "#2563eb", fg: "#111111", muted: "#555555", background: "#ffffff" }, () => "data:image/svg+xml;base64,AAAA");
+  const cells = [...xml.matchAll(/<mxCell ([^>]*?)\/?>/g)].map((m) => Object.fromEntries([...m[1].matchAll(/(\w+)="([^"]*)"/g)].map((a) => [a[1], a[2]])));
+  const named = (s: string) => cells.find((c) => c.value?.includes(s))!;
+  it("holds everything, boxes with what is in them", () => {
+    expect(new Set(cells.map((c) => c.id)).size).toBe(cells.length);
+    expect(named("Shop").parent).toBe(named("safe").id);
+    expect(named("safe").parent).toBe(named("AWS").id);
+    expect(named("User").parent).toBe("1");
+    expect(named("Orders").value).toContain("PostgreSQL 16");
+  });
+  it("connects the arrows", () => {
+    const arrows = cells.filter((c) => c.edge);
+    expect(arrows.map((a) => [a.source, a.target])).toEqual([["User", "Shop"], ["Shop", "Orders"], ["Orders", "User"]].map((p) => p.map((n) => named(n).id)));
+    expect(arrows[2].style).toContain("startArrow=block");
+    expect(arrows[2].style).toContain("dashed=1");
+  });
+  it("escapes names, and has no `;` inside a value of a style", () => {
+    expect(xml).toContain('name="A &amp; B"');
+    expect(xml).toContain("buys &amp;lt;now&amp;gt;");
+    expect(xml).toContain("image=data:image/svg+xml,AAAA;");
+    expect(xml).not.toContain(";base64");
   });
 });

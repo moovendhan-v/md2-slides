@@ -100,3 +100,45 @@ test("without the pages, slides are moved up and down", async ({ page }) => {
   await expect.poll(() => text(page)).toBe("Two One Three Four");
   await expectNothingCutOff(page);
 });
+
+test("the pages of a long slide move and get transitions one by one", async ({ page, github }) => {
+  const item = (i: number) => `- point ${i}`;
+  github.files["decks/long.md"] = `# Long\n${Array.from({ length: 30 }, (_, i) => item(i + 1)).join("\n")}\n`;
+  await openDeck(page, "decks/long.md");
+  const row = pages(page).locator("[data-unit]");
+  await expect.poll(() => row.count()).toBeGreaterThan(2);
+  const n = await row.count();
+  const firsts = () => row.evaluateAll((els) => els.map((e) => +e.textContent!.match(/point (\d+)/)![1]));
+  const was = await firsts();
+  await expect(pages(page).getByRole("button", { name: /^Transition into slide/ })).toHaveCount(n - 1);
+  // Only looking at the transitions changes nothing.
+  await pages(page).getByRole("button", { name: /^Transition into slide 3/ }).click();
+  await page.getByRole("button", { name: "Close" }).click();
+  expect(await page.getByLabel("Deck Markdown").inputValue()).not.toContain("---");
+  await pages(page).getByRole("button", { name: /^Transition into slide 3/ }).click();
+  await page.getByRole("button", { name: "cube", exact: true }).click();
+  await expect(page.getByLabel("Deck Markdown")).toHaveValue(/---\n<!-- transition: cube -->\n\n# Long\n/);
+  expect(await firsts()).toEqual(was);
+  await page.getByRole("button", { name: "Close" }).click();
+  // Drag the last page to the front.
+  const [a, b] = [(await row.last().boundingBox())!, (await row.first().boundingBox())!];
+  await page.mouse.move(a.x + a.width / 2, a.y + 30);
+  await page.mouse.down();
+  await page.mouse.move(b.x + 10, b.y + 30, { steps: 8 });
+  await page.mouse.up();
+  await expect.poll(firsts).toEqual([was[n - 1], ...was.slice(0, -1)]);
+});
+
+test("a slide leaves while the next comes in", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const stage = page.locator("[data-current-slide]");
+  await thumb(page, "One").click();
+  await page.waitForTimeout(900);
+  await expect(stage.locator("> div")).toHaveCount(1);
+  await thumb(page, "Two").click();
+  await expect(stage.locator("> [inert]")).toContainText("about one");
+  await expect(stage.locator("> div:not([inert])")).toContainText("about two");
+  // Then only the new one is left, with nothing still running.
+  await expect(stage.locator("> div")).toHaveCount(1);
+  expect(await stage.locator("> div").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+});

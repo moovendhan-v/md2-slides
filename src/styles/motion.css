@@ -11,23 +11,34 @@
 @keyframes m2s-pop { 0% { opacity: 0; transform: scale(.6) } 70% { opacity: 1; transform: scale(1.05) } 100% { transform: none } }
 @keyframes m2s-magic { from { opacity: 0; transform: translateX(-1.5cqw); background: rgba(96, 165, 250, .25) } }
 
-/* Slide transitions (`transition:`). */
+/* Slide transitions (`transition:`): the slide coming in, and where it moves too, the one leaving (`-leave`).
+   `--tr-way` is -1 when going back. Transforms and opacity only where possible: those stay smooth. */
 @keyframes tr-fade { from { opacity: 0 } }
-@keyframes tr-slide { from { opacity: 0; transform: translateX(8%) } }
-@keyframes tr-slide-right { from { opacity: 0; transform: translateX(-8%) } }
-@keyframes tr-slide-up { from { opacity: 0; transform: translateY(8%) } }
-@keyframes tr-slide-down { from { opacity: 0; transform: translateY(-8%) } }
-@keyframes tr-push { from { transform: translateX(100%) } }
-@keyframes tr-zoom { from { opacity: 0; transform: scale(.86) } }
-@keyframes tr-zoom-out { from { opacity: 0; transform: scale(1.18) } }
-@keyframes tr-flip { from { opacity: 0; transform: perspective(1600px) rotateY(-50deg) } }
-@keyframes tr-flip-x { from { opacity: 0; transform: perspective(1600px) rotateX(80deg) } }
-@keyframes tr-cube { from { opacity: .2; transform: perspective(1600px) rotateY(90deg); transform-origin: 0 50% } }
-@keyframes tr-swing { from { opacity: 0; transform: perspective(1600px) rotateX(-75deg); transform-origin: 50% 0 } }
-@keyframes tr-rotate { from { opacity: 0; transform: rotate(-8deg) scale(.88) } }
-@keyframes tr-skew { from { opacity: 0; transform: skewX(-14deg) translateX(8%) } }
-@keyframes tr-drop { 0% { opacity: 0; transform: translateY(-35%) } 60% { opacity: 1; transform: translateY(3%) } 80% { transform: translateY(-1%) } 100% { transform: none } }
-@keyframes tr-blur { from { opacity: 0; filter: blur(18px) } }
+@keyframes tr-slide { from { transform: translateX(calc(100% * var(--tr-way, 1))) } }
+@keyframes tr-slide-leave { to { transform: translateX(calc(-28% * var(--tr-way, 1))); opacity: .5 } }
+@keyframes tr-slide-right { from { transform: translateX(calc(-100% * var(--tr-way, 1))) } }
+@keyframes tr-slide-right-leave { to { transform: translateX(calc(28% * var(--tr-way, 1))); opacity: .5 } }
+@keyframes tr-slide-up { from { transform: translateY(calc(100% * var(--tr-way, 1))) } }
+@keyframes tr-slide-up-leave { to { transform: translateY(calc(-28% * var(--tr-way, 1))); opacity: .5 } }
+@keyframes tr-slide-down { from { transform: translateY(calc(-100% * var(--tr-way, 1))) } }
+@keyframes tr-slide-down-leave { to { transform: translateY(calc(28% * var(--tr-way, 1))); opacity: .5 } }
+@keyframes tr-push { from { transform: translateX(calc(100% * var(--tr-way, 1))) } }
+@keyframes tr-push-leave { to { transform: translateX(calc(-100% * var(--tr-way, 1))) } }
+@keyframes tr-zoom { from { opacity: 0; transform: scale(.82) } }
+@keyframes tr-zoom-out { from { opacity: 0; transform: scale(1.2) } }
+@keyframes tr-zoom-leave { to { transform: scale(1.12) } }
+@keyframes tr-zoom-out-leave { to { transform: scale(.88) } }
+@keyframes tr-flip { 0%, 50% { opacity: 0; transform: rotateY(calc(90deg * var(--tr-way, 1))) } 50.1% { opacity: 1; transform: rotateY(calc(90deg * var(--tr-way, 1))) } 100% { transform: none } }
+@keyframes tr-flip-leave { 50% { opacity: 1; transform: rotateY(calc(-90deg * var(--tr-way, 1))) } 50.1%, 100% { opacity: 0; transform: rotateY(calc(-90deg * var(--tr-way, 1))) } }
+@keyframes tr-flip-x { 0%, 50% { opacity: 0; transform: rotateX(calc(-90deg * var(--tr-way, 1))) } 50.1% { opacity: 1; transform: rotateX(calc(-90deg * var(--tr-way, 1))) } 100% { transform: none } }
+@keyframes tr-flip-x-leave { 50% { opacity: 1; transform: rotateX(calc(90deg * var(--tr-way, 1))) } 50.1%, 100% { opacity: 0; transform: rotateX(calc(90deg * var(--tr-way, 1))) } }
+@keyframes tr-cube { from { transform: translateX(calc(50% * var(--tr-way, 1))) rotateY(calc(90deg * var(--tr-way, 1))) translateX(calc(50% * var(--tr-way, 1))) } to { transform: translateX(calc(0% * var(--tr-way, 1))) rotateY(0deg) translateX(0%) } }
+@keyframes tr-cube-leave { from { transform: translateX(0%) rotateY(0deg) translateX(0%) } to { transform: translateX(calc(-50% * var(--tr-way, 1))) rotateY(calc(-90deg * var(--tr-way, 1))) translateX(calc(-50% * var(--tr-way, 1))) } }
+@keyframes tr-swing { from { opacity: 0; transform: rotateX(-75deg); transform-origin: 50% 0 } to { transform: none; transform-origin: 50% 0 } }
+@keyframes tr-rotate { from { opacity: 0; transform: rotate(calc(-8deg * var(--tr-way, 1))) scale(.88) } }
+@keyframes tr-skew { from { opacity: 0; transform: skewX(calc(-14deg * var(--tr-way, 1))) translateX(calc(12% * var(--tr-way, 1))) } }
+@keyframes tr-drop { 0% { transform: translateY(-100%) } 65% { transform: translateY(1.5%) } 100% { transform: none } }
+@keyframes tr-blur { from { opacity: 0; filter: blur(14px) } }
 @keyframes tr-wipe { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
 @keyframes tr-wipe-up { from { clip-path: inset(100% 0 0 0) } to { clip-path: inset(0 0 0 0) } }
 @keyframes tr-iris { from { clip-path: circle(0% at 50% 50%) } to { clip-path: circle(75% at 50% 50%) } }

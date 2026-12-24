@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, expectNothingCutOff, test } from "./support";
 
 const diagram = /^Architecture diagram/;
@@ -25,9 +26,26 @@ test("the playground works without an account, and saves after signing in", asyn
   await expect(page.getByLabel("Name of the diagram")).toHaveValue("My shop");
   await page.reload();
   await expect(text).toHaveValue("Shop -> PostgreSQL\nWeb => API");
-  const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Download picture" }).click();
-  expect((await download).suggestedFilename()).toBe("my-shop.png");
+  const save = async (format: string) => {
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Export" }).click();
+    await page.getByRole("menuitem", { name: format, exact: true }).click();
+    const file = await download;
+    return { name: file.suggestedFilename(), data: readFileSync(await file.path()) };
+  };
+  expect((await save("Picture")).name).toBe("my-shop.png");
+  await page.getByRole("button", { name: "White background" }).click();
+  const drawio = await save("draw.io");
+  expect(drawio.name).toBe("my-shop.drawio");
+  const xml = drawio.data.toString();
+  expect(xml).toContain('background="#ffffff"');
+  // A brand's logo, and an icon as a picture.
+  expect(xml).toContain("image=data:image/svg+xml,");
+  expect(xml).toContain("image=data:image/png,");
+  expect(xml.match(/edge="1"/g)).toHaveLength(2);
+  const pptx = await save("PowerPoint");
+  expect(pptx.name).toBe("my-shop.pptx");
+  expect(pptx.data.subarray(0, 2).toString()).toBe("PK");
 
   await page.getByRole("button", { name: "Save as slide" }).click();
   await expect(page.getByRole("dialog").getByRole("link", { name: "Continue with GitHub" })).toHaveAttribute("href", "/api/auth/github/login");

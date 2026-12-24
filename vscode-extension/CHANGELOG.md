@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.8 — 2026-12-24
+
+- The pages of a long slide can be dragged one by one, and each can have its own transition. They then become slides of their own in the Markdown; Undo takes it back.
+- Smoother transitions: the slide that leaves stays until the next one is in, and going back plays them the other way round.
+- A numbered list that continues on the next slide goes on counting.
+
 ## 0.3.7 — 2026-12-24
 
 - Drag the pages along the bottom left or right to arrange your slides, or use Alt+← →. The Markdown follows, and Undo takes it back.

@@ -4,10 +4,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { TRANSITIONS } from "@/domain/deck/constants";
 import { thumbLook } from "@/domain/deck/look";
-import { transitionCss } from "@/domain/deck/slide-frame";
 import { useDeck } from "@/app-shell/deck-context";
 import { Chip } from "@/components/common/controls";
 import { Icon } from "@/components/common/icon";
+import { SlideStage } from "@/components/slide/slide-stage";
 import { SlideView } from "@/components/slide/slide-view";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { useEditor } from "@/stores/editor";
@@ -24,6 +24,8 @@ export function TransitionPicker() {
   const [seed, setSeed] = useState(0);
   const sl = pick ? deck.slides[pick.index] : undefined;
   if (!pick || !sl) return null;
+  const before = deck.slides[pick.index - 1] ?? null;
+  const small = thumbLook(look);
   const def = options.transition;
   const own = sl.dir.transition;
   const shown = hover || own || def;
@@ -50,11 +52,11 @@ export function TransitionPicker() {
           </button>
         </div>
         <div className="overflow-hidden rounded-md">
-          <div key={`${shown}-${seed}`} style={{ animation: transitionCss(shown) }}>
-            <SlideView slide={sl} index={pick.index} total={deck.slides.length} look={thumbLook(look)} />
-          </div>
+          <SlideStage id={`${shown}-${seed}`} place={0} transition={shown} before={before && <SlideView slide={before} index={pick.index - 1} total={deck.slides.length} look={small} />}>
+            <SlideView slide={sl} index={pick.index} total={deck.slides.length} look={small} />
+          </SlideStage>
         </div>
-        <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto">
+        <div className="-m-0.5 flex max-h-36 flex-wrap gap-1.5 overflow-y-auto p-0.5">
           {["inherit", ...TRANSITIONS].map((v) => (
             <Chip
               key={v}

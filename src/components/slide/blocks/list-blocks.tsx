@@ -1,5 +1,6 @@
 "use client";
 
+import { listStart } from "@/domain/deck/queries";
 import type { HTMLAttributes } from "react";
 import type { Block } from "@/engine/types";
 import { Icon } from "@/components/common/icon";
@@ -14,6 +15,8 @@ export function ListBlock({ block }: { block: Block }) {
   const boxed = style === "boxed";
   const isCheck = style === "check";
   const rows = block.rows ?? [];
+  // A list that goes on from the slide before goes on counting.
+  const first = listStart(block.source ?? block) + (block.rowOffset ?? 0);
   return (
     <div style={{ display: "grid", gridTemplateColumns: boxed && rows.length > 3 ? "repeat(2,minmax(0,1fr))" : "1fr", gap: boxed ? "1.2cqw" : `${1.3 * look.sp}cqw` }}>
       {rows.map((r, k) => {
@@ -49,7 +52,7 @@ export function ListBlock({ block }: { block: Block }) {
                   boxShadow: isCheck && !on ? `inset 0 0 0 .15cqw ${look.muted}` : "none",
                 }}
               >
-                {isCheck ? (on ? "✓" : "") : k + 1}
+                {isCheck ? (on ? "✓" : "") : first + k}
               </span>
             )}
             <span style={{ color: isCheck && chk && !done ? look.muted : look.fg }}>

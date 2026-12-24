@@ -101,7 +101,7 @@ export function SlideStrip() {
                       type="button"
                       onClick={() => actions.jumpToSlide(i)}
                       onKeyDown={(e) => onKeyDown(e, k)}
-                      title={part ? "Same slide, continued" : "Drag to arrange (Alt+← →)"}
+                      title={sl.imported ? `From ${sl.imported}` : "Drag to arrange (Alt+← →)"}
                       aria-label={`Slide ${i + 1}: ${slideLabel(sl, i)}`}
                       aria-current={now || undefined}
                       aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight"

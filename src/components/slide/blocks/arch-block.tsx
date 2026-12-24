@@ -41,8 +41,8 @@ interface ArchViewProps {
   look: Pick<Look, "mode" | "accent" | "fg" | "muted" | "mono">;
   /** Font size for a diagram of height `h`: ten of its pixels. It shrinks from there to fit the width. */
   size: (h: number) => string;
-  /** Font size of the note about a mistake. */
-  noteSize: string;
+  /** Font size of the note about a mistake. Without it there is none. */
+  noteSize?: string;
 }
 
 /** The drawing itself, on a slide or on its own (the React package's ArchDiagram). */
@@ -144,7 +144,7 @@ export function ArchView({ code, look, size, noteSize }: ArchViewProps) {
           </div>
         )}
       </div>
-      {problem && (
+      {problem && noteSize && (
         <div style={{ fontSize: noteSize, lineHeight: 1.5, marginTop: ".7em", color: dark ? "#fbbf24" : "#b45309", display: "flex", alignItems: "center", justifyContent: "center", gap: ".5em", fontFamily: look.mono }}>
           <Icon name="warning" />
           <span>

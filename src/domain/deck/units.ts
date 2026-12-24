@@ -1,26 +1,31 @@
-import type { Deck } from "@/engine/types";
+import type { Block, Deck, Slide } from "@/engine/types";
+import { canSeparate } from "@/domain/source/pages";
 
-/** One slide as written in the Markdown. A long one is shown as several slides (`count`), which stay together. */
+/** What is moved as one: a page, or the slides taken from another file, which stay together. */
 export interface SlideUnit {
   /** Index of its first slide in the deck. */
   from: number;
   count: number;
-  /** Line it starts on. */
-  line: number;
-  /** Without empty lines, which moving a slide tidies up. */
+  /** What is on it, to know it again after an edit. */
   text: string;
 }
 
+/** The words on a slide. The same whether it is a page of a long slide or written on its own. */
+const words = (s: Slide) =>
+  [s.kicker, s.title, s.body, ...s.groups.flat().flatMap((b: Block) => [b.text, b.src, ...(b.rows ?? []), ...(b.code ?? []), ...(b.tableRows ?? []).map((r) => r.join("|"))])].filter(Boolean).join("\n");
+
 export function slideUnits(deck: Deck, src: string): SlideUnit[] {
+  const lines = src.split("\n");
   const out: SlideUnit[] = [];
   deck.slides.forEach((s, i) => {
-    const last = out[out.length - 1];
+    const before = deck.slides[i - 1];
     // Slides taken from another file (`src:`) are one line here.
-    if (last?.line === s.startLine) last.count++;
-    else out.push({ from: i, count: 1, line: s.startLine, text: "" });
+    if (before?.startLine === s.startLine && !canSeparate(lines, deck, i)) {
+      const last = out[out.length - 1];
+      last.count++;
+      last.text += `\n${words(s)}`;
+    } else out.push({ from: i, count: 1, text: words(s) });
   });
-  const lines = src.split("\n");
-  out.forEach((u, i) => (u.text = lines.slice(u.line, out[i + 1] ? out[i + 1].line - 1 : undefined).filter((l) => l.trim()).join("\n")));
   return out;
 }
 

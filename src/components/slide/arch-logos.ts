@@ -48,16 +48,18 @@ const subscribe = (l: () => void) => {
 };
 export const useLogos = () => useSyncExternalStore(subscribe, () => logos, () => logos);
 
+const svgOf = (l: Logo) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${l.w}" height="${l.h}" viewBox="0 0 ${l.w} ${l.h}">${l.body}</svg>`;
+
 const urls = new WeakMap<Logo, string>();
 /** As an image: the SVG can't reach the page, and ids inside different logos don't clash. */
 export function logoUrl(l: Logo): string {
   let url = urls.get(l);
-  if (!url) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${l.w}" height="${l.h}" viewBox="0 0 ${l.w} ${l.h}">${l.body}</svg>`;
-    urls.set(l, (url = `data:image/svg+xml,${encodeURIComponent(svg)}`));
-  }
+  if (!url) urls.set(l, (url = `data:image/svg+xml,${encodeURIComponent(svgOf(l))}`));
   return url;
 }
+
+/** A loaded logo as an SVG file. */
+export const logoSvg = (key: string): string | undefined => logos[key] && svgOf(logos[key]);
 
 /** The logos a deck uses, to send along with an exported file. */
 export async function logosFor(slides: Pick<Slide, "groups">[]): Promise<Logos | undefined> {

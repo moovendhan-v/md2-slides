@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 import { codeLines, clickCount } from "@/domain/deck/queries";
 import { thumbLook } from "@/domain/deck/look";
-import { transitionCss } from "@/domain/deck/slide-frame";
 import { slideNumber } from "@/domain/deck/paginate";
 import { useDeck } from "@/app-shell/deck-context";
+import { SlideStage } from "@/components/slide/slide-stage";
 import { SlideView } from "@/components/slide/slide-view";
 import type { SlideRenderOptions } from "@/components/slide/render-context";
 import { cn } from "@/lib/utils";
@@ -54,9 +54,9 @@ export function Presenter({ mode = { notes: true, share: true }, onCheck }: { mo
             }}
             onMouseLeave={() => setLaserAt(null)}
           >
-            <div key={i} style={{ animation: transitionCss(tr, ".55s") }}>
+            <SlideStage id={`${i}`} place={i} transition={tr}>
               <SlideView slide={sl} index={i} total={n} look={look} opts={opts} />
-            </div>
+            </SlideStage>
             <InkCanvas />
             {p.laser && laserAt && (
               <span className="pointer-events-none absolute size-3.5 -translate-1/2 rounded-full bg-red-500" style={{ left: `${laserAt.x}%`, top: `${laserAt.y}%`, animation: "laser 1.2s ease-in-out infinite" }} />

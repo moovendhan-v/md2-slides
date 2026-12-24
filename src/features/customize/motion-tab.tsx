@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { ANIMS, TRANSITIONS } from "@/domain/deck/constants";
-import { transitionCss } from "@/domain/deck/slide-frame";
 import { useDeck } from "@/app-shell/deck-context";
 import { Chip, Section, SliderRow } from "@/components/common/controls";
 import { Icon } from "@/components/common/icon";
+import { SlideStage } from "@/components/slide/slide-stage";
 import { SlideView } from "@/components/slide/slide-view";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 
@@ -32,9 +32,9 @@ export function MotionTab() {
       {sl && (
         <div className="flex flex-col gap-2">
           <div className="overflow-hidden rounded-lg">
-            <div key={seed} style={{ animation: transitionCss(tr === "inherit" ? o.transition : tr) }}>
+            <SlideStage id={`${seed}`} place={0} transition={preview?.kind === "an" ? "none" : tr === "inherit" ? o.transition : tr} before={deck.slides[current - 1] ? <SlideView slide={deck.slides[current - 1]} index={current - 1} total={deck.slides.length} look={look} /> : null}>
               <SlideView slide={{ ...sl, dir: { ...sl.dir, animate: an } }} index={current} total={deck.slides.length} look={look} opts={{ animate: true, seed }} />
-            </div>
+            </SlideStage>
           </div>
           <button type="button" onClick={() => { setPreview(null); replay(); }} className="flex items-center gap-1.5 self-end text-xs text-muted-foreground hover:text-foreground">
             <Icon name="arrow-counter-clockwise" /> Replay

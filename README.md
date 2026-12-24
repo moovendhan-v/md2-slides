@@ -49,7 +49,7 @@ Environment variables (see `.env.example`):
 - **GitHub sign-in** (OAuth), then pick the repositories to work with — only those are shown, and trees/files load on demand. Live repository browser, per-file dirty state, commit dialog with line diffs — pushes a real commit or opens a pull request.
 - **Editor**: colour-coded Markdown, `/` block inserter with live previews, ⌘K palette, problems panel, format, `.md`/PDF export.
 - **Auto-split**: a slide whose content would overflow continues on the next one, numbered like any other slide (display only — the Markdown is unchanged; opt out per slide with `<!-- split: false -->`). Long code, lists, tables and terminals are cut between rows.
-- **Pages** — a row of slides along the bottom: drag them left or right to arrange (or Alt+← →). Switch it off to see all slides below each other.
+- **Pages** — a row of slides along the bottom: drag them left or right to arrange (or Alt+← →). Switch it off to see all slides below each other. The pages of a long slide can be moved, or given a transition, one by one: they then become slides of their own.
 - **Live preview** — click any block to restyle it, transform it into another block type, or edit images.
 - **Customizer**: 4 palettes × dark/light, accents, 6 backgrounds, 5 font pairings, glass, radius, density, aspect ratio, per-slide layouts / colours / padding, 21 transitions and 8 block animations.
 - **Templates**: decks, single slides and community templates — searched and paged inside the Wasm store; save any deck as a template.
@@ -127,7 +127,7 @@ GitHub Actions --> Vercel: deploy
 
 - `=>` is the main path, `->` a normal arrow, `-->` a dashed one, `<->` goes both ways. The text after the colon is the label.
 - `Name { … }` draws a box, `Name | text` adds a small line underneath, and `Name [logo]` picks a logo or [Phosphor](https://phosphoricons.com) icon.
-- **Playground:** `/playground` draws diagrams without an account. Saving one as a slide asks to sign in with GitHub.
+- **Playground:** `/playground` draws diagrams without an account, on dark or white. Export them as PowerPoint (editable shapes), draw.io (connected arrows) or a PNG picture. Saving one as a slide asks to sign in with GitHub.
 - **Code:** `src/domain/arch` reads the text (`parse.ts`), places everything (`layout.ts`) and finds the arrows' ways (`route.ts`). The slide component is `src/components/slide/blocks/arch-block.tsx`.
 - **Logos:** `node scripts/arch-logos.mjs` builds them from [gilbarbara/logos](https://github.com/gilbarbara/logos) and [Simple Icons](https://simpleicons.org) (both CC0). The logos are trademarks of their owners and only name the products in a diagram.
 - The look is inspired by [stack-diagram](https://github.com/caru-ini/stack-diagram).
