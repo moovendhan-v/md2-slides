@@ -79,9 +79,10 @@ The full Markdown syntax is in [`public/llms-full.txt`](public/llms-full.txt).
 The MCP server plus two skills, `/md2slides:deck` and `/md2slides:architecture`. This repository is its own marketplace (`.claude-plugin/marketplace.json`):
 
 ```bash
-claude plugin marketplace add moovendhan-v/md2-slides
-claude plugin install md2slides@md2slides
+claude plugin install md2slides --marketplace moovendhan-v/md2-slides
 ```
+
+Before Claude Code 2.1.292, run `claude plugin marketplace add moovendhan-v/md2-slides` and then `claude plugin install md2slides@md2slides`.
 
 How to release it and submit it to Anthropic's directory: [docs/publishing.md](docs/publishing.md#claude-plugin).
 

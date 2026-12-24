@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/common/icon";
+import { BRAND } from "@/lib/brand";
 import { HERO } from "./content";
 import { CopyCommand } from "./copy-command";
 import { DEMO_DECK_HASH } from "./demo-link";
@@ -26,7 +27,7 @@ export function Hero({ signedIn }: { signedIn: boolean }) {
             <Icon name="play" /> View a demo deck
           </a>
         </div>
-        <CopyCommand command="npx -y md2slides-mcp" hint="Let Claude write decks into your repo" />
+        <CopyCommand command={BRAND.pluginInstall} hint="Let Claude Code write your slides" />
       </div>
       <div className="relative mx-auto mt-14 max-w-6xl px-5">
         <LiveDemo />
