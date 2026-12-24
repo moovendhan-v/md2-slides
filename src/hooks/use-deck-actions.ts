@@ -9,9 +9,11 @@ import { duplicateBlock, insertAtOffset, removeBlock, setFenceArg, setImageArg, 
 import { setDirective, setLayout, setLayoutImage } from "@/domain/source/directives";
 import { removeMeta, writeMeta } from "@/domain/source/frontmatter";
 import { appendSlides, deleteSlide, duplicateSlide, formatSource, insertAtLine, insertSlideAfter, splitAtHeadings } from "@/domain/source/slides";
-import { moveSlideAt } from "@/domain/source/outline-edit";
+import { authored, canSeparate, movePage, separatePages } from "@/domain/source/pages";
 import { transformBlock } from "@/domain/source/transform";
-import { useDeck } from "@/app-shell/deck-context";
+import { paginate } from "@/domain/deck/paginate";
+import { useEngine } from "@/engine/provider";
+import { readFrom, useDeck } from "@/app-shell/deck-context";
 import { useEditor } from "@/stores/editor";
 import { usePresent } from "@/stores/present";
 import { useUi } from "@/stores/ui";
@@ -27,17 +29,19 @@ const OWN: Record<string, string[]> = { mode: ["bgColor", "textColor"], theme: [
  */
 export function useDeckActions() {
   const active = useDeck();
+  const engine = useEngine();
   return useMemo(() => {
     const ws = () => useWorkspace.getState();
     const src = () => ws().files[ws().activeKey] ?? "";
     const apply = (next: string) => ws().setSource(next);
     /** Apply an edit that is easy to regret, and offer to take it back. */
-    const applyWithUndo = (next: string, message: string) => {
+    const applyWithUndo = (next: string, message: string, position?: "top-center") => {
       const key = ws().activeKey;
       const before = src();
       apply(next);
       toast(message, {
         duration: 8000,
+        position,
         action: {
           label: "Undo",
           onClick: () => {
@@ -52,6 +56,8 @@ export function useDeckActions() {
     const slideAt = (i?: number) => active.deck.slides[i ?? active.current];
     /** Display index (parts included) → authored slide index. */
     const srcIndex = (i: number) => active.deck.slides[i]?.sourceIndex ?? i;
+    /** Lay a changed text out as pages, to see whether they still fit. */
+    const show = (text: string) => paginate(engine.parse(text, readFrom(active.repo)), active.options);
     const focus = (line: number) => setTimeout(() => editor().jumpTo(line), 30);
 
     return {
@@ -59,8 +65,15 @@ export function useDeckActions() {
         // A theme or font picked now replaces the deck's own colours or fonts, which would hide it.
         apply(writeMeta((OWN[key] ?? []).reduce(removeMeta, src()), key, String(value))),
       setDirective: (key: string, value: string | null, index?: number) => {
-        const sl = slideAt(index);
-        if (sl) apply(setDirective(src(), sl, key, value));
+        const i = index ?? active.current;
+        const sl = slideAt(i);
+        if (!sl) return;
+        // How a slide comes in is up to each page; everything else goes for the whole of a long slide.
+        if (key !== "transition" || (sl.parts ?? 1) < 2 || !canSeparate(src(), active.deck, i)) return apply(setDirective(src(), sl, key, value));
+        if ((sl.dir[key] || null) === (value || null)) return;
+        const apart = separatePages(authored(src(), active.deck), active.deck, i, show);
+        applyWithUndo(setDirective(apart.src, { ...sl, startLine: apart.lines[i] }, key, value), "Now separate slides, so each can have its own transition", "top-center");
+        editor().set({ curLine: apart.lines[i] });
       },
       setLayout: (layout: string) => {
         const sl = slideAt();
@@ -100,13 +113,11 @@ export function useDeckActions() {
         const parts = active.deck.slides[i]?.parts ?? 1;
         applyWithUndo(next, parts > 1 ? `Deleted, with all ${parts} parts` : `Slide ${i + 1} deleted`);
       },
-      /** Move a slide (with all its parts) to the place of another. `jump`: also go to it in the text. */
+      /** Move a page to the place of another. A page of a long slide becomes a slide. `jump`: also go to it in the text. */
       moveSlide: (from: number, to: number, jump = true): boolean => {
-        const [a, b] = [active.deck.slides[from], active.deck.slides[to]];
-        if (!a || !b || a.startLine === b.startLine) return false;
-        const moved = moveSlideAt(src(), a.startLine, b.startLine);
-        if (moved.src === src()) return false;
-        applyWithUndo(moved.src, `Slide ${from + 1} moved to ${to + 1}`);
+        const moved = movePage(src(), active.deck, from, to, show);
+        if (!moved) return false;
+        applyWithUndo(moved.src, `Slide ${from + 1} moved to ${to + 1}${moved.separated ? ". The pages are now separate slides" : ""}`);
         // Together with the new text, so the slide in view stays the same one.
         editor().set({ curLine: moved.line });
         if (jump) focus(moved.line);
@@ -194,7 +205,7 @@ export function useDeckActions() {
         usePresent.getState().start(from ?? active.current, overview);
       },
     };
-  }, [active]);
+  }, [active, engine]);
 }
 
 export type DeckActions = ReturnType<typeof useDeckActions>;

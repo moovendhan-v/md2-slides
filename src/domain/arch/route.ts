@@ -8,6 +8,9 @@ import { GRID, monoWidth, ROLE, TILE, type Placed, type Rect } from "./layout";
  */
 
 export interface Route {
+  /** What it joins: ids of nodes or groups. */
+  from: string;
+  to: string;
   kind: EdgeKind;
   both: boolean;
   points: [number, number][];
@@ -320,7 +323,7 @@ export function routeArch(placed: Placed, edges: ArchEdge[]): { routes: Route[];
   edges.forEach((e, i) => {
     const points = found.get(i);
     if (!points) return;
-    const route: Route = { kind: e.kind, both: !!e.both, points };
+    const route: Route = { from: e.from, to: e.to, kind: e.kind, both: !!e.both, points };
     if (e.label) {
       const r = placeLabel(i, e.label, points);
       labels.push(r);

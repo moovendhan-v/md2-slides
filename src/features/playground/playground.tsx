@@ -6,15 +6,17 @@ import { Icon } from "@/components/common/icon";
 import { DiagramEditor } from "@/components/editor/diagram-editor";
 import { typeInto } from "@/components/editor/use-suggestions";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { diagramMarkdown } from "@/domain/source/diagram-deck";
 import { cn } from "@/lib/utils";
-import { readDraft, writeDraft, type Diagram } from "./draft";
+import { readDraft, readLight, writeDraft, writeLight, type Diagram } from "./draft";
 import { EXAMPLES, LINES } from "./examples";
-import { downloadPng } from "./png";
+import { diagramPng, saveDrawio, savePng, savePptx } from "./export";
 
 /** Draw architecture diagrams by typing. Nothing here needs an account; `onSave` turns one into a deck. */
 export function Playground({ onSave }: { onSave: (d: Diagram) => void }) {
   const [d, setD] = useState(readDraft);
+  const [light, setLight] = useState(readLight);
   const [busy, setBusy] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => void writeDraft(d), [d]);
@@ -38,17 +40,21 @@ export function Playground({ onSave }: { onSave: (d: Diagram) => void }) {
       () => toast("Copied. Paste it into any deck."),
       () => toast.error("This browser didn't allow copying"),
     );
-  const png = async () => {
-    const picture = stage.current?.querySelector<HTMLElement>('[role="img"]');
-    if (!picture) return;
+  const picture = () => stage.current!.querySelector<HTMLElement>('[role="img"]')!;
+  const run = async (what: () => Promise<unknown>) => {
     setBusy(true);
     try {
-      await downloadPng(picture, d.name);
+      await what();
     } catch (e) {
-      toast.error(`Could not make the picture: ${(e as Error).message}`);
+      toast.error(`Could not export the diagram: ${(e as Error).message}`);
     } finally {
       setBusy(false);
     }
+  };
+  const copyPicture = async () => {
+    // Safari only allows this straight after the click, so the picture is given as a promise.
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": diagramPng(picture(), !light) })]);
+    toast("Picture copied");
   };
 
   return (
@@ -64,12 +70,46 @@ export function Playground({ onSave }: { onSave: (d: Diagram) => void }) {
           className="h-9 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-2 text-sm font-medium outline-none hover:border-border focus:border-ring sm:max-w-72"
         />
         <div className="hidden flex-1 sm:block" />
-        <Button variant="ghost" className="h-9 gap-1.5 px-2.5 text-[13px]" disabled={empty} onClick={() => void copy()} aria-label="Copy Markdown" title="Copy as Markdown, for a deck">
-          <Icon name="copy" /> <span className="hidden md:inline">Copy Markdown</span>
+        <Button
+          variant="ghost" className="size-9 p-0 text-base" aria-pressed={light} aria-label="White background" title={light ? "Draw it on dark" : "Draw it on white, for documents"}
+          onClick={() => {
+            setLight(!light);
+            writeLight(!light);
+          }}
+        >
+          <Icon name={light ? "moon" : "sun"} />
         </Button>
-        <Button variant="ghost" className="h-9 gap-1.5 px-2.5 text-[13px]" disabled={empty || busy} onClick={() => void png()} aria-label="Download picture" title="Download as a PNG picture">
-          <Icon name={busy ? "circle-notch" : "download-simple"} className={cn(busy && "animate-spin")} /> <span className="hidden md:inline">Picture</span>
-        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="h-9 gap-1.5 px-2.5 text-[13px]" disabled={empty || busy} aria-label="Export" title="Export">
+              <Icon name={busy ? "circle-notch" : "export"} className={cn(busy && "animate-spin")} /> <span className="hidden sm:inline">Export</span> <Icon name="caret-down" className="text-xs opacity-60" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-72">
+            {(
+              [
+                ["presentation-chart", "PowerPoint", "Shapes, texts and arrows you can edit", () => void run(() => savePptx(d, !light))],
+                ["flow-arrow", "draw.io", "Move things, and the arrows follow", () => void run(() => saveDrawio(d, !light))],
+                ["image", "Picture", "A sharp PNG file", () => void run(() => savePng(d, picture(), !light))],
+                null,
+                ["copy", "Copy picture", "Paste it into a chat or document", () => void run(copyPicture)],
+                ["markdown-logo", "Copy Markdown", "Paste it into any deck", () => void copy()],
+              ] as const
+            ).map((item) =>
+              item ? (
+                <DropdownMenuItem key={item[1]} aria-label={item[1]} onClick={item[3]} className="items-start gap-2.5 py-2">
+                  <Icon name={item[0]} className="mt-0.5 text-base text-blue-400" />
+                  <span className="flex flex-col">
+                    <span className="text-[13px] font-medium">{item[1]}</span>
+                    <span className="text-xs text-muted-foreground">{item[2]}</span>
+                  </span>
+                </DropdownMenuItem>
+              ) : (
+                <DropdownMenuSeparator key="copy" />
+              ),
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
         <Button className="h-9 gap-1.5 bg-blue-600 px-3.5 text-[13px] font-semibold text-white hover:bg-blue-500" disabled={empty} onClick={() => onSave(d)}>
           <Icon name="floppy-disk" /> Save as slide
         </Button>
@@ -92,7 +132,7 @@ export function Playground({ onSave }: { onSave: (d: Diagram) => void }) {
         </button>
       </div>
       <div ref={stage} className="flex min-h-0 flex-1 bg-[radial-gradient(circle,rgba(255,255,255,.07)_1px,transparent_1px)] bg-[size:22px_22px] [&_textarea]:selection:bg-blue-400/35">
-        <DiagramEditor dark value={d.code} onChange={(code) => setD((was) => ({ ...was, code }))} />
+        <DiagramEditor dark darkPicture={!light} value={d.code} onChange={(code) => setD((was) => ({ ...was, code }))} />
       </div>
       <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-t border-border px-3 py-2 sm:px-4" role="group" aria-label="Add a line">
         <span className="shrink-0 pr-1 text-xs text-muted-foreground">Add a line</span>

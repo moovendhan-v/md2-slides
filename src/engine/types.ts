@@ -64,7 +64,7 @@ export interface Block {
   source?: Block;
   /** First code line index of a split code chunk (keeps numbering/highlights). */
   codeOffset?: number;
-  /** First row index of a split list. */
+  /** First row index of a split list, table or terminal. */
   rowOffset?: number;
 }
 

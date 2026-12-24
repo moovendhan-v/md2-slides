@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ArchView } from "@/components/slide/blocks/arch-block";
 import { highlightArch } from "@/domain/deck/highlight";
+import { cn } from "@/lib/utils";
 import { useSuggestions } from "./use-suggestions";
 
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
@@ -24,12 +25,14 @@ interface Props {
   readOnly?: boolean;
   dark: boolean;
   accent?: string;
+  /** The picture on white while the text stays dark, or the other way round. Follows `dark` if left out. */
+  darkPicture?: boolean;
   /** Set to the text box, to put the cursor in it. */
   sourceRef?: RefObject<HTMLTextAreaElement | null>;
 }
 
 /** An architecture diagram as text beside its picture; below each other where there is no room. */
-export function DiagramEditor({ value, onChange, readOnly = false, dark, accent, sourceRef }: Props) {
+export function DiagramEditor({ value, onChange, readOnly = false, dark, darkPicture = dark, accent, sourceRef }: Props) {
   const text = useRef<HTMLTextAreaElement>(null);
   const rows = useRef<(HTMLDivElement | null)[]>([]);
   const suggestions = useSuggestions({ source: text, row: (line) => rows.current[line], lineHeight: LINE, arch: true });
@@ -78,10 +81,10 @@ export function DiagramEditor({ value, onChange, readOnly = false, dark, accent,
             />
           </div>
         )}
-        <div className="min-h-0 min-w-0 flex-[2] overflow-auto p-6">
+        <div className={cn("min-h-0 min-w-0 flex-[2] overflow-auto p-6 transition-colors duration-300", dark && !darkPicture && "bg-white")}>
           <div className="grid min-h-full place-items-center">
             {value.trim() ? (
-              <ArchView code={value} look={diagramLook(dark, accent)} size={() => "11px"} noteSize="12px" />
+              <ArchView code={value} look={diagramLook(darkPicture, accent)} size={() => "11px"} noteSize="12px" />
             ) : (
               <p className="text-sm text-muted-foreground">Write a name, or an arrow like User -&gt; API, to start.</p>
             )}

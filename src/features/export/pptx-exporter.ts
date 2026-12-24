@@ -64,6 +64,16 @@ function baseColor(slide: Element): Rgba {
   return stop ? over(stop, black) : black;
 }
 
+/** One slide, 16:9, from any element drawn like a slide. Everything on it can be edited in PowerPoint. */
+export async function elementToPptx(el: HTMLElement, title: string): Promise<Blob> {
+  const { default: PptxGenJS } = await import("pptxgenjs");
+  const pptx = new PptxGenJS();
+  pptx.title = title;
+  pptx.layout = "LAYOUT_WIDE";
+  await editableSlide(pptx.addSlide(), el, SLIDE_H / el.getBoundingClientRect().height);
+  return (await pptx.write({ outputType: "blob" })) as Blob;
+}
+
 /** Rebuild one slide from PowerPoint text boxes, shapes, tables and pictures. */
 async function editableSlide(out: Slide, el: HTMLElement, scale: number) {
   const { domToCanvas } = await import("modern-screenshot");

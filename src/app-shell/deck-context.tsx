@@ -27,6 +27,9 @@ export interface ActiveDeck {
   current: number;
 }
 
+/** Reads another file of the repository, for `<<<` imports. */
+export const readFrom = (repo: string) => (p: string) => useWorkspace.getState().files[`${repo}::${p.replace(/^\.?\//, "")}`];
+
 const Ctx = createContext<ActiveDeck | null>(null);
 
 /**
@@ -48,8 +51,7 @@ export function DeckProvider({ children }: { children: ReactNode }) {
   const parsed = useMemo(() => {
     // Other files are read at parse time (imports), so edits elsewhere never force a re-parse here.
     const files = useWorkspace.getState().files;
-    const read = (p: string) => files[`${repo}::${p.replace(/^\.?\//, "")}`];
-    const deck = engine.parse(src, read);
+    const deck = engine.parse(src, readFrom(repo));
     // `<!-- src: ./other.md -->` pulls another file's slides in place.
     deck.slides = deck.slides.flatMap((sl) => {
       const rel = sl.dir.src;

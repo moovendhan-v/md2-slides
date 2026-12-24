@@ -2,13 +2,13 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { slideFocusLine, slideLabel } from "@/domain/deck/queries";
-import { transitionCss } from "@/domain/deck/slide-frame";
 import { slideNumber } from "@/domain/deck/paginate";
 import { useDeck } from "@/app-shell/deck-context";
 import { toast } from "sonner";
 import { Icon } from "@/components/common/icon";
 import { SizeMenu } from "@/components/common/size-menu";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { SlideStage } from "@/components/slide/slide-stage";
 import { SlideView } from "@/components/slide/slide-view";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { useSlideUnits } from "@/hooks/use-slide-units";
@@ -72,7 +72,7 @@ function AllSlides() {
                 <div className="flex items-center gap-2 text-xs">
                   <span className={cn("font-mono transition-colors", i === current ? "text-blue-400" : "text-muted-foreground")}>{slideNumber(i)}</span>
                   <span className="flex-1 truncate text-foreground/85">{slideLabel(sl, i)}</span>
-                  {u.count > 1 && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground" title="Too long for one slide, so it continues on the next. Add <!-- split: false --> to keep it on one slide.">part {part + 1} of {u.count}</span>}
+                  {(sl.parts ?? 1) > 1 && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground" title="Too long for one slide, so it continues on the next. Add <!-- split: false --> to keep it on one slide.">part {(sl.part ?? 0) + 1} of {sl.parts}</span>}
                   {sl.imported && <span className="rounded bg-card px-1.5 text-[10px] text-muted-foreground">⎘ {sl.imported}</span>}
                   {sl.notes.trim() && (
                     <span className="flex items-center gap-1 text-pink-400">
@@ -126,9 +126,12 @@ function FocusSlide() {
   return (
     // As wide as the pane, but no taller than fits with everything around the slide.
     <div className="mx-auto flex min-h-full flex-col justify-center gap-3" style={{ width: `calc(max(280px, min(100cqw, (100cqh - ${chrome}px) * ${look.aspect})) * ${zoom / 100})` }}>
-      <div key={`${seed} ${unit.key} ${i - unit.from}`} data-current-slide {...slideDrop(i)} className="rounded-lg shadow-xl ring-1 shadow-black/30 ring-border" style={{ animation: transitionCss(sl.dir.transition || options.transition) }}>
+      <SlideStage
+        id={`${seed} ${unit.key} ${i - unit.from}`} place={i} transition={sl.dir.transition || options.transition} data-current-slide {...slideDrop(i)} className="rounded-lg shadow-xl ring-1 shadow-black/30 ring-border"
+        before={deck.slides[i - 1] ? <SlideView slide={deck.slides[i - 1]} index={i - 1} total={deck.slides.length} look={look} /> : null}
+      >
         <SlideView slide={sl} index={i} total={deck.slides.length} look={look} opts={opts} />
-      </div>
+      </SlideStage>
       {parts > 1 && <LongSlideNote i={i} parts={parts} />}
       {sl.notes.trim() && <p className="rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{sl.notes}</p>}
     </div>

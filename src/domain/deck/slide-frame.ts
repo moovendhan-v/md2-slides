@@ -1,6 +1,6 @@
 import type { Slide } from "@/engine/types";
 import { isRepoImage } from "./assets";
-import { ANIMS, MEDIA_LAYOUTS } from "./constants";
+import { ANIMS, TRANSITIONS, MEDIA_LAYOUTS } from "./constants";
 import type { Look } from "./look";
 import { blockCount } from "./queries";
 
@@ -128,6 +128,15 @@ export function slideFrame(sl: Slide, idx: number, look: Look, animate: boolean)
 export const animCss = (name: string, i: number, stagger: number) =>
   !name || name === "none" ? "none" : `m2s-${name} .6s cubic-bezier(.2,.7,.2,1) ${i * stagger}ms both`;
 
-/** CSS animation for a slide transition. */
-export const transitionCss = (name: string | undefined, dur = ".6s") =>
-  name && name !== "none" && name !== "inherit" ? `tr-${name} ${dur} cubic-bezier(.2,.7,.2,1) both` : "none";
+export const hasTransition = (name: string | undefined) => name !== "none" && (TRANSITIONS as readonly string[]).includes(name ?? "");
+
+/** Transitions in which the slide that leaves moves too. In the others it waits under the new one. */
+const BOTH = new Set(["slide", "slide-right", "slide-up", "slide-down", "push", "zoom", "zoom-out", "flip", "flip-x", "cube"]);
+/** Transitions that travel far take a little longer. */
+const LONG = new Set(["push", "cube", "flip", "flip-x", "drop", "swing", "iris"]);
+
+/** CSS animation for a slide coming in, or `leaving`. Both start slowly and land softly. */
+export function transitionCss(name: string, leaving = false): string {
+  if (!hasTransition(name) || (leaving && !BOTH.has(name))) return "none";
+  return `tr-${name}${leaving ? "-leave" : ""} ${LONG.has(name) ? ".75s" : ".6s"} cubic-bezier(.45,.05,.1,1) both`;
+}
