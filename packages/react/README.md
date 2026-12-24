@@ -39,6 +39,24 @@ export function DeckEditor({ markdown, save }: { markdown: string; save: (md: st
 `setWasmUrl(url)` serves the engine's WebAssembly from another URL. By default your bundler serves
 the copy that ships in `dist/`.
 
+## Architecture diagrams on their own
+
+The same diagrams as in ` ```arch ` blocks on slides, for any page. This entry leaves out the slide engine.
+
+```tsx
+import { ArchDiagram, ArchEditor } from "@cybertechmind/md2slides-react/diagram";
+import "@cybertechmind/md2slides-react/styles.css";
+
+<ArchDiagram code={`User => Next.js: HTTPS\nNext.js -> Postgres`} />
+
+<div style={{ height: 560 }}>
+  <ArchEditor value={text} onChange={setText} />
+</div>
+```
+
+`ArchDiagram` draws the text. `ArchEditor` puts coloured text beside the diagram, or only the diagram with
+`readOnly`. Both take `theme` and `accent`.
+
 ## Notes
 
 - **One studio per page.** md2slides' editor state is shared by the page.
@@ -51,7 +69,7 @@ the copy that ships in `dist/`.
   - Images in decks need `img-src` to allow their hosts.
 - **Styles are scoped.** Tailwind's preflight and the studio's utilities apply only inside
   `.m2s-root`, using CSS `@scope`, so your page's styles are untouched.
-- **Vite dev server.** Add `optimizeDeps: { exclude: ["@cybertechmind/md2slides-react"] }` so the `.wasm` and font
+- **Vite dev server.** Add `optimizeDeps: { exclude: ["@cybertechmind/md2slides-react", "@cybertechmind/md2slides-react/diagram"] }` so the `.wasm` and font
   URLs resolve. Production builds need nothing extra.
 
 ## Building

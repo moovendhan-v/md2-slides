@@ -83,6 +83,13 @@ function codeSegs(line: string): ColorSeg[] {
   return out.length ? out : [{ t: " ", c: CODE.fg }];
 }
 
+/** Colour one line of an architecture diagram. */
+export function highlightArch(line: string): ColorSeg[] {
+  const out: ColorSeg[] = [];
+  for (const [s, k] of archTokens(line)) push(out, s, ARCH[k]);
+  return out.length ? out : [{ t: " ", c: MD.tx }];
+}
+
 /**
  * Colour deck Markdown, line by line. Unlike `highlightMarkdown` it knows which lines are inside a
  * ``` block: architecture diagrams get their own colours, and other code isn't read as Markdown.
@@ -94,11 +101,7 @@ export function highlightDeck(lines: string[], frontMatterEnd = 0): ColorSeg[][]
     if (fence) {
       if (l.startsWith(fence.mark) && !l.replaceAll("`", "")) fence = null;
       else if (!fence.arch) return codeSegs(t);
-      else {
-        const out: ColorSeg[] = [];
-        for (const [s, k] of archTokens(t)) push(out, s, ARCH[k]);
-        return out.length ? out : [{ t: " ", c: MD.tx }];
-      }
+      else return highlightArch(t);
     } else {
       const open = l.match(/^(`{3,})\s*([\w-]*)[^`]*$/);
       if (open) fence = { mark: open[1], arch: /^arch(itecture)?$/i.test(open[2]) };
