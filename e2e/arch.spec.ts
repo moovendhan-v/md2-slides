@@ -96,5 +96,5 @@ test("mistakes are pointed out under the diagram and in the editor's list", asyn
   await open(page, github);
   await page.getByRole("button", { name: /^Problems/ }).click();
   await page.getByRole("button", { name: /"AWS" is not closed/ }).click();
-  await expect(page.locator("[data-slide-frame]").getByText('Line 1: "AWS" is not closed. Add a line with }')).toBeVisible();
+  await expect(page.locator("[data-current-slide]").getByText('Line 1: "AWS" is not closed. Add a line with }')).toBeVisible();
 });

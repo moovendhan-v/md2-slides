@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { buildPdf } from "@/features/export/pdf-exporter";
 import { saveBlob } from "@/features/export/save-blob";
 import type { TemplateRecord } from "@/engine/types";
+import { diagramDeck } from "@/domain/source/diagram-deck";
 import { applyKit } from "@/domain/brand/kit";
 import { readBrandKit } from "@/features/brand/use-brand-kit";
 import { buildFrontMatter, stripFrontMatter } from "@/domain/source/frontmatter";
@@ -62,6 +63,8 @@ export function useFileActions() {
     return {
       openFile,
       createFromTemplate,
+      /** A diagram from the playground, as a new deck. */
+      createFromDiagram: (name: string, code: string) => createFromTemplate(diagramDeck(name, code)),
       newDeck: () => createFromTemplate({ id: "untitled", name: "Untitled deck", look: {}, md: "^ Kicker\n# Untitled deck\nStart typing. Type / on an empty line to insert a block." }),
       saveAsTemplate: async () => {
         const m = active.deck.meta;

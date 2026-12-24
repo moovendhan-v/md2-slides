@@ -27,7 +27,7 @@ export function CustomizePanel({ overlay }: { overlay: boolean }) {
   return (
     <aside
       className={cn(
-        "flex w-[300px] shrink-0 flex-col border-l border-border bg-background",
+        "ui-from-right flex w-[300px] shrink-0 flex-col border-l border-border bg-background",
         overlay && "absolute inset-y-0 right-0 z-30 shadow-[0_0_0_9999px_rgba(0,0,0,.5)]",
       )}
     >

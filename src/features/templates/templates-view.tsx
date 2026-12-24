@@ -7,17 +7,19 @@ import { Pager } from "@/components/common/pager";
 import { Icon } from "@/components/common/icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useTemplateCategories, useTemplatesQuery } from "@/hooks/use-queries";
+import { useTemplateCategories, useTemplatePages } from "@/hooks/use-queries";
+import { useScrollPages } from "@/hooks/use-scroll-pages";
 import { useFileActions } from "@/hooks/use-file-actions";
 import { useUi } from "@/stores/ui";
 import { CONTRIBUTORS, type Contributor } from "@/data";
-import { TemplateCard } from "./template-card";
+import { TemplateCard, TemplateSkeleton } from "./template-card";
 import { TemplatePreviewDialog } from "./template-preview-dialog";
 import { ContributorCard } from "@/features/community/contributor-card";
 import { ContributorProfileDialog } from "@/features/community/contributor-profile-dialog";
 import { BRAND } from "@/lib/brand";
 
-const PER = 9;
+/** Templates per page. Only the pages around the one in view are loaded and drawn. */
+const PER = 12;
 
 type TabSource = "builtin" | "single" | "community" | "contributors";
 
@@ -25,7 +27,6 @@ export function TemplatesView() {
   const [source, setSource] = useState<TabSource>("builtin");
   const [category, setCategory] = useState("All");
   const [q, setQ] = useState("");
-  const [page, setPage] = useState(0);
   const [preview, setPreview] = useState<TemplateRecord | null>(null);
   const [contributorProfile, setContributorProfile] = useState<Contributor | null>(null);
   const [contributorGithub, setContributorGithub] = useState<string | null>(null);
@@ -34,19 +35,12 @@ export function TemplatesView() {
   const { createFromTemplate } = useFileActions();
 
   const querySource = (source === "contributors" ? "community" : source) as Exclude<TemplateSource, "all">;
-  const { data, isFetching } = useTemplatesQuery({ source: querySource, category, q, page, per: PER });
-  const cats = ["All", ...(useTemplateCategories(querySource).data ?? [])];
-
   const scroller = useRef<HTMLDivElement>(null);
-  const goTo = (n: number) => {
-    setPage(n);
-    scroller.current?.scrollTo({ top: 0 });
-  };
-
-  const reset = (fn: () => void) => {
-    fn();
-    setPage(0);
-  };
+  const [total, setTotal] = useState(0);
+  const { page, goTo, near } = useScrollPages(scroller, { list: `${source} ${category} ${q}`, total, per: PER });
+  const found = useTemplatePages({ source: querySource, category, q }, PER, [page - 1, page, page + 1].filter((p) => p >= 0 && p * PER < total));
+  if (found.total != null && found.total !== total) setTotal(found.total);
+  const cats = ["All", ...(useTemplateCategories(querySource).data ?? [])];
 
   const filteredContributors = useMemo(() => {
     if (source !== "contributors") return [];
@@ -96,12 +90,10 @@ export function TemplatesView() {
         <div className="flex flex-wrap items-center gap-3">
           <Seg
             value={source}
-            onChange={(v) =>
-              reset(() => {
-                setSource(v);
-                setCategory("All");
-              })
-            }
+            onChange={(v) => {
+              setSource(v);
+              setCategory("All");
+            }}
             options={[
               { id: "builtin", label: "Decks" },
               { id: "single", label: "Single slides" },
@@ -111,14 +103,14 @@ export function TemplatesView() {
           />
           {source !== "contributors" &&
             (cats.length <= 11 ? (
-              <Seg pill value={category} onChange={(v) => reset(() => setCategory(v))} options={cats.map((id) => ({ id, label: id }))} />
+              <Seg pill value={category} onChange={setCategory} options={cats.map((id) => ({ id, label: id }))} />
             ) : (
               // Too many for buttons.
               <div className="relative">
                 <select
                   aria-label="Category"
                   value={category}
-                  onChange={(e) => reset(() => setCategory(e.target.value))}
+                  onChange={(e) => setCategory(e.target.value)}
                   className="h-9 appearance-none rounded-md border border-zinc-800 bg-transparent pr-8 pl-3 text-[13px] outline-none focus-visible:border-ring [&>option]:bg-popover"
                 >
                   {cats.map((c) => (
@@ -134,7 +126,7 @@ export function TemplatesView() {
             <Icon name="magnifying-glass" className="absolute top-1/2 left-3 -translate-y-1/2 text-zinc-500" />
             <Input
               value={q}
-              onChange={(e) => reset(() => setQ(e.target.value))}
+              onChange={(e) => setQ(e.target.value)}
               placeholder={source === "contributors" ? "Search contributors…" : "Search templates…"}
               className="h-9 border-zinc-800 pl-9 text-[13px]"
             />
@@ -153,19 +145,23 @@ export function TemplatesView() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3" style={{ opacity: isFetching ? 0.7 : 1 }}>
-            {data?.items.map((t) => (
-              <TemplateCard
-                key={t.id}
-                template={t}
-                onOpen={() => setPreview(t)}
-                onAuthorClick={(github) => github && setContributorGithub(github)}
-              />
-            ))}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {Array.from({ length: total }, (_, i) => {
+              const t = near(i) ? found.items.get(i) : undefined;
+              const pageStart = i % PER ? undefined : i / PER;
+              if (!t) return <TemplateSkeleton key={i} pageStart={pageStart} />;
+              return <TemplateCard key={i} template={t} pageStart={pageStart} onOpen={() => setPreview(t)} onAuthorClick={(github) => github && setContributorGithub(github)} />;
+            })}
           </div>
         )}
 
-        {source !== "contributors" && data && (data.total ? <Pager page={data.page} per={PER} total={data.total} noun="templates" onPage={goTo} /> : <p className="py-12 text-center text-sm text-zinc-500">No templates match</p>)}
+        {source !== "contributors" && total > PER && (
+          // Always in reach, however long the list is.
+          <div className="sticky bottom-3 z-10 rounded-xl border border-border bg-background/95 px-3 py-2 shadow-lg backdrop-blur">
+            <Pager page={page} per={PER} total={total} noun="templates" onPage={goTo} />
+          </div>
+        )}
+        {source !== "contributors" && found.total === 0 && <p className="py-12 text-center text-sm text-zinc-500">No templates match</p>}
       </div>
 
       <TemplatePreviewDialog template={preview} onClose={() => setPreview(null)} />

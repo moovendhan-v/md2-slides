@@ -1,6 +1,6 @@
 "use client";
 
-import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQueries, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import type { TemplateFilter, TemplateRecord, TemplateSource } from "@/engine/types";
 import { useServices } from "@/app-shell/services";
@@ -59,6 +59,27 @@ export async function ensureFile(qc: QueryClient, git: GitProvider, repo: Repo, 
 export function useTemplatesQuery(filter: TemplateFilter) {
   const { templates } = useServices();
   return useQuery({ queryKey: queryKeys.templates(filter), queryFn: () => templates.query(filter), placeholderData: keepPreviousData });
+}
+
+/**
+ * Pages of one long list of templates: the first tells how many there are, the others load as they are
+ * scrolled to. `near` are the pages around the one in view.
+ */
+export function useTemplatePages(filter: Omit<TemplateFilter, "page" | "per">, per: number, near: number[]) {
+  const { templates } = useServices();
+  const first = useTemplatesQuery({ ...filter, page: 0, per });
+  // While another search loads, the list is still the old one, and only its first page is known.
+  const pages = first.isPlaceholderData ? [] : near.filter((p) => p > 0);
+  const rest = useQueries({
+    queries: pages.map((page) => {
+      const f = { ...filter, page, per };
+      return { queryKey: queryKeys.templates(f), queryFn: () => templates.query(f) };
+    }),
+  });
+  const items = new Map<number, TemplateRecord>();
+  first.data?.items.forEach((t, i) => items.set(i, t));
+  pages.forEach((page, k) => rest[k]?.data?.items.forEach((t, i) => items.set(page * per + i, t)));
+  return { total: first.data?.total, items };
 }
 
 /** Categories that have templates in this source, A to Z. */

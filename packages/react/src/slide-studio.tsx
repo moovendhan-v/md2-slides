@@ -7,7 +7,7 @@ import { DeckProvider, useDeck } from "@/app-shell/deck-context";
 import { ServicesProvider } from "@/app-shell/services";
 import { SlideView } from "@/components/slide/slide-view";
 import { Icon } from "@/components/common/icon";
-import { Toaster } from "@/components/ui/sonner";
+import { AppToaster } from "@/components/shell/app-toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { encodeShare } from "@/domain/share/codec";
 import { EngineProvider } from "@/engine/provider";
@@ -52,7 +52,7 @@ function useDeckBridge(value: string, onChange: ((next: string) => void) | undef
     latest.current = value;
     useWorkspace.setState({ files: { [DECK_KEY]: value }, orig: { [DECK_KEY]: value }, activeKey: DECK_KEY });
     useEditor.getState().set({ curLine: 0, caret: 0, pick: null, jump: null, insertOpen: false, syntaxOpen: false });
-    useUi.getState().set({ view: "editor", modal: null, pane: "editor", previewMode: "all", printing: false });
+    useUi.getState().set({ view: "editor", modal: null, pane: "editor", printing: false });
     return null;
   });
 
@@ -330,7 +330,7 @@ export const SlideStudio: typeof import("./public-types").SlideStudio = function
       <Providers>
         <Studio readOnly={readOnly} root={root} {...rest} />
       </Providers>
-      {toaster && <Toaster theme={dark ? "dark" : "light"} position="bottom-center" />}
+      {toaster && <AppToaster theme={dark ? "dark" : "light"} />}
     </div>
   );
 };

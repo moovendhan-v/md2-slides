@@ -3,7 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { EngineProvider } from "@/engine/provider";
-import { Toaster } from "@/components/ui/sonner";
+import { AppToaster } from "@/components/shell/app-toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { BootScreen } from "@/components/shell/boot-screen";
 import { isSignedOut } from "@/services/git/github-provider";
@@ -20,7 +20,7 @@ export function Providers({ children }: { children: ReactNode }) {
         <EngineProvider fallback={<BootScreen label="Loading slide engine…" />}>
           <ServicesProvider>{children}</ServicesProvider>
         </EngineProvider>
-        <Toaster theme="dark" position="bottom-center" />
+        <AppToaster />
       </TooltipProvider>
     </QueryClientProvider>
   );

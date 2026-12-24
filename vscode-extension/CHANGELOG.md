@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.7 — 2026-12-24
+
+- Drag the pages along the bottom left or right to arrange your slides, or use Alt+← →. The Markdown follows, and Undo takes it back.
+- "Pages" in the status bar switches between one slide with its pages and all slides below each other, where slides can be moved up and down.
+- Slides glide, grow and fade into place when they are moved, added or shown differently.
+
 ## 0.3.6 — 2026-12-24
 
 - An md2slides icon in the sidebar lists the file you are editing, your slide decks and your other Markdown files. Click one to open it as slides; its buttons open the Markdown or present it.

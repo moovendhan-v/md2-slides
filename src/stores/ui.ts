@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type View = "editor" | "studio" | "templates" | "repo" | "profile";
+export type View = "editor" | "studio" | "templates" | "playground" | "repo" | "profile";
 export type Modal = "palette" | "commit" | "ai" | "newSlide" | "share" | "export" | "repos" | "shortcuts" | "brand" | "signOut" | null;
 export type CustomTab = "style" | "canvas" | "type" | "slide" | "motion" | "deck";
 
@@ -17,8 +17,8 @@ interface UiState {
   /** Wide screens: which of the two panes are open (at least one always is). */
   sourceOn: boolean;
   previewOn: boolean;
-  stripOn: boolean;
-  previewMode: "all" | "focus";
+  /** One slide with the row of pages along the bottom; off, all slides below each other. */
+  pagesOn: boolean;
   /** Size of the one slide shown, in percent of the pane. 100 fits. */
   slideZoom: number;
   modal: Modal;
@@ -41,8 +41,7 @@ export const useUi = create<UiState>((set) => ({
   pane: "editor",
   sourceOn: true,
   previewOn: true,
-  stripOn: true,
-  previewMode: "all",
+  pagesOn: true,
   slideZoom: 100,
   modal: null,
   width: 1400,

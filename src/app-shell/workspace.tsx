@@ -18,6 +18,8 @@ import { EditorView } from "@/features/editor/editor-view";
 import { NewSlideDialog } from "@/features/editor/new-slide-dialog";
 import { PrintRoot } from "@/features/present/print-root";
 import { EditorPresenter } from "@/features/present/editor-presenter";
+import { PlaygroundView } from "@/features/playground/playground-view";
+import { useSavedDiagram } from "@/features/playground/use-saved-diagram";
 import { ProfileView } from "@/features/profile/profile-view";
 import { RepoView } from "@/features/repo/repo-view";
 import { RepoPickerDialog } from "@/features/repos/repo-picker-dialog";
@@ -39,6 +41,7 @@ const VIEWS: Record<View, () => React.ReactNode> = {
   editor: () => <EditorView />,
   studio: () => <StudioView />,
   templates: () => <TemplatesView />,
+  playground: () => <PlaygroundView />,
   repo: () => <RepoView />,
   profile: () => <ProfileView />,
 };
@@ -46,6 +49,7 @@ const VIEWS: Record<View, () => React.ReactNode> = {
 function Shell() {
   useGlobalKeys();
   useRepoHostRegistration();
+  useSavedDiagram();
   useDraftSaving(useMeQuery().data?.user?.login ?? "");
   const view = useUi((s) => s.view);
   const presenting = usePresent((s) => s.active);
@@ -55,7 +59,7 @@ function Shell() {
       <AppHeader />
       <div className="relative flex min-h-0 flex-1">
         <AppSidebar />
-        <main className="flex min-w-0 flex-1 flex-col">{VIEWS[view]()}</main>
+        <main key={view} className="ui-fade flex min-w-0 flex-1 flex-col">{VIEWS[view]()}</main>
       </div>
       <CommandPalette />
       <CommitDialog />
