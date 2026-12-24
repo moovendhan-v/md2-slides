@@ -9,33 +9,14 @@ import { useEditor } from "@/stores/editor";
 import { pref, useSession } from "@/stores/session";
 import { useActiveSource, useWorkspace } from "@/stores/workspace";
 import { cn } from "@/lib/utils";
-import { AutoSuggest } from "./auto-suggest";
+import { caretPoint } from "@/components/editor/caret-point";
+import { typeInto, useSuggestions } from "@/components/editor/use-suggestions";
+import { continueList } from "@/domain/source/typing";
 
 const LINE = 20;
 const PAD = 12;
 /** Line-number column. */
 const GUTTER = 48;
-
-/** Screen position of the caret at `col` of a mirror row, whichever wrapped line it is on. */
-function caretPoint(row: HTMLElement, col: number) {
-  const box = row.getBoundingClientRect();
-  const walk = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
-  for (let n = walk.nextNode(), left = col; n; n = walk.nextNode()) {
-    const len = n.textContent?.length ?? 0;
-    if (left > len) {
-      left -= len;
-      continue;
-    }
-    const at = document.createRange();
-    at.setStart(n, left);
-    at.collapse(true);
-    const rects = at.getClientRects();
-    const c = rects[rects.length - 1];
-    if (c) return { x: c.left, y: Math.floor((c.top - box.top) / LINE) * LINE + box.top + LINE };
-    break;
-  }
-  return { x: box.left, y: box.top + LINE };
-}
 
 /**
  * Plain `<textarea>` over a syntax-coloured mirror. Keeps native editing,
@@ -51,8 +32,7 @@ export function MarkdownEditor() {
   const ta = useRef<HTMLTextAreaElement>(null);
   const rows = useRef<(HTMLDivElement | null)[]>([]);
   const [scroll, setScroll] = useState({ top: 0, left: 0 });
-  const [suggestPos, setSuggestPos] = useState<{ x: number; y: number } | null>(null);
-  const [textBeforeCaret, setTextBeforeCaret] = useState("");
+  const suggestions = useSuggestions({ source: ta, row: (line) => rows.current[line], lineHeight: LINE });
 
   const lines = useMemo(() => {
     const L = src.split("\n");
@@ -72,39 +52,20 @@ export function MarkdownEditor() {
 
   const syncCaret = (el: HTMLTextAreaElement) => {
     const ln = el.value.slice(0, el.selectionStart).split("\n").length - 1;
-    const lineStr = el.value.slice(0, el.selectionStart).split("\n").pop() ?? "";
-    setTextBeforeCaret(lineStr);
-
-    // After the mirror has caught up with the text.
-    requestAnimationFrame(() => {
-      const row = rows.current[ln];
-      if (!row) return;
-      const p = caretPoint(row, lineStr.length);
-      setSuggestPos({ x: Math.min(p.x, window.innerWidth - 300), y: p.y + 4 });
-    });
-
     const st = useEditor.getState();
     if (ln !== st.curLine || el.selectionStart !== st.caret) set({ curLine: ln, caret: el.selectionStart });
   };
 
-  const handleSuggestSelect = (insertVal: string, replaceLen: number) => {
-    const el = ta.current;
-    if (!el) return;
-    const pos = el.selectionStart;
-    const before = el.value.slice(0, pos - replaceLen);
-    const after = el.value.slice(pos);
-    const nextText = before + insertVal + after;
-    setSource(nextText);
-    const nextCaret = before.length + insertVal.length;
-    requestAnimationFrame(() => {
-      el.focus();
-      el.setSelectionRange(nextCaret, nextCaret);
-      syncCaret(el);
-    });
-  };
-
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     const el = e.currentTarget;
+    if (suggestions.onKeyDown(e)) return;
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && el.selectionStart === el.selectionEnd) {
+      const next = continueList(el.value, el.selectionStart);
+      if (next) {
+        e.preventDefault();
+        typeInto(el, next.from, next.to, next.text);
+      }
+    }
     if (e.key === "Tab") {
       e.preventDefault();
       const a = el.selectionStart;
@@ -118,7 +79,7 @@ export function MarkdownEditor() {
         e.preventDefault();
         const ln = el.value.slice(0, el.selectionStart).split("\n").length - 1;
         const row = rows.current[ln];
-        const at = row ? caretPoint(row, 0) : { x: el.getBoundingClientRect().left, y: el.getBoundingClientRect().top + LINE };
+        const at = row ? caretPoint(row, 0, LINE) : { x: el.getBoundingClientRect().left, y: el.getBoundingClientRect().top + LINE };
         set({ insertOpen: true, syntaxOpen: false, insertAt: { x: at.x, y: at.y + 6 } });
       }
     }
@@ -129,12 +90,7 @@ export function MarkdownEditor() {
   const mono = "font-mono text-[13px] leading-5";
   return (
     <div className="relative flex min-h-0 flex-1 overflow-hidden bg-background">
-      <AutoSuggest
-        textBeforeCaret={textBeforeCaret}
-        position={suggestPos}
-        onSelect={handleSuggestSelect}
-        onClose={() => setTextBeforeCaret("")}
-      />
+      {suggestions.list}
       <div className="relative min-w-0 flex-1">
         <div className={`${mono} pointer-events-none absolute inset-0 overflow-hidden`} style={{ ...flow, scrollbarGutter: "stable" }} aria-hidden>
           <div className="relative" style={{ transform: `translate(${-scroll.left}px, ${-scroll.top}px)`, padding: `${PAD}px 0 200px` }}>
@@ -170,12 +126,21 @@ export function MarkdownEditor() {
           onChange={(e) => {
             setSource(e.target.value);
             syncCaret(e.target);
+            suggestions.typed(e.target);
           }}
+          onBlur={suggestions.close}
+          {...suggestions.aria}
           onSelect={(e) => syncCaret(e.currentTarget)}
-          onClick={(e) => syncCaret(e.currentTarget)}
+          onClick={(e) => {
+            syncCaret(e.currentTarget);
+            suggestions.close();
+          }}
           onKeyDown={onKeyDown}
           onKeyUp={(e) => syncCaret(e.currentTarget)}
-          onScroll={(e) => setScroll({ top: e.currentTarget.scrollTop, left: e.currentTarget.scrollLeft })}
+          onScroll={(e) => {
+            setScroll({ top: e.currentTarget.scrollTop, left: e.currentTarget.scrollLeft });
+            suggestions.close();
+          }}
           className={`${mono} absolute inset-y-0 right-0 resize-none bg-transparent text-transparent caret-foreground outline-none`}
           style={{ ...flow, left: GUTTER, width: `calc(100% - ${GUTTER}px)`, padding: `${PAD}px ${PAD}px 200px 4px`, overflowX: wrap ? "hidden" : "auto", overflowY: "auto", scrollbarGutter: "stable" }}
         />

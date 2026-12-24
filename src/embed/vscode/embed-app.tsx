@@ -89,7 +89,7 @@ function EmbedShell({ settings }: { settings: EmbedSettings }) {
       <InsertMenu />
       <BlockPicker />
       <NewSlideDialog />
-      {presenting && <Presenter />}
+      {presenting && <Presenter onCheck={actions.toggleCheck} />}
     </div>
   );
 }

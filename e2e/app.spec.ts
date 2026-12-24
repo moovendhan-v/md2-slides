@@ -121,3 +121,79 @@ test("presenter", async ({ page, github }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByLabel("Deck Markdown")).toBeVisible();
 });
+
+test("suggestions while typing, like a code editor", async ({ page, github }) => {
+  await openDeck(page, "decks/plan.md");
+  void github;
+  const source = page.getByLabel("Deck Markdown");
+  const list = page.getByRole("listbox", { name: "Suggestions" });
+  await source.fill("");
+  // A block by loose letters; Tab takes it and selects the first thing to fill in.
+  await source.pressSequentially("tmln");
+  await expect(list.getByRole("option").first()).toContainText("timeline");
+  await expectNothingCutOff(page);
+  await source.press("Tab");
+  await expect(source).toHaveValue(/^:::timeline style=h\n- Q1 2025/);
+  await expect(list).toHaveCount(0);
+  // The browser's own undo takes it back.
+  await source.press("ControlOrMeta+z");
+  await expect(source).toHaveValue("tmln");
+  // Enter takes what is clearly meant…
+  await source.fill("");
+  await source.pressSequentially(":::flow style=ppl");
+  await expect(list.getByRole("option").first()).toContainText("pipeline");
+  await source.press("Enter");
+  await expect(source).toHaveValue(":::flow style=pipeline");
+  // …and is a new line otherwise.
+  await source.fill("");
+  await source.pressSequentially("cards");
+  await expect(list).toBeVisible();
+  await source.press("Enter");
+  await expect(source).toHaveValue("cards\n");
+  await source.fill("");
+  await source.pressSequentially("Just some prose about cards");
+  await expect(list).toHaveCount(0);
+  // Inside a diagram: tools, arrows, and names already in it. Arrow keys choose, Escape closes.
+  await source.fill("```arch\n\n```");
+  await source.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(8, 8));
+  await source.pressSequentially("nex");
+  await expect(list.getByRole("option").first()).toContainText("Next.js");
+  await source.press("Tab");
+  await source.pressSequentially(" ");
+  await source.press("ArrowDown");
+  await source.press("ArrowDown");
+  await source.press("Enter");
+  await expect(source).toHaveValue("```arch\nNext.js => \n```");
+  await expect(list).toBeVisible();
+  await source.press("Escape");
+  await expect(list).toHaveCount(0);
+  await source.pressSequentially("pgs");
+  await source.press("ControlOrMeta+Space");
+  await list.getByRole("option", { name: /PostgreSQL/ }).click();
+  await expect(source).toHaveValue("```arch\nNext.js => PostgreSQL\n```");
+});
+
+test("ticking a checklist on the slide, in the editor and while presenting", async ({ page, github }) => {
+  await openDeck(page, "decks/plan.md");
+  void github;
+  const source = page.getByLabel("Deck Markdown");
+  await source.fill("");
+  // Enter goes on with the list.
+  await source.pressSequentially("# Release\n- [ ] Tests pass");
+  await source.press("Enter");
+  await source.pressSequentially("Notes [written](https://example.com/notes)");
+  await expect(source).toHaveValue("# Release\n- [ ] Tests pass\n- [ ] Notes [written](https://example.com/notes)");
+  const preview = page.locator("[data-slide-frame]");
+  await preview.getByRole("checkbox", { name: "Tests pass" }).first().click();
+  await expect(source).toHaveValue(/- \[x\] Tests pass/);
+  await expect(preview.getByRole("checkbox", { name: "Tests pass" }).first()).toHaveAttribute("aria-checked", "true");
+  // The block's own dialog stays closed.
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "Present", exact: true }).click();
+  const shown = page.locator(".fixed.inset-0 [data-slide-frame]").first();
+  await expect(shown.getByRole("link", { name: "written" })).toHaveAttribute("href", "https://example.com/notes");
+  await shown.getByRole("checkbox", { name: /Notes/ }).click();
+  await expect(shown.getByRole("checkbox", { name: /Notes/ })).toHaveAttribute("aria-checked", "true");
+  await page.keyboard.press("Escape");
+  await expect(source).toHaveValue(/- \[x\] Tests pass\n- \[x\] Notes/);
+});

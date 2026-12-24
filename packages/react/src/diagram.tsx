@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArchView } from "@/components/slide/blocks/arch-block";
+import { useSuggestions } from "@/components/editor/use-suggestions";
 import { highlightArch } from "@/domain/deck/highlight";
 import { cn } from "@/lib/utils";
 import type { ArchDiagramProps, ArchEditorProps } from "./diagram-types";
@@ -33,6 +34,9 @@ const FLOW: CSSProperties = { fontFamily: MONO, fontSize: 13, lineHeight: `${LIN
 export const ArchEditor: typeof import("./diagram-types").ArchEditor = function ArchEditor({ value, onChange, readOnly = false, theme = "inherit", accent, sourceRef, className, style }: ArchEditorProps) {
   const root = useRef<HTMLDivElement>(null);
   const chrome = useChrome(theme, root);
+  const text = useRef<HTMLTextAreaElement>(null);
+  const rows = useRef<(HTMLDivElement | null)[]>([]);
+  const suggestions = useSuggestions({ source: text, row: (line) => rows.current[line], lineHeight: LINE, arch: true });
   const [scroll, setScroll] = useState(0);
   const lines = useMemo(() => value.split("\n").map(highlightArch), [value]);
   return (
@@ -44,7 +48,7 @@ export const ArchEditor: typeof import("./diagram-types").ArchEditor = function 
               <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden" style={FLOW}>
                 <div style={{ transform: `translateY(${-scroll}px)` }}>
                   {lines.map((segs, i) => (
-                    <div key={i} style={{ minHeight: LINE }}>
+                    <div key={i} ref={(el) => void (rows.current[i] = el)} style={{ minHeight: LINE }}>
                       {segs.map((s, k) => (
                         <span key={k} style={{ color: s.c }}>{s.t}</span>
                       ))}
@@ -53,12 +57,23 @@ export const ArchEditor: typeof import("./diagram-types").ArchEditor = function 
                 </div>
               </div>
               <textarea
-                aria-label="Diagram as text"
+                ref={text}
+              aria-label="Diagram as text"
+              {...suggestions.aria}
                 value={value}
                 readOnly={!onChange}
                 spellCheck={false}
-                onChange={(e) => onChange?.(e.target.value)}
-                onScroll={(e) => setScroll(e.currentTarget.scrollTop)}
+                onChange={(e) => {
+                onChange?.(e.target.value);
+                suggestions.typed(e.target);
+              }}
+              onKeyDown={(e) => void suggestions.onKeyDown(e)}
+              onClick={suggestions.close}
+              onBlur={suggestions.close}
+                onScroll={(e) => {
+                setScroll(e.currentTarget.scrollTop);
+                suggestions.close();
+              }}
                 onFocus={(e) => {
                   if (sourceRef) sourceRef.current = e.currentTarget;
                 }}
@@ -78,6 +93,7 @@ export const ArchEditor: typeof import("./diagram-types").ArchEditor = function 
           </div>
         </div>
       </div>
+      {!readOnly && suggestions.list}
     </div>
   );
 };

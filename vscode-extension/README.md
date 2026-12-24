@@ -27,7 +27,7 @@ Powered by a high-performance **Rust / Wasm engine**, md2slides gives you live t
 ## ✨ Features at a Glance
 
 * ⚡ **Live Two-Way Sync**: Write markdown in your editor and see slides update instantaneously. Edits or theme changes in the preview write directly back to your Markdown file.
-* 🪄 **Slash Commands (`/`) & Smart Autocomplete**: Type `/` or `:::` anywhere to instantly insert animated blocks, CSV tables, cards, flow diagrams, or counters with live snippet tab stops.
+* 🪄 **Suggestions while typing**: A few loose letters are enough (`tmln` → timeline, `API -> postg` → PostgreSQL). Type `/` or `:::` to instantly insert animated blocks, CSV tables, cards, flow diagrams, or counters with live snippet tab stops.
 * 🎨 **IntelliSense for `style=` & `template=`**: Full autocompletion with inline documentation for all block styles (`glass`, `typewriter`, `pipeline`, `neon`, `gradient`).
 * 🎬 **Built-In Tailwind Animation Blocks (`:::anim`)**: Typewriter, shimmer, gradient text, float, bounce, pulse, stagger, and custom Tailwind CSS classes.
 * 📊 **CSV to Interactive Tables & Charts (`:::csv`)**: Embed raw CSV and render them as modern data tables, bar charts, or column charts.

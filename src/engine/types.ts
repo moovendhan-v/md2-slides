@@ -64,6 +64,8 @@ export interface Block {
   source?: Block;
   /** First code line index of a split code chunk (keeps numbering/highlights). */
   codeOffset?: number;
+  /** First row index of a split list. */
+  rowOffset?: number;
 }
 
 export interface Slide {

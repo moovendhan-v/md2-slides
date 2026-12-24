@@ -24,7 +24,7 @@ const SPLITTABLE: Partial<Record<Block["type"], { count: (b: Block) => number; s
   // A diagram is one unit: never cut a Mermaid or architecture fence.
   code: { count: (b) => (b.mermaid || b.arch ? 0 : (b.code?.length ?? 0)), slice: (b, f, t) => ({ ...b, code: b.code!.slice(f, t), codeOffset: (b.codeOffset ?? 0) + f }) },
   terminal: { count: (b) => b.rows?.length ?? 0, slice: (b, f, t) => ({ ...b, rows: b.rows!.slice(f, t) }) },
-  list: { count: (b) => b.rows?.length ?? 0, slice: (b, f, t) => ({ ...b, rows: b.rows!.slice(f, t) }) },
+  list: { count: (b) => b.rows?.length ?? 0, slice: (b, f, t) => ({ ...b, rows: b.rows!.slice(f, t), rowOffset: (b.rowOffset ?? 0) + f }) },
   table: { count: (b) => b.tableRows?.length ?? 0, slice: (b, f, t) => ({ ...b, tableRows: b.tableRows!.slice(f, t) }) },
 };
 

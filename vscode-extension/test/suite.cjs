@@ -42,5 +42,16 @@ exports.run = async function run() {
   for (const t of tabs().filter((t) => t.label === "Slides · demo.md")) await vscode.window.tabGroups.close(t);
   await vscode.commands.executeCommand("slidewise.openPreview", { kind: "file", uri: file });
   await until(() => tabs().some((t) => t.label === "Slides · demo.md"), "slides from a sidebar row");
+  // Suggestions while typing: the same ones as in the web editor, ranked by loose letters.
+  const suggested = async (text) => {
+    const d = await vscode.workspace.openTextDocument({ language: "markdown", content: text });
+    await vscode.window.showTextDocument(d, vscode.ViewColumn.One);
+    const list = await vscode.commands.executeCommand("vscode.executeCompletionItemProvider", d.uri, d.positionAt(text.length), text.slice(-1));
+    return list.items.filter((i) => /^\d{3}$/.test(i.sortText ?? "")).sort((a, b) => (a.sortText < b.sortText ? -1 : 1)).map((i) => (typeof i.label === "string" ? i.label : i.label.label));
+  };
+  assert.equal((await suggested("# Hi\n\ntmln"))[0], "timeline");
+  assert.equal((await suggested("```arch\nUser => postg"))[0], "PostgreSQL");
+  assert.deepEqual((await suggested("```arch\nUser => Shop")).slice(0, 2), ["Shop", "Shopify"], "a name of your own stays first");
+  assert.deepEqual(await suggested("Just some prose"), []);
   console.log("md2slides VS Code integration tests passed");
 };

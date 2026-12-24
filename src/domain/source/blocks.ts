@@ -108,6 +108,23 @@ export function setRowIcon(src: string, b: Block, row: number, icon: string): st
   return src;
 }
 
+/** Tick or untick row `row` of a checklist as shown on a slide. */
+export function toggleCheck(src: string, shown: Block, row: number): string {
+  const b = shown.source ?? shown;
+  const L = src.split("\n");
+  const { start, end } = blockRange(src, b);
+  let k = -1;
+  for (let i = b.bare ? start : start + 1; i <= end; i++) {
+    if (!L[i].trim() || ++k !== row + (shown.rowOffset ?? 0)) continue;
+    const m = L[i].match(/^(\s*[-*]\s+)(?:\[([ xX])\]\s*)?(.*)$/);
+    if (!m || L[i].trim() === ":::") return src;
+    // An item without a box counts as done in a checklist.
+    L[i] = `${m[1]}[${m[2] === " " ? "x" : " "}] ${m[3]}`;
+    return L.join("\n");
+  }
+  return src;
+}
+
 /** Insert `text` at character `offset` (clamped). */
 export const insertAtOffset = (src: string, offset: number, text: string) => {
   const at = Math.max(0, Math.min(src.length, offset));

@@ -57,6 +57,10 @@ test("React package, the diagram editor", async ({ page }) => {
   await source.pressSequentially("\nAPI -> Billing service");
   await expect(diagram).toContainText("Billing service");
   await expectNothingCutOff(page);
+  // Suggestions, here too.
+  await source.pressSequentially(" -> gha");
+  await page.getByRole("option", { name: /GitHub Actions/ }).click();
+  await expect(source).toHaveValue(/Billing service -> GitHub Actions$/);
   // The coloured copy lies exactly under the text, also with long lines and when scrolled.
   await source.fill(Array.from({ length: 80 }, (_, i) => `Service ${i} -> A rather long name for the other service ${i}: with a label that wraps`).join("\n"));
   await source.evaluate((el) => el.scrollTo(0, 700));

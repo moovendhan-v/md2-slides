@@ -4,6 +4,9 @@
 
 - An md2slides icon in the sidebar lists the file you are editing, your slide decks and your other Markdown files. Click one to open it as slides; its buttons open the Markdown or present it.
 - The "Open as Slides" button at the top right of a Markdown file has its own icon, comes first and shows for every Markdown file.
+- Suggestions while you type, from a few loose letters: `tmln` finds a timeline, `:::flow style=ppl` finds pipeline, and `API -> postg` in a diagram finds PostgreSQL.
+- Click a box of a checklist on a slide to tick it, also while presenting. The `[x]` is saved in the Markdown.
+- Links on slides open while presenting.
 
 ## 0.3.5 — 2026-12-24
 

@@ -4,7 +4,7 @@ import { SlidePanels } from "./panels";
 import { DecksView, uriOf } from "./decks-view";
 import { registerSuggestions } from "./suggest";
 import { SlideColorProvider } from "./colors";
-import { SlideCompletionItemProvider } from "./completions";
+import { SlideCompletionItemProvider, TRIGGERS } from "./completions";
 
 /** Resolve the Markdown document a command targets (explorer/title URI, a sidebar row, or the active editor). */
 async function targetDocument(target?: unknown): Promise<vscode.TextDocument | undefined> {
@@ -34,7 +34,7 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.languages.registerCompletionItemProvider(
       { language: "markdown" },
       new SlideCompletionItemProvider(),
-      ":", "=", " ", "-", "/"
+      ...TRIGGERS
     ),
 
     vscode.commands.registerCommand("slidewise.openPreview", async (uri?: unknown) => {

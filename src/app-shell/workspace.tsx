@@ -17,7 +17,7 @@ import { useDraftSaving } from "@/features/drafts/use-draft-saving";
 import { EditorView } from "@/features/editor/editor-view";
 import { NewSlideDialog } from "@/features/editor/new-slide-dialog";
 import { PrintRoot } from "@/features/present/print-root";
-import { Presenter } from "@/features/present/presenter";
+import { EditorPresenter } from "@/features/present/editor-presenter";
 import { ProfileView } from "@/features/profile/profile-view";
 import { RepoView } from "@/features/repo/repo-view";
 import { RepoPickerDialog } from "@/features/repos/repo-picker-dialog";
@@ -69,7 +69,7 @@ function Shell() {
       <SignOutDialog />
       <RestoreDialog />
       <ShortcutsDialog />
-      {presenting && <Presenter />}
+      {presenting && <EditorPresenter />}
       {printing && <PrintRoot />}
     </div>
   );

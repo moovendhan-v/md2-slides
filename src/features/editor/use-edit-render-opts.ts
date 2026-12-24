@@ -17,6 +17,7 @@ export function useEditRenderOpts(animate = false, seed = 0): SlideRenderOptions
       edit: true,
       selectedLine,
       onPick: actions.pickBlock,
+      onCheck: actions.toggleCheck,
       onJump: (line: number) => useEditor.getState().jumpTo(line),
       titleHint: editMode === "slides" ? "Edit title" : "Jump to source line",
       onMedia: (i: number) => {
