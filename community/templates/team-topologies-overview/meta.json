@@ -1,0 +1,13 @@
+{
+  "name": "Team structure proposal",
+  "description": "Propose how engineering teams are cut: today's friction, new teams, how they interact and the move.",
+  "category": "People",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#db2777"
+  }
+}

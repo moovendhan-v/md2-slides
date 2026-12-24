@@ -1,0 +1,13 @@
+{
+  "name": "TypeScript migration",
+  "description": "Plan moving a JavaScript codebase to TypeScript gradually, with settings, order and progress.",
+  "category": "Frontend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#3178c6"
+  }
+}

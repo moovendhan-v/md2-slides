@@ -1,0 +1,13 @@
+{
+  "name": "Progressive delivery",
+  "description": "Release to 1%, then everyone: canaries, flags, automatic rollback and who watches what.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#2dd4bf"
+  }
+}

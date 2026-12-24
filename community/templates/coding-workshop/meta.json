@@ -1,0 +1,14 @@
+{
+  "name": "Hands-on coding workshop",
+  "description": "Run a hands-on workshop: setup, short theory, timed exercises, hints and a finish line.",
+  "category": "Education",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#34d399",
+    "font": "mono"
+  }
+}

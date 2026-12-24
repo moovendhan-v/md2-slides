@@ -31,7 +31,7 @@ export class WasmTemplateRepository implements TemplateRepository {
       }
     }
     store ??= engine.createStore();
-    store.loadMany(builtinTemplates());
+    store.loadMany(await builtinTemplates());
     return store;
   }
 

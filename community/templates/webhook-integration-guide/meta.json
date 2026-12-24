@@ -1,0 +1,13 @@
+{
+  "name": "Webhook integration guide",
+  "description": "Help partners receive your webhooks: events, signature check, retries and a testing checklist.",
+  "category": "API",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#0891b2"
+  }
+}

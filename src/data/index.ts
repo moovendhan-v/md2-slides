@@ -5,7 +5,7 @@
 import type { TemplateRecord } from "@/engine/types";
 import aiPresets from "./ai-presets.json";
 import codeTemplates from "./code-templates.json";
-import community from "./community.generated.json";
+import community from "./community-index.generated.json";
 import snippets from "./snippets.json";
 import studioGuide from "./studio-guide.json";
 import templates from "./templates.json";
@@ -44,11 +44,21 @@ export interface Contributor {
 }
 
 export const SEED_TEMPLATES = templates as TemplateRecord[];
-/**
- * Templates contributed via community/templates (validated by scripts/community.mjs).
- * Cast through unknown: each template's `look` has different keys, so the inferred JSON type is a union.
- */
-export const COMMUNITY_TEMPLATES = community.templates as unknown as TemplateRecord[];
+/** A community template without its deck: the decks load on demand (`loadCommunity`), so this stays small. */
+export interface CommunityEntry {
+  id: string;
+  name: string;
+  description: string;
+  cat: string;
+  author: string;
+  authorGithub: string;
+  slides: number;
+  html?: string;
+  config?: { id: string } & Record<string, unknown>;
+}
+
+/** Templates contributed via community/templates (validated by scripts/community.mjs). */
+export const COMMUNITY_TEMPLATES: CommunityEntry[] = community.templates;
 export const CONTRIBUTORS = community.contributors as Contributor[];
 export const BLOCK_SNIPPETS = snippets as Snippet[];
 export const AI_PRESETS = aiPresets as AiPreset[];

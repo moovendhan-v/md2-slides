@@ -1,0 +1,13 @@
+{
+  "name": "Caching deep dive",
+  "description": "Explain caching end to end: where to cache, patterns, invalidation and the failures to plan for.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#f59e0b"
+  }
+}

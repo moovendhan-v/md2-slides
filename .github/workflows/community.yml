@@ -2,7 +2,7 @@ name: Community templates
 
 # Pull requests (including ones opened from the app's "Submit to community"):
 # validate every template. Contributors don't need to commit the generated catalog.
-# Pushes to main: regenerate src/data/community.generated.json and commit it if it changed.
+# Pushes to main: regenerate the catalog in src/data (community*.generated.json) and commit it if it changed.
 on:
   pull_request:
     paths: ["community/**", "src/data/community.generated.json", "scripts/community.mjs"]
@@ -40,9 +40,9 @@ jobs:
         run: node scripts/community.mjs
       - name: Commit it if it changed
         run: |
-          git diff --quiet -- src/data/community.generated.json && exit 0
+          git diff --quiet -- src/data && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/community.generated.json
+          git add src/data/community.generated.json src/data/community-index.generated.json
           git commit -m "Regenerate community catalog"
           git push

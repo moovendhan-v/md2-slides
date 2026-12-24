@@ -1,0 +1,14 @@
+{
+  "name": "Engineering strategy",
+  "description": "Share a one-year technical direction: diagnosis, a few guiding rules, bets and what you will not do.",
+  "category": "Strategy",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#4f46e5",
+    "font": "editorial"
+  }
+}

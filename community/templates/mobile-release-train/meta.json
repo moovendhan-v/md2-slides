@@ -1,0 +1,14 @@
+{
+  "name": "Mobile release train",
+  "description": "Explain a fixed app release schedule: dates, code freeze, store review, staged rollout and hotfixes.",
+  "category": "Frontend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#0ea5e9",
+    "font": "grotesk"
+  }
+}

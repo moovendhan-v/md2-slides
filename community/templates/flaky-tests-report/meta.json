@@ -1,0 +1,14 @@
+{
+  "name": "Flaky tests report",
+  "description": "Show how much flaky tests cost, why they fail and how to get rid of them.",
+  "category": "Testing",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#ca8a04",
+    "font": "mono"
+  }
+}

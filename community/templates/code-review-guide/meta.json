@@ -1,0 +1,13 @@
+{
+  "name": "Code review guide",
+  "description": "Set expectations for reviews: what to look at, how to write comments and how fast to answer.",
+  "category": "Engineering",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#8b5cf6"
+  }
+}

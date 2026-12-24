@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
- * Validate community templates and write src/data/community.generated.json.
+ * Validate community templates and write src/data/community.generated.json (everything) and
+ * src/data/community-index.generated.json (names, credits and layouts, without the decks: this is
+ * what every page loads; the decks load when the templates are opened).
  *   community/templates/<id>/deck.md + meta.json  ({ name, description, category, author: { github, name? }, look?, slots? })
  *   community/templates/<id>/template.html          (optional: an HTML + Tailwind layout, used as `custom:<id>`)
  *   community/CONTRIBUTORS.json                    (people credited on the contributors wall)
- * Fails on invalid entries. `--check` also fails if the generated file is out of date.
+ * Fails on invalid entries and on templates that nearly repeat another one. `--check` also fails if the generated files are out of date.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,6 +15,7 @@ import { root } from "./ui-bundle.mjs";
 
 const dir = join(root, "community/templates");
 const out = join(root, "src/data/community.generated.json");
+const indexOut = join(root, "src/data/community-index.generated.json");
 const HANDLE = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
 const ID = /^[a-z0-9][a-z0-9-]{1,40}$/;
 const BUILTIN_LAYOUTS = new Set(JSON.parse(readFileSync(join(root, "src/data/code-templates.json"), "utf8")).map((c) => c.id));
@@ -58,10 +61,35 @@ const templates = readdirSync(dir, { withFileTypes: true })
         stars: 0,
         community: true,
         look: meta.look ?? {},
+        slides: deck.slides.length,
         ...layout,
       },
     ];
   });
+
+/** Two templates share a name, or most of their text: every template should add something new. */
+const TOO_ALIKE = 0.6;
+const byName = new Map();
+const seenIn = new Map();
+const parts = templates.map((t) => {
+  const words = `${t.md} ${t.html ?? ""}`.toLowerCase().match(/[\p{L}\p{N}-]+/gu) ?? [];
+  return new Set(words.slice(3).map((_, i) => words.slice(i, i + 4).join(" ")));
+});
+templates.forEach((t, i) => {
+  const name = t.name.toLowerCase();
+  if (byName.has(name)) errors.push(`${t.id}: the name "${t.name}" is already used by ${byName.get(name)}`);
+  else byName.set(name, t.id);
+  const shared = new Map();
+  for (const p of parts[i]) {
+    const others = seenIn.get(p) ?? [];
+    for (const j of others) shared.set(j, (shared.get(j) ?? 0) + 1);
+    seenIn.set(p, [...others, i]);
+  }
+  for (const [j, n] of shared) {
+    const alike = n / (parts[i].size + parts[j].size - n);
+    if (alike > TOO_ALIKE) errors.push(`${t.id}: ${Math.round(alike * 100)}% the same as ${templates[j].id}`);
+  }
+});
 
 const listed = JSON.parse(readFileSync(join(root, "community/CONTRIBUTORS.json"), "utf8"));
 for (const c of listed) if (!HANDLE.test(c.github ?? "")) errors.push(`community/CONTRIBUTORS.json: invalid github "${c.github}"`);
@@ -78,11 +106,16 @@ if (errors.length) {
   console.error(`Community templates are invalid:\n- ${errors.join("\n- ")}`);
   process.exit(1);
 }
-const json = JSON.stringify({ templates, contributors: [...byHandle.values()] }, null, 2) + "\n";
+const contributors = [...byHandle.values()];
+const index = templates.map(({ md: _md, look: _look, stars: _stars, community: _community, single: _single, code: _code, ...t }) => t);
+const files = [
+  [out, JSON.stringify({ templates: templates.map(({ slides: _slides, ...t }) => t), contributors }, null, 2) + "\n"],
+  [indexOut, JSON.stringify({ templates: index, contributors }, null, 2) + "\n"],
+];
 if (process.argv.includes("--check")) {
-  if (!existsSync(out) || readFileSync(out, "utf8") !== json) {
-    console.error("src/data/community.generated.json is out of date: run `npm run community`.");
+  if (files.some(([f, json]) => !existsSync(f) || readFileSync(f, "utf8") !== json)) {
+    console.error("The community catalog in src/data is out of date: run `npm run community`.");
     process.exit(1);
   }
-} else writeFileSync(out, json);
+} else for (const [f, json] of files) writeFileSync(f, json);
 console.log(`Community: ${templates.length} templates, ${byHandle.size} contributors.`);

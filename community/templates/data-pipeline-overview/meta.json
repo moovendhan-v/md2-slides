@@ -1,0 +1,13 @@
+{
+  "name": "Data pipeline overview",
+  "description": "Describe a data pipeline: sources, steps, freshness, quality checks and who to call.",
+  "category": "Data",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#06b6d4"
+  }
+}

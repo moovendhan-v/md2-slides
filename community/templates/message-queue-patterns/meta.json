@@ -1,0 +1,13 @@
+{
+  "name": "Message queue patterns",
+  "description": "When to use a queue, delivery guarantees, idempotent consumers and what to do with failed messages.",
+  "category": "Architecture",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#c084fc"
+  }
+}
