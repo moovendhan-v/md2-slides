@@ -18,6 +18,7 @@ import { useDeck } from "@/app-shell/deck-context";
 import { EmptyState } from "@/components/common/empty-state";
 import { useFileActions } from "@/hooks/use-file-actions";
 import { useRepoTree } from "@/hooks/use-queries";
+import { useScrollPages } from "@/hooks/use-scroll-pages";
 import { useSelectedRepos } from "@/hooks/use-selected-repos";
 import { timeAgo } from "@/lib/time";
 import { useDeckPreviews } from "./use-deck-previews";
@@ -26,7 +27,7 @@ import { pref, useSession } from "@/stores/session";
 import { useUi } from "@/stores/ui";
 import { fileKey, splitKey, useWorkspace } from "@/stores/workspace";
 
-/** Decks per page. Only these are fetched and drawn, so a repo can hold any number. */
+/** Decks per page. Only the pages around the one in view are fetched and drawn, so a repo can hold any number. */
 const PER = 12;
 
 type Status = "Synced" | "Modified" | "New";
@@ -95,15 +96,16 @@ function PreviewCells({ fileKey: key, failed }: { fileKey: string; failed: boole
   );
 }
 
-/** A deck as its first slide, so it is recognised at a glance. */
-function DeckCard({ row, failed, onOpen }: { row: DeckRow; failed: boolean; onOpen: () => void }) {
+/** A deck as its first slide, so it is recognised at a glance. The slide is drawn only when `near` the view. */
+function DeckCard({ row, near, pageStart, failed, onOpen }: { row: DeckRow; near: boolean; pageStart?: number; failed: boolean; onOpen: () => void }) {
   const preview = useDeckPreview(row.key);
-  const cover = preview?.cover;
+  const cover = near ? preview?.cover : null;
   return (
     // Not a <button>: slides can contain buttons of their own.
     <div
       role="button"
       tabIndex={0}
+      data-page-start={pageStart}
       onClick={onOpen}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
       title={`Open ${row.dir}${row.name}`}
@@ -116,7 +118,7 @@ function DeckCard({ row, failed, onOpen }: { row: DeckRow; failed: boolean; onOp
               <SlideView slide={cover.slide} index={0} total={1} look={cover.look} />
             </DeckFileProvider>
           </div>
-        ) : preview || failed ? (
+        ) : (near && preview) || failed ? (
           <span className="flex flex-col items-center gap-2 text-xs text-muted-foreground">
             <Icon name={failed ? "warning-circle" : "presentation"} className="text-3xl" />
             {failed ? "Preview could not be loaded" : "Empty deck"}
@@ -178,17 +180,13 @@ export function RepoView() {
   const table = useTable({ features, columns, data: shown });
   const hidden = all.length - rows.length;
 
-  // Another repo or search starts at its first page.
-  const [at, setAt] = useState({ list: "", page: 0 });
-  const list = `${repo?.id}@${repo?.branch} ${q}`;
-  const page = at.list === list ? Math.min(at.page, Math.max(0, Math.ceil(shown.length / PER) - 1)) : 0;
+  // One long list: decks load as they are scrolled to, and the pager jumps along it.
   const scroller = useRef<HTMLDivElement>(null);
-  const goTo = (n: number) => {
-    setAt({ list, page: n });
-    scroller.current?.scrollTo({ top: 0 });
-  };
-  const pageRows = (asList ? table.getRowModel().rows.map((r) => r.original) : shown).slice(page * PER, (page + 1) * PER);
-  const failed = useDeckPreviews(repo, pageRows.map((r) => splitKey(r.key).path));
+  const { page, goTo, near } = useScrollPages(scroller, { list: `${repo?.id}@${repo?.branch} ${asList} ${q}`, total: shown.length, per: PER });
+  const tableRows = table.getRowModel().rows;
+  const listed = asList ? tableRows.map((r) => r.original) : shown;
+  const failed = useDeckPreviews(repo, listed.filter((_, i) => near(i)).map((r) => splitKey(r.key).path));
+  const pageStart = (i: number) => (i % PER ? undefined : i / PER);
 
   if (!repo)
     return (
@@ -245,8 +243,8 @@ export function RepoView() {
         {rows.length > 0 && !shown.length && <p className="py-12 text-center text-sm text-muted-foreground">No decks match “{q}”</p>}
         {!asList && (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {pageRows.map((r) => (
-              <DeckCard key={r.key} row={r} failed={failed.has(splitKey(r.key).path)} onOpen={() => void openFile(r.key)} />
+            {shown.map((r, i) => (
+              <DeckCard key={r.key} row={r} near={near(i)} pageStart={pageStart(i)} failed={failed.has(splitKey(r.key).path)} onOpen={() => void openFile(r.key)} />
             ))}
           </div>
         )}
@@ -268,8 +266,8 @@ export function RepoView() {
               ))}
             </TableHeader>
             <TableBody>
-              {table.getRowModel().rows.slice(page * PER, (page + 1) * PER).map((row) => (
-                <TableRow key={row.id} className="h-11 cursor-pointer border-zinc-800 hover:bg-zinc-900/60" onClick={() => void openFile(row.original.key)}>
+              {tableRows.map((row, i) => (
+                <TableRow key={row.id} data-page-start={pageStart(i)} className="h-11 cursor-pointer border-zinc-800 hover:bg-zinc-900/60" onClick={() => void openFile(row.original.key)}>
                   {row.getAllCells().map((c) => (
                     <TableCell key={c.id} className="text-[13px]">
                       <table.FlexRender cell={c} />
@@ -282,7 +280,12 @@ export function RepoView() {
           </Table>
         </div>
         )}
-        <Pager page={page} per={PER} total={shown.length} noun="decks" onPage={goTo} />
+        {shown.length > PER && (
+          // Always in reach, however long the list is.
+          <div className="sticky bottom-3 z-10 rounded-xl border border-border bg-background/95 px-3 py-2 shadow-lg backdrop-blur">
+            <Pager page={page} per={PER} total={shown.length} noun="decks" onPage={goTo} />
+          </div>
+        )}
         {tree.isError && <p className="text-xs text-red-400">Could not load files: {tree.error.message}</p>}
         {!tree.isPending && !rows.length && !tree.isError && (
           <EmptyState icon="file-md" title="No Markdown decks in this repo" body="Create one with “New deck” or start from a template — nothing reaches GitHub until you commit." />

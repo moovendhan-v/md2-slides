@@ -1,3 +1,4 @@
+import { archTokens, type ArchToken } from "@/domain/arch/highlight";
 import type { Look } from "./look";
 
 export interface ColorSeg {
@@ -68,6 +69,42 @@ export function highlightMarkdown(t: string, inFrontMatter: boolean): ColorSeg[]
     for (const p of s.t.split(/(\$\{\w+\})/)) if (p) out.push({ t: p, c: /^\$\{/.test(p) ? MD.v : s.c });
   }
   return out.length ? out : [{ t: " ", c: MD.tx }];
+}
+
+const ARCH: Record<ArchToken, string> = {
+  name: MD.t, box: MD.f, short: "var(--m2s-hl-93c5fd, #93c5fd)", icon: MD.n, role: "var(--m2s-hl-a1a1aa, #a1a1aa)", arrow: MD.q, main: MD.b, dashed: MD.v,
+  label: MD.k, keyword: MD.f, mark: "var(--m2s-hl-71717a, #71717a)", comment: "var(--m2s-hl-71717a, #71717a)",
+};
+const CODE = { kw: MD.f, str: MD.c, num: MD.k, com: "var(--m2s-hl-71717a, #71717a)", fn: MD.b, fg: MD.tx };
+
+function codeSegs(line: string): ColorSeg[] {
+  const out: ColorSeg[] = [];
+  for (const m of line.matchAll(TOKENS)) push(out, m[0], m[1] ? CODE.com : m[2] ? CODE.str : m[3] ? CODE.num : m[5] ? CODE.fn : m[6] && KW.test(m[0]) ? CODE.kw : CODE.fg);
+  return out.length ? out : [{ t: " ", c: CODE.fg }];
+}
+
+/**
+ * Colour deck Markdown, line by line. Unlike `highlightMarkdown` it knows which lines are inside a
+ * ``` block: architecture diagrams get their own colours, and other code isn't read as Markdown.
+ */
+export function highlightDeck(lines: string[], frontMatterEnd = 0): ColorSeg[][] {
+  let fence: { mark: string; arch: boolean } | null = null;
+  return lines.map((t, i) => {
+    const l = t.trim();
+    if (fence) {
+      if (l.startsWith(fence.mark) && !l.replaceAll("`", "")) fence = null;
+      else if (!fence.arch) return codeSegs(t);
+      else {
+        const out: ColorSeg[] = [];
+        for (const [s, k] of archTokens(t)) push(out, s, ARCH[k]);
+        return out.length ? out : [{ t: " ", c: MD.tx }];
+      }
+    } else {
+      const open = l.match(/^(`{3,})\s*([\w-]*)[^`]*$/);
+      if (open) fence = { mark: open[1], arch: /^arch(itecture)?$/i.test(open[2]) };
+    }
+    return highlightMarkdown(t, i > 0 && i < frontMatterEnd);
+  });
 }
 
 /** Colour HTML + Mustache template code. */

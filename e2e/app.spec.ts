@@ -8,21 +8,34 @@ test("list of decks", async ({ page, github }) => {
   await expect(page).toHaveScreenshot("decks.png");
 });
 
-test("a repository with many decks is shown in pages", async ({ page, github }) => {
-  for (let i = 1; i <= 30; i++) github.files[`talks/talk-${String(i).padStart(2, "0")}/deck.md`] = `# Talk number ${i}\n`;
+test("a repository with many decks loads as you scroll, and has pages to jump to", async ({ page, github }) => {
+  for (let i = 1; i <= 60; i++) github.files[`talks/talk-${String(i).padStart(2, "0")}/deck.md`] = `# Talk number ${i}\n`;
   const fetched = new Set<string>();
   page.on("request", (r) => r.url().includes("/api/github/file") && fetched.add(new URL(r.url()).searchParams.get("path") ?? ""));
   await page.goto("/app");
   const main = page.locator("main");
   const covers = main.locator("[data-slide-frame]");
-  await expect(covers).toHaveCount(12);
-  await expect(main.getByText("1–12 of 32 decks")).toBeVisible();
-  // Only the page being looked at is loaded, and nothing is called new that is on GitHub.
-  expect([...fetched].filter((p) => p.startsWith("talks/")).length).toBeLessThanOrEqual(12);
+  await expect(covers).toHaveCount(24);
+  await expect(main.getByText("1–12 of 62 decks")).toBeVisible();
+  // Only the decks around the view are loaded, and nothing is called new that is on GitHub.
+  expect([...fetched].filter((p) => p.startsWith("talks/")).length).toBeLessThanOrEqual(24);
   await expect(main.getByText("New", { exact: true })).toHaveCount(0);
-  await main.getByRole("button", { name: "Page 3" }).click();
-  await expect(covers).toHaveCount(8);
-  await expect(main.getByText("Talk number 30").first()).toBeVisible();
+  // Scrolling loads the next decks and moves the page number along.
+  const talk = (n: number) => main.getByRole("button", { name: new RegExp(`Talk number ${n} `) });
+  await main.locator("[data-page-start='0']").hover();
+  await expect(async () => {
+    await page.mouse.wheel(0, 500);
+    await expect(main.getByRole("button", { name: "Page 3" })).toHaveAttribute("aria-current", "page", { timeout: 100 });
+  }).toPass();
+  await expect(main.getByText("25–36 of 62 decks")).toBeVisible();
+  await expect(talk(24).locator("[data-slide-frame]")).toBeVisible();
+  expect(fetched.has("talks/talk-60/deck.md")).toBe(false);
+  // A page number jumps there, and page 1 goes back to the top.
+  await main.getByRole("button", { name: "Page 6" }).click();
+  await expect(talk(60).locator("[data-slide-frame]")).toBeInViewport();
+  await expect(main.getByRole("button", { name: "Page 6" })).toHaveAttribute("aria-current", "page");
+  await main.getByRole("button", { name: "Page 1", exact: true }).click();
+  await expect(main.getByLabel("Find a deck")).toBeInViewport();
   await main.getByLabel("Find a deck").fill("talk-07");
   await expect(covers).toHaveCount(1);
   await expect(main.getByText("Talk number 7").first()).toBeVisible();

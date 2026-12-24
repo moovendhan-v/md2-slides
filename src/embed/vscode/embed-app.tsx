@@ -10,17 +10,29 @@ import { BlockPicker } from "@/features/editor/block-picker";
 import { BlocksView } from "@/features/editor/blocks/blocks-view";
 import { InsertMenu } from "@/features/editor/insert-menu";
 import { NewSlideDialog } from "@/features/editor/new-slide-dialog";
+import { StudioHostProvider, type StudioHost } from "@/features/editor/studio-host";
 import { PreviewPane } from "@/features/editor/preview-pane";
 import { Presenter } from "@/features/present/presenter";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { useViewportWidth } from "@/hooks/use-viewport-width";
 import { cn } from "@/lib/utils";
+import { useEditor } from "@/stores/editor";
 import { usePresent } from "@/stores/present";
 import { useIsNarrow, useUi } from "@/stores/ui";
 import { onHost } from "./bridge";
 import type { EmbedSettings } from "./protocol";
 import { InsertTools } from "./insert-tools";
 import { useVscodeSync } from "./use-vscode-sync";
+
+/** The file is edited in VS Code's own text editor: a jump moves its cursor there (see use-vscode-sync). */
+const HOST: StudioHost = {
+  editMode: "markdown",
+  setEditMode: () => undefined,
+  editModeSwitch: false,
+  ai: false,
+  sourceElsewhere: true,
+  editSource: (line) => useEditor.getState().jumpTo(line),
+};
 
 function Toggle({ icon, label, on, onClick }: { icon: string; label: string; on: boolean; onClick: () => void }) {
   return (
@@ -88,7 +100,9 @@ function Synced() {
   if (!settings) return <BootScreen label="Opening deck…" />;
   return (
     <DeckProvider>
-      <EmbedShell settings={settings} />
+      <StudioHostProvider value={HOST}>
+        <EmbedShell settings={settings} />
+      </StudioHostProvider>
     </DeckProvider>
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { validateLayout } from "@/domain/deck/custom-layout";
-import { highlightJson, highlightMarkdown, highlightTemplateHtml } from "@/domain/deck/highlight";
+import { highlightDeck, highlightJson, highlightTemplateHtml } from "@/domain/deck/highlight";
 import { CODE_TEMPLATES, CONTRIBUTORS, STUDIO_GUIDE, type Contributor } from "@/data";
 import { Seg } from "@/components/common/controls";
 import { Icon } from "@/components/common/icon";
@@ -139,7 +139,7 @@ export function StudioView() {
     } else if (st.tab === "config" || st.tab === "contributor") {
       return textLines.map(highlightJson);
     } else {
-      return textLines.map((l) => highlightMarkdown(l, false));
+      return highlightDeck(textLines);
     }
   }, [code, st.tab]);
 

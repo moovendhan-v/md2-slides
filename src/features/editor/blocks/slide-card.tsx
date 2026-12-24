@@ -8,6 +8,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import type { OutlineActions } from "@/hooks/use-outline-actions";
 import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
+import { useStudioHost } from "../studio-host";
 import { upperHalf, useBlocksState } from "./blocks-state";
 import { RawEditor } from "./raw-editor";
 import { DropLine, SegmentCard } from "./segment-card";
@@ -26,7 +27,8 @@ const trimBlank = (lines: string[]) => lines.join("\n").replace(/^\s*\n|\n\s*$/g
  * components, or the whole slide as a single raw Markdown box.
  */
 export const SlideCard = memo(function SlideCard({ index, slide, active, actions }: Props) {
-  const raw = useBlocksState((s) => !!s.raw[index]);
+  const { sourceElsewhere, editSource } = useStudioHost();
+  const raw = useBlocksState((s) => !!s.raw[index]) && !sourceElsewhere;
   const dragging = useBlocksState((s) => s.item?.type === "slide" && s.item.slide === index);
   const over = useBlocksState((s) => (s.item?.type === "slide" && s.over?.slide === index ? s.over.before : undefined));
   const endDrop = useBlocksState((s) => s.item?.type === "segment" && s.over?.slide === index && s.over.at === slide.segments.length && !slide.segments.length);
@@ -65,7 +67,11 @@ export const SlideCard = memo(function SlideCard({ index, slide, active, actions
         <span className="shrink-0">--- SLIDE {String(index + 1).padStart(2, "0")}</span>
         <span className="truncate font-sans font-medium tracking-normal text-foreground/85">{title}</span>
         <div className="flex-1" />
-        <HeaderButton icon={raw ? "squares-four" : "code-simple"} label={raw ? "Show components" : "Edit slide as raw Markdown"} onClick={() => setRaw(!raw)} />
+        {sourceElsewhere ? (
+          <HeaderButton icon="code-simple" label="Edit in Markdown" onClick={() => editSource(slide.line)} />
+        ) : (
+          <HeaderButton icon={raw ? "squares-four" : "code-simple"} label={raw ? "Show components" : "Edit slide as raw Markdown"} onClick={() => setRaw(!raw)} />
+        )}
         <AddComponent onPick={(md) => actions.appendSegment(index, md)} />
         <HeaderButton icon="trash" label="Delete slide" onClick={() => actions.removeSlide(index)} />
       </header>

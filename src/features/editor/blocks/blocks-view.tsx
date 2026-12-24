@@ -6,6 +6,7 @@ import { Icon } from "@/components/common/icon";
 import { useOutlineActions } from "@/hooks/use-outline-actions";
 import { useEditor } from "@/stores/editor";
 import { useActiveSource } from "@/stores/workspace";
+import { useStudioHost } from "../studio-host";
 import { slideDest, useBlocksState } from "./blocks-state";
 import { SlideCard } from "./slide-card";
 
@@ -21,6 +22,7 @@ export function BlocksView() {
   const actions = useOutlineActions();
   const curLine = useEditor((s) => s.curLine);
   const set = useBlocksState((s) => s.set);
+  const { sourceElsewhere } = useStudioHost();
   const slides = outline.slides;
   const active = slides.findLastIndex((s) => s.line <= curLine);
 
@@ -36,7 +38,7 @@ export function BlocksView() {
   const addSlide = () => {
     actions.addSlide();
     // Open the new slide as raw Markdown so it can be written straight away.
-    set({ raw: { ...useBlocksState.getState().raw, [slides.length]: true } });
+    if (!sourceElsewhere) set({ raw: { ...useBlocksState.getState().raw, [slides.length]: true } });
     requestAnimationFrame(() => document.querySelector(`[data-slide="${slides.length}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
@@ -44,7 +46,7 @@ export function BlocksView() {
     <div className="min-h-0 flex-1 overflow-y-auto bg-background" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
       <div className="flex items-center gap-2 border-b border-border px-4 py-2 text-[11px] font-semibold tracking-wider text-amber-400/90 uppercase">
         <Icon name="palette" /> Component view
-        <span className="font-normal tracking-normal text-muted-foreground normal-case">· drag to reorder · double-click to edit raw</span>
+        <span className="font-normal tracking-normal text-muted-foreground normal-case">· drag to reorder · double-click to edit {sourceElsewhere ? "in the Markdown" : "raw"}</span>
       </div>
       <div className="flex flex-col gap-5 p-4 pb-24">
         {outline.head.length > 0 && (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { slideLabel } from "@/domain/deck/queries";
+import { slideFocusLine, slideLabel } from "@/domain/deck/queries";
 import { transitionCss } from "@/domain/deck/slide-frame";
 import { slideNumber } from "@/domain/deck/paginate";
 import { useDeck } from "@/app-shell/deck-context";
@@ -18,10 +18,12 @@ import { useStudioHost } from "./studio-host";
 
 function SlideActions({ i }: { i: number }) {
   const actions = useDeckActions();
-  const parts = useDeck().deck.slides[i]?.parts ?? 1;
+  const { editSource } = useStudioHost();
+  const sl = useDeck().deck.slides[i];
+  const parts = sl?.parts ?? 1;
   const all = parts > 1 ? ` (all ${parts} parts)` : "";
   const items: [string, string, () => void, string?][] = [
-    ["code", "Show in Markdown", () => { useUi.getState().set({ sourceOn: true, pane: "editor" }); actions.jumpToSlide(i); }],
+    ["code", "Show in Markdown", () => sl && editSource(slideFocusLine(sl))],
     ["play", "Present from here", () => actions.present(i)],
     ["copy", `Duplicate slide${all}`, () => actions.duplicateSlide(i)],
     ["trash", `Delete slide${all}`, () => actions.deleteSlide(i), "hover:text-red-400"],

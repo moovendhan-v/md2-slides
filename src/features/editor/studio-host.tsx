@@ -1,11 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import type { Block } from "@/engine/types";
-import { blockRange } from "@/domain/source/blocks";
 import { Icon } from "@/components/common/icon";
 import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
+import { useUi } from "@/stores/ui";
 import { useWorkspace } from "@/stores/workspace";
 
 /** Edit the Markdown beside the slides, or edit on the slides themselves. */
@@ -24,9 +23,20 @@ export interface StudioHost {
   ai: boolean;
   /** The page around the studio has its own Export, Share and Present buttons. */
   ownActions?: boolean;
+  /** Markdown is edited somewhere else (VS Code's text editor), so the Components view has no Markdown boxes. */
+  sourceElsewhere?: boolean;
+  /** Open the deck's Markdown at a line, wherever this host edits it. */
+  editSource: (line: number) => void;
 }
 
-const HostContext = createContext<StudioHost>({ editMode: "markdown", setEditMode: () => undefined, editModeSwitch: false, ai: true, ownActions: true });
+/** Show the Markdown pane, as text, with the caret on `line`. */
+export function showSource(line: number) {
+  useUi.getState().set({ sourceOn: true, pane: "editor" });
+  useEditor.getState().set({ sourceView: "raw" });
+  useEditor.getState().jumpTo(line);
+}
+
+const HostContext = createContext<StudioHost>({ editMode: "markdown", setEditMode: () => undefined, editModeSwitch: false, ai: true, ownActions: true, editSource: showSource });
 
 export const StudioHostProvider = HostContext.Provider;
 export const useStudioHost = () => useContext(HostContext);
@@ -69,36 +79,6 @@ function replaceLines(start: number, end: number, text: string) {
     lines.splice(start, end - start + 1, ...text.split("\n"));
     return lines.join("\n");
   });
-}
-
-/**
- * In "On slides" mode: the picked block's Markdown, editable in place at the top of the block
- * dialog, so a block can be rewritten and restyled without opening the Markdown.
- */
-export function BlockText({ block }: { block: Block }) {
-  const { editMode } = useStudioHost();
-  const src = useWorkspace((s) => s.files[s.activeKey] ?? "");
-  const [range] = useState(() => blockRange(src, block));
-  const [text, setText] = useState(range.text);
-  const [end, setEnd] = useState(range.end);
-  if (editMode !== "slides") return null;
-  return (
-    <label className="flex flex-col gap-1.5 text-xs text-muted-foreground">
-      Content
-      <textarea
-        value={text}
-        spellCheck
-        rows={Math.min(12, Math.max(2, text.split("\n").length + 1))}
-        onChange={(e) => {
-          const next = e.target.value;
-          replaceLines(range.start, end, next);
-          setText(next);
-          setEnd(range.start + next.split("\n").length - 1);
-        }}
-        className="resize-y rounded-md border border-border bg-card px-2.5 py-2 font-mono text-[13px] leading-relaxed text-foreground outline-none focus:border-blue-500"
-      />
-    </label>
-  );
 }
 
 /**
