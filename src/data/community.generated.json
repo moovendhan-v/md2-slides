@@ -1,6 +1,22 @@
 {
   "templates": [
     {
+      "id": "community-all-hands",
+      "name": "All-hands meeting",
+      "description": "A monthly company meeting: wins, numbers, a team spotlight, honest problems, new people and questions.",
+      "cat": "Company",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\ncompany: Acme\nmonth: May\n---\n<!-- layout: center -->\n^ ${company} all-hands\n# ${month} in 30 minutes\nDrop your questions in the chat at any time\n\n---\n\n## Three things to celebrate\n\n:::cards style=glass cols=3\n- trophy | Biggest customer yet | A three-year contract, signed on the 12th\n- rocket | New app is live | 4.8 stars after two weeks\n- heart | Support record | Nine in ten people were happy with our help\n:::\n\n---\n\n## Where we stand\n\n:::stats style=boxed\n- $1.3M | Monthly revenue | +8%\n- 412 | Customers | +21\n- 2.1% | Churn | -0.4%\n- 64 | Colleagues | +3\n:::\n\n---\n\n## Revenue keeps climbing\n\n:::csv style=line\nMonth,Revenue\nJan,1.02\nFeb,1.08\nMar,1.13\nApr,1.2\nMay,1.3\n:::\n\nMonthly revenue in millions of dollars.\n\n---\n\n## Team spotlight: Support\n\n- Cut the first reply from 6 hours to 40 minutes\n- Wrote 35 help articles from real questions\n- Found the bug behind a third of all tickets\n\n|||\n\n> The best ticket is the one nobody has to write.\n— Support team\n\n---\n\n## What is not going well\n\n> [!WARNING] Hiring for two senior roles is six weeks behind.\n\n> [!WARNING] The billing change caused 80 wrong invoices. All were corrected.\n\nNote: Say this plainly. People trust the good news more after it.\n\n---\n\n## Say hello to\n\n:::cards cols=3\n- user | Name | Designer, Lisbon\n- user | Name | Engineer, Toronto\n- user | Name | Sales, Singapore\n:::\n\n---\n\n<!-- layout: center -->\n^ Your turn\n# Questions?\nNext all-hands: the last Thursday of the month\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#d97706",
+        "bg": "spotlight"
+      }
+    },
+    {
       "id": "community-api-endpoint",
       "name": "API endpoint",
       "description": "Document one endpoint: HTTP method in the kicker, path as the title, an example in the code block and parameters as rows.",
@@ -169,6 +185,100 @@
       }
     },
     {
+      "id": "community-book-summary",
+      "name": "Book summary",
+      "description": "Present a book to a class or book club: the big idea, key lessons, a favourite passage and questions to discuss.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\nbook: The Title of the Book\nauthor: Author Name\n---\n<!-- layout: image-left; image:  -->\n^ Book summary\n# ${book}\nby ${author}\n\n---\n\n<!-- layout: statement -->\n^ The big idea\n# Small habits beat big plans\nSay the whole book in one sentence here.\n\n---\n\n## Three lessons\n\n:::cards style=numbered cols=3\n- plant | Start tiny | Make the first step too small to skip\n- repeat | Repeat daily | Frequency matters more than effort\n- eye | Make it visible | Put the cue where you will see it\n:::\n\n---\n\n## How the argument builds\n\n:::flow style=steps\n- question | Part 1 | Why plans fail\n- brain | Part 2 | How habits form\n- wrench | Part 3 | Tools to change them\n- users | Part 4 | Changing as a group\n:::\n\n---\n\n> Copy a favourite passage here. Keep it short and add the page number.\n— ${author}\n\n---\n\n## Did it convince me?\n\n### Strong\n- Clear examples from daily life\n- Easy to try the same evening\n\n|||\n\n### Weak\n- Few studies are cited\n- The last part repeats the first\n\n---\n\n## Let's discuss\n\n1. Which habit would you change first?\n2. Where do you disagree with the author?\n3. Who should read this book, and who should not?\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#d97706",
+        "font": "editorial"
+      }
+    },
+    {
+      "id": "community-business-model-canvas",
+      "name": "Business model canvas",
+      "description": "The nine-block canvas on one slide. Nine rows in order: partners, activities, resources, value, relationships, channels, segments, costs, revenue.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:business-model-canvas -->\n^ Meal kit startup\n# Business model canvas\n:::cards\n- handshake | Partners | Local farms, courier network, packaging supplier\n- gear | Activities | Menu planning, packing\n- cube | Resources | Kitchen, recipe library\n- gift | Value | Healthy dinners in 20 minutes, with no waste and no shopping\n- heart | Relationships | Self-service, recipe community\n- truck | Channels | App, doorstep delivery\n- users | Segments | Busy couples, young families in cities\n- receipt | Costs | Ingredients, delivery, packing staff, marketing\n- coins | Revenue | Weekly subscriptions, premium recipes, gift boxes\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#f97316"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full flex flex-col gap-6 p-12\">\n  <div class=\"flex items-baseline justify-between gap-8\">\n    <h2 class=\"font-head text-4xl font-bold tracking-tight\">{{title}}</h2>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n  </div>\n  <div class=\"flex-1 min-h-0 grid grid-cols-10 grid-rows-3 gap-3\n    [&>*]:col-span-2\n    [&>*:nth-child(1)]:row-span-2 [&>*:nth-child(1)]:col-start-1 [&>*:nth-child(1)]:row-start-1\n    [&>*:nth-child(2)]:col-start-3 [&>*:nth-child(2)]:row-start-1\n    [&>*:nth-child(3)]:col-start-3 [&>*:nth-child(3)]:row-start-2\n    [&>*:nth-child(4)]:row-span-2 [&>*:nth-child(4)]:col-start-5 [&>*:nth-child(4)]:row-start-1\n    [&>*:nth-child(5)]:col-start-7 [&>*:nth-child(5)]:row-start-1\n    [&>*:nth-child(6)]:col-start-7 [&>*:nth-child(6)]:row-start-2\n    [&>*:nth-child(7)]:row-span-2 [&>*:nth-child(7)]:col-start-9 [&>*:nth-child(7)]:row-start-1\n    [&>*:nth-child(8)]:col-start-1 [&>*:nth-child(8)]:row-start-3 [&>*:nth-child(8)]:col-span-5\n    [&>*:nth-child(9)]:col-start-6 [&>*:nth-child(9)]:row-start-3 [&>*:nth-child(9)]:col-span-5\">\n    {{#items}}\n    <div class=\"min-w-0 overflow-hidden rounded-xl border border-rule bg-panel p-5 flex flex-col gap-3 [&:nth-child(4)]:border-accent [&:nth-child(4)]:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]\">\n      <div class=\"flex items-center gap-2 text-base font-semibold text-accent\"><i class=\"ph {{icon}} text-xl\"></i>{{title}}</div>\n      <div class=\"text-lg leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "business-model-canvas",
+        "name": "Business model canvas",
+        "category": "Strategy",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "The nine-block canvas on one slide. Nine rows in order: partners, activities, resources, value, relationships, channels, segments, costs, revenue."
+      }
+    },
+    {
+      "id": "community-campaign-plan",
+      "name": "Campaign plan",
+      "description": "Plan a marketing campaign: goal, audience, message, channels, budget and how you measure it.",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\ncampaign: Bring Your Own Cup\nbudget: $60k\n---\n<!-- layout: center -->\n^ Campaign plan\n# ${campaign}\nA spring campaign for our refill programme\n\n---\n\n## One goal, three numbers\n\n:::stats style=big\n- 25k | New refill members\n- $2.40 | Cost per sign-up\n- 40% | Come back in 30 days\n:::\n\n---\n\n## Who we talk to\n\n:::cards style=glass cols=3\n- bicycle | Commuters | Buy coffee five days a week\n- student | Students | Watch prices, share deals\n- leaf | Green shoppers | Already carry a bottle\n:::\n\n---\n\n<!-- layout: statement -->\n^ The message\n# Your cup. Your discount. Every day.\n\n---\n\n## Where the ${budget} goes\n\n:::chart style=donut $60k\n- Social video | 40\n- In-store | 25\n- Creators | 20\n- Email | 5\n- Testing | 10\n:::\n\n---\n\n## Eight weeks\n\n:::timeline style=v\n- Week 1–2 | Creative, landing page and store training\n- Week 3 | Teaser video for members\n- Week 4–7 | Main campaign on every channel\n- Week 8 | Report, and decide what to repeat\n:::\n\n---\n\n## How we know it works\n\n| Signal | Check | If it is low |\n|---|---|---|\n| Video watched to the end | Daily | Change the first 3 seconds |\n| Cost per sign-up | Weekly | Move money to the best channel |\n| Second visit | Every 2 weeks | Send a reminder offer |\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#f97316",
+        "bg": "mesh"
+      }
+    },
+    {
+      "id": "community-certificate",
+      "name": "Certificate",
+      "description": "A certificate of completion: the award in the kicker, the name as the title, the reason as the body, date and signature as rows.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:certificate -->\n^ Certificate of completion\n# Alex Morgan\nFor finishing the 12-week Web Foundations course and presenting a final project.\n:::cards\n- Date | 14 June 2027\n- Course lead | Sam Rivera\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "mode": "light",
+        "accent": "#b45309",
+        "font": "editorial"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full p-10\">\n  <div class=\"h-full border-4 border-accent p-3\">\n    <div class=\"h-full border border-accent flex flex-col items-center justify-between text-center px-20 py-10\">\n      <i class=\"ph ph-medal text-7xl text-accent\"></i>\n      <div class=\"flex flex-col items-center gap-5\">\n        {{#kicker}}<div class=\"text-lg font-semibold uppercase tracking-[0.35em] text-accent\">{{kicker}}</div>{{/kicker}}\n        <div class=\"text-xl italic text-muted\">presented to</div>\n        <h2 class=\"font-head text-7xl font-bold tracking-tight\">{{title}}</h2>\n        <span class=\"h-px w-96 bg-accent\"></span>\n        {{#body}}<p class=\"text-2xl leading-relaxed max-w-3xl\">{{body}}</p>{{/body}}\n      </div>\n      <div class=\"w-full flex justify-around\">\n        {{#items}}\n        <div class=\"w-64 flex flex-col gap-1\"><span class=\"font-head text-2xl italic\">{{text}}</span><span class=\"border-t border-muted pt-2 text-base text-muted\">{{title}}</span></div>\n        {{/items}}\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "certificate",
+        "name": "Certificate",
+        "category": "Education",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A certificate of completion: the award in the kicker, the name as the title, the reason as the body, date and signature as rows."
+      }
+    },
+    {
       "id": "community-chevron-process",
       "name": "Chevron process",
       "description": "Steps as connected arrow chevrons, numbered automatically. Best with 3 to 5 steps.",
@@ -257,6 +367,22 @@
           "items[title,text]"
         ],
         "description": "Commands and what they do, like a man page. Command in the first cell, description in the second."
+      }
+    },
+    {
+      "id": "community-client-proposal",
+      "name": "Client proposal",
+      "description": "A full project proposal: their goal, your approach, timeline, team, price and how to start.",
+      "cat": "Client",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\nclient: Northwind\nus: Studio Name\nprice: €48,000\nweeks: 10\n---\n<!-- layout: center -->\n^ Proposal for ${client}\n# A website that sells while you sleep\n${us}\n\n---\n\n## What we heard\n\n:::cards cols=3\n- trend-down | Sales are flat | Traffic grew 30%, orders did not\n- device-mobile | Mobile hurts | 7 in 10 visits, 2 in 10 orders\n- clock | Changes are slow | A new page takes two weeks\n:::\n\nNote: Use the client's own words from the first call.\n\n---\n\n## What success looks like\n\n:::counter\n2.5% | Mobile conversion | From 1.1% today\n2s | Page load | From 5.8 seconds\n1 day | To publish a page | From two weeks\n:::\n\n---\n\n## How we get there\n\n:::flow style=pipeline\n- magnifying-glass | Discover | Data, interviews\n- pencil-ruler | Design | Tested prototype\n- code | Build | Shop and editor\n- rocket | Launch | Training, support\n:::\n\n---\n\n## ${weeks} weeks, four milestones\n\n:::timeline style=h\n- Week 2 | Findings\n- Week 5 | Design approved\n- Week 9 | Ready to test\n- Week 10 | Live\n:::\n\n> [!NOTE] You see working software every Friday.\n\n---\n\n## Investment\n\n| Phase | What you get | Price |\n|---|---|---|\n| Discover | Report and roadmap | €6,000 |\n| Design | Prototype and design system | €14,000 |\n| Build | Shop, editor, tests | €24,000 |\n| Launch | Training and 30 days of support | €4,000 |\n| **Total** | | **${price}** |\n\n---\n\n<!-- layout: statement -->\n^ Ready when you are\n# Say yes by Friday, start on Monday\nname@example.com\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#10b981",
+        "font": "grotesk"
       }
     },
     {
@@ -380,6 +506,36 @@
           "image"
         ],
         "description": "Bold title on a full-height accent block, with an image or shape on the side."
+      }
+    },
+    {
+      "id": "community-color-palette",
+      "name": "Colour palette",
+      "description": "Brand colours as tall swatches. Colour name in the first cell, hex code in the second. Best with 4 to 6 colours.",
+      "cat": "Design",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:color-palette -->\n^ Brand guidelines\n# Five colours, one voice\nIndigo leads. The others support it and never compete.\n:::cards\n- Indigo | #4f46e5\n- Coral | #fb7185\n- Sunlight | #fbbf24\n- Ink | #1e1b4b\n- Cloud | #eef2ff\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#6366f1"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-14\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr gap-4\">\n    {{#items}}\n    <div class=\"flex flex-col gap-4 first:col-span-2\">\n      <div class=\"flex-1 rounded-3xl border border-rule\" style=\"background: {{text}}\"></div>\n      <div><div class=\"text-xl font-semibold\">{{title}}</div><div class=\"font-mono text-lg text-muted uppercase\">{{text}}</div></div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "color-palette",
+        "name": "Colour palette",
+        "category": "Design",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Brand colours as tall swatches. Colour name in the first cell, hex code in the second. Best with 4 to 6 colours."
       }
     },
     {
@@ -594,6 +750,52 @@
       }
     },
     {
+      "id": "community-empathy-map",
+      "name": "Empathy map",
+      "description": "What a user says, thinks, does and feels, around who they are. Four rows in that order; the title is the person.",
+      "cat": "Design",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:empathy-map -->\n^ Empathy map\n# Priya\nFirst-time home buyer\n:::cards\n- chat-circle | Says | “I just want someone to tell me what I can afford.”\n- brain | Thinks | Everyone else seems to understand this better than I do.\n- hand-pointing | Does | Compares six websites and saves screenshots in her notes.\n- heart | Feels | Excited, but worried about hidden costs.\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#ec4899"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full p-12\">\n  <div class=\"h-full grid grid-cols-2 grid-rows-2 gap-5\">\n    {{#items}}\n    <div class=\"rounded-3xl border border-rule bg-panel p-9 flex flex-col gap-3\n      [&:nth-child(even)]:items-end [&:nth-child(even)]:text-right [&:nth-child(n+3)]:justify-end\">\n      <div class=\"flex items-center gap-3 text-accent\"><i class=\"ph {{icon}} text-3xl\"></i><span class=\"text-2xl font-bold\">{{title}}</span></div>\n      <p class=\"text-xl leading-relaxed max-w-[21rem]\">{{text}}</p>\n    </div>\n    {{/items}}\n  </div>\n  <div class=\"absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-72 rounded-full border-[10px] border-bg bg-accent text-[#0a0a0c] flex flex-col items-center justify-center text-center gap-2 p-7\">\n    {{#kicker}}<div class=\"text-xs font-semibold uppercase tracking-widest\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-4xl font-bold leading-none tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-base leading-snug\">{{body}}</p>{{/body}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "empathy-map",
+        "name": "Empathy map",
+        "category": "Design",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "What a user says, thinks, does and feels, around who they are. Four rows in that order; the title is the person."
+      }
+    },
+    {
+      "id": "community-employee-onboarding",
+      "name": "Employee onboarding",
+      "description": "Welcome new colleagues: who we are, the first week, tools, people to know and the 30-60-90 day goals.",
+      "cat": "Company",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\ncompany: Acme\n---\n<!-- layout: center -->\n^ Welcome to ${company}\n# We are glad you are here\nYour first day, week and three months\n\n---\n\n## How we work\n\n:::cards style=numbered cols=2\n- chat-circle | Write it down | Decisions live in documents, not in meetings\n- question | Ask early | Ten minutes stuck is enough\n- handshake | Be kind and clear | Say what you think, and why\n- house | Work where you work best | Core hours are 10 to 3\n:::\n\n---\n\n## Your first week\n\n:::timeline style=v\n- Monday | Laptop, accounts, lunch with the team\n- Tuesday | Product tour and your first small task\n- Wednesday | Listen in on two customer calls\n- Thursday | Meet your buddy's team\n- Friday | Share one thing that surprised you\n:::\n\n---\n\n## Set these up today\n\n:::list style=check\n- [ ] Password manager and two-step login\n- [ ] Email, calendar and chat\n- [ ] Payroll and emergency contact\n- [ ] Your photo, so people recognise you\n:::\n\n|||\n\n> [!TIP] Stuck on an account? Ask in the help channel. Someone answers within the hour.\n\n---\n\n## Who to ask\n\n| Question | Person | Where |\n|---|---|---|\n| Your work | Your manager | Weekly 1:1 |\n| Anything at all | Your buddy | Chat, any time |\n| Laptop and accounts | IT | Help channel |\n| Leave and pay | People team | Email |\n\n---\n\n## Your first 90 days\n\n:::cards style=accent cols=3\n- ear | Day 30: Learn | Know the product, the people and the customers\n- wrench | Day 60: Contribute | Own a small project from start to end\n- compass | Day 90: Lead | Suggest one thing we should do better\n:::\n\n---\n\n<!-- layout: statement -->\n# There are no silly questions this month\nOr any month after.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#8b5cf6",
+        "font": "grotesk"
+      }
+    },
+    {
       "id": "community-environments",
       "name": "Environments",
       "description": "Dev, staging and production side by side with version and URL. Environment in the second cell, details in the third.",
@@ -682,6 +884,37 @@
           "items[title,text]"
         ],
         "description": "A conference or workshop agenda. Time in the first cell, session and speaker in the second."
+      }
+    },
+    {
+      "id": "community-event-ticket",
+      "name": "Event ticket",
+      "description": "An invitation as an admission ticket with a tear-off stub. Rows hold the details: date, time, place, dress code.",
+      "cat": "Events",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:event-ticket -->\n^ You are invited\n# Summer rooftop party\nFood, music and the best view in town.\n:::cards\n- Date | Fri 18 June\n- Time | 7 pm\n- Place | Roof, floor 12\n- Dress | Colourful\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#eab308",
+        "bg": "spotlight"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full grid place-items-center p-14\">\n  <div class=\"relative w-full h-[30rem] grid grid-cols-[1fr_17rem] rounded-[2rem] bg-accent text-[#0a0a0c]\">\n    <div class=\"p-12 flex flex-col justify-between\">\n      <div>\n        {{#kicker}}<div class=\"text-base font-semibold uppercase tracking-[0.3em]\">{{kicker}}</div>{{/kicker}}\n        <h2 class=\"font-head text-7xl font-black leading-none tracking-tight mt-4\">{{title}}</h2>\n        {{#body}}<p class=\"text-2xl mt-5 max-w-2xl\">{{body}}</p>{{/body}}\n      </div>\n      <div class=\"grid grid-flow-col auto-cols-fr gap-6 border-t-2 border-[#0a0a0c]/30 pt-6\">\n        {{#items}}\n        <div><div class=\"text-base font-medium opacity-70\">{{title}}</div><div class=\"text-2xl font-bold\">{{text}}</div></div>\n        {{/items}}\n      </div>\n    </div>\n    <div class=\"border-l-4 border-dashed border-[#0a0a0c]/40 flex flex-col items-center justify-center gap-6\">\n      <i class=\"ph ph-ticket text-8xl\"></i>\n      <div class=\"font-head text-3xl font-black uppercase tracking-widest\">Admit one</div>\n      <div class=\"h-14 w-44 bg-[repeating-linear-gradient(90deg,#0a0a0c_0_3px,transparent_3px_7px,#0a0a0c_7px_9px,transparent_9px_14px)]\"></div>\n    </div>\n    <span class=\"absolute right-[17rem] translate-x-1/2 -top-6 size-12 rounded-full bg-bg\"></span>\n    <span class=\"absolute right-[17rem] translate-x-1/2 -bottom-6 size-12 rounded-full bg-bg\"></span>\n  </div>\n</div>\n",
+      "config": {
+        "id": "event-ticket",
+        "name": "Event ticket",
+        "category": "Events",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "An invitation as an admission ticket with a tear-off stub. Rows hold the details: date, time, place, dress code."
       }
     },
     {
@@ -803,6 +1036,65 @@
       }
     },
     {
+      "id": "community-fishbone",
+      "name": "Fishbone diagram",
+      "description": "Causes branching off a spine that leads to the problem (Ishikawa). The title is the problem. Six rows, one per cause.",
+      "cat": "Process",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:fishbone -->\n^ Cause and effect\n# Orders arrive late\n:::cards\n- People | Two pickers on the night shift\n- Process | Labels printed one by one\n- Equipment | One scanner for three lines\n- Materials | Boxes run out on Mondays\n- Environment | Loading bay shared with returns\n- Data | Stock counts a day behind\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#ef4444"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full flex flex-col p-12\">\n  {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n  <div class=\"flex-1 grid grid-cols-[1fr_19rem] items-center\">\n    <div class=\"relative h-full grid grid-cols-3 grid-rows-2 gap-x-6\">\n      <span class=\"absolute inset-x-0 top-1/2 -translate-y-1/2 h-1.5 rounded-l-full bg-accent\"></span>\n      {{#items}}\n      <div class=\"relative flex flex-col py-6 pr-8 [&:nth-child(n+5)]:justify-end [&:nth-child(n+5)>.fin]:-scale-y-100\">\n        <svg class=\"fin absolute inset-0 h-full w-full\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M62 4 L96 100\" stroke=\"var(--accent)\" stroke-width=\"3\" fill=\"none\" vector-effect=\"non-scaling-stroke\"></path></svg>\n        <div class=\"relative w-[11.5rem] flex flex-col gap-2\">\n          <div class=\"self-start rounded-lg bg-accent px-3 py-1 text-lg font-bold text-[#0a0a0c]\">{{title}}</div>\n          <div class=\"text-lg leading-snug text-muted\">{{text}}</div>\n        </div>\n      </div>\n      {{/items}}\n    </div>\n    <div class=\"rounded-3xl bg-accent text-[#0a0a0c] p-8 min-h-56 flex items-center\">\n      <h2 class=\"font-head text-4xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "fishbone",
+        "name": "Fishbone diagram",
+        "category": "Process",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[title,text]"
+        ],
+        "description": "Causes branching off a spine that leads to the problem (Ishikawa). The title is the problem. Six rows, one per cause."
+      }
+    },
+    {
+      "id": "community-five-forces",
+      "name": "Five forces",
+      "description": "Porter's five forces around the rivalry in your market. Five rows: rivalry first, then new entrants, suppliers, buyers and substitutes.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:five-forces -->\n^ Industry analysis\n# Coffee shops compete on location\nRent and rivals squeeze margins more than beans do.\n:::cards\n- sword | Rivalry: high | Many similar shops per street\n- door-open | New entrants: high | Low cost to open\n- package | Suppliers: low | Many roasters to choose from\n- users | Buyers: medium | Easy to switch, loyal to habit\n- coffee | Substitutes: high | Home machines and energy drinks\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#8b5cf6"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_2.6fr] gap-10 p-12\">\n  <div class=\"flex flex-col justify-center gap-4\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-4xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-lg text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"relative grid grid-cols-3 grid-rows-3 gap-8\n    [&>*:nth-child(3)]:col-start-2 [&>*:nth-child(3)]:row-start-2\n    [&>*:nth-child(4)]:col-start-2 [&>*:nth-child(4)]:row-start-1\n    [&>*:nth-child(5)]:col-start-1 [&>*:nth-child(5)]:row-start-2\n    [&>*:nth-child(6)]:col-start-3 [&>*:nth-child(6)]:row-start-2\n    [&>*:nth-child(7)]:col-start-2 [&>*:nth-child(7)]:row-start-3\">\n    <span class=\"absolute left-[16%] right-[16%] top-1/2 h-0.5 bg-accent\"></span>\n    <span class=\"absolute top-[16%] bottom-[16%] left-1/2 w-0.5 bg-accent\"></span>\n    {{#items}}\n    <div class=\"relative rounded-2xl border border-rule bg-bg flex\">\n      <div class=\"w-full rounded-2xl bg-panel p-5 flex flex-col items-center justify-center text-center gap-2\">\n        <i class=\"ph {{icon}} text-3xl text-accent\"></i>\n        <div class=\"text-lg font-bold leading-tight\">{{title}}</div>\n        <div class=\"text-base text-muted leading-snug\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "five-forces",
+        "name": "Five forces",
+        "category": "Strategy",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Porter's five forces around the rivalry in your market. Five rows: rivalry first, then new entrants, suppliers, buyers and substitutes."
+      }
+    },
+    {
       "id": "community-funnel-steps",
       "name": "Funnel",
       "description": "A conversion funnel whose bars narrow step by step. Put the number in the second cell.",
@@ -858,6 +1150,37 @@
           "image"
         ],
         "description": "Floating frosted-glass modal grid over an illuminated dark backdrop for category selection and tech portals."
+      }
+    },
+    {
+      "id": "community-iceberg",
+      "name": "Iceberg",
+      "description": "What people see above the water, and what lies below it. The first row is the tip; the others are hidden. Best with 5 rows.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:iceberg -->\n^ Behind the scenes\n# Success is mostly under water\nEveryone sees the launch. Few see the two years before it.\n:::cards\n- trophy | Launch day | The part people see\n- moon | Late nights | 14 months of evenings\n- x-circle | Failed versions | Three rewrites, two dead ends\n- chat-circle | Hard feedback | 60 customer interviews\n- piggy-bank | Personal savings | A year without salary\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#38bdf8"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full\">\n  <div class=\"absolute inset-x-0 bottom-0 top-[36%] bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] border-t-2 border-accent\"></div>\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n    <path d=\"M44 16.2 L49 7.5 L54 4 L59 6 L62 10.5 L67 16.2 Z\" fill=\"var(--fg)\" fill-opacity=\".92\"></path>\n    <path d=\"M37 16.2 H74 L76 25 L71 36 L59 43 L44 41 L36 33 L34 23 Z\" fill=\"var(--accent)\" fill-opacity=\".35\"></path>\n  </svg>\n  <div class=\"absolute left-14 top-12 w-[26rem]\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-4xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  {{#body}}<p class=\"absolute left-14 top-[21rem] w-[17rem] text-xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n  <div class=\"absolute left-[39.5rem] top-[9rem] w-[32rem]\">\n    {{#items}}\n    <div class=\"flex items-center gap-5 first:h-[6rem] first:justify-center first:text-bg first:mb-8 [&:not(:first-child)]:h-[5.2rem] [&:not(:first-child)]:pl-5\">\n      <i class=\"ph {{icon}} text-4xl\"></i>\n      <div><div class=\"text-2xl font-bold leading-tight\">{{title}}</div><div class=\"text-lg opacity-80 leading-snug\">{{text}}</div></div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "iceberg",
+        "name": "Iceberg",
+        "category": "Strategy",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "What people see above the water, and what lies below it. The first row is the tip; the others are hidden. Best with 5 rows."
       }
     },
     {
@@ -1056,6 +1379,36 @@
       }
     },
     {
+      "id": "community-maturity-stairs",
+      "name": "Maturity stairs",
+      "description": "Levels climbing left to right, from where you are to where you want to be. Best with 4 or 5 rows.",
+      "cat": "Process",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:maturity-stairs -->\n^ Data maturity\n# From gut feeling to foresight\nWe are on level 2 today.\n:::cards\n- hand-palm | Ad hoc | Decisions by gut feeling\n- table | Reported | Monthly spreadsheets\n- chart-bar | Measured | Shared live dashboards\n- flask | Tested | Changes proven by experiments\n- binoculars | Predictive | Forecasts guide the plan\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#14b8a6"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full p-14\">\n  <div class=\"absolute left-14 top-14 w-[34rem]\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"h-full grid grid-flow-col auto-cols-fr items-end gap-3\">\n    {{#items}}\n    <div class=\"rounded-t-2xl border-t-4 border-accent p-5 flex flex-col gap-2\" style=\"height: calc(11rem + ({{index}} - 1) * 5.6rem); background: color-mix(in srgb, var(--accent) calc({{index}} * 9%), var(--bg))\">\n      <div class=\"flex items-center justify-between\"><i class=\"ph {{icon}} text-3xl text-accent\"></i><span class=\"font-mono text-sm text-muted\">Level {{index}}</span></div>\n      <div class=\"text-2xl font-bold leading-tight\">{{title}}</div>\n      <div class=\"text-lg text-muted leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "maturity-stairs",
+        "name": "Maturity stairs",
+        "category": "Process",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Levels climbing left to right, from where you are to where you want to be. Best with 4 or 5 rows."
+      }
+    },
+    {
       "id": "community-migration-waves",
       "name": "Migration waves",
       "description": "A cloud migration split into numbered waves. Wave name in the second cell, the apps or dates in the third.",
@@ -1116,6 +1469,57 @@
       }
     },
     {
+      "id": "community-ml-experiment-report",
+      "name": "ML experiment report",
+      "description": "Report a machine learning experiment: question, data, models compared, errors, and whether to ship it.",
+      "cat": "Data",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\nmodel: churn-v3\n---\n<!-- layout: center -->\n^ Experiment report\n# Can we predict who will cancel?\nResults for `${model}`\n\n---\n\n## Setup\n\n:::cards style=outline cols=2\n- target | Goal | Flag customers likely to cancel within 30 days\n- database | Data | 210k accounts, 14 months, 6% cancelled\n- scissors | Split | By time: train on 12 months, test on 2\n- ruler | Metric | Recall at 20% precision, as each call costs money\n:::\n\n---\n\n## Three models, same data\n\n| Model | Recall | AUC | Training time |\n|---|---|---|---|\n| Rules we use today | 0.31 | 0.64 | none |\n| Logistic regression | 0.48 | 0.77 | 1 min |\n| **Gradient boosting** | **0.61** | **0.85** | 9 min |\n\n> [!NOTE] Numbers are from the test months, which no model saw in training.\n\n---\n\n## What drives a prediction\n\n:::chart style=bar\n- Last login | 34\n- Tickets | 22\n- Payments | 18\n- Seats | 15\n- Plan age | 11\n:::\n\nShare of the model's decisions, in percent.\n\n---\n\n## Where it fails\n\n- Seasonal customers look like cancellations\n- Accounts under 30 days old have too little data\n- Large customers cancel for reasons we don't record\n\n|||\n\n:::terminal evaluate\n$ python evaluate.py --slice new_accounts\nrecall     0.22\nprecision  0.09\nrows       8,412\n:::\n\n---\n\n## Before we ship\n\n- [x] Checked results per country and plan\n- [x] No personal data among the features\n- [ ] Alert when the input data shifts\n- [ ] Two-week test against today's rules\n\n---\n\n<!-- layout: statement -->\n^ Recommendation\n# Ship it to 10% of accounts, skip new ones\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#2dd4bf",
+        "font": "mono",
+        "bg": "grid"
+      }
+    },
+    {
+      "id": "community-newspaper-front",
+      "name": "Newspaper front page",
+      "description": "An announcement as front-page news: paper name in the kicker, headline as the title, lead as the body, up to three short stories as rows.",
+      "cat": "Title",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:newspaper-front -->\n^ The Team Times\n# We opened our tenth store\nQueues formed before sunrise as doors opened on Market Street.\n:::cards\n- 2,400 visitors on day one | Double the forecast, and the bakery sold out by noon.\n- Thirty new colleagues | Most of them live within two miles of the store.\n- What comes next | Two more openings are planned before winter.\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "mode": "light",
+        "accent": "#dc2626",
+        "font": "editorial"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full flex flex-col px-16 py-10 gap-6\">\n  <div class=\"border-y-4 border-double border-fg py-3 text-center font-head text-4xl font-bold tracking-wide\">{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}The Daily{{/kicker}}</div>\n  <h2 class=\"font-head text-7xl font-black leading-[1.02] tracking-tight text-center\">{{title}}</h2>\n  <div class=\"flex-1 min-h-0 grid grid-cols-[1.1fr_1fr] gap-10\">\n    <div class=\"flex flex-col gap-5 min-h-0\">\n      <div class=\"relative flex-1 min-h-0 bg-chip grid place-items-center overflow-hidden\">\n        {{#image}}<img src=\"{{image}}\" class=\"absolute inset-0 h-full w-full object-cover grayscale\">{{/image}}\n        {{^image}}<i class=\"ph ph-newspaper text-9xl text-muted\"></i>{{/image}}\n      </div>\n      {{#body}}<p class=\"text-xl leading-snug font-semibold\">{{body}}</p>{{/body}}\n    </div>\n    <div class=\"flex flex-col justify-between border-l border-[color-mix(in_srgb,var(--fg)_40%,transparent)] pl-10\">\n      {{#items}}\n      <div class=\"flex-1 flex flex-col justify-center gap-2 border-t border-[color-mix(in_srgb,var(--fg)_40%,transparent)] first:border-0\">\n        <div class=\"font-head text-2xl font-bold text-accent\">{{title}}</div>\n        <div class=\"text-lg leading-snug\">{{text}}</div>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "newspaper-front",
+        "name": "Newspaper front page",
+        "category": "Title",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[title,text]"
+        ],
+        "description": "An announcement as front-page news: paper name in the kicker, headline as the title, lead as the body, up to three short stories as rows."
+      }
+    },
+    {
       "id": "community-next-steps",
       "name": "Next steps",
       "description": "Closing call to action: the ask on the left, numbered next steps with owners and dates on the right.",
@@ -1143,6 +1547,22 @@
           "items[title,text]"
         ],
         "description": "Closing call to action: the ask on the left, numbered next steps with owners and dates on the right."
+      }
+    },
+    {
+      "id": "community-nonprofit-impact",
+      "name": "Nonprofit impact report",
+      "description": "Show donors what their money did: the need, results, one personal story, where the money went and how to help.",
+      "cat": "Nonprofit",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\norg: Open Shelf\nyear: 2027\n---\n<!-- layout: center -->\n^ ${org} · Impact report ${year}\n# Every child, a book of their own\nWhat you made possible this year\n\n---\n\n## Why we do this\n\n:::cards style=accent cols=3\n- book-open | No books at home | One in three children in our area\n- calendar-x | Libraries closed | Four branches shut since 2020\n- chart-line-down | Falling behind | A year behind by age ten\n:::\n\n---\n\n## What we did together\n\n:::counter\n18400 | Books given | To 6,100 children\n42 | Schools | 11 more than last year\n310 | Volunteers | Reading every week\n:::\n\n---\n\n## One of 6,100\n\n> I read it to my brother every night. Now he reads it to me.\n— Leila, age 9\n\nNote: Pause here. Ask permission before you use a real child's name or photo.\n\n---\n\n## Where each euro went\n\n:::chart style=donut 87%\n- Books and delivery | 87\n- Running costs | 9\n- Fundraising | 4\n:::\n\n---\n\n## Next year\n\n:::timeline style=h\n- Spring | 10 more schools?\n- Summer | Reading bus?\n- Autumn | Books in 5 languages?\n- Winter | Parent evenings?\n:::\n\n---\n\n## Three ways to help\n\n:::cards style=numbered cols=3\n- coins | Give | €12 pays for one child's books for a year\n- hand-heart | Volunteer | One hour a week in a school near you\n- megaphone | Share | Tell one person about ${org}\n:::\n\n---\n\n<!-- layout: statement -->\n# Thank you for turning the page with us\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#22c55e",
+        "bg": "gradient"
       }
     },
     {
@@ -1261,6 +1681,38 @@
           "items[icon,title,text]"
         ],
         "description": "A leader on top and their team below. The first row is the leader."
+      }
+    },
+    {
+      "id": "community-phone-mockup",
+      "name": "Phone mockup",
+      "description": "An app screenshot in a phone frame with features on both sides. Put the screenshot in image. Four rows work best.",
+      "cat": "Product",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:phone-mockup -->\n^ Now on iPhone and Android\n# Your habits, in one tap\n:::cards\n- fire | Streaks | See your longest run at a glance\n- bell | Gentle nudges | One reminder, at the right time\n- users | With friends | Share goals, not details\n- lock | Private | Everything stays on your phone\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#a855f7",
+        "bg": "mesh"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full flex flex-col gap-6 px-16 pt-12\">\n  <div class=\"text-center\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"relative flex-1 grid grid-cols-[1fr_1fr] gap-x-[25rem] grid-rows-2 pb-10\">\n    {{#items}}\n    <div class=\"flex flex-col justify-center gap-2 odd:items-end odd:text-right\">\n      <span class=\"size-14 rounded-2xl bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] text-accent grid place-items-center\"><i class=\"ph {{icon}} text-3xl\"></i></span>\n      <div class=\"text-2xl font-bold\">{{title}}</div>\n      <div class=\"text-lg text-muted leading-snug max-w-xs\">{{text}}</div>\n    </div>\n    {{/items}}\n    <div class=\"absolute left-1/2 top-0 -translate-x-1/2 w-[18rem] h-[37rem] rounded-[3rem] border-[10px] border-[#1f2937] bg-[#1f2937]\">\n      <div class=\"relative h-full rounded-[2.3rem] overflow-hidden bg-bg\">\n        {{#image}}<img src=\"{{image}}\" class=\"h-full w-full object-cover object-top\">{{/image}}\n        {{^image}}\n        <div class=\"h-full bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] px-5 pt-16 flex flex-col gap-4\">\n          <div class=\"h-6 w-28 rounded-full bg-accent\"></div>\n          <div class=\"h-32 rounded-2xl bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]\"></div>\n          <div class=\"h-16 rounded-2xl bg-panel border border-rule\"></div>\n          <div class=\"h-16 rounded-2xl bg-panel border border-rule\"></div>\n          <div class=\"h-16 rounded-2xl bg-panel border border-rule\"></div>\n        </div>\n        {{/image}}\n        <span class=\"absolute top-3 left-1/2 -translate-x-1/2 h-6 w-24 rounded-full bg-[#1f2937]\"></span>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "phone-mockup",
+        "name": "Phone mockup",
+        "category": "Product",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[icon,title,text]"
+        ],
+        "description": "An app screenshot in a phone frame with features on both sides. Put the screenshot in image. Four rows work best."
       }
     },
     {
@@ -1457,6 +1909,36 @@
       }
     },
     {
+      "id": "community-quiz-question",
+      "name": "Quiz question",
+      "description": "A multiple-choice question with lettered answers. Use circle as the icon, and check-circle on the right answer to reveal it. Best with 4 answers.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:quiz-question -->\n^ Question 3 of 10\n# Which planet has the shortest day?\n:::cards\n- circle | Earth | 24 hours\n- circle | Mars | 24.6 hours\n- check-circle | Jupiter | 9.9 hours\n- circle | Neptune | 16 hours\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#22c55e"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-cols-2 auto-rows-fr gap-6 [counter-reset:answer]\">\n    {{#items}}\n    <div data-i=\"{{icon}}\" class=\"group flex items-center gap-7 rounded-3xl border-2 border-rule bg-panel px-8 [counter-increment:answer] data-[i=ph-check-circle]:border-accent data-[i=ph-check-circle]:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]\">\n      <span class=\"size-16 shrink-0 rounded-2xl bg-chip grid place-items-center font-head text-3xl font-bold before:content-[counter(answer,upper-alpha)] group-data-[i=ph-check-circle]:bg-accent group-data-[i=ph-check-circle]:text-[#0a0a0c]\"></span>\n      <div class=\"min-w-0 flex-1\">\n        <div class=\"text-3xl font-semibold leading-tight\">{{title}}</div>\n        {{#text}}<div class=\"text-lg text-muted mt-1\">{{text}}</div>{{/text}}\n      </div>\n      <i class=\"ph ph-check-circle text-5xl text-accent hidden group-data-[i=ph-check-circle]:block\"></i>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "quiz-question",
+        "name": "Quiz question",
+        "category": "Education",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A multiple-choice question with lettered answers. Use circle as the icon, and check-circle on the right answer to reveal it. Best with 4 answers."
+      }
+    },
+    {
       "id": "community-quote-spotlight",
       "name": "Quote spotlight",
       "description": "One big testimonial or quote with the speaker underneath.",
@@ -1483,6 +1965,39 @@
           "kicker"
         ],
         "description": "One big testimonial or quote with the speaker underneath."
+      }
+    },
+    {
+      "id": "community-recipe-card",
+      "name": "Recipe card",
+      "description": "A recipe with a photo, servings and time in the kicker, and ingredients with amounts as rows. Put the photo in image.",
+      "cat": "Personal",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:recipe-card -->\n^ Serves 4 · 35 minutes\n# Tomato lentil soup\nSoften the onion, add the rest, simmer for 25 minutes, then blend half of it.\n:::cards\n- Red lentils | 250 g\n- Chopped tomatoes | 2 tins\n- Vegetable stock | 1 litre\n- Onion | 1 large\n- Smoked paprika | 2 tsp\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#ea580c",
+        "font": "editorial"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.25fr]\">\n  <div class=\"relative h-full bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] grid place-items-center overflow-hidden\">\n    {{#image}}<img src=\"{{image}}\" class=\"absolute inset-0 h-full w-full object-cover\">{{/image}}\n    {{^image}}<i class=\"ph ph-cooking-pot text-[14rem] text-accent\"></i>{{/image}}\n  </div>\n  <div class=\"flex flex-col justify-center gap-6 px-16 py-12\">\n    {{#kicker}}<div class=\"self-start rounded-full bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] px-5 py-2 text-lg font-semibold text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-6xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted leading-relaxed\">{{body}}</p>{{/body}}\n    <div class=\"flex flex-col\">\n      {{#items}}\n      <div class=\"flex items-baseline gap-3 py-2.5 text-xl\"><span class=\"font-semibold\">{{title}}</span><span class=\"flex-1 border-b-2 border-dotted border-[color-mix(in_srgb,var(--muted)_50%,transparent)]\"></span><span class=\"text-accent\">{{text}}</span></div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "recipe-card",
+        "name": "Recipe card",
+        "category": "Personal",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[title,text]"
+        ],
+        "description": "A recipe with a photo, servings and time in the kicker, and ingredients with amounts as rows. Put the photo in image."
       }
     },
     {
@@ -2010,6 +2525,38 @@
       }
     },
     {
+      "id": "community-thesis-defense",
+      "name": "Thesis defense",
+      "description": "Defend a thesis or present a paper: question, method, results, limits and what it adds.",
+      "cat": "Research",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\ndegree: MSc Environmental Science\n---\n<!-- layout: center -->\n^ ${degree}\n# Do street trees cool a city?\nYour name · Supervisor: Dr. Name · University\n\n---\n\n## The question\n\n:::cards style=iconLeft cols=1\n- question | Question | How much do street trees lower summer temperatures at walking height?\n- magnifying-glass | Gap | Earlier studies used satellite data, which only sees rooftops and treetops\n- lightbulb | Hypothesis | Streets with over 40% canopy are at least 2 °C cooler at 3 pm\n:::\n\nNote: One minute. Say why walking height matters for health.\n\n---\n\n## How I measured it\n\n:::flow style=steps\n- map-pin | Choose | 24 streets, matched by width\n- thermometer | Measure | Sensors at 1.5 m for 60 days\n- tree | Classify | Canopy share from street photos\n- chart-line | Model | Mixed-effects regression\n:::\n\n---\n\n## The model\n\n:::math\nT_{ij} = \\beta_0 + \\beta_1 \\, canopy_i + \\beta_2 \\, width_i + u_j + \\varepsilon_{ij}\n:::\n\n- Street and day are random effects\n- Wind and cloud cover are controls\n\n---\n\n## More canopy, cooler streets\n\n:::chart style=column\n- 10–25% canopy | 0.9\n- 25–40% canopy | 2.1\n- Over 40% canopy | 2.9\n:::\n\nDegrees Celsius cooler at 3 pm than streets with less than 10% canopy.\n\nNote: Point at the last bar, then give the confidence interval.\n\n---\n\n## What limits the result\n\n| Limit | Effect | What I did |\n|---|---|---|\n| One summer | May not hold in mild years | Compared with 10-year weather data |\n| One city | Dry climate only | Discussed humid cities separately |\n| Parked cars | Local heat near sensors | Removed 3% of readings |\n\n---\n\n## What this adds\n\n- Street-level evidence, not satellite estimates\n- A simple canopy target planners can use\n- An open data set of 1.2 million readings\n\n---\n\n<!-- layout: statement -->\n^ Conclusion\n# Trees cool streets by up to 2.9 °C\nThank you. I am happy to take questions.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#38bdf8",
+        "font": "plex"
+      }
+    },
+    {
+      "id": "community-trip-itinerary",
+      "name": "Trip itinerary",
+      "description": "Share a travel plan with friends or family: days, places to stay, budget and a packing list.",
+      "cat": "Personal",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\nplace: Portugal\ndays: 7\n---\n<!-- layout: image-right; image:  -->\n^ ${days} days\n# ${place} by train\nLisbon, Coimbra and Porto, with one lazy beach day\n\n---\n\n## The route\n\n:::flow style=pipeline\n- airplane-landing | Lisbon | Days 1–3\n- train | Coimbra | Day 4\n- wine | Porto | Days 5–6\n- airplane-takeoff | Home | Day 7\n:::\n\n---\n\n## Day by day\n\n:::timeline style=v\n- Day 1 | Arrive, walk through Alfama, early dinner\n- Day 2 | Belém in the morning, museum after lunch\n- Day 3 | Beach day in Cascais\n- Day 4 | Train to Coimbra, old library\n- Day 5 | Porto, riverside and bridges\n- Day 6 | Douro valley boat trip\n:::\n\n---\n\n## Where we stay\n\n| City | Place | Nights | Booked |\n|---|---|---|---|\n| Lisbon | Flat near the river | 3 | Yes |\n| Coimbra | Small hotel in the centre | 1 | Yes |\n| Porto | Guesthouse with a garden | 2 | Not yet |\n\n---\n\n## Budget per person\n\n:::chart style=donut €890\n- Places to stay | 340\n- Food | 230\n- Flights | 180\n- Trains | 60\n- Tickets | 80\n:::\n\n---\n\n## Packing list\n\n- [ ] Passport and insurance card\n- [ ] Comfortable shoes, the hills are steep\n- [ ] Swimwear and a light jacket\n- [ ] Plug adapter and power bank\n\n|||\n\n> [!TIP] Buy train tickets a few weeks ahead. They are often much cheaper.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#0ea5e9",
+        "font": "editorial"
+      }
+    },
+    {
       "id": "community-user-persona",
       "name": "User persona",
       "description": "A target customer: photo, name and role, a quote, and traits as rows (label, then detail).",
@@ -2038,6 +2585,52 @@
           "items[icon,title,text]"
         ],
         "description": "A target customer: photo, name and role, a quote, and traits as rows (label, then detail)."
+      }
+    },
+    {
+      "id": "community-ux-research-findings",
+      "name": "UX research findings",
+      "description": "Share what you learned from user interviews or tests: who you met, key findings, quotes and what to change.",
+      "cat": "Design",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\nstudy: Checkout study\npeople: 8\n---\n<!-- layout: center -->\n^ ${study}\n# What ${people} shoppers taught us\nUsability tests, spring round\n\n---\n\n## How we ran it\n\n:::stats style=boxed\n- ${people} | People tested\n- 45 min | Per session\n- 5 | Tasks each\n- 3 | Devices\n:::\n\n:::cards style=outline cols=3\n- users | Who | Shop online at least monthly\n- monitor | Where | Remote, sharing their screen\n- target | Goal | Find out why carts are left behind\n:::\n\n---\n\n## Where people got stuck\n\n:::chart style=bar\n- Discounts | 75\n- Delivery | 62\n- Sign-up | 50\n- Cart | 25\n- Pay | 12\n:::\n\nShare of participants who struggled, in percent.\n\n---\n\n## Finding 1: Forced sign-up feels like a trap\n\n- 4 of 8 stopped at the account form\n- Two typed a fake email address\n- “Guest checkout” was there, but below the fold\n\n|||\n\n> I only want to buy socks. Why do you need my birthday?\n— Participant 3\n\n---\n\n## Finding 2: Delivery costs come too late\n\n- Everyone looked for the price before the cart\n- Three opened a competitor to compare\n- The total changed on the last step\n\n|||\n\n> I felt tricked when the total went up.\n— Participant 6\n\n---\n\n## What we suggest\n\n| Change | Effort | Expected effect |\n|---|---|---|\n| Put guest checkout first | Low | Fewer drop-offs at sign-up |\n| Show delivery cost on the product page | Medium | No surprise at the end |\n| Fold the discount field into the summary | Low | Less searching |\n\n---\n\n<!-- layout: statement -->\n^ Next\n# Fix the first two, then test again\nPrototype ready in two weeks.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#fb7185",
+        "bg": "gradient"
+      }
+    },
+    {
+      "id": "community-venn-overlap",
+      "name": "Venn diagram",
+      "description": "Two overlapping circles. Exactly three rows: the left side, the right side, then what they share.",
+      "cat": "Comparison",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:venn-overlap -->\n^ Finding our focus\n# Work where the circles meet\n:::cards\n- What we are great at | Fast prototypes, clear design, friendly support\n- What clients pay for | Lower costs, launches on time, fewer meetings\n- Our offer | Two-week builds\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#06b6d4"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full flex flex-col gap-4 p-14\">\n  <div class=\"text-center\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"relative flex-1 mx-auto w-[49rem]\">\n    <div class=\"absolute left-0 top-1/2 -translate-y-1/2 size-[30rem] rounded-full border-2 border-accent bg-[color-mix(in_srgb,var(--accent)_20%,transparent)]\"></div>\n    <div class=\"absolute right-0 top-1/2 -translate-y-1/2 size-[30rem] rounded-full border-2 border-[color-mix(in_srgb,var(--fg)_40%,transparent)] bg-[color-mix(in_srgb,var(--fg)_10%,transparent)]\"></div>\n    {{#items}}\n    <div class=\"absolute top-1/2 -translate-y-1/2 text-center flex flex-col gap-3\n      [&:nth-child(3)]:left-[2rem] [&:nth-child(3)]:w-[15.5rem]\n      [&:nth-child(4)]:right-[2rem] [&:nth-child(4)]:w-[15.5rem]\n      [&:nth-child(5)]:left-1/2 [&:nth-child(5)]:-translate-x-1/2 [&:nth-child(5)]:w-[9rem]\">\n      <div class=\"text-2xl font-bold leading-tight\">{{title}}</div>\n      <div class=\"text-lg leading-snug opacity-80\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "venn-overlap",
+        "name": "Venn diagram",
+        "category": "Comparison",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Two overlapping circles. Exactly three rows: the left side, the right side, then what they share."
       }
     },
     {
@@ -2100,6 +2693,36 @@
       }
     },
     {
+      "id": "community-week-planner",
+      "name": "Week planner",
+      "description": "Five days side by side, for sprint weeks, workshops or study plans. Day in the second cell, plan in the third.",
+      "cat": "Plan",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:week-planner -->\n^ Design sprint\n# One week from problem to proof\n:::cards\n- map-trifold | Monday | Map the problem and pick a target\n- pencil-simple | Tuesday | Sketch solutions on paper\n- check-square | Wednesday | Decide on one and storyboard it\n- cube | Thursday | Build a realistic prototype\n- users | Friday | Test it with five customers\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "accent": "#f43f5e"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-14\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr rounded-3xl border border-rule overflow-hidden bg-panel\">\n    {{#items}}\n    <div class=\"flex flex-col border-l border-rule first:border-l-0\">\n      <div class=\"bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] border-b-2 border-accent px-6 py-4 text-xl font-bold\">{{title}}</div>\n      <div class=\"flex-1 p-6 flex flex-col gap-5\">\n        <i class=\"ph {{icon}} text-5xl text-accent\"></i>\n        <div class=\"text-xl leading-relaxed\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "week-planner",
+        "name": "Week planner",
+        "category": "Plan",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Five days side by side, for sprint weeks, workshops or study plans. Day in the second cell, plan in the third."
+      }
+    },
+    {
       "id": "community-well-architected",
       "name": "Well-Architected pillars",
       "description": "The six AWS Well-Architected pillars (or any six principles) as cards with a short assessment each.",
@@ -2127,39 +2750,76 @@
         ],
         "description": "The six AWS Well-Architected pillars (or any six principles) as cards with a short assessment each."
       }
+    },
+    {
+      "id": "community-word-definition",
+      "name": "Word definition",
+      "description": "A dictionary entry for a key term: pronunciation in the kicker, the word as the title, its meaning as the body, examples as rows.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:word-definition -->\n^ noun · /rɪˈzɪliəns/\n# Resilience\nThe ability to recover quickly after something goes wrong.\n- The team showed resilience after losing its biggest customer.\n- Forests need years to rebuild their resilience after a fire.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#f59e0b",
+        "font": "editorial"
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"h-full flex flex-col justify-center gap-10 px-24 py-16\">\n  <div class=\"flex items-baseline gap-8 border-b-2 border-accent pb-8\">\n    <h2 class=\"font-head text-8xl font-bold tracking-tight\">{{title}}</h2>\n    {{#kicker}}<span class=\"text-2xl italic text-muted\">{{kicker}}</span>{{/kicker}}\n  </div>\n  {{#body}}<p class=\"font-head text-4xl leading-snug max-w-5xl\">{{body}}</p>{{/body}}\n  <ul class=\"flex flex-col gap-4\">\n    {{#items}}\n    <li class=\"flex gap-5 text-2xl text-muted\"><span class=\"font-mono text-accent\">{{index}}</span><span>{{title}}</span></li>\n    {{/items}}\n  </ul>\n</div>\n",
+      "config": {
+        "id": "word-definition",
+        "name": "Word definition",
+        "category": "Education",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title]"
+        ],
+        "description": "A dictionary entry for a key term: pronunciation in the kicker, the word as the title, its meaning as the body, examples as rows."
+      }
     }
   ],
   "contributors": [
     {
       "categories": [
+        "Company",
         "Developer",
         "Product",
         "Cloud",
         "Data",
+        "Education",
+        "Strategy",
+        "Marketing",
         "Process",
+        "Client",
         "Code",
         "Title",
+        "Design",
         "Closing",
-        "Marketing",
         "Text",
         "Events",
-        "Client",
         "Pitch",
         "Features",
         "Media",
         "Engineering",
-        "Company",
+        "Nonprofit",
         "Plan",
         "Agenda",
         "Business",
-        "Strategy",
         "Quote",
+        "Personal",
         "Timeline",
         "Structure",
         "People",
+        "Research",
         "Comparison"
       ],
-      "templates": 73,
+      "templates": 99,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",
