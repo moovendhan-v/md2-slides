@@ -19,7 +19,7 @@ export const DEMO_SCRIPT = [
 export const WORKS_WITH: [string, string][] = [
   ["github-logo", "GitHub"],
   ["code", "VS Code"],
-  ["sparkle", "Claude (MCP + UTCP)"],
+  ["sparkle", "Claude plugin"],
   ["flow-arrow", "Mermaid"],
   ["cloud", "Cloudflare"],
   ["file-html", "Any browser"],
@@ -68,17 +68,36 @@ export interface SetupClient {
   code: string;
 }
 
-export const AI_SETUP: { id: "mcp" | "utcp"; name: string; hint: string; about: string; clients: SetupClient[]; steps: [string, string][]; prompt: string; result: string[] }[] = [
+export const AI_SETUP: { id: "plugin" | "mcp" | "utcp"; name: string; hint: string; about: string; clients: SetupClient[]; steps: [string, string][]; prompt: string; result: string[] }[] = [
+  {
+    id: "plugin",
+    name: "Claude plugin",
+    hint: "Easiest: one command",
+    about: "For Claude Code. Free, no md2slides account needed. It adds two commands: /md2slides:deck writes slides, /md2slides:architecture draws your project’s architecture.",
+    clients: [
+      { name: "Install", how: "Run this in a terminal, then open Claude Code in your project.", code: BRAND.pluginInstall },
+      { name: "Older Claude Code", how: "Before version 2.1.292, run these two lines instead.", code: "claude plugin marketplace add moovendhan-v/md2-slides\nclaude plugin install md2slides@md2slides" },
+      { name: "Update", how: "Get the newest version.", code: "claude plugin marketplace update md2slides\nclaude plugin update md2slides@md2slides" },
+    ],
+    steps: [
+      ["terminal-window", "Install the plugin once"],
+      ["chat-circle-text", "Ask for a deck or a diagram"],
+      ["check-circle", "Claude writes it and fixes any problems"],
+      ["file-md", "You get the .md file and a link"],
+    ],
+    prompt: "/md2slides:deck a 6-slide intro to this project for new team members",
+    result: ["create_deck decks/team-intro.md · 6 slides · 0 problems", "preview: md2slides.cybertechmind.com/v#AQBVj1F…"],
+  },
   {
     id: "mcp",
     name: "MCP",
-    hint: "Best for most people",
+    hint: "Claude Desktop, Cursor, VS Code",
     about: "Runs on your computer with npx. Claude writes the .md file straight into your project.",
     clients: [
-      { name: "Claude Code", how: "Install the plugin. Then ask for a deck, or type /md2slides:deck or /md2slides:architecture.", code: "claude plugin marketplace add moovendhan-v/md2-slides\nclaude plugin install md2slides@md2slides" },
       { name: "Claude Desktop", how: "Settings → Developer → Edit Config, paste this, then restart Claude.", code: `{\n  "mcpServers": {\n    ${MCP_JSON.replace(/\n/g, "\n    ")}\n  }\n}` },
       { name: "Cursor", how: "Put this in .cursor/mcp.json.", code: `{\n  "mcpServers": {\n    ${MCP_JSON.replace(/\n/g, "\n    ")}\n  }\n}` },
       { name: "VS Code", how: "Put this in .vscode/mcp.json.", code: `{\n  "servers": {\n    ${MCP_JSON.replace(/\n/g, "\n    ")}\n  }\n}` },
+      { name: "Claude Code", how: "Without the plugin: run this in your project folder.", code: "claude mcp add md2slides -- npx -y md2slides-mcp" },
     ],
     steps: [
       ["chat-circle-text", "You ask Claude"],
@@ -92,7 +111,7 @@ export const AI_SETUP: { id: "mcp" | "utcp"; name: string; hint: string; about: 
   {
     id: "utcp",
     name: "UTCP",
-    hint: "For agents that use many tools",
+    hint: "Agents with many tools",
     about: "The Universal Tool Calling Protocol lets an agent call this website’s tools directly, next to your other UTCP tools. It can write files too.",
     clients: [
       { name: "Claude Code", how: "Run both lines in your project folder.", code: 'npx -y md2slides-mcp utcp init\nclaude mcp add utcp -e UTCP_CONFIG_FILE="$PWD/.utcp_config.json" -- npx -y @utcp/code-mode-mcp' },
@@ -137,6 +156,6 @@ export const FAQ: [string, string][] = [
   ["Where are my decks stored?", "In your own GitHub repositories. md2slides reads and commits through the GitHub API; there is no md2slides database."],
   ["Do share links upload my deck?", "No. The deck is compressed into the link itself (the part after #, which browsers never send to servers). Add a password to encrypt it."],
   ["Is it just Markdown?", "Yes, plus a few readable extensions: :::cards, :::stats, :::timeline, Mermaid diagrams, <!-- layout: … --> and front matter for themes. See the syntax reference."],
-  ["Can AI generate decks?", "Yes. In the app, or from Claude with the md2slides MCP server (npx -y md2slides-mcp), which writes validated .md files into your repo. Agents that use UTCP can call the tools at /utcp.json."],
+  ["Can AI generate decks?", "Yes. In the app, or from Claude Code with the free md2slides plugin, which writes checked .md files into your project. Claude Desktop, Cursor and VS Code can use the MCP server instead. Agents that use UTCP can call the tools at /utcp.json."],
   ["Does it work offline?", "The HTML export is a single offline file with the full presenter. The VS Code extension renders locally too."],
 ];

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { AI_INTRO, AI_SETUP } from "./content";
 import { SectionHead } from "./section-head";
 
-/** Connect Claude: pick MCP or UTCP, pick the app, copy the setup. */
+/** Connect Claude: pick the plugin, MCP or UTCP, pick the app, copy the setup. */
 export function McpSection() {
   const [way, setWay] = useState(AI_SETUP[0]);
   const [clientName, setClientName] = useState(AI_SETUP[0].clients[0].name);
@@ -21,8 +21,8 @@ export function McpSection() {
     <section id="mcp" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
       <div className="grid items-start gap-10 md:grid-cols-2">
         <div className="min-w-0">
-          <SectionHead kicker="Claude · MCP and UTCP" title={AI_INTRO.title} sub={AI_INTRO.sub} />
-          <div className="mt-8 grid gap-3 sm:grid-cols-2" role="group" aria-label="How to connect">
+          <SectionHead kicker="Claude · Plugin, MCP and UTCP" title={AI_INTRO.title} sub={AI_INTRO.sub} />
+          <div className="mt-8 grid gap-3 sm:grid-cols-3" role="group" aria-label="How to connect">
             {AI_SETUP.map((w) => (
               <button
                 key={w.id}
