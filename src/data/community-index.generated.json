@@ -70,6 +70,69 @@
       "slides": 5
     },
     {
+      "id": "community-arch-aws-containers",
+      "name": "AWS containers diagram",
+      "description": "Containers in a VPC on AWS: load balancer, services, queue, database and cache, with a scaling plan.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 4
+    },
+    {
+      "id": "community-arch-aws-serverless",
+      "name": "AWS serverless diagram",
+      "description": "A serverless API on AWS with Lambda, DynamoDB and events, next to what it costs at each size.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 4
+    },
+    {
+      "id": "community-arch-event-driven",
+      "name": "Event-driven diagram",
+      "description": "Services that talk through events: who sends what, who listens, and what to do when a message fails.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 4
+    },
+    {
+      "id": "community-arch-kubernetes-platform",
+      "name": "Kubernetes platform diagram",
+      "description": "What runs in the cluster and around it: ingress, services, data and monitoring, and who owns what.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 4
+    },
+    {
+      "id": "community-arch-rag-app",
+      "name": "AI search diagram",
+      "description": "How an AI assistant answers from your own documents: loading, searching and answering, with its checks.",
+      "cat": "AI",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 4
+    },
+    {
+      "id": "community-arch-saas-web-app",
+      "name": "SaaS web app diagram",
+      "description": "A Vercel web app with its database, login, payments and deploys, drawn from a few lines of text.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 4
+    },
+    {
+      "id": "community-arch-smart-home",
+      "name": "Smart home diagram",
+      "description": "Sensors, broker, hub and dashboards of a home setup, from the garage to the phone.",
+      "cat": "Technology",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 4
+    },
+    {
       "id": "community-architecture-stack",
       "name": "Architecture stack",
       "description": "System layers stacked top to bottom, like an OSI diagram. One row per layer.",
@@ -2543,6 +2606,7 @@
         "Product",
         "API",
         "Cloud",
+        "Technology",
         "Data",
         "Education",
         "Strategy",
@@ -2577,7 +2641,7 @@
         "Research",
         "Comparison"
       ],
-      "templates": 152,
+      "templates": 159,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",

@@ -9,6 +9,7 @@ import { fontName, hex, hardShadows, over, parseColor, transformText, type Rgba 
  *   table    children are rows, grandchildren are cells
  *   lines    children are rows of one text; the spans of a row are columns
  *   picture  always a picture
+ *   paths    an SVG whose lines become PowerPoint arrows: each path has its corners in `data-points`
  */
 
 export interface Box {
@@ -75,7 +76,17 @@ export interface Picture {
   el: Element;
 }
 
-export type SceneObject = Shape | Text | Table | Picture;
+/** A line with right angles and an arrowhead at its end (and start). */
+export interface Arrow {
+  kind: "arrow";
+  points: [number, number][];
+  color: string;
+  width: number;
+  dashed: boolean;
+  both: boolean;
+}
+
+export type SceneObject = Shape | Text | Table | Picture | Arrow;
 
 const PICTURE_TAGS = new Set(["svg", "canvas", "video", "img"]);
 const isIcon = (el: Element) => el.tagName === "I" && el.classList.contains("ph");
@@ -304,6 +315,18 @@ export function readScene(slide: Element, background: Rgba, origin: Box = { x: 0
     for (const c of columns) out.push({ kind: "text", box: c.box, paragraphs: c.paragraphs, align: "left", leading, wrap: false });
   };
 
+  const readPaths = (svg: SVGSVGElement, alpha: number, base: Rgba) => {
+    const box = place(svg.getBoundingClientRect());
+    const k = box.w / svg.viewBox.baseVal.width;
+    for (const path of svg.querySelectorAll("path[data-points]")) {
+      const s = css(path);
+      const c = parseColor(s.stroke);
+      if (!c) continue;
+      const points = path.getAttribute("data-points")!.split(" ").map((p) => p.split(",").map(Number)).map(([x, y]): [number, number] => [box.x + x * k, box.y + y * k]);
+      out.push({ kind: "arrow", points, color: hex(over({ ...c, a: c.a * alpha }, base)), width: (parseFloat(s.strokeWidth) || 1) * k, dashed: s.strokeDasharray !== "none", both: path.hasAttribute("data-both") });
+    }
+  };
+
   const walk = (el: Element, alpha: number, base: Rgba) => {
     const s = css(el);
     if (s.display === "none") return;
@@ -312,6 +335,10 @@ export function readScene(slide: Element, background: Rgba, origin: Box = { x: 0
     const box = place(el.getBoundingClientRect());
     const shown = visible(box) && s.visibility !== "hidden";
     if (el.tagName === "IFRAME") return;
+    if (el.getAttribute("data-export") === "paths") {
+      if (shown) readPaths(el as SVGSVGElement, a, base);
+      return;
+    }
     if (wholePicture(el, s)) {
       if (shown) out.push({ kind: "picture", box, mode: "full", el });
       return;

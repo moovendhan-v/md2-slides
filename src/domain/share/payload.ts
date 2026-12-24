@@ -16,6 +16,8 @@ export interface SharePayload {
   opts: ShareOptions;
   /** Pre-rendered Mermaid SVG by source (HTML export works offline without the library). */
   svg?: Record<string, string>;
+  /** Logos of the architecture diagrams, by key (HTML export). */
+  logos?: Record<string, { w: number; h: number; body: string }>;
   /** Bundled images & assets as data URLs (supports private repos and offline embedding). */
   assets?: Record<string, string>;
 }

@@ -21,8 +21,8 @@ const SECTION_FILL = 0.5;
 
 /** Blocks that can be cut between rows, and how. */
 const SPLITTABLE: Partial<Record<Block["type"], { count: (b: Block) => number; slice: (b: Block, from: number, to: number) => Block }>> = {
-  // A diagram is one unit: never cut a Mermaid fence.
-  code: { count: (b) => (b.mermaid ? 0 : (b.code?.length ?? 0)), slice: (b, f, t) => ({ ...b, code: b.code!.slice(f, t), codeOffset: (b.codeOffset ?? 0) + f }) },
+  // A diagram is one unit: never cut a Mermaid or architecture fence.
+  code: { count: (b) => (b.mermaid || b.arch ? 0 : (b.code?.length ?? 0)), slice: (b, f, t) => ({ ...b, code: b.code!.slice(f, t), codeOffset: (b.codeOffset ?? 0) + f }) },
   terminal: { count: (b) => b.rows?.length ?? 0, slice: (b, f, t) => ({ ...b, rows: b.rows!.slice(f, t) }) },
   list: { count: (b) => b.rows?.length ?? 0, slice: (b, f, t) => ({ ...b, rows: b.rows!.slice(f, t) }) },
   table: { count: (b) => b.tableRows?.length ?? 0, slice: (b, f, t) => ({ ...b, tableRows: b.tableRows!.slice(f, t) }) },
@@ -107,15 +107,34 @@ function pages(sl: Slide, o: DeckOptions, f: Frame): Block[][] {
   return out.filter((p, i) => p.length || i === 0);
 }
 
+/** Smallest height (cqw) an architecture diagram is squeezed into before it gets a slide of its own. */
+const MIN_ARCH = 18;
+
+/** Tell architecture diagrams how much room is left beside the title and the other blocks of their column. */
+function giveRoom(sl: Slide, o: DeckOptions, f: Frame): Slide {
+  if (!sl.groups.some((g) => g.some((b) => b.arch))) return sl;
+  const columns = sl.groups.filter((g) => g.length).length;
+  const blocks = sl.groups.flat().length;
+  const free = f.height * SAFETY - headerHeight(sl, titleSize(sl, o, blocks), f) - 0.6;
+  const groups = sl.groups.map((g) => {
+    const mine = g.filter((b) => b.arch).length;
+    if (!mine) return g;
+    const others = g.reduce((h, b) => h + (b.arch ? 0 : blockHeight(b, f.width / columns, f)), BLOCK_GAP * (g.length - 1));
+    const room = Math.max(MIN_ARCH, (free - others) / mine);
+    return g.map((b) => (b.arch ? { ...b, room } : b));
+  });
+  return { ...sl, groups };
+}
+
 export function paginate(deck: Deck, o: DeckOptions): Deck {
   const f = contentFrame(o);
   const total = deck.slides.length;
   const slides = deck.slides.flatMap((sl, i): Slide[] => {
-    const base = { ...sl, sourceIndex: i, sourceTotal: total, part: 0, parts: 1 };
+    const base = { ...giveRoom(sl, o, f), sourceIndex: i, sourceTotal: total, part: 0, parts: 1 };
     if (!canSplitSlide(sl)) return [base];
-    const ps = pages(sl, o, f);
+    const ps = pages(base, o, f);
     if (ps.length < 2) return [base];
-    return ps.map((blocks, k) => ({
+    return ps.map((blocks, k) => giveRoom({
       ...base,
       part: k,
       parts: ps.length,
@@ -124,7 +143,7 @@ export function paginate(deck: Deck, o: DeckOptions): Deck {
       notes: k ? "" : sl.notes,
       groups: [blocks],
       anchorLine: k ? blocks[0]?.line : undefined,
-    }));
+    }, o, f));
   });
   return { ...deck, slides };
 }

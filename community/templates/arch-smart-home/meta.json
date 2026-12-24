@@ -1,0 +1,14 @@
+{
+  "name": "Smart home diagram",
+  "description": "Sensors, broker, hub and dashboards of a home setup, from the garage to the phone.",
+  "category": "Technology",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#0ea5e9",
+    "font": "outfit"
+  }
+}

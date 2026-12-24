@@ -4,6 +4,7 @@ const FEATURES: [string, string, string][] = [
   ["git-branch", "GitHub is the database", "Open your repos, edit decks and push real commits or pull requests. No lock-in."],
   ["eye", "Live preview", "A Rust + WebAssembly engine re-renders every keystroke, with auto-split pages when a slide overflows."],
   ["squares-four", "Components view", "Every slide as cards you can drag. Moves rewrite the Markdown, so the file stays the source of truth."],
+  ["tree-structure", "Architecture as text", "Write what talks to what. You get a diagram with real logos, boxes and arrows, still editable in PowerPoint."],
   ["flow-arrow", "Mermaid, charts, code", "Flowcharts, sequence and gantt diagrams, charts, and code that steps through line by line."],
   ["share-network", "Share without a server", "The deck travels inside the link, optionally password-encrypted. Nothing is uploaded."],
   ["file-html", "Export anywhere", "One offline HTML presentation with the full presenter, PDF, or plain Markdown."],

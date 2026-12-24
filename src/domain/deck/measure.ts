@@ -1,6 +1,7 @@
 import type { Block, Slide } from "@/engine/types";
 import type { DeckOptions } from "./look";
 import { rowCells } from "./rows";
+import { archDiagram, FRAME, scaleFor } from "@/domain/arch";
 
 /**
  * Approximate rendered heights in container-query units (cqw: 1% of slide
@@ -64,7 +65,14 @@ const ESTIMATE: Record<Block["type"], Estimator> = {
   timeline: (b) => (b.args?.style === "v" ? rows(b) * 4.6 : 9),
   terminal: (b) => 6 + rows(b) * 1.45 * 1.7,
   // Mermaid diagrams are capped at 30cqw tall (globals.css `.m2s-mermaid`).
-  code: (b) => (b.mermaid ? 30 : (b.args?.style === "bare" ? 3.2 : 6.2) + (b.code?.length ?? 0) * codeLine),
+  code: (b, w) => {
+    if (b.mermaid) return 30;
+    if (b.arch) {
+      const d = archDiagram(b.code ?? []);
+      return Math.min(b.room ?? FRAME.h, d.h * scaleFor(d.w, d.h, w, b.room)) + (d.problems.length ? 2.6 : 0);
+    }
+    return (b.args?.style === "bare" ? 3.2 : 6.2) + (b.code?.length ?? 0) * codeLine;
+  },
   table: (b, w) => {
     const cols = Math.max(1, b.head?.length ?? 1);
     const cw = w / cols - 3.2;

@@ -129,7 +129,7 @@ export function useDeckActions() {
       },
       pickBlock: (chunk: Block) => {
         const b = chunk.source ?? chunk;
-        editor().set({ pick: b.mermaid ? null : b });
+        editor().set({ pick: b.mermaid || b.arch ? null : b });
         editor().jumpTo(b.line);
       },
       setVariant: (b: Block, v: string) => {

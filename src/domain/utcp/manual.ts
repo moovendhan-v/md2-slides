@@ -41,7 +41,7 @@ export function utcpManual(baseUrl: string) {
       },
       {
         name: "list_blocks",
-        description: "Ready-made slide blocks (cards, stats, flows, timelines, code, charts, Mermaid diagrams) with their Markdown.",
+        description: "Ready-made slide blocks (cards, stats, flows, timelines, code, charts, architecture and Mermaid diagrams) with their Markdown.",
         inputs: object({ query: text("Filter by label or category") }),
         outputs: { type: "array", items: object({ label: { type: "string" }, category: { type: "string" }, markdown: { type: "string" } }) },
         tags,

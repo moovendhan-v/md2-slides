@@ -87,7 +87,7 @@ server.registerTool("get_syntax", { title: "md2slides syntax", description: "The
 
 server.registerTool(
   "list_blocks",
-  { title: "List blocks", description: "Ready-made md2slides blocks (cards, stats, flows, timelines, code, charts, Mermaid diagrams…) with their Markdown.", inputSchema: { query: z.string().optional().describe("Filter by label or category") } },
+  { title: "List blocks", description: "Ready-made md2slides blocks (cards, stats, flows, timelines, code, charts, architecture and Mermaid diagrams…) with their Markdown.", inputSchema: { query: z.string().optional().describe("Filter by label or category") } },
   async ({ query }) => {
     const q = query?.toLowerCase();
     return json(snippets.filter((s) => !q || `${s.label} ${s.cat}`.toLowerCase().includes(q)).map(({ label, cat, md }) => ({ label, category: cat, markdown: md })));

@@ -112,6 +112,118 @@
       }
     },
     {
+      "id": "community-arch-aws-containers",
+      "name": "AWS containers diagram",
+      "description": "Containers in a VPC on AWS: load balancer, services, queue, database and cache, with a scaling plan.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ AWS\n# Our service on AWS\nTraffic, data and background jobs\n---\n## Production\n```arch\nUsers => CloudFront: HTTPS\nAWS {\n  CloudFront | cdn\n  VPC {\n    ALB | load balancer\n    API = API service [fargate] | fargate\n    Worker [fargate] | fargate\n    Aurora | postgres\n    ElastiCache | redis\n  }\n  SQS | queue\n}\nCloudFront => ALB: /api\nALB => API => Aurora\nAPI -> ElastiCache: cache\nAPI -> SQS: jobs\nSQS -> Worker: poll\nWorker -> Aurora\n```\n---\n## How a change gets there\n```arch\nDeveloper -> GitHub: push\nGitHub => GitHub Actions => ECR [docker] => ECS: rolling update\nGitHub Actions --> Slack: result\n```\n---\n## When traffic grows\n:::cards cols=3\n- arrows-out | API service | Adds tasks at 60% CPU, up to 40\n- stack | Worker | Adds tasks when 500 jobs wait\n- database | Aurora | One more reader above 70% load\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#ff9900",
+        "font": "inter"
+      }
+    },
+    {
+      "id": "community-arch-aws-serverless",
+      "name": "AWS serverless diagram",
+      "description": "A serverless API on AWS with Lambda, DynamoDB and events, next to what it costs at each size.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Serverless\n# No servers to look after\nAn API that costs nothing while it sleeps\n---\n## One request\n```arch\nApp [mobile] => API Gateway: HTTPS\nAWS {\n  API Gateway\n  Lambda | handler\n  DynamoDB | table\n  EventBridge | events\n  Emails [lambda] | lambda\n  SES\n}\nCognito | sign-in\nApp -> Cognito: token\nAPI Gateway => Lambda => DynamoDB\nLambda -> EventBridge: order.created\nEventBridge -> Emails -> SES\n```\n---\n## Uploads never pass through the API\n```arch\nApp [mobile] -> Lambda: ask for a link\nApp => S3: upload\nS3 --> Resize [lambda]: on upload\nResize -> S3 thumbs [s3]: 3 sizes\n```\n---\n## Cost per month\n:::csv style=bar\nRequests,USD\n1 million,4\n10 million,38\n100 million,365\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#a78bfa",
+        "font": "sora"
+      }
+    },
+    {
+      "id": "community-arch-event-driven",
+      "name": "Event-driven diagram",
+      "description": "Services that talk through events: who sends what, who listens, and what to do when a message fails.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Events\n# Services that don't wait for each other\nEverything important is an event\n---\n## Who sends and who listens\n```arch\nOrders [go] -> Kafka: order.placed\nPayments [java] -> Kafka: payment.taken\nStock [python] <-> Kafka\nKafka | event bus\nKafka -> Email [resend]: receipts\nKafka -> Snowflake: all events\nKafka -> Search [elasticsearch]: stock changes\n```\n---\n## When a message fails\n```arch\nKafka => Consumer: read\nConsumer => PostgreSQL: save\nConsumer -> Retry topic [queue]: 3 times\nRetry topic -> Consumer: after 1 min\nRetry topic --> Failed messages [warning]: give up\nFailed messages --> PagerDuty: page\n```\n---\n## Rules we keep\n- Events say what happened, never what to do\n- Every consumer can read the same event twice\n- Fields are added, never renamed\n- An event has one owner, written in the schema\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#10b981",
+        "font": "space"
+      }
+    },
+    {
+      "id": "community-arch-kubernetes-platform",
+      "name": "Kubernetes platform diagram",
+      "description": "What runs in the cluster and around it: ingress, services, data and monitoring, and who owns what.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Platform\n# What runs in our cluster\nServices, data and monitoring\n---\n## The shop\n```arch\nCloudflare | dns and waf\nCloudflare => Ingress: TLS\nKubernetes {\n  Ingress [nginx] | nginx\n  Shop {\n    Web [react] | storefront\n    Orders [go] | go\n    Catalog [python] | python\n    Payments [java] | java\n  }\n  Prometheus | metrics\n}\nData {\n  PostgreSQL | orders\n  MongoDB | products\n  Kafka | events\n}\nIngress => Web => Orders => PostgreSQL\nWeb -> Catalog -> MongoDB\nOrders -> Kafka: order.created\nKafka -> Payments: consume\nPrometheus --> Shop: scrape\n```\n---\n## From merge to cluster\n```arch\nGitHub => GitHub Actions: merge\nGitHub Actions => Harbor [docker]: image\nGitHub Actions -> Config repo [git]: new tag\nArgo CD --> Config repo: watch\nArgo CD => Kubernetes: sync\n```\n---\n## Who to ask\n| Part | Team | Channel |\n|---|---|---|\n| Ingress, cluster | Platform | platform-help |\n| Orders, Payments | Checkout | checkout |\n| Catalog, Web | Storefront | storefront |\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#326ce5",
+        "font": "plex"
+      }
+    },
+    {
+      "id": "community-arch-rag-app",
+      "name": "AI search diagram",
+      "description": "How an AI assistant answers from your own documents: loading, searching and answering, with its checks.",
+      "cat": "AI",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ AI\n# Answers from our own documents\nAnd where every answer comes from\n---\n## Two paths, one index\n```arch\nUser => Next.js: question\nNext.js => FastAPI: stream\nFastAPI => Claude: prompt\nFastAPI -> Qdrant: top 8 chunks\nFastAPI -> Redis: history\nEvery night {\n  S3 | documents\n  Airflow | split and clean\n  Embeddings [openai]\n}\nS3 --> Airflow --> Embeddings --> Qdrant: upsert\n```\n---\n## How we know it is good\n:::stats style=boxed\n- 92% | Answers with a source\n- 1.8 s | First word on screen\n- 240 | Test questions per release\n- $0.011 | Per answer\n:::\n---\n## If a part is down\n| Part | What people see |\n|---|---|\n| Vector search | Keyword search and a notice |\n| Language model | The documents, without a summary |\n| History | Each question stands alone |\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#d97757",
+        "font": "manrope"
+      }
+    },
+    {
+      "id": "community-arch-saas-web-app",
+      "name": "SaaS web app diagram",
+      "description": "A Vercel web app with its database, login, payments and deploys, drawn from a few lines of text.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Architecture\n# How our app is built\nOne page for new teammates\n---\n## The whole system\n```arch\nUser => Next.js: HTTPS\nVercel {\n  Next.js | frontend\n  Hono | api routes\n}\nNext.js => Hono: fetch\nHono => Neon: SQL\nHono -> Clerk: login\nHono -> Stripe: payments\nHono -> Resend: receipts\nGitHub Actions --> Vercel: deploy\n```\n---\n## What happens at checkout\n```arch\nBrowser => Hono: order\nHono => Stripe: charge\nStripe --> Webhook: paid\nWebhook => Neon: save order\nWebhook -> Resend: receipt\n```\n---\n## Why these parts\n| Part | Chosen for | We would leave if |\n|---|---|---|\n| Next.js | Pages and app in one place | Builds pass ten minutes |\n| Neon | A database copy per branch | We need another region |\n| Clerk | Teams and SSO on day one | Price per user doubles |\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#3b82f6",
+        "font": "geist"
+      }
+    },
+    {
+      "id": "community-arch-smart-home",
+      "name": "Smart home diagram",
+      "description": "Sensors, broker, hub and dashboards of a home setup, from the garage to the phone.",
+      "cat": "Technology",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ At home\n# A house that runs without the internet\nEvery part, and how it talks\n---\n## Everything in one picture\n```arch\nHouse {\n  Sensors [thermometer] | zigbee\n  Cameras [video-camera] | garden, door\n  Lights [lightbulb] | 14 lamps\n  Raspberry Pi {\n    MQTT | messages\n    Home Assistant | rules\n    InfluxDB | history\n    Grafana | charts\n  }\n}\nSensors => MQTT => Home Assistant => Lights: on, off\nCameras -> Home Assistant: motion\nHome Assistant -> InfluxDB -> Grafana\nPhone <-> Home Assistant: Tailscale\n```\n---\n## If the internet is gone\n:::cards cols=2\n- check | Still works | Lights, heating, sensors, charts at home\n- x | Waits | Phone alerts and the view from outside\n:::\n---\n## What it cost\n:::csv style=bar\nPart,EUR\nRaspberry Pi and case,95\nSensors (9),118\nLamps (14),210\nCameras (2),140\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#0ea5e9",
+        "font": "outfit"
+      }
+    },
+    {
       "id": "community-architecture-stack",
       "name": "Architecture stack",
       "description": "System layers stacked top to bottom, like an OSI diagram. One row per layer.",
@@ -3618,6 +3730,7 @@
         "Product",
         "API",
         "Cloud",
+        "Technology",
         "Data",
         "Education",
         "Strategy",
@@ -3652,7 +3765,7 @@
         "Research",
         "Comparison"
       ],
-      "templates": 152,
+      "templates": 159,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",

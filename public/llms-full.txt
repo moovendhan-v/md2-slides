@@ -164,6 +164,25 @@ style: grid | strip | circles | mosaic.
 ### More diagrams
 `:::flow` also accepts style=hub (first row is the centre), cycle, funnel, pyramid.
 
+### Architecture diagrams
+An ```arch fence draws a system with real logos, boxes and arrows. Positions are worked out for you; write only what exists and what talks to what.
+```arch
+User => Next.js: HTTPS
+Vercel {
+  Next.js | frontend
+  Hono | api routes
+}
+Next.js => Hono: fetch
+Hono => Neon: SQL
+Hono -> Clerk, Stripe
+GitHub Actions --> Vercel: deploy
+```
+- Arrows: `A => B` main path (accent colour), `A -> B` normal, `A --> B` dashed (deploys, CI, schedules), `A <-> B` both ways. A label follows a colon: `A -> B: HTTPS`. Chains (`A => B => C`) and lists (`A -> B, C`) work. Names used in arrows need no declaration; written inside a box, they go into that box.
+- Things: `Name | small text`. The logo is found by the name (React, PostgreSQL, S3, Lambda, Kafka, Docker, Claude and about 260 more); other names get a fitting icon. Choose one with brackets: `Orders [go] | service`, `Cameras [video-camera]` (a logo name or a Phosphor icon). A short name for arrows: `api = Orders service [go]`.
+- Boxes: `AWS {` … `}`, each on its own line, can be nested. An arrow may point at a box.
+- `direction: down` or `direction: right` fixes the direction; otherwise the one that shows the diagram larger is used. `#` starts a comment.
+- Prefer ```arch over Mermaid for system, cloud and stack diagrams. Keep it to about 12 things and labels of one to three words. It is never split across slides. In PowerPoint exports its text, boxes and arrows stay editable.
+
 ### Mermaid
 A ```mermaid fence is rendered as a real Mermaid diagram, themed to the deck (colours, font, dark/light). Every Mermaid diagram type works: flowchart, sequenceDiagram, classDiagram, stateDiagram-v2, erDiagram, gantt, pie, mindmap, timeline, gitGraph, journey, quadrantChart, xychart-beta, sankey-beta. Keep one diagram per slide with at most ~12 nodes; a diagram is never split across continuation slides.
 

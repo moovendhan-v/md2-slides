@@ -1,0 +1,14 @@
+{
+  "name": "AWS containers diagram",
+  "description": "Containers in a VPC on AWS: load balancer, services, queue, database and cache, with a scaling plan.",
+  "category": "Cloud",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#ff9900",
+    "font": "inter"
+  }
+}

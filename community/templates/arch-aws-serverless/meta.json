@@ -1,0 +1,14 @@
+{
+  "name": "AWS serverless diagram",
+  "description": "A serverless API on AWS with Lambda, DynamoDB and events, next to what it costs at each size.",
+  "category": "Cloud",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#a78bfa",
+    "font": "sora"
+  }
+}

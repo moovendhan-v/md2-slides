@@ -1,3 +1,4 @@
+import { logosFor } from "@/components/slide/arch-logos";
 import { prerenderMermaid } from "@/components/slide/mermaid-render";
 import { bytesToBase64, standaloneHtml } from "@/domain/export/standalone-html";
 import { encodeShare } from "@/domain/share/codec";
@@ -24,6 +25,7 @@ export const htmlExporter: Exporter = {
   async run({ deck, options, name }) {
     const payload = await buildPayload(deck, { exp: "never", notes: options.notes, download: options.download, present: options.present });
     payload.svg = await prerenderMermaid(deck.deck.slides, deck.look);
+    payload.logos = await logosFor(deck.deck.slides);
     const [encoded, js, css, app, wasm] = await Promise.all([
       encodeShare(payload, options.password || undefined),
       asset("/player/player.js").then((r) => r.text()),

@@ -1,0 +1,14 @@
+{
+  "name": "SaaS web app diagram",
+  "description": "A Vercel web app with its database, login, payments and deploys, drawn from a few lines of text.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#3b82f6",
+    "font": "geist"
+  }
+}

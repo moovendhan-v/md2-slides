@@ -26,6 +26,19 @@ describe("paginate", () => {
     expect(d.slides[1].anchorLine).toBeGreaterThan(1);
   });
 
+  it("gives an architecture diagram the room that is left, and never cuts it", () => {
+    const arch: Block = { type: "code", line: 9, lang: "arch", arch: true, code: ["direction: down", "A -> B -> C -> D -> E"] };
+    const room = (d: Deck) => d.slides.flatMap((x) => x.groups.flat()).find((b) => b.arch)!.room!;
+    const alone = paginate(deck(slide([[arch]])), o);
+    const below = paginate(deck(slide([[para(1, 5), arch]])), o);
+    const moved = paginate(deck(slide([[...Array.from({ length: 5 }, (_, i) => para(i + 1)), arch]])), o);
+    expect([alone, below].map((d) => d.slides.length)).toEqual([1, 1]);
+    expect(room(below)).toBeLessThan(room(alone));
+    expect(moved.slides.length).toBeGreaterThan(1);
+    expect(moved.slides.flatMap((x) => x.groups.flat()).filter((b) => b.arch)).toHaveLength(1);
+    if (moved.slides.at(-1)!.groups.flat().length === 1) expect(room(moved)).toBeCloseTo(room(alone), 0);
+  });
+
   it("cuts oversized code blocks by line and keeps numbering", () => {
     const code: Block = { type: "code", line: 3, code: Array.from({ length: 60 }, (_, i) => `line ${i}`), lang: "ts", args: { style: "chrome" } };
     const d = paginate(deck(slide([[code]])), o);

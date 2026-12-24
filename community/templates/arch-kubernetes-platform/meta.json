@@ -1,0 +1,14 @@
+{
+  "name": "Kubernetes platform diagram",
+  "description": "What runs in the cluster and around it: ingress, services, data and monitoring, and who owns what.",
+  "category": "Cloud",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#326ce5",
+    "font": "plex"
+  }
+}
