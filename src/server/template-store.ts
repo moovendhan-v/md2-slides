@@ -11,9 +11,9 @@ let store: Promise<TemplateStoreApi> | null = null;
  * (Cloudflare KV / R2 storing `store.snapshot()` bytes) here for persistence.
  */
 export function serverTemplateStore(): Promise<TemplateStoreApi> {
-  store ??= getServerEngine().then((engine) => {
+  store ??= getServerEngine().then(async (engine) => {
     const created = engine.createStore();
-    created.loadMany(builtinTemplates());
+    created.loadMany(await builtinTemplates());
     return created;
   });
   store.catch(() => (store = null));

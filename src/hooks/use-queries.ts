@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import type { TemplateFilter, TemplateRecord } from "@/engine/types";
+import type { TemplateFilter, TemplateRecord, TemplateSource } from "@/engine/types";
 import { useServices } from "@/app-shell/services";
 import type { CommitRequest, GitProvider, Repo } from "@/services/git/types";
 import { fileKey, useWorkspace } from "@/stores/workspace";
@@ -59,6 +59,12 @@ export async function ensureFile(qc: QueryClient, git: GitProvider, repo: Repo, 
 export function useTemplatesQuery(filter: TemplateFilter) {
   const { templates } = useServices();
   return useQuery({ queryKey: queryKeys.templates(filter), queryFn: () => templates.query(filter), placeholderData: keepPreviousData });
+}
+
+/** Categories that have templates in this source, A to Z. */
+export function useTemplateCategories(source: TemplateSource) {
+  const { templates } = useServices();
+  return useQuery({ queryKey: [...queryKeys.templatesAll, "categories", source], queryFn: async () => (await templates.categories(source)).sort() });
 }
 
 /** Ping the server's AI endpoint (cached for a minute; `refetch` re-checks). */

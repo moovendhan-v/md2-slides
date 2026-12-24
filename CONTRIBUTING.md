@@ -29,7 +29,7 @@ Thanks for helping! The easiest way to contribute is a **community template**. Y
 
    `look` is optional and takes the same keys as a deck's front matter (theme, accent, bg, font, …).
    For an HTML + Tailwind layout, also add `template.html` (and `"slots": [...]` in `meta.json`); `deck.md` is then its sample slide, using `<!-- layout: custom:<your-template-id> -->`.
-4. Check it with `npm run community`. This validates the metadata, parses the deck with the md2slides engine and regenerates `src/data/community.generated.json`. You don't need to commit that file: it is regenerated on `main` after your PR is merged.
+4. Check it with `npm run community`. This validates the metadata, parses the deck with the md2slides engine and refuses a template that nearly repeats another one, and regenerates the catalog (`src/data/community*.generated.json`). You don't need to commit those files: they are regenerated on `main` after your PR is merged.
 5. Preview it with `npm run dev`, then open **Templates → Community** at http://localhost:3000/app.
 6. Open a pull request. CI re-runs the check.
 

@@ -1,0 +1,13 @@
+{
+  "name": "React rendering tuning",
+  "description": "Find and fix slow React screens: measure, find needless renders and fix the cause.",
+  "category": "Frontend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#38bdf8"
+  }
+}

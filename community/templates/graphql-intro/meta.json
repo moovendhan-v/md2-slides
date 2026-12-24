@@ -1,0 +1,13 @@
+{
+  "name": "GraphQL introduction",
+  "description": "Explain GraphQL to a REST team: queries, schema, resolvers, the N+1 trap and when not to use it.",
+  "category": "API",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#e879f9"
+  }
+}

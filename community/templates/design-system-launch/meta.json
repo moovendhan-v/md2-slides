@@ -1,0 +1,14 @@
+{
+  "name": "Design system launch",
+  "description": "Introduce a shared component library: principles, tokens, first components and how teams adopt it.",
+  "category": "Design",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#ec4899",
+    "font": "grotesk"
+  }
+}

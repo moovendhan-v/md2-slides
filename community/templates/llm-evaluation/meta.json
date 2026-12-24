@@ -1,0 +1,13 @@
+{
+  "name": "LLM evaluation",
+  "description": "Show how you test an AI feature: a data set, graders, results per version and what blocks a release.",
+  "category": "AI",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#fb923c"
+  }
+}

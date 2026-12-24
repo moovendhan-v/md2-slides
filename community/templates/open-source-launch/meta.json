@@ -1,0 +1,15 @@
+{
+  "name": "Open source launch",
+  "description": "Announce an open source project: the itch, a quick start, how it works and how to join in.",
+  "category": "Marketing",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#d97706",
+    "bg": "mesh",
+    "font": "grotesk"
+  }
+}

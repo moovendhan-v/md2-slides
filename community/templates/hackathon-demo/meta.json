@@ -1,0 +1,15 @@
+{
+  "name": "Hackathon demo",
+  "description": "A three-minute hackathon pitch: hook, demo, how you built it in a weekend and what is next.",
+  "category": "Marketing",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#ec4899",
+    "bg": "mesh",
+    "font": "grotesk"
+  }
+}

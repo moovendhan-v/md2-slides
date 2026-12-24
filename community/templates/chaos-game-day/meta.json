@@ -1,0 +1,15 @@
+{
+  "name": "Chaos game day",
+  "description": "Run a planned failure exercise: scenario, hypothesis, safety stop, roles and a debrief.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#ef4444",
+    "bg": "spotlight",
+    "font": "grotesk"
+  }
+}

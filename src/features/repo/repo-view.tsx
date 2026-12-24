@@ -1,13 +1,14 @@
 "use client";
 
 import { createColumnHelper, createSortedRowModel, rowSortingFeature, tableFeatures, useTable } from "@tanstack/react-table";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { deckOptions, lookFromMeta, thumbLook, type Look } from "@/domain/deck/look";
 import { paginate } from "@/domain/deck/paginate";
 import type { Slide } from "@/engine/types";
 import { useEngine } from "@/engine/provider";
 import { Icon } from "@/components/common/icon";
 import { Seg } from "@/components/common/controls";
+import { Pager } from "@/components/common/pager";
 import { SlideView } from "@/components/slide/slide-view";
 import { DeckFileProvider } from "@/components/slide/use-asset";
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,10 @@ import { useDeckPreviews } from "./use-deck-previews";
 import { cn } from "@/lib/utils";
 import { pref, useSession } from "@/stores/session";
 import { useUi } from "@/stores/ui";
-import { fileKey, useWorkspace } from "@/stores/workspace";
+import { fileKey, splitKey, useWorkspace } from "@/stores/workspace";
+
+/** Decks per page. Only these are fetched and drawn, so a repo can hold any number. */
+const PER = 12;
 
 type Status = "Synced" | "Modified" | "New";
 
@@ -31,10 +35,14 @@ interface DeckRow {
   key: string;
   dir: string;
   name: string;
+  status: Status;
+}
+
+/** What is only known once the file has loaded. */
+interface DeckPreview {
   title: string;
   slides: number;
-  status: Status;
-  /** First slide and its look, once the file has loaded. */
+  /** First slide and its look. */
   cover: { slide: Slide; look: Look } | null;
 }
 
@@ -42,23 +50,55 @@ const STATUS_COLOR: Record<Status, string> = { Synced: "text-muted-foreground", 
 const features = tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel() });
 const col = createColumnHelper<typeof features, DeckRow>();
 const columns = col.columns([
-  col.accessor("name", {
+  col.accessor((r) => r.dir + r.name, {
+    id: "name",
     header: "File",
     cell: (c) => (
       <span className="flex items-center gap-2">
         <Icon name="file-md" className="text-blue-400" />
         <span className="text-zinc-500">{c.row.original.dir}</span>
-        <span className="font-medium text-zinc-50">{c.getValue()}</span>
+        <span className="font-medium text-zinc-50">{c.row.original.name}</span>
       </span>
     ),
   }),
-  col.accessor("title", { header: "First slide", cell: (c) => <span className="text-zinc-300">{c.getValue()}</span> }),
-  col.accessor("slides", { header: "Slides", cell: (c) => <span className="text-zinc-300">{c.getValue()}</span> }),
   col.accessor("status", { header: "Status", cell: (c) => <span className={cn("text-xs", STATUS_COLOR[c.getValue()])}>{c.getValue()}</span> }),
 ]);
 
+/** Title of a loaded deck, cheaply: enough to search by. */
+const titleOf = (md?: string) => md?.match(/^(?:title:|#{1,2}\s)\s*(.+)$/m)?.[1] ?? "";
+
+/** The deck's title, length and first slide, or null until its file has loaded. Reads its own file only. */
+function useDeckPreview(key: string): DeckPreview | null {
+  const engine = useEngine();
+  const md = useWorkspace((s) => s.files[key]);
+  return useMemo(() => {
+    if (md == null) return null;
+    const deck = engine.parse(md);
+    const first = deck.slides[0];
+    return {
+      title: deck.meta.title || first?.title || "Untitled",
+      // As the editor counts them: a long slide continues over several.
+      slides: paginate(deck, deckOptions(deck.meta)).slides.length,
+      cover: first ? { slide: first, look: thumbLook(lookFromMeta(deck.meta)) } : null,
+    };
+  }, [md, engine]);
+}
+
+function PreviewCells({ fileKey: key, failed }: { fileKey: string; failed: boolean }) {
+  const preview = useDeckPreview(key);
+  const empty = failed ? "–" : "…";
+  return (
+    <>
+      <TableCell className="text-[13px] text-zinc-300">{preview?.title ?? empty}</TableCell>
+      <TableCell className="text-[13px] text-zinc-300">{preview?.slides ?? empty}</TableCell>
+    </>
+  );
+}
+
 /** A deck as its first slide, so it is recognised at a glance. */
-function DeckCard({ row, onOpen }: { row: DeckRow; onOpen: () => void }) {
+function DeckCard({ row, failed, onOpen }: { row: DeckRow; failed: boolean; onOpen: () => void }) {
+  const preview = useDeckPreview(row.key);
+  const cover = preview?.cover;
   return (
     // Not a <button>: slides can contain buttons of their own.
     <div
@@ -70,24 +110,29 @@ function DeckCard({ row, onOpen }: { row: DeckRow; onOpen: () => void }) {
       className="flex cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-blue-500"
     >
       <div className="grid aspect-video w-full place-items-center overflow-hidden border-b border-border bg-muted">
-        {row.cover ? (
+        {cover ? (
           <div className="pointer-events-none w-full" inert>
             <DeckFileProvider value={row.key}>
-              <SlideView slide={row.cover.slide} index={0} total={1} look={row.cover.look} />
+              <SlideView slide={cover.slide} index={0} total={1} look={cover.look} />
             </DeckFileProvider>
           </div>
+        ) : preview || failed ? (
+          <span className="flex flex-col items-center gap-2 text-xs text-muted-foreground">
+            <Icon name={failed ? "warning-circle" : "presentation"} className="text-3xl" />
+            {failed ? "Preview could not be loaded" : "Empty deck"}
+          </span>
         ) : (
-          <Icon name="presentation" className="text-3xl text-muted-foreground" />
+          <div className="size-full animate-pulse bg-gradient-to-br from-muted to-accent" aria-label="Loading preview" />
         )}
       </div>
       <div className="flex w-full flex-col gap-1 px-4 py-3">
         <span className="flex items-center gap-2">
-          <span className="min-w-0 flex-1 truncate text-sm font-medium">{row.cover ? row.title : row.name}</span>
+          <span className="min-w-0 flex-1 truncate text-sm font-medium">{preview?.title ?? row.name}</span>
           {row.status !== "Synced" && <span className={cn("shrink-0 text-xs font-medium", STATUS_COLOR[row.status])}>{row.status}</span>}
         </span>
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           <span className="min-w-0 flex-1 truncate">{row.dir}{row.name}</span>
-          {row.cover && <span className="shrink-0">{row.slides} {row.slides === 1 ? "slide" : "slides"}</span>}
+          {preview && <span className="shrink-0">{preview.slides} {preview.slides === 1 ? "slide" : "slides"}</span>}
         </span>
       </div>
     </div>
@@ -95,7 +140,6 @@ function DeckCard({ row, onOpen }: { row: DeckRow; onOpen: () => void }) {
 }
 
 export function RepoView() {
-  const engine = useEngine();
   const { repo: activeRepo } = useDeck();
   const repoView = useUi((s) => s.repoView) ?? activeRepo;
   const setView = useUi((s) => s.setView);
@@ -110,7 +154,6 @@ export function RepoView() {
   const repo = repos.find((r) => r.id === repoView) ?? repos[0];
   const tree = useRepoTree(repo);
   const all = useMemo(() => (repo ? paths[repo.id] ?? [] : []), [paths, repo]);
-  useDeckPreviews(repo, all);
 
   const rows = useMemo<DeckRow[]>(
     () =>
@@ -118,28 +161,34 @@ export function RepoView() {
         .filter((p) => p.endsWith(".md"))
         .map((p) => {
           const key = fileKey(repo.id, p);
-          const loaded = files[key] != null;
-          const deck = engine.parse(files[key] ?? "");
-          const first = loaded ? deck.slides[0] : undefined;
           return {
             key,
             dir: p.includes("/") ? p.slice(0, p.lastIndexOf("/") + 1) : "",
             name: p.split("/").pop() ?? p,
-            title: loaded ? deck.meta.title || deck.slides[0]?.title || "Untitled" : "…",
-            // As the editor counts them: a long slide continues over several.
-            slides: loaded ? paginate(deck, deckOptions(deck.meta)).slides.length : 0,
-            status: orig[key] == null ? "New" : files[key] !== orig[key] ? "Modified" : "Synced",
-            cover: first ? { slide: first, look: thumbLook(lookFromMeta(deck.meta)) } : null,
+            // Not loaded yet means nobody edited it.
+            status: files[key] == null ? "Synced" : orig[key] == null ? "New" : files[key] !== orig[key] ? "Modified" : "Synced",
           };
         }),
-    [all, repo, files, orig, engine],
+    [all, repo, files, orig],
   );
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return needle ? rows.filter((r) => `${r.dir}${r.name} ${r.title}`.toLowerCase().includes(needle)) : rows;
-  }, [rows, q]);
+    return needle ? rows.filter((r) => `${r.dir}${r.name} ${titleOf(files[r.key])}`.toLowerCase().includes(needle)) : rows;
+  }, [rows, q, files]);
   const table = useTable({ features, columns, data: shown });
   const hidden = all.length - rows.length;
+
+  // Another repo or search starts at its first page.
+  const [at, setAt] = useState({ list: "", page: 0 });
+  const list = `${repo?.id}@${repo?.branch} ${q}`;
+  const page = at.list === list ? Math.min(at.page, Math.max(0, Math.ceil(shown.length / PER) - 1)) : 0;
+  const scroller = useRef<HTMLDivElement>(null);
+  const goTo = (n: number) => {
+    setAt({ list, page: n });
+    scroller.current?.scrollTo({ top: 0 });
+  };
+  const pageRows = (asList ? table.getRowModel().rows.map((r) => r.original) : shown).slice(page * PER, (page + 1) * PER);
+  const failed = useDeckPreviews(repo, pageRows.map((r) => splitKey(r.key).path));
 
   if (!repo)
     return (
@@ -151,7 +200,7 @@ export function RepoView() {
     );
 
   return (
-    <div className="min-h-0 flex-1 overflow-auto">
+    <div ref={scroller} className="min-h-0 flex-1 overflow-auto">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-1.5">
@@ -196,8 +245,8 @@ export function RepoView() {
         {rows.length > 0 && !shown.length && <p className="py-12 text-center text-sm text-muted-foreground">No decks match “{q}”</p>}
         {!asList && (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {shown.map((r) => (
-              <DeckCard key={r.key} row={r} onOpen={() => void openFile(r.key)} />
+            {pageRows.map((r) => (
+              <DeckCard key={r.key} row={r} failed={failed.has(splitKey(r.key).path)} onOpen={() => void openFile(r.key)} />
             ))}
           </div>
         )}
@@ -213,23 +262,27 @@ export function RepoView() {
                       {{ asc: " ↑", desc: " ↓" }[h.column.getIsSorted() as string] ?? ""}
                     </TableHead>
                   ))}
+                  <TableHead className="h-9 text-xs font-normal text-zinc-500">First slide</TableHead>
+                  <TableHead className="h-9 text-xs font-normal text-zinc-500">Slides</TableHead>
                 </TableRow>
               ))}
             </TableHeader>
             <TableBody>
-              {table.getRowModel().rows.map((row) => (
+              {table.getRowModel().rows.slice(page * PER, (page + 1) * PER).map((row) => (
                 <TableRow key={row.id} className="h-11 cursor-pointer border-zinc-800 hover:bg-zinc-900/60" onClick={() => void openFile(row.original.key)}>
                   {row.getAllCells().map((c) => (
                     <TableCell key={c.id} className="text-[13px]">
                       <table.FlexRender cell={c} />
                     </TableCell>
                   ))}
+                  <PreviewCells fileKey={row.original.key} failed={failed.has(splitKey(row.original.key).path)} />
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         </div>
         )}
+        <Pager page={page} per={PER} total={shown.length} noun="decks" onPage={goTo} />
         {tree.isError && <p className="text-xs text-red-400">Could not load files: {tree.error.message}</p>}
         {!tree.isPending && !rows.length && !tree.isError && (
           <EmptyState icon="file-md" title="No Markdown decks in this repo" body="Create one with “New deck” or start from a template — nothing reaches GitHub until you commit." />

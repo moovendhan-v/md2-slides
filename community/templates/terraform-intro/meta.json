@@ -1,0 +1,13 @@
+{
+  "name": "Infrastructure as code intro",
+  "description": "Introduce Terraform to a team that still clicks in the cloud console: plan, apply, state and modules.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#7c3aed"
+  }
+}

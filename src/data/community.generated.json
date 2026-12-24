@@ -1,6 +1,37 @@
 {
   "templates": [
     {
+      "id": "community-accessibility-audit",
+      "name": "Accessibility audit",
+      "description": "Present audit results: who is affected, what fails, how to fix it in code and in what order.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Audit results\n# Can everyone use our shop?\nTested with a keyboard, a screen reader and 200% zoom\n---\n## Who we lock out today\n:::cards style=iconLeft cols=1\n- keyboard | Keyboard users | Cannot leave the date picker\n- ear | Screen reader users | Hear “button, button, button”\n- eye | People with low vision | Cannot read grey text on white\n:::\n---\n## What we found\n:::chart style=donut 41\n- Blocks a purchase | 6\n- Serious | 14\n- Moderate | 13\n- Minor | 8\n:::\n---\n## Two fixes that help most\n```html before.html\n<div class=\"btn\" onclick=\"pay()\"><svg></svg></div>\n<input placeholder=\"Email\">\n```\n```html after.html\n<button type=\"button\" onclick=\"pay()\" aria-label=\"Pay now\"><svg></svg></button>\n<label for=\"email\">Email</label> <input id=\"email\" type=\"email\">\n```\n---\n## Order of work\n| When | What | Why first |\n|---|---|---|\n| This week | Buttons and labels | People cannot pay without them |\n| This month | Contrast and focus rings | Small change, every page |\n| Next | Date picker | Needs a new component |\n---\n## Try it yourself in two minutes\n1. Put your mouse in a drawer\n2. Buy something using only Tab, Enter and Space\n3. Write down where you got lost\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#2563eb"
+      }
+    },
+    {
+      "id": "community-ai-agent-architecture",
+      "name": "AI agent architecture",
+      "description": "Describe an AI agent for reviewers: the loop, tools, limits, approval steps and logs.",
+      "cat": "AI",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Architecture\n# An agent that files our bug reports\nWhat it may do, and what it may not\n---\n## The loop\n:::flow style=cycle\n- eye | Observe | Read the ticket\n- brain | Decide | Pick one next step\n- wrench | Act | Call one tool\n- check | Check | Done, or again?\n:::\n---\n## Its tools\n| Tool | Can | Needs approval |\n|---|---|---|\n| search_logs | Read the last 7 days | No |\n| find_similar | Read old tickets | No |\n| create_issue | Write one issue | Yes |\n| notify_team | Post in one channel | Yes |\n---\n## Trust nothing it reads\n```mermaid\nflowchart LR\n  T[Ticket text<br/>untrusted] --> A[Agent]\n  A --> P{Policy check}\n  P -->|read| R[Runs at once]\n  P -->|write| H[Person approves]\n  P -->|other| X[Blocked]\n```\n---\n## Hard limits\n:::stats style=boxed\n- 12 | Steps per ticket\n- 90 s | Time per ticket\n- $0.08 | Cost per ticket\n- 0 | Ways to delete\n:::\n---\n## When it fails, we can see why\n- Every step and tool call is logged\n- A run can be replayed with the same input\n- One switch turns it off\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#14b8a6",
+        "font": "plex"
+      }
+    },
+    {
       "id": "community-all-hands",
       "name": "All-hands meeting",
       "description": "A monthly company meeting: wins, numbers, a team spotlight, honest problems, new people and questions.",
@@ -62,6 +93,22 @@
         "theme": "midnight",
         "accent": "#a78bfa",
         "bg": "mesh"
+      }
+    },
+    {
+      "id": "community-api-versioning-policy",
+      "name": "API versioning policy",
+      "description": "Explain how your API changes over time: what counts as breaking, versions, notice periods and sunset.",
+      "cat": "API",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ API policy\n# We won't break your code on a Tuesday\nHow our public API changes\n---\n## What counts as breaking?\n### Safe, any time\n- A new optional field\n- A new endpoint\n- A new error detail text\n|||\n### Breaking, new version\n- Removing or renaming a field\n- A new required input\n- A different default\n---\n## Pick a version with a date\n```http request {3}\nGET /v1/orders HTTP/1.1\nHost: api.example.com\nApi-Version: 2027-03-01\n```\nNo header means the version from the day you signed up.\n---\n## The life of a version\n```mermaid\nflowchart LR\n  C([Current]) -->|newer version| S([Supported])\n  S -->|12 months| D([Deprecated])\n  D -->|6 months' notice| R([Removed])\n```\n---\n## How you hear about it\n:::cards cols=3\n- envelope | Email | To the technical contact, three times\n- arrow-bend-up-left | Response header | `Sunset` with the end date\n- chart-line | Dashboard | Your calls to old versions\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#6366f1",
+        "font": "plex"
       }
     },
     {
@@ -185,6 +232,21 @@
       }
     },
     {
+      "id": "community-big-o-lesson",
+      "name": "Big O lesson",
+      "description": "A computer science lesson on how algorithms scale, with code, numbers and exercises.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Lesson 4\n# What happens with a million?\nBig O notation without fear\n---\n## Count steps, not seconds\n```python contains.py {2-3}\ndef contains(items, x):\n    for item in items:      # n times\n        if item == x:\n            return True\n    return False\n```\nTwice the items, twice the steps: that is O(n).\n---\n## The same job, a better way\n```python binary.py {4|5-7}\ndef contains(items, x):     # items are sorted\n    lo, hi = 0, len(items)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if items[mid] == x: return True\n        if items[mid] < x: lo = mid + 1\n        else: hi = mid\n    return False\n```\nEach step throws half away: O(log n).\n---\n## Steps for one million items\n| Name | Example | Steps |\n|---|---|---|\n| O(1) | Look up a key | 1 |\n| O(log n) | Binary search | 20 |\n| O(n) | Read a list | 1,000,000 |\n| O(n log n) | Sort | 20,000,000 |\n| O(n²) | Compare all pairs | 1,000,000,000,000 |\n---\n## Your turn\n1. A loop inside a loop: what is it?\n2. Two loops, one after the other?\n3. A loop that doubles `i` each time?\nNote: Answers: O(n²), O(n), O(log n). Let students explain before you do.\n---\n<!-- layout: statement -->\n# For ten items, choose the simple one\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#d97706"
+      }
+    },
+    {
       "id": "community-book-summary",
       "name": "Book summary",
       "description": "Present a book to a class or book club: the big idea, key lessons, a favourite passage and questions to discuss.",
@@ -198,6 +260,21 @@
         "theme": "stone",
         "accent": "#d97706",
         "font": "editorial"
+      }
+    },
+    {
+      "id": "community-build-vs-buy",
+      "name": "Build versus buy",
+      "description": "Decide whether to build a tool or buy one: needs, true cost over three years, risks and exit.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\ntool: a search engine\n---\n<!-- layout: center -->\n^ Decision\n# Should we build ${tool}, or buy it?\nDecide today, review in a year\n---\n## Is it what makes us special?\n```mermaid\nflowchart LR\n  A{Why customers<br/>choose us?} -->|yes| B[Build]\n  A -->|no| C{Product<br/>covers 80%?}\n  C -->|yes| D[Buy]\n  C -->|no| E{Open source<br/>base?}\n  E -->|yes| F[Adapt]\n  E -->|no| B\n```\n---\n## Three years, honestly counted\n| Cost | Build | Buy |\n|---|---|---|\n| Start | $180k | $25k |\n| Yearly | $90k, half a team | $60k licence |\n| Three years | **$450k** | **$205k** |\n| First result | 5 months | 3 weeks |\n---\n## Risks on both sides\n### Build\n- The one expert leaves\n- We stop at “good enough”\n|||\n### Buy\n- The price doubles\n- They close, or get sold\n- Our data sits elsewhere\n---\n## Our way out\n> [!NOTE] All calls go through our own thin interface. Changing the vendor means changing one module.\n- Weekly export of our data\n- Contract for one year, not three\n---\n<!-- layout: statement -->\n^ Recommendation\n# Buy now, own the interface\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#0d9488"
       }
     },
     {
@@ -227,6 +304,36 @@
           "items[icon,title,text]"
         ],
         "description": "The nine-block canvas on one slide. Nine rows in order: partners, activities, resources, value, relationships, channels, segments, costs, revenue."
+      }
+    },
+    {
+      "id": "community-c4-model-tour",
+      "name": "C4 model tour",
+      "description": "Explain a system in four zoom levels: context, containers, components and code.",
+      "cat": "Architecture",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Architecture, at four zoom levels\n# A map of our booking system\nContext → containers → components → code\n---\n## Zoom like a map\n:::cards style=numbered cols=4\n- globe | Context | Who uses it, and what it talks to\n- cube | Containers | Apps and data stores we run\n- puzzle-piece | Components | Parts inside one container\n- code | Code | Classes, only when needed\n:::\n---\n## Level 1: Context\n```mermaid\nflowchart TB\n  G([Guest]) --> B[Booking system]\n  S([Hotel staff]) --> B\n  B --> P[Payment provider]\n  B --> M[Email service]\n```\n---\n## Level 2: Containers\n```mermaid\nflowchart LR\n  W[Web app<br/>React] --> A[API<br/>Go]\n  K[Staff app<br/>Mobile] --> A\n  A --> D[(PostgreSQL)]\n  A --> Q[[Job queue]]\n  Q --> J[Mail worker<br/>Go]\n```\n---\n## Level 3: Inside the API\n```mermaid\nflowchart LR\n  H[Booking handler] --> R[Room search]\n  H --> C[Price calculator]\n  H --> Y[Payment client]\n  R --> D[(PostgreSQL)]\n```\n---\n## Rules for our diagrams\n- One level per picture, never mixed\n- Every arrow says what flows, or gets removed\n- Text files in the repo, reviewed like code\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#3b82f6"
+      }
+    },
+    {
+      "id": "community-caching-deep-dive",
+      "name": "Caching deep dive",
+      "description": "Explain caching end to end: where to cache, patterns, invalidation and the failures to plan for.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Backend talk\n# The fastest query is the one you skip\nCaching, and how it bites back\n---\n## Every hop can remember\n:::flow style=pipeline\n- browser | Browser | 0 ms\n- globe | CDN | 20 ms\n- memory | App cache | 1–5 ms\n- database | Database | 50+ ms\n:::\n---\n## Cache-aside in eight lines\n```ts products.ts {2-3|5|6}\nasync function getProduct(id: string) {\n  const hit = await cache.get(\"product:\" + id);\n  if (hit) return hit;\n\n  const product = await db.products.find(id);\n  await cache.set(\"product:\" + id, product, { ttl: 300 });\n  return product;\n}\n```\n---\n## Which pattern when?\n| Pattern | Good for | Watch out |\n|---|---|---|\n| Cache-aside | Read-heavy data | First request is slow |\n| Write-through | Must be fresh | Slower writes |\n| Write-behind | Many small writes | Loss on a crash |\n---\n## Three classic failures\n:::cards style=accent cols=3\n- users-three | Stampede | One key expires, 1,000 requests hit the database\n- ghost | Stale data | The price changed, the cache did not\n- hard-drives | Cold start | A restart empties everything at once\n:::\n---\n## Defences\n- Add random seconds to every expiry time\n- Let one request refill, the others wait\n- Serve old data while refreshing\n- Measure the hit rate from day one\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#f59e0b"
       }
     },
     {
@@ -276,6 +383,23 @@
           "items[title,text]"
         ],
         "description": "A certificate of completion: the award in the kicker, the name as the title, the reason as the body, date and signature as rows."
+      }
+    },
+    {
+      "id": "community-chaos-game-day",
+      "name": "Chaos game day",
+      "description": "Run a planned failure exercise: scenario, hypothesis, safety stop, roles and a debrief.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Game day\n# Today we break the database on purpose\nStaging, 14:00 to 16:00\n---\n## The experiment\n:::cards style=accent cols=3\n- lightbulb | Hypothesis | If the primary dies, writes return within 60 seconds\n- lightning | Injection | Stop the primary node, without warning the team\n- eye | Signal | Failed checkouts per minute\n:::\n---\n## Who does what\n| Role | Job | Must not |\n|---|---|---|\n| Game master | Injects the failure, keeps time | Give hints |\n| Responders | Handle it like a real incident | Look at the script |\n| Observer | Writes down every step | Help |\n---\n## Stop at once if\n> [!DANGER] Production shows any error above normal.\n> [!DANGER] Data in staging cannot be restored.\n> [!WARNING] Responders are stuck for more than 20 minutes.\n---\n## What happened\n:::terminal timeline\n14:02  primary stopped\n14:03  alert fired: checkout errors\n14:07  responder opens the wrong runbook\n14:11  replica promoted by hand\n14:12  writes are back\n:::\n---\n## Debrief\n### Held up\n- Alert within 60 seconds\n- No data lost\n|||\n### Broke\n- Failover was not automatic\n- The runbook named an old host\n---\n<!-- layout: statement -->\n^ Next\n# Fix failover, then play it again in a month\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#ef4444",
+        "bg": "spotlight",
+        "font": "grotesk"
       }
     },
     {
@@ -416,6 +540,21 @@
       }
     },
     {
+      "id": "community-cloud-cost-savings",
+      "name": "Cloud cost savings",
+      "description": "Show where the cloud money goes, quick wins, bigger changes and how to keep costs down.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ FinOps review\n# A third of our bill does nothing\nWhere it goes and how we get it back\n---\n## Every dollar has a path\n```mermaid\nsankey-beta\nBill,Compute,48\nBill,Database,27\nBill,Storage,15\nBill,Traffic,10\nCompute,Used,26\nCompute,Idle,22\nStorage,Active,6\nStorage,Old backups,9\n```\n---\n## Quick wins this week\n| Action | Saves per month | Risk |\n|---|---|---|\n| Delete 41 unused disks | $1,900 | None |\n| Turn off test servers at night | $3,400 | Low |\n| Keep logs for 30 days, not 365 | $2,200 | Ask legal |\n---\n## Bigger moves this quarter\n:::cards style=accent cols=3\n- arrows-in | Right-size | Half the servers run below 10% CPU\n- calendar-check | Commit | One-year plan for the steady part\n- snowflake | Cool down | Move old files to cold storage\n:::\n---\n## Make cost a normal number\n- Every resource has a team tag\n- Cost sits next to latency on the dashboard\n- Alert when a day costs 20% more than usual\n---\n<!-- layout: statement -->\n^ Target\n# $11,000 less each month by June\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#16a34a"
+      }
+    },
+    {
       "id": "community-code-explainer",
       "name": "Code explainer",
       "description": "Key points on the left, the code they explain in an editor frame on the right.",
@@ -475,6 +614,37 @@
           "code"
         ],
         "description": "Code fills the slide in an editor frame with a filename tab. The kicker is the filename."
+      }
+    },
+    {
+      "id": "community-code-review-guide",
+      "name": "Code review guide",
+      "description": "Set expectations for reviews: what to look at, how to write comments and how fast to answer.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Working together\n# Reviews that people look forward to\nA guide for authors and reviewers\n---\n## Look at the big things first\n:::flow style=pyramid\n- Purpose | Purpose: should this exist?\n- Design | Design: does it fit our system?\n- Behaviour | Behaviour: is it correct and tested?\n- Style | Style: let the formatter decide\n:::\n---\n## Say it so it helps\n| Instead of | Try |\n|---|---|\n| This is wrong | This fails when the list is empty |\n| Why did you do that? | What made you pick a map here? |\n| Use a loop | Optional: a loop may read easier |\n---\n## If you are the author\n- Keep it under 400 changed lines\n- Say why, not only what\n- Review it yourself first\n|||\n## If you are the reviewer\n- First answer within 4 working hours\n- Mark what blocks and what doesn't\n- Approve when it is better than before\n---\n## Smaller changes get better reviews\n:::chart style=column\n- 100 lines | 8\n- 400 lines | 5\n- 1000 lines | 2\n- 2000 lines | 1\n:::\nExample: useful comments per 200 lines. Replace with your own data.\n---\n<!-- layout: statement -->\n# Review the code, support the person\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#8b5cf6"
+      }
+    },
+    {
+      "id": "community-coding-workshop",
+      "name": "Hands-on coding workshop",
+      "description": "Run a hands-on workshop: setup, short theory, timed exercises, hints and a finish line.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Bring your laptop\n# Build a URL shortener in 90 minutes\nNo experience with servers needed\n---\n## First, make sure this works\n:::terminal setup\n$ node --version\nv22.4.0\n$ git clone https://example.com/workshop.git\n$ cd workshop && npm install && npm start\nListening on http://localhost:3000\n:::\n> [!TIP] Red text on your screen? Raise your hand now, not in 30 minutes.\n---\n## How we work\n:::flow style=cycle\n- ear | I explain, 5 min\n- code | You build, 15 min\n- hand-palm | We compare, 5 min\n:::\n---\n## Exercise 1: Save a link\n```js server.js {4}\nconst links = new Map();\n\napp.post(\"/links\", (req, res) => {\n  // TODO: create a short code, store the url, send the code back\n});\n```\n**15 minutes.** Done early? Refuse things that are not a URL.\n---\n## Exercise 1: One solution\n```js server.js {4-6}\nconst links = new Map();\n\napp.post(\"/links\", (req, res) => {\n  const code = Math.random().toString(36).slice(2, 8);\n  links.set(code, req.body.url);\n  res.status(201).json({ code });\n});\n```\n---\n## Exercise 2: Send people on\n- [ ] Answer `GET /:code`\n- [ ] Redirect to the stored address\n- [ ] Unknown code: show a friendly 404\n- [ ] Bonus: count the clicks\n---\n<!-- layout: center -->\n^ You did it\n# Show it to the person next to you\nThen deploy it at home and send me the link\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#34d399",
+        "font": "mono"
       }
     },
     {
@@ -629,6 +799,21 @@
       }
     },
     {
+      "id": "community-data-pipeline-overview",
+      "name": "Data pipeline overview",
+      "description": "Describe a data pipeline: sources, steps, freshness, quality checks and who to call.",
+      "cat": "Data",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Data platform\n# From a click to a chart in 15 minutes\nHow our data pipeline works\n---\n## The journey\n```mermaid\nflowchart LR\n  A[App events] --> I[Ingest]\n  C[CRM] --> I\n  I --> R[(Raw)]\n  R --> K[Clean]\n  K --> M[(Models)]\n  M --> D[Dashboards]\n  M --> S[Data science]\n```\n---\n## Three layers, three promises\n:::cards style=numbered cols=3\n- tray | Raw | Exactly as it arrived, never changed\n- broom | Clean | One name, one type, no duplicates\n- table | Models | Ready to use, documented, tested\n:::\n---\n## Bad data stops here\n```yaml orders.yml {3|4|5-6}\nmodel: orders\nchecks:\n  - unique: order_id\n  - not_null: customer_id\n  - range: { column: total, min: 0 }\n  - fresh: { within: 30 minutes }\n```\n---\n## How fresh, how sure\n| Table | Fresh within | Owner |\n|---|---|---|\n| orders | 15 min | Payments |\n| customers | 1 day | Sales tools |\n| page_views | 1 hour | Web |\n---\n## A number looks wrong?\n1. Check the freshness on the status page\n2. Look up the meaning in the data catalogue\n3. Ask the owner in the data channel\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#06b6d4"
+      }
+    },
+    {
       "id": "community-db-table",
       "name": "Database table",
       "description": "A table schema as a card: table name as the title, one row per column with its type.",
@@ -660,6 +845,54 @@
       }
     },
     {
+      "id": "community-dependency-upgrade-plan",
+      "name": "Major upgrade plan",
+      "description": "Plan a big framework or runtime upgrade: why now, what breaks, the order of work and the fallback.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\nlib: the framework\nfrom: v4\nto: v6\n---\n<!-- layout: center -->\n^ Upgrade plan\n# From ${from} to ${to} in three weeks\nWithout a long-lived branch\n---\n## Why now\n> [!WARNING] Security fixes for ${from} stop on 30 June.\n- Two libraries we need already require ${to}\n- New hires have never used ${from}\n---\n## What breaks\n| Change | Places | Automatic? |\n|---|---|---|\n| Router renamed | 212 | Yes, with a script |\n| Config format | 1 | By hand |\n| Old lifecycle hooks | 34 | Half of them |\n| Plugin API | 3 | By hand, hard |\n---\n## Small steps on main\n```mermaid\nflowchart LR\n  A[Fix warnings on old version] --> B[Go to v5]\n  B --> C[Run the scripts]\n  C --> D[Replace plugins]\n  D --> E[Go to v6]\n```\n---\n## Run the script, read the diff\n:::terminal codemod\n$ npx upgrade-tool router src/\n212 files changed, 0 errors\n$ npm test\n1,904 passed, 6 failed\n:::\n---\n## If it goes wrong\n- Each step is its own release\n- Roll back one step, not three weeks\n- Stop and talk if a step takes over 3 days\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#d97706",
+        "font": "mono"
+      }
+    },
+    {
+      "id": "community-design-doc-review",
+      "name": "Design doc review",
+      "description": "Walk reviewers through a design doc: context, goals and non-goals, the design, options you rejected and open questions.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Design review\n# Move image resizing out of the API\nAuthor · Reviewers · Decision needed by Friday\n---\n## Context\n- Resizing runs inside the upload request\n- A 20 MB photo blocks a worker for 9 seconds\n- Uploads are 4% of traffic and 38% of CPU time\nNote: Everyone should agree on the problem before you show a solution.\n---\n## Goals and non-goals\n### Goals\n- Upload answers in under 500 ms\n- Resizing can fail without losing the photo\n- No change for API clients\n|||\n### Non-goals\n- New image formats\n- Moving old images\n- A public image service\n---\n## The design\n```mermaid\nsequenceDiagram\n  participant C as Client\n  participant A as API\n  participant Q as Queue\n  participant W as Worker\n  C->>A: Upload photo\n  A->>Q: Resize job\n  A-->>C: 202 Accepted\n  Q->>W: Deliver job\n  W->>A: Sizes ready\n```\n---\n## Options we rejected\n| Option | Why it looked good | Why not |\n|---|---|---|\n| Bigger servers | No code changes | Cost doubles, spikes remain |\n| Resize in the browser | No server work | Old phones run out of memory |\n| Do nothing | Free | We miss the uptime goal each month |\n---\n## Where I need your help\n:::cards style=numbered cols=3\n- question | Retries | How long do we retry a broken file?\n- question | Ordering | May sizes appear one at a time?\n- question | Ownership | Who gets paged for the queue?\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#60a5fa",
+        "font": "plex"
+      }
+    },
+    {
+      "id": "community-design-system-launch",
+      "name": "Design system launch",
+      "description": "Introduce a shared component library: principles, tokens, first components and how teams adopt it.",
+      "cat": "Design",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Introducing Bricks\n# One button to rule them out\nWe had 23. Now there is one.\n---\n## The cost of doing it again\n:::stats style=big\n- 23 | Kinds of buttons\n- 61 | Shades of grey\n- 9 | Date pickers\n:::\n---\n## Tokens carry the decisions\n```css tokens.css {2-3|5|6}\n:root {\n  --color-action: #db2777;\n  --color-danger: #dc2626;\n  --space-1: 4px;\n  --space-4: 16px;\n  --radius-card: 12px;\n}\n```\nChange a token once and every product follows.\n---\n## What is in the box\n:::cards cols=4\n- cursor-click | Button | 3 kinds, 2 sizes\n- textbox | Field | Label and error built in\n- squares-four | Card | For any content\n- chat-text | Dialog | Keyboard ready\n:::\n---\n## Moving over\n### You do\n- Use Bricks in new screens\n- Replace old parts when you touch them\n|||\n### We do\n- Pair with each team for one day\n- Provide scripts for renames\n- Answer within a day\n---\n<!-- layout: statement -->\n^ Our promise\n# If Bricks can't do it, we will help you add it\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#ec4899",
+        "font": "grotesk"
+      }
+    },
+    {
       "id": "community-device-mockup",
       "name": "Device mockup",
       "description": "A product screenshot in a laptop frame with the pitch beside it. Put the screenshot URL in the image directive.",
@@ -688,6 +921,52 @@
           "items[title]"
         ],
         "description": "A product screenshot in a laptop frame with the pitch beside it. Put the screenshot URL in the image directive."
+      }
+    },
+    {
+      "id": "community-dns-explained",
+      "name": "DNS explained",
+      "description": "Follow a name from the browser to an address: resolvers, records, caching and common mistakes.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ How the internet works\n# It's always DNS\nWhat happens before the first byte\n---\n## Four questions for one address\n```mermaid\nsequenceDiagram\n  participant Y as You\n  participant R as Resolver\n  participant O as Root\n  participant T as .com servers\n  participant A as Name server\n  Y->>R: Where is shop.example.com?\n  R->>O: Who knows .com?\n  R->>T: Who knows example.com?\n  R->>A: Where is shop?\n  A-->>R: 203.0.113.10\n  R-->>Y: 203.0.113.10\n```\n---\n## Records you will meet\n| Type | Says | Example |\n|---|---|---|\n| A / AAAA | The address | 203.0.113.10 |\n| CNAME | Same as that name | shops.host.example |\n| MX | Mail goes there | 10 mail.example.com |\n| TXT | A note, often a proof | v=spf1 -all |\n---\n## Ask it yourself\n:::terminal dig\n$ dig +short shop.example.com\n203.0.113.10\n$ dig shop.example.com | grep -A1 ANSWER\n;; ANSWER SECTION:\nshop.example.com.  300  IN  A  203.0.113.10\n:::\n300 is the time to live: others may remember this for 5 minutes.\n---\n## Moving to a new server\n:::flow style=steps\n- clock | Day before | Lower TTL to 60\n- arrows-left-right | Switch | Change the record\n- eye | Wait | Old server stays on\n- check | After | Raise TTL again\n:::\n---\n## Three classic mistakes\n- Lowering the TTL after the move, not before\n- A CNAME on the bare domain\n- Forgetting that “not found” is remembered too\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#38bdf8"
+      }
+    },
+    {
+      "id": "community-docker-image-diet",
+      "name": "Docker image diet",
+      "description": "Shrink a container image step by step, from over a gigabyte to under a hundred megabytes.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Containers\n# From 1.2 GB to 84 MB\nAn image diet in four steps\n---\n## Why size matters\n- Every deploy and every scale-up waits for the pull\n- More packages, more security alerts\n- Storage and traffic cost money\n---\n## Before\n```dockerfile Dockerfile {1|3|4}\nFROM node:22\nWORKDIR /app\nCOPY . .\nRUN npm install && npm run build\nCMD [\"node\", \"dist/server.js\"]\n```\n---\n## After\n```dockerfile Dockerfile {1|3|7|9-10}\nFROM node:22-alpine AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build && npm prune --omit=dev\nFROM node:22-alpine\nWORKDIR /app\nUSER node\nCOPY --from=build /app ./\nCMD [\"node\", \"dist/server.js\"]\n```\n---\n## What each step saved\n:::chart style=column\n- Start | 1200\n- Alpine | 410\n- Two stages | 160\n- Prune | 84\n:::\nImage size in MB. Measure your own with `docker images`.\n---\n## Take-home list\n- [ ] Add a `.dockerignore`\n- [ ] Copy the lock file before the source\n- [ ] Build in one stage, run in another\n- [ ] Don't run as root\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#0ea5e9",
+        "font": "grotesk"
+      }
+    },
+    {
+      "id": "community-dora-metrics",
+      "name": "DORA metrics review",
+      "description": "A quarterly look at the four delivery metrics: how often you deploy, how long changes take, how often they fail and how fast you recover.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Delivery review\n# Are we getting faster and safer?\nThe four DORA metrics, this quarter\n---\n## This quarter at a glance\n:::stats style=boxed\n- 4.2/day | Deployments | +31%\n- 19 h | Lead time | -8 h\n- 7% | Change failure rate | -2%\n- 38 min | Time to restore | -14 min\n:::\n---\n## Where lead time goes\n:::chart style=bar\n- Review wait | 9\n- CI | 4\n- Coding | 3\n- Deploy wait | 2\n- Deploy | 1\n:::\nMedian hours for one change. Waiting is more than half of it.\n---\n## What we changed\n- Review reminders after 4 hours\n- CI split into 6 parallel jobs\n- Deploys without a release manager\n|||\n> [!SUCCESS] Failed changes went down while deployments went up.\n---\n## Use them as a mirror, not a target\n:::cards style=iconLeft cols=1\n- prohibit | Never rank people | These describe a system, not a person\n- scales | Read all four together | Speed alone hides broken releases\n- trend-up | Compare with yourself | Other teams have other systems\n:::\n---\n<!-- layout: statement -->\n^ Next quarter\n# Halve the wait for a review\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#818cf8"
       }
     },
     {
@@ -796,6 +1075,37 @@
       }
     },
     {
+      "id": "community-engineering-ladder",
+      "name": "Engineering career ladder",
+      "description": "Explain levels for engineers: scope, expectations, two tracks and how promotion works.",
+      "cat": "People",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Growing here\n# What “senior” means to us\nLevels, tracks and promotion\n---\n## Scope grows, not hours\n:::flow style=stack\n- compass | Staff | Several teams, problems without a name\n- users | Senior | A whole project, and the people in it\n- wrench | Engineer | A feature, from idea to release\n- plant | Junior | A task, with help nearby\n:::\n---\n## Two tracks, same pay\n### Engineer\n- Leads through technical choices\n- Solves the hardest problems\n- Teaches by building\n|||\n### Manager\n- Leads through people\n- Hires and grows the team\n- Clears the way\nYou can switch, and switch back.\n---\n## What we look at\n| Area | Engineer | Senior |\n|---|---|---|\n| Delivery | Finishes on time | Finds the smaller version |\n| Quality | Tests own work | Raises it for the team |\n| Working together | Asks and answers | Makes others better |\n| Ownership | Fixes what broke | Makes sure it can't break again |\n---\n## How promotion works\n:::timeline style=v\n- Always | Talk about the next level in your 1:1\n- 6 months | You already work at that level\n- Review | You and your manager write examples\n- Decision | Managers compare, you hear why\n:::\n---\n<!-- layout: statement -->\n# No surprises: ask at any time where you stand\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#c084fc"
+      }
+    },
+    {
+      "id": "community-engineering-strategy",
+      "name": "Engineering strategy",
+      "description": "Share a one-year technical direction: diagnosis, a few guiding rules, bets and what you will not do.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Engineering strategy\n# Fewer systems, better run\nThe next twelve months\n---\n## Where we really are\n- We run 46 services with 22 engineers\n- Half of all incidents start in 5 of them\n- New people need three months to feel useful\nNote: The diagnosis is the strategy. Don't soften it.\n---\n## Three rules that settle debates\n:::cards style=numbered cols=3\n- cube | Boring by default | New technology needs a sponsor and an exit plan\n- arrows-merge | Merge before you split | A new service must replace one\n- user | One owner each | No owner means we switch it off\n:::\n---\n## The bets\n:::timeline style=h\n- Q1 | One way to deploy\n- Q2 | 46 services to 30?\n- Q3 | Self-service data?\n- Q4 | On-call without nights?\n:::\n---\n## What we will not do\n- No second cloud\n- No rewrite of billing\n- No own login system\nSaying no to these pays for the rest.\n---\n## How you will notice\n:::csv style=table\nMeasure,Today,In a year\nServices per engineer,2.1,1.2\nNight alerts per week,9,1\nFirst useful change of a new hire,12 weeks,2 weeks\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#4f46e5",
+        "font": "editorial"
+      }
+    },
+    {
       "id": "community-environments",
       "name": "Environments",
       "description": "Dev, staging and production side by side with version and URL. Environment in the second cell, details in the third.",
@@ -884,6 +1194,22 @@
           "items[title,text]"
         ],
         "description": "A conference or workshop agenda. Time in the first cell, session and speaker in the second."
+      }
+    },
+    {
+      "id": "community-event-sourcing-intro",
+      "name": "Event sourcing introduction",
+      "description": "Explain storing changes instead of state, with an example, projections and when it is not worth it.",
+      "cat": "Architecture",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Architecture talk\n# Your bank never stores just a balance\nAn introduction to event sourcing\n---\n## State forgets, events remember\n### State\n| Account | Balance |\n|---|---|\n| 1001 | €70 |\n\n|||\n### Events\n:::timeline style=v\n- 1 | Opened\n- 2 | Deposited €100\n- 3 | Withdrew €30\n:::\n---\n## State is a sum of events\n```ts account.ts {3-4|7}\nfunction apply(balance: number, e: Event): number {\n  switch (e.type) {\n    case \"deposited\": return balance + e.amount;\n    case \"withdrew\":  return balance - e.amount;\n    default:          return balance;\n  }\n}\nconst balance = events.reduce(apply, 0);\n```\n---\n## Many views of one truth\n```mermaid\nflowchart LR\n  C[Command] --> S[(Event log)]\n  S --> B[Balances]\n  S --> M[Monthly report]\n  S --> F[Fraud check]\n```\nA new report can start from the very first event.\n---\n## Is it worth it?\n### Yes, if\n- You must explain every change\n- The past answers new questions\n|||\n### No, if\n- It is a simple form over a table\n- Nobody asks “why?”\n- The team is new to all of this\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#dc2626",
+        "font": "plex"
       }
     },
     {
@@ -1095,6 +1421,22 @@
       }
     },
     {
+      "id": "community-flaky-tests-report",
+      "name": "Flaky tests report",
+      "description": "Show how much flaky tests cost, why they fail and how to get rid of them.",
+      "cat": "Testing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ CI health\n# 14 tests that cry wolf\nWhat flaky tests cost us, and the way out\n---\n## The price of “just run it again”\n:::stats style=big\n- 212 | Re-runs last month\n- 53 h | Waiting for CI\n- 17% | Of red builds are false alarms\n:::\n---\n## Why they flake\n:::chart style=donut 14\n- Timing | 6\n- Shared data | 4\n- Real network | 2\n- Dates | 1\n- Order | 1\n:::\n---\n## The most common one\n```ts save.test.ts {3|6}\n// before\nawait click(\"Save\");\nawait sleep(500);\n\n// after\nawait click(\"Save\");\nawait expect(page.getByText(\"Saved\")).toBeVisible();\n```\n---\n## Our new rule\n:::flow style=pipeline\n- eye | Detect | Fails, then passes\n- tag | Ticket | Owner on day 1\n- wrench | Fix | Within a week\n- trash | Or remove | No zombies\n:::\n---\n<!-- layout: statement -->\n# A red build must mean something is broken\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#ca8a04",
+        "font": "mono"
+      }
+    },
+    {
       "id": "community-funnel-steps",
       "name": "Funnel",
       "description": "A conversion funnel whose bars narrow step by step. Put the number in the second cell.",
@@ -1125,6 +1467,54 @@
       }
     },
     {
+      "id": "community-git-branching-guide",
+      "name": "Git branching guide",
+      "description": "Agree how your team branches, merges and releases, with a picture of the history.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Team agreement\n# How we use Git\nShort branches, one main line\n---\n## The picture\n```mermaid\ngitGraph\n  commit id: \"Setup\"\n  commit id: \"Login\"\n  branch add-search\n  commit id: \"Search box\"\n  commit id: \"Filters\"\n  checkout main\n  merge add-search\n  branch fix-login\n  commit id: \"Fix loop\"\n  checkout main\n  merge fix-login tag: \"v1.4\"\n```\n---\n## Four rules\n:::cards style=iconLeft cols=2\n- git-branch | Branch from main | Always from the latest commit\n- clock | Merge within two days | Longer means split it\n- check-circle | Green or no merge | Tests decide, not hope\n- tag | Release from a tag | Any commit on main can ship\n:::\n---\n## Commit messages that help later\n### Hard to use\n```text log\nfix\nwip\nmore changes\nfinal final\n```\n|||\n### Easy to use\n```text log\nReject empty search terms\nCache results for 60 seconds\nFix login loop on Safari\n```\n---\n## When things go wrong\n:::terminal rescue\n$ git reflog\n9f1c2ab HEAD@{0}: reset: moving to HEAD~3\n51be07d HEAD@{1}: commit: Add search filters\n$ git switch -c rescue 51be07d\nSwitched to a new branch 'rescue'\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#f97316",
+        "font": "grotesk"
+      }
+    },
+    {
+      "id": "community-graphql-intro",
+      "name": "GraphQL introduction",
+      "description": "Explain GraphQL to a REST team: queries, schema, resolvers, the N+1 trap and when not to use it.",
+      "cat": "API",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ For REST developers\n# Ask for exactly what you need\nGraphQL in one lunch break\n---\n## One screen, three requests\n### REST\n```http requests\nGET /users/7\nGET /users/7/orders\nGET /orders/91/items\n```\n|||\n### GraphQL\n```graphql query {3|4-5}\nquery {\n  user(id: 7) {\n    name\n    orders(last: 1) {\n      items { title price }\n    }\n  }\n}\n```\n---\n## The schema is the contract\n```graphql schema.graphql\ntype User {\n  id: ID!\n  name: String!\n  orders(last: Int): [Order!]!\n}\n\ntype Query {\n  user(id: ID!): User\n}\n```\n`!` means it is never null.\n---\n## The N+1 trap\n```mermaid\nsequenceDiagram\n  participant G as GraphQL\n  participant D as Database\n  G->>D: 1 query for 50 users\n  loop for each user\n    G->>D: 1 query for orders\n  end\n  Note over G,D: 51 queries. A data loader makes it 2.\n```\n---\n## Should we use it?\n### Good fit\n- Many clients, many shapes of data\n- Slow mobile networks\n|||\n### Poor fit\n- One client and simple pages\n- Files and streaming\n- Heavy use of HTTP caching\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#e879f9"
+      }
+    },
+    {
+      "id": "community-hackathon-demo",
+      "name": "Hackathon demo",
+      "description": "A three-minute hackathon pitch: hook, demo, how you built it in a weekend and what is next.",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Team Night Owls · 24 hours\n# Leftover\nYour fridge tells you what to cook\n---\n<!-- layout: statement -->\n^ The hook\n# You threw away food this week\nSo did we. That is why we are here.\n---\n<!-- layout: center -->\n^ Live demo\n# Take a photo. Get dinner.\nKeep a recorded video ready. The Wi-Fi will fail.\nNote: 60 seconds. One person talks, one person clicks.\n---\n## Built in one night\n:::flow style=pipeline\n- camera | Photo | Phone web app\n- eye | Recognise | Vision model\n- cooking-pot | Match | 2,000 recipes\n- share | Share | Link to friends\n:::\n---\n## What is real and what is fake\n### Works\n- Photo to ingredients\n- Recipe matching\n|||\n### Faked today\n- Expiry dates\n- User accounts\n---\n## If we win\n:::cards style=glass cols=3\n- users | Week 1 | Test with 20 households\n- leaf | Month 1 | Measure food saved\n- storefront | Month 3 | Talk to one supermarket\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#ec4899",
+        "bg": "mesh",
+        "font": "grotesk"
+      }
+    },
+    {
       "id": "community-hero-split-grid",
       "name": "Category Hub",
       "description": "Floating frosted-glass modal grid over an illuminated dark backdrop for category selection and tech portals.",
@@ -1150,6 +1540,22 @@
           "image"
         ],
         "description": "Floating frosted-glass modal grid over an illuminated dark backdrop for category selection and tech portals."
+      }
+    },
+    {
+      "id": "community-http-caching-headers",
+      "name": "HTTP caching headers",
+      "description": "Explain browser and CDN caching rules with real headers, a decision tree and mistakes to avoid.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ HTTP\n# Cache-Control in plain words\nWhich header does what\n---\n## Say it to the browser\n| You write | It means |\n|---|---|\n| max-age=600 | Don't ask me for 10 minutes |\n| no-cache | Keep it, but ask before using it |\n| no-store | Never write it down |\n| private | For this browser only, not the CDN |\n| immutable | This will never change |\n---\n## Which one do I need?\n```mermaid\nflowchart LR\n  A{Personal data?} -->|yes| B[private, no-store]\n  A -->|no| C{Hash in the<br/>file name?}\n  C -->|yes| D[max-age=31536000,<br/>immutable]\n  C -->|no| E[no-cache + ETag]\n```\n---\n## Has it changed?\n```http first answer {2}\nHTTP/1.1 200 OK\nETag: \"a41f\"\n```\n```http next request and answer {1|3}\nIf-None-Match: \"a41f\"\n\nHTTP/1.1 304 Not Modified\n```\nA 304 has no body, so it costs almost nothing.\n---\n## Mistakes we made\n> [!DANGER] One year on `index.html`: some visitors kept the old site for weeks.\n> [!WARNING] `no-cache` on a private page: the CDN still stored it.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#d97706",
+        "font": "mono"
       }
     },
     {
@@ -1260,6 +1666,22 @@
       }
     },
     {
+      "id": "community-internal-platform-pitch",
+      "name": "Internal platform pitch",
+      "description": "Convince leaders and teams to build an internal developer platform with a paved road.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Platform team\n# A new service in ten minutes, not ten days\nThe case for a paved road\n---\n## A new service today\n:::flow style=steps\n- ticket | Day 1 | Ask for a repository\n- cloud | Day 3 | Ask for cloud access\n- shield | Day 6 | Security review\n- rocket | Day 10 | First deploy\n:::\n---\n## Every team solves it again\n:::stats style=big\n- 14 | Different CI setups\n- 9 | Ways to log\n- 31% | Of time goes to plumbing\n:::\n---\n## The paved road\n```mermaid\nflowchart LR\n  D[Developer] --> C[platform new shop]\n  C --> R[Repository]\n  C --> P[Pipeline]\n  C --> M[Dashboards]\n  C --> S[Secrets]\n```\nYou can leave the road. You then maintain your own path.\n---\n## Built like a product\n:::cards style=iconLeft cols=1\n- users | Our customers are developers | We interview five of them each month\n- smiley | Nobody is forced | If teams don't choose it, we got it wrong\n- ruler | We measure | Time to first deploy, and how happy people are\n:::\n---\n<!-- layout: statement -->\n^ The ask\n# Three people for two quarters\nWe stop if fewer than four teams use it by then.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#4ade80",
+        "bg": "grid"
+      }
+    },
+    {
       "id": "community-investment-summary",
       "name": "Investment summary",
       "description": "Commercials: line items with prices and the total in the title.",
@@ -1319,6 +1741,21 @@
       }
     },
     {
+      "id": "community-kubernetes-basics",
+      "name": "Kubernetes basics",
+      "description": "A first lesson on Kubernetes for app developers: pods, deployments, services and how to debug them.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ For app developers\n# Kubernetes in 20 minutes\nOnly the parts you will touch\n---\n## Tell it what you want, not how\n> You declare “three copies of my app”. Kubernetes keeps making it true.\n— The whole idea\n---\n## Five words to know\n:::cards style=outline cols=3\n- cube | Pod | One running copy of your app\n- stack | Deployment | Keeps N pods running and updates them\n- signpost | Service | One stable address for the pods\n- sliders | ConfigMap | Settings, outside the image\n- key | Secret | Passwords and tokens\n- folder | Namespace | A room for each team\n:::\n---\n## Your first deployment\n```yaml app.yaml {5|6|8-11}\napiVersion: apps/v1\nkind: Deployment\nmetadata: { name: shop }\nspec:\n  replicas: 3\n  selector: { matchLabels: { app: shop } }\n  template:\n    metadata: { labels: { app: shop } }\n    spec:\n      containers:\n        - { name: shop, image: \"shop:1.4\" }\n```\n---\n## A pod's life\n```mermaid\nstateDiagram-v2\n  [*] --> Pending\n  Pending --> Running: image pulled\n  Running --> Succeeded: exits with 0\n  Running --> Failed: exits with an error\n  Failed --> Running: restarted\n```\n---\n## Something is broken: look here\n:::terminal debug\n$ kubectl get pods\nshop-7d4b9   0/1   CrashLoopBackOff   5\n$ kubectl logs shop-7d4b9 --previous\nError: DATABASE_URL is not set\n$ kubectl describe pod shop-7d4b9\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#326ce5"
+      }
+    },
+    {
       "id": "community-launch-checklist",
       "name": "Launch checklist",
       "description": "A go/no-go checklist. Use check-circle for done and circle for open; the icon shows the state.",
@@ -1346,6 +1783,21 @@
           "items[icon,title,text]"
         ],
         "description": "A go/no-go checklist. Use check-circle for done and circle for open; the icon shows the state."
+      }
+    },
+    {
+      "id": "community-llm-evaluation",
+      "name": "LLM evaluation",
+      "description": "Show how you test an AI feature: a data set, graders, results per version and what blocks a release.",
+      "cat": "AI",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ AI quality\n# “It looks good” is not a test\nHow we evaluate our support assistant\n---\n## Three layers of checks\n:::flow style=stack\n- code | Rules | Valid JSON, no banned words, under 200 words\n- robot | Model as judge | Is it correct, does it use the source?\n- user | People | 50 answers a week, read by support\n:::\n---\n## A test case\n```json case-014.json {2|3|4-5}\n{\n  \"question\": \"Can I change my delivery address?\",\n  \"source\": \"help/delivery.md\",\n  \"must_include\": [\"before it ships\"],\n  \"must_not_include\": [\"call us\"]\n}\n```\n---\n## Version by version\n:::csv style=line\nVersion,Correct,Says I don't know\nv1,71,4\nv2,78,9\nv3,86,12\n:::\nPercent of 240 test cases.\n---\n## A release is blocked when\n- Correct answers drop by more than 2 points\n- Any safety case fails\n- Cost per answer rises by over 20%\n---\n## What we learned\n- Real questions beat invented ones\n- Check the judge against people every month\n- Saying “I don't know” is a feature\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#fb923c"
       }
     },
     {
@@ -1379,6 +1831,22 @@
       }
     },
     {
+      "id": "community-log-to-structured",
+      "name": "Structured logging",
+      "description": "Move from text logs to structured events: before and after, fields, levels and what never to log.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Observability\n# Logs you can ask questions\nFrom sentences to structured events\n---\n## At 3 a.m. this doesn't help\n:::terminal app.log\nPayment failed\nError: timeout\nPayment failed\nretrying...\ndone\n:::\nWhich customer? Which provider? How often?\n---\n## One event, all the facts\n```json event {2|4-6|7}\n{\n  \"event\": \"payment_failed\",\n  \"level\": \"error\",\n  \"order_id\": \"ord_551\",\n  \"provider\": \"bank_b\",\n  \"duration_ms\": 5003,\n  \"trace_id\": \"7c9e12\"\n}\n```\n---\n## Now you can ask\n```sql query\nSELECT provider, count(*) AS failures\nFROM logs\nWHERE event = 'payment_failed'\nGROUP BY provider\nORDER BY failures DESC;\n```\n|||\n| Provider | Failures |\n|---|---|\n| bank_b | 412 |\n| bank_a | 9 |\n| card_x | 3 |\n---\n## Levels mean something\n:::cards style=iconLeft cols=1\n- warning-octagon | Error | A person must look at it\n- warning | Warn | Unusual, but we coped\n- info | Info | A business event happened\n:::\n---\n## Never log\n- Passwords, tokens and card numbers\n- Whole request bodies\n- Personal data you don't need to fix a problem\n|||\n> [!WARNING] Logs are copied to more places than your database.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#65a30d",
+        "font": "plex"
+      }
+    },
+    {
       "id": "community-maturity-stairs",
       "name": "Maturity stairs",
       "description": "Levels climbing left to right, from where you are to where you want to be. Best with 4 or 5 rows.",
@@ -1406,6 +1874,21 @@
           "items[icon,title,text]"
         ],
         "description": "Levels climbing left to right, from where you are to where you want to be. Best with 4 or 5 rows."
+      }
+    },
+    {
+      "id": "community-message-queue-patterns",
+      "name": "Message queue patterns",
+      "description": "When to use a queue, delivery guarantees, idempotent consumers and what to do with failed messages.",
+      "cat": "Architecture",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Asynchronous systems\n# Leave a message\nQueues, topics and what can go wrong\n---\n## Call or message?\n### Call directly when\n- The user waits for the answer\n- It takes milliseconds\n|||\n### Send a message when\n- The work can happen later\n- Several systems care\n- The receiver may be down\n---\n## One queue, one topic\n```mermaid\nflowchart LR\n  O[Orders] --> Q[[Queue]]\n  Q --> W1[Worker 1]\n  Q --> W2[Worker 2]\n  O --> T{{Topic}}\n  T --> E[Email]\n  T --> A[Analytics]\n```\nWorkers share a queue. Every subscriber of a topic gets its own copy.\n---\n## Expect every message twice\n```ts consumer.ts {2|3|5-6}\nasync function onPayment(msg: Message) {\n  const isNew = await db.seen.insertIfAbsent(msg.id);\n  if (!isNew) return msg.ack();\n\n  await ship(msg.orderId);\n  await msg.ack();\n}\n```\nNote: Ask the room: what if ship() fails after the insert? The insert and the work belong in one transaction, or an outbox.\n---\n## When a message keeps failing\n:::flow style=pipeline\n- envelope | Try | Handle it\n- arrow-clockwise | Retry | 1 s, 10 s, 100 s\n- tray | Dead letter | Park it\n- user | Human | Fix and replay\n:::\n---\n## Watch these three numbers\n:::cards cols=3\n- stack | Queue depth | Growing means too few workers\n- clock | Oldest message | What your users really feel\n- tray | Dead letters | Should be zero, alert on one\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#c084fc"
       }
     },
     {
@@ -1483,6 +1966,37 @@
         "accent": "#2dd4bf",
         "font": "mono",
         "bg": "grid"
+      }
+    },
+    {
+      "id": "community-mobile-release-train",
+      "name": "Mobile release train",
+      "description": "Explain a fixed app release schedule: dates, code freeze, store review, staged rollout and hotfixes.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Mobile releases\n# The train leaves every second Tuesday\nWith or without your feature\n---\n## Two weeks on one line\n:::timeline style=h\n- Mon 1 | Work on main\n- Thu 2 | Branch is cut\n- Fri 2 | Test build\n- Mon 3 | Store review\n- Tue 3 | Release at 1%\n:::\n---\n## Missed it? The next one is close\n### You may board late\n- Crash fixes\n- Legal must-haves\n|||\n### You wait\n- “It is almost done”\n- “The boss wants it”\n- “It is only a small change”\n---\n## The stores have rules\n| | App Store | Google Play |\n|---|---|---|\n| Review | Usually a day or so | Hours to days |\n| Staged rollout | 7 days, fixed steps | You pick the percent |\n| Stop a rollout | Pause | Halt |\n| Old version back | Not possible | Not possible |\n---\n## No way back, so be ready\n- New features sit behind a remote switch\n- Watch crash-free users, not only stars\n- A hotfix is a new version: count on two days\n---\n## Go or no-go\n- [ ] Crash-free users above 99.5%\n- [ ] Tested on the oldest supported phone\n- [ ] Texts translated\n- [ ] Support knows what is new\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#0ea5e9",
+        "font": "grotesk"
+      }
+    },
+    {
+      "id": "community-monorepo-proposal",
+      "name": "Monorepo proposal",
+      "description": "Argue for (or against) one repository: today's pain, what changes, costs and a trial.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Proposal\n# One repository instead of eleven\nAnd what it would cost us\n---\n## One change, four pull requests\n```mermaid\nflowchart LR\n  A[Change a field] --> B[types repo]\n  B -->|publish| C[API repo]\n  B -->|publish| D[web repo]\n  B -->|publish| E[mobile repo]\n```\nLast month this took 6 days for a two-line change.\n---\n## What gets better, what gets harder\n### Better\n- One pull request per change\n- One set of tools and versions\n- Easy to find who uses what\n|||\n### Harder\n- CI must know what changed\n- Access rules per folder\n- A big first move\n---\n## How the folders would look\n```text repository\napps/\n  api/\n  web/\n  mobile/\npackages/\n  types/\n  ui/\ntools/\n```\n---\n## Try it before we decide\n:::timeline style=h\n- Week 1 | Move types and API\n- Week 3 | Move web?\n- Week 6 | Compare numbers?\n- Week 7 | Decide?\n:::\n---\n## We stop if\n- CI for a small change takes over 10 minutes\n- Two teams block each other more than once a week\n- Developers vote against it after the trial\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#f472b6"
       }
     },
     {
@@ -1652,6 +2166,23 @@
           "items[icon,title,text]"
         ],
         "description": "Hiring slide: roles as cards with team and location. Icon, role, then team and location."
+      }
+    },
+    {
+      "id": "community-open-source-launch",
+      "name": "Open source launch",
+      "description": "Announce an open source project: the itch, a quick start, how it works and how to join in.",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "---\nname: tinyq\n---\n<!-- layout: center -->\n^ Now open source\n# ${name}\nA job queue that fits in one file\n---\n## The itch\n> I needed to send ten emails a day. Every tool wanted a cluster.\n— The maintainer\n---\n## Running in 30 seconds\n:::terminal quick start\n$ npm install ${name}\n$ npx ${name} init\nCreated jobs.db\n$ npx ${name} work\nWaiting for jobs…\n:::\n---\n## Small on purpose\n:::stats style=boxed\n- 1 | File to deploy\n- 0 | Dependencies\n- 900 | Lines of code\n- MIT | Licence\n:::\n---\n## Is it for you?\n### Yes\n- Side projects and small teams\n- Up to a thousand jobs a minute\n|||\n### No\n- Many servers at once\n- Jobs that must never be late\n---\n## Come and build with us\n:::cards style=numbered cols=3\n- star | Try it | Tell us where you got stuck\n- tag | First issue | Look for the “good first issue” label\n- chat-circle | Talk | Questions are welcome in discussions\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#d97706",
+        "bg": "mesh",
+        "font": "grotesk"
       }
     },
     {
@@ -1849,6 +2380,21 @@
       }
     },
     {
+      "id": "community-progressive-delivery",
+      "name": "Progressive delivery",
+      "description": "Release to 1%, then everyone: canaries, flags, automatic rollback and who watches what.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Safer releases\n# Deploying is not releasing\nShip the code now, turn it on when you are ready\n---\n## From one percent to everyone\n:::chart style=column\n- Hour 0 | 1\n- Hour 1 | 5\n- Hour 4 | 25\n- Day 1 | 50\n- Day 2 | 100\n:::\nPercent of users on the new version.\n---\n## The machine decides first\n```yaml rollout.yaml {2|3-5|6}\nsteps:\n  - traffic: 5%\n    check:\n      error_rate: below 1%\n      p95_latency: below 400ms\n    on_failure: rollback\n```\n---\n## Flag, canary or blue-green?\n| Way | Undo in | Costs | Use for |\n|---|---|---|---|\n| Feature flag | Seconds | Clean-up work | New features |\n| Canary | Minutes | Good metrics | Risky backend changes |\n| Blue-green | Minutes | Double servers | Big upgrades |\n---\n## Flags are debt with a due date\n- Every flag has an owner and an end date\n- Remove it within 30 days after full release\n- Test both sides until then\n---\n<!-- layout: statement -->\n# If rollback is scary, release smaller\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#2dd4bf"
+      }
+    },
+    {
       "id": "community-project-gantt",
       "name": "Project Gantt",
       "description": "Phases as staggered bars on a timeline. Phase in the first cell, dates in the second. Best with 4 or 5 phases.",
@@ -1965,6 +2511,84 @@
           "kicker"
         ],
         "description": "One big testimonial or quote with the speaker underneath."
+      }
+    },
+    {
+      "id": "community-race-conditions",
+      "name": "Race conditions",
+      "description": "Show how concurrency bugs happen, with a timeline, a reproducing test and three ways to fix them.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Bugs you can't reproduce\n# We sold seat 14A twice\nRace conditions, explained\n---\n## It looked harmless\n```ts book.ts {2|3|4}\nasync function book(seat: string, user: string) {\n  const s = await db.seats.find(seat);\n  if (s.takenBy) throw new Error(\"taken\");\n  await db.seats.update(seat, { takenBy: user });\n}\n```\n---\n## Two people, the same moment\n```mermaid\nsequenceDiagram\n  participant A as Anna\n  participant D as Database\n  participant B as Ben\n  A->>D: Is 14A free?\n  B->>D: Is 14A free?\n  D-->>A: Yes\n  D-->>B: Yes\n  A->>D: Take it\n  B->>D: Take it\n```\n---\n## Let the database decide\n```sql book.sql {3}\nUPDATE seats\nSET taken_by = 'anna'\nWHERE id = '14A' AND taken_by IS NULL;\n```\nOne row changed: you got it. Zero rows: somebody was faster.\n---\n## Three tools\n| Tool | Idea | Cost |\n|---|---|---|\n| Atomic update | Check and write in one step | Almost none |\n| Version number | Write only if nobody changed it | A retry |\n| Lock | One at a time | Waiting, deadlocks |\n---\n## A test that catches it\n```ts book.test.ts {1-2|3}\nconst people = Array.from({ length: 50 }, (_, i) => \"user\" + i);\nconst all = await Promise.allSettled(people.map((p) => book(\"14A\", p)));\nexpect(all.filter((r) => r.status === \"fulfilled\")).toHaveLength(1);\n```\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#fb7185",
+        "font": "mono"
+      }
+    },
+    {
+      "id": "community-rag-explained",
+      "name": "RAG explained",
+      "description": "Explain retrieval-augmented generation: why models need your documents, the pipeline and how it fails.",
+      "cat": "AI",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ AI engineering\n# Give the model an open book\nRetrieval-augmented generation, explained\n---\n## The problem\n- A model does not know your documents\n- It answers anyway, and sounds sure\n- Training it again is slow and costly\n|||\n> [!TIP] Look up the right pages first, then ask the question.\n---\n## Two pipelines\n```mermaid\nflowchart LR\n  D[Documents] --> C[Split and embed] --> V[(Vector index)]\n  Q[Question] --> R[Search]\n  V --> R\n  R --> M[Model reads sources] --> A[Answer]\n```\n---\n## The prompt matters\n```text prompt {1|3-5|7}\nAnswer using only the sources below.\n\n[1] Refunds are possible within 30 days.\n[2] Sale items cannot be returned.\nQuestion: Can I return a sale item after a week?\n\nIf the sources don't say, answer \"I don't know\".\n```\n---\n## Where it breaks\n| Symptom | Look at |\n|---|---|\n| The right page is never found | Split size, search by keyword too |\n| Found but ignored | Too many sources, wrong order |\n| Correct but outdated | How often you rebuild the index |\n| Shows secret files | Filter by the user's rights before the search |\n---\n<!-- layout: statement -->\n^ Rule of thumb\n# Fix the search before you change the model\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#a78bfa",
+        "bg": "spotlight"
+      }
+    },
+    {
+      "id": "community-rate-limiting-explained",
+      "name": "Rate limiting explained",
+      "description": "Compare rate limiting algorithms and show clients how to behave when they hit the limit.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ API protection\n# Slow down, please\nHow rate limiting works, and how to pick one\n---\n## Why we limit\n- One script must not take everyone down\n- Costs stay predictable\n- Password guessing becomes useless\n---\n## A bucket of tokens\n```mermaid\nflowchart LR\n  T([10 tokens per second]) --> B[(Bucket<br/>holds 50)]\n  R[Request] --> Q{Token left?}\n  B --> Q\n  Q -->|yes| A[Handle it]\n  Q -->|no| X[429 Too Many Requests]\n```\n---\n## Four algorithms\n| Algorithm | Bursts | Memory | Fair at the edges |\n|---|---|---|---|\n| Fixed window | Double at the edge | Tiny | No |\n| Sliding log | Exact | High | Yes |\n| Sliding counter | Close to exact | Small | Mostly |\n| Token bucket | Allowed, up to a cap | Small | Yes |\n---\n## Tell the client what to do\n```http 429 response {1|2|3-4}\nHTTP/1.1 429 Too Many Requests\nRetry-After: 12\nRateLimit-Limit: 100\nRateLimit-Remaining: 0\n```\n---\n## A polite client\n```js retry.js {3|4-5}\nasync function call(url, tries = 5) {\n  const res = await fetch(url);\n  if (res.status !== 429 || tries === 0) return res;\n  const wait = Number(res.headers.get(\"Retry-After\") ?? 1);\n  await sleep(wait * 1000 + Math.random() * 500);\n  return call(url, tries - 1);\n}\n```\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#fb7185"
+      }
+    },
+    {
+      "id": "community-react-rendering-tuning",
+      "name": "React rendering tuning",
+      "description": "Find and fix slow React screens: measure, find needless renders and fix the cause.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Frontend performance\n# Why does typing feel slow?\nFinding needless renders in React\n---\n## Measure first\n:::flow style=steps\n- record | Record | React profiler\n- sort-descending | Rank | Slowest commits\n- question | Ask why | State, props, parent?\n- wrench | Fix one | Then measure again\n:::\n---\n## Cause 1: State too high up\n```jsx Page.jsx {2}\nfunction Page() {\n  const [text, setText] = useState(\"\");\n  return <><Search value={text} onChange={setText} /><HugeTable /></>;\n}\n```\nEvery key press renders the huge table.\n---\n## Fix: move the state down\n```jsx Page.jsx {1-4|7}\nfunction SearchBox() {\n  const [text, setText] = useState(\"\");\n  return <Search value={text} onChange={setText} />;\n}\n\nfunction Page() {\n  return <><SearchBox /><HugeTable /></>;\n}\n```\n---\n## Other usual suspects\n| Symptom | Likely cause | Fix |\n|---|---|---|\n| A long list scrolls badly | 5,000 rows in the page | Draw only visible rows |\n| Everything renders on login | One big context | Split it by topic |\n| Slow first load | All pages in one file | Load pages when needed |\n---\n## Result\n:::counter\n14ms | Per key press | From 210 ms\n320 | Rows drawn less | On each render\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#38bdf8"
+      }
+    },
+    {
+      "id": "community-realtime-websockets",
+      "name": "Real-time with WebSockets",
+      "description": "Build live features: polling, server-sent events and WebSockets compared, plus reconnects and scaling.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Real time\n# Stop asking “anything new?”\nHow live updates reach the browser\n---\n## Three ways to be live\n| Way | Direction | Best for |\n|---|---|---|\n| Polling | Client asks | Updates once a minute |\n| Server-sent events | Server to client | Feeds, progress, AI answers |\n| WebSocket | Both ways | Chat, games, shared editing |\n---\n## One handshake, then talk freely\n```mermaid\nsequenceDiagram\n  participant B as Browser\n  participant S as Server\n  B->>S: HTTP: may we upgrade?\n  S-->>B: 101 Switching Protocols\n  B->>S: typing...\n  S->>B: new message\n  S->>B: new message\n```\n---\n## Connections will drop\n```js live.js {4|5}\nlet tries = 0;\nfunction connect() {\n  const ws = new WebSocket(\"wss://example.com/live\");\n  ws.onopen = () => { tries = 0; };\n  ws.onclose = () => setTimeout(connect, Math.min(30000, 1000 * 2 ** tries++));\n}\nconnect();\n```\n---\n## More than one server\n```mermaid\nflowchart LR\n  A[Anna] --> S1[Server 1]\n  B[Ben] --> S2[Server 2]\n  S1 <--> P{{Pub/sub}}\n  S2 <--> P\n```\nAnna and Ben are on different servers. Pub/sub carries the message across.\n---\n## Before going live\n- [ ] Check the login on connect, not only on the page\n- [ ] Ping every 30 seconds\n- [ ] Fetch missed messages after a reconnect\n- [ ] Limit message size and rate\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#10b981",
+        "bg": "mesh"
       }
     },
     {
@@ -2120,6 +2744,22 @@
       }
     },
     {
+      "id": "community-rust-for-js-developers",
+      "name": "Rust for JavaScript developers",
+      "description": "A first Rust talk for JavaScript people: ownership, no null, errors as values and where it pays off.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Language tour\n# Rust, if you already know JavaScript\nThree ideas that will feel strange, then useful\n---\n## 1. Every value has one owner\n```rust main.rs {2|3}\nlet a = String::from(\"hello\");\nlet b = a;            // a moved into b\nprintln!(\"{a}\");      // error: a was moved\n```\nIn JavaScript both names would point to the same thing. Here the compiler asks who cleans up.\n---\n## 2. There is no null\n### JavaScript\n```js find.js\nconst u = users.find(byId);\nu.name; // may crash\n```\n|||\n### Rust\n```rust find.rs\nmatch users.iter().find(by_id) {\n    Some(u) => println!(\"{}\", u.name),\n    None => println!(\"not found\"),\n}\n```\n---\n## 3. Errors are values\n```rust config.rs {1|2}\nfn load(path: &str) -> Result<Config, Error> {\n    let text = std::fs::read_to_string(path)?;\n    Ok(toml::from_str(&text)?)\n}\n```\nThe `?` passes the error up. Nothing can throw behind your back.\n---\n## Where it pays off\n:::cards cols=3\n- lightning | Hot paths | Compile to WebAssembly, call it from JS\n- terminal | Command line tools | One small file, starts at once\n- hard-drives | Services | Steady memory, no pauses\n:::\n---\n## Your first evening\n1. Install with rustup\n2. Read chapters 1 to 6 of the free book\n3. Rewrite one small script you know well\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#ea580c",
+        "font": "grotesk"
+      }
+    },
+    {
       "id": "community-scope-in-out",
       "name": "Scope in and out",
       "description": "SOW scope as a checklist. Use check-circle for in scope and x-circle for out of scope; out-of-scope rows are muted.",
@@ -2176,6 +2816,22 @@
           "body"
         ],
         "description": "A huge outlined section number with the section title, to open each part of a deck."
+      }
+    },
+    {
+      "id": "community-secure-code-review",
+      "name": "Secure code review",
+      "description": "Teach a team to spot common security bugs in pull requests, with vulnerable and fixed code.",
+      "cat": "Security",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Security training\n# Five bugs to catch in every review\nWith the fix for each\n---\n## 1. Queries built from text\n```js search.js {2}\n// before: the input becomes part of the query\ndb.query(\"SELECT * FROM users WHERE email = '\" + email + \"'\");\n```\n```js search.js {2}\n// after: the database keeps data and query apart\ndb.query(\"SELECT * FROM users WHERE email = $1\", [email]);\n```\n---\n## 2. Missing ownership check\n```js invoice.js {2|3-4}\napp.get(\"/invoices/:id\", auth, async (req, res) => {\n  const invoice = await Invoice.find(req.params.id);\n  // logged in is not the same as allowed\n  if (invoice.ownerId !== req.user.id) return res.sendStatus(404);\n  res.json(invoice);\n});\n```\n---\n## 3 to 5, in one table\n| Smell | Risk | Ask for |\n|---|---|---|\n| innerHTML = comment | Script injection | Text nodes or a sanitizer |\n| A key in the code | Leaked for ever in Git history | A secret store, and a new key |\n| fetch(userUrl) on the server | Reaches internal services | An allow list of hosts |\n---\n## Questions to ask in a review\n- [ ] Where does this value come from?\n- [ ] Who else could call this?\n- [ ] What gets logged when it fails?\n- [ ] What happens with a million rows?\n---\n<!-- layout: statement -->\n^ Remember\n# Every input is hostile until checked\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#f43f5e",
+        "font": "plex"
       }
     },
     {
@@ -2238,6 +2894,22 @@
       }
     },
     {
+      "id": "community-slo-error-budget",
+      "name": "SLOs and error budgets",
+      "description": "Introduce service level objectives: what to measure, how much failure is allowed and what happens when the budget is gone.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Reliability\n# How unreliable are we allowed to be?\nSLOs and error budgets for our team\n---\n## Three words, one idea\n:::flow style=stack\n- ruler | SLI | What we measure: share of requests under 300 ms\n- target | SLO | What we aim for: 99.9% over 30 days\n- handshake | SLA | What we promise customers: 99.5%, or money back\n:::\n---\n## 99.9% still allows 43 minutes\n:::math\nbudget = (1 - 0.999) \\times 30 \\times 24 \\times 60 = 43.2 \\text{ min}\n:::\n| Target | Allowed per 30 days |\n|---|---|\n| 99% | 7 h 12 min |\n| 99.9% | 43 min |\n| 99.99% | 4 min 19 s |\n---\n## Alert on burn rate, not on blips\n| Burn rate | Budget gone in | Response |\n|---|---|---|\n| 14x | 2 days | Page someone now |\n| 6x | 5 days | Page in working hours |\n| 1x | 30 days | Nothing, as planned |\n---\n## What the budget decides\n### Budget left\n- Ship as often as you like\n- Try the risky migration\n- Run a game day\n|||\n### Budget gone\n- Reliability work comes first\n- Only fixes go out\n- Review what burned it\n---\n## Start on Monday\n1. Pick one user journey\n2. Measure it for two weeks\n3. Set a target a bit below today's level\n4. Agree who acts when the budget runs out\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#34d399",
+        "bg": "grid"
+      }
+    },
+    {
       "id": "community-speaker-profile",
       "name": "Speaker profile",
       "description": "Introduce a speaker: photo, name, role, short bio and highlights.",
@@ -2285,6 +2957,22 @@
       }
     },
     {
+      "id": "community-sql-index-tuning",
+      "name": "SQL index tuning",
+      "description": "Teach developers to read a query plan and add the right index, with before and after.",
+      "cat": "Database",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Database clinic\n# 4 seconds to 3 milliseconds\nReading a query plan, and fixing it\n---\n## The patient\n```sql orders.sql\nSELECT id, total\nFROM orders\nWHERE customer_id = 42 AND status = 'open'\nORDER BY created_at DESC\nLIMIT 20;\n```\n---\n## Ask the database what it does\n:::terminal explain analyze\nLimit  (actual time=4021.7 ms)\n  Sort  (created_at DESC)\n    Seq Scan on orders\n      Filter: customer_id = 42 AND status = 'open'\n      Rows Removed by Filter: 7,999,961\n:::\nIt reads eight million rows to find 39.\n---\n## An index is a sorted copy\n- Put columns you compare with `=` first\n- Then the column you sort by\n- Then nothing: each index slows down writes\n|||\n```sql fix.sql\nCREATE INDEX CONCURRENTLY\n  orders_open_by_customer\nON orders (\n  customer_id,\n  status,\n  created_at DESC\n);\n```\n---\n## Why your index is ignored\n| Query | Problem |\n|---|---|\n| WHERE lower(email) = … | Index is on email, not lower(email) |\n| WHERE name LIKE '%son' | It cannot start in the middle |\n| WHERE status = 'done' | 95% of rows match, a scan is cheaper |\n---\n<!-- layout: statement -->\n# Look at the plan before you guess\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#f97316",
+        "font": "mono"
+      }
+    },
+    {
       "id": "community-startup-pitch",
       "name": "Startup pitch",
       "description": "A short investor pitch: problem, solution, market, traction, team and the ask.",
@@ -2329,6 +3017,21 @@
           "items[title,text]"
         ],
         "description": "Percentages as donut rings. Label in the first cell, a 0 to 100 value in the second."
+      }
+    },
+    {
+      "id": "community-strangler-fig-migration",
+      "name": "Strangler fig migration",
+      "description": "Replace a legacy system piece by piece behind a proxy, without a big-bang rewrite.",
+      "cat": "Architecture",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Legacy replacement\n# Grow the new system around the old one\nNo rewrite. No launch night.\n---\n## Why not start over?\n- The old system earns money every day\n- Nobody remembers all of its rules\n- A rewrite shows its value only at the very end\n|||\n> [!WARNING] With a rewrite you build every feature twice and learn nothing until launch day.\n---\n## Put a proxy in front\n```mermaid\nflowchart LR\n  U[Users] --> P{Proxy}\n  P -->|/invoices| N[New service]\n  P -->|everything else| L[Legacy app]\n  N --> D[(New database)]\n  L --> O[(Old database)]\n```\n---\n## One route at a time\n:::flow style=cycle\n- magnifying-glass | Pick | One small route\n- code | Build | Beside the old one\n- arrows-split | Shift | 1%, 10%, 100%\n- trash | Delete | The old code\n:::\n---\n## Which route goes first?\n| Route | Risk | Change rate | Order |\n|---|---|---|---|\n| PDF export | Low | Low | 1: learn the process |\n| Invoices | Medium | High | 2: biggest gain |\n| Login | High | Low | Last |\n---\n## How far are we?\n:::chart style=rings\n- Traffic moved | 42\n- Routes moved | 28\n- Old code deleted | 19\n:::\nNote: Track deleted code. Without it you simply own two systems.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#65a30d"
       }
     },
     {
@@ -2419,6 +3122,36 @@
       }
     },
     {
+      "id": "community-team-topologies-overview",
+      "name": "Team structure proposal",
+      "description": "Propose how engineering teams are cut: today's friction, new teams, how they interact and the move.",
+      "cat": "People",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Reorganisation proposal\n# Teams that can finish something alone\nFewer hand-overs, clearer ownership\n---\n## Today a feature visits four teams\n```mermaid\njourney\n  title One feature, from idea to release\n  section Design\n    Wait for a designer: 2: Product\n  section Build\n    Backend builds: 4: Backend\n    Wait for frontend: 1: Frontend\n  section Ship\n    Wait for ops: 1: Ops\n    Release: 4: Ops\n```\n---\n## Four kinds of teams\n:::cards style=outline cols=2\n- path | Product team | Owns one customer journey, end to end\n- stack | Platform team | Tools the others use without asking\n- lifebuoy | Coaching team | Teaches a skill, then leaves\n- atom | Specialist team | One very hard part, such as pricing\n:::\n---\n## Who works with whom\n| Team | Works with | How |\n|---|---|---|\n| Checkout | Platform | Uses it as a service |\n| Search | Coaching | Pairs for six weeks |\n| Checkout | Pricing | Through one clear API |\n---\n## People first, then boxes\n- Everyone is asked for a first and second wish\n- Nobody gets a new manager by email\n- On-call moves only after four weeks of handover\n---\n<!-- layout: statement -->\n^ We will know it worked\n# When a team ships without a meeting\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#db2777"
+      }
+    },
+    {
+      "id": "community-tech-debt-proposal",
+      "name": "Tech debt proposal",
+      "description": "Ask for time to pay down technical debt: what it costs today, what to fix first and what the business gets back.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Proposal\n# Six weeks that give us back every Friday\nPaying down the debt in our checkout code\n---\n## What the debt costs today\n:::stats style=bar\n- 11 h | Lost per developer each month\n- 3x | Longer to change checkout\n- 7 | Hotfixes last quarter\n:::\nNote: Count hours from tickets, not from memory.\n---\n## Interest grows with every feature\n:::csv style=line\nRelease,Days to ship a small change\nv1,2\nv2,3\nv3,5\nv4,8\nv5,12\n:::\n---\n## Not all debt is worth paying\n```mermaid\nquadrantChart\n  x-axis Rarely touched --> Changed weekly\n  y-axis Low pain --> High pain\n  quadrant-1 Fix now\n  quadrant-2 Watch\n  quadrant-3 Leave alone\n  quadrant-4 Fix while there\n  Checkout rules: [0.85, 0.9]\n  Old admin page: [0.15, 0.7]\n  Email templates: [0.3, 0.2]\n  Date helpers: [0.8, 0.35]\n```\n---\n## The plan\n:::timeline style=h\n- Week 1 | Tests around checkout\n- Week 3 | Split the rules engine?\n- Week 5 | Delete the old path?\n- Week 6 | Measure again?\n:::\n> [!TIP] Features keep shipping: two of five developers work on this.\n---\n<!-- layout: statement -->\n^ The ask\n# Two developers, six weeks, one target\nA small checkout change ships in 3 days, not 12.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#fb923c"
+      }
+    },
+    {
       "id": "community-tech-stack-grid",
       "name": "Tech stack grid",
       "description": "Your stack as a grid of tiles. Icon, tool name and version or role per row.",
@@ -2496,6 +3229,21 @@
       }
     },
     {
+      "id": "community-terraform-intro",
+      "name": "Infrastructure as code intro",
+      "description": "Introduce Terraform to a team that still clicks in the cloud console: plan, apply, state and modules.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Infrastructure as code\n# Stop clicking in the console\nA gentle start with Terraform\n---\n## What goes wrong with clicking\n:::cards style=iconLeft cols=1\n- question | Who changed that? | Nobody knows, and there is no history\n- copy | Staging differs from production | By eleven settings we found so far\n- fire | Rebuilding takes days | From memory and screenshots\n:::\n---\n## Write it down\n```hcl storage.tf {1|2|5-7}\nresource \"aws_s3_bucket\" \"reports\" {\n  bucket = \"acme-reports\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"reports\" {\n  bucket = aws_s3_bucket.reports.id\n  versioning_configuration { status = \"Enabled\" }\n}\n```\n---\n## Look before you leap\n:::terminal plan\n$ terraform plan\n  + aws_s3_bucket.reports\n  ~ aws_instance.web   (t3.small -> t3.medium)\n  - aws_eip.old\nPlan: 1 to add, 1 to change, 1 to destroy.\n:::\n---\n## State is the memory\n- It links your code to real resources\n- Keep it in shared, locked storage\n- Never edit it by hand\n|||\n> [!DANGER] State can contain passwords in plain text. Limit who can read it.\n---\n## From today\n:::timeline style=v\n- Week 1 | Import one bucket, learn the commands\n- Week 2 | Plans run on every pull request\n- Week 4 | Staging fully in code\n- Week 8 | Console is read-only\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#7c3aed"
+      }
+    },
+    {
       "id": "community-testimonial-cards",
       "name": "Testimonial cards",
       "description": "Three customer quotes as cards. Icon for the avatar, the person and role in the second cell, the quote in the third.",
@@ -2522,6 +3270,21 @@
           "items[icon,title,text]"
         ],
         "description": "Three customer quotes as cards. Icon for the avatar, the person and role in the second cell, the quote in the third."
+      }
+    },
+    {
+      "id": "community-testing-strategy",
+      "name": "Testing strategy",
+      "description": "Decide what to test where: unit, integration and end-to-end, with speed targets and what not to test.",
+      "cat": "Testing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Quality\n# Tests that let us sleep\nWhat we test, where, and what we leave out\n---\n## Many small, few big\n:::flow style=pyramid\n- End to end | End to end: 12 for the money paths\n- Integration | Integration: 180 with a real database\n- Unit | Unit: 2,400 for the rules\n:::\n---\n## Each layer has a job\n| Layer | Finds | Time limit | Runs |\n|---|---|---|---|\n| Unit | Wrong logic | 10 ms each | On save |\n| Integration | Wrong wiring | 1 s each | On push |\n| End to end | Broken journeys | 5 min in total | Before release |\n---\n## Test behaviour, not wiring\n```ts cart.test.ts {2|4-6}\n// breaks on every refactor\nexpect(cart.applyDiscount).toHaveBeenCalledTimes(1);\n\n// breaks when the customer pays the wrong price\ncart.add(book).use(\"SPRING10\");\nexpect(cart.total()).toBe(18);\n```\n---\n## We do not test\n- Code that a library already tests\n- Private functions, one by one\n- Exact texts and colours\n|||\n> [!TIP] If deleting a test would worry nobody, delete it.\n---\n## By the end of the quarter\n:::counter\n5 min | Full test run | From 23 minutes\n0 | Known flaky tests | From 14\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#65a30d"
       }
     },
     {
@@ -2554,6 +3317,21 @@
         "theme": "stone",
         "accent": "#0ea5e9",
         "font": "editorial"
+      }
+    },
+    {
+      "id": "community-typescript-migration",
+      "name": "TypeScript migration",
+      "description": "Plan moving a JavaScript codebase to TypeScript gradually, with settings, order and progress.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Codebase migration\n# JavaScript to TypeScript, file by file\nWhile features keep shipping\n---\n## What we hope to gain\n:::stats style=boxed\n- 38% | Of last year's bugs were type errors\n- 0 | Days of feature freeze\n- 412 | Files to move\n:::\n---\n## Day one: change nothing\n```json tsconfig.json {3|4|5}\n{\n  \"compilerOptions\": {\n    \"allowJs\": true,\n    \"checkJs\": false,\n    \"strict\": true,\n    \"noEmit\": true\n  }\n}\n```\nOld files stay as they are. New files are strict from the start.\n---\n## Start at the leaves\n```mermaid\nflowchart BT\n  U[1. Helpers] --> A[2. API client]\n  U --> M[2. Data models]\n  A --> S[3. State]\n  M --> S\n  S --> P[4. Pages]\n```\n---\n## Meet unknown, avoid any\n```ts parse.ts {2|5-6}\n// any turns checking off\nconst a: any = JSON.parse(text);\n\n// unknown makes you check first\nconst u: unknown = JSON.parse(text);\nif (isOrder(u)) ship(u.id);\n```\n---\n## Progress\n:::chart style=rings\n- Files | 64\n- Strict files | 51\n- Public functions typed | 88\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#3178c6"
       }
     },
     {
@@ -2693,6 +3471,36 @@
       }
     },
     {
+      "id": "community-web-vitals-report",
+      "name": "Web Vitals report",
+      "description": "Report loading speed, responsiveness and layout stability, with causes and fixes per page.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Site speed\n# How fast do we feel?\nCore Web Vitals from real visitors\n---\n## Three questions, three numbers\n:::cards style=accent cols=3\n- image | LCP: is it there yet? | Main content within 2.5 s\n- cursor-click | INP: does it react? | Response within 200 ms\n- layout | CLS: does it stay still? | Shift below 0.1\n:::\n---\n## Our pages\n| Page | LCP | INP | CLS |\n|---|---|---|---|\n| Home | 1.9 s | 120 ms | 0.02 |\n| Search | 2.4 s | **310 ms** | 0.05 |\n| Product | **4.1 s** | 160 ms | **0.24** |\n**Bold** values miss the target. Slowest quarter of mobile visits.\n---\n## Product page: what takes 4.1 s\n:::chart style=bar\n- Image | 1.7\n- Scripts | 1.1\n- Server | 0.8\n- Fonts | 0.5\n:::\n---\n## The fix is one line per problem\n```html product.html {1|2|3}\n<link rel=\"preload\" as=\"image\" href=\"/hero.avif\">\n<img src=\"/hero.avif\" width=\"1200\" height=\"800\" alt=\"Red bike\">\n<script src=\"/reviews.js\" defer></script>\n```\n---\n## Keep it fast\n- A speed budget in CI: no page over 200 KB of script\n- Weekly numbers from real visitors\n- One owner per page\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#22c55e"
+      }
+    },
+    {
+      "id": "community-webhook-integration-guide",
+      "name": "Webhook integration guide",
+      "description": "Help partners receive your webhooks: events, signature check, retries and a testing checklist.",
+      "cat": "API",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Integration guide\n# We call you\nReceiving webhooks from our platform\n---\n## What happens\n```mermaid\nsequenceDiagram\n  participant P as Our platform\n  participant Y as Your server\n  participant J as Your job queue\n  P->>Y: POST event + signature\n  Y->>Y: Check the signature\n  Y->>J: Store it\n  Y-->>P: 200 within 5 seconds\n  J->>J: Do the work\n```\n---\n## An event\n```json order.paid\n{\n  \"id\": \"evt_8f2k1\",\n  \"type\": \"order.paid\",\n  \"created\": \"2027-04-02T09:14:00Z\",\n  \"data\": { \"order_id\": \"ord_551\", \"total\": 4200 }\n}\n```\n---\n## Check it is really us\n```js verify.js {3|5-6}\nimport { createHmac, timingSafeEqual } from \"node:crypto\";\n\nconst expected = createHmac(\"sha256\", secret).update(rawBody).digest();\nconst given = Buffer.from(req.headers[\"x-signature\"], \"hex\");\nconst same = given.length === expected.length && timingSafeEqual(given, expected);\nif (!same) return res.sendStatus(401);\n```\n---\n## If you don't answer\n| Try | After |\n|---|---|\n| 2 | 1 minute |\n| 3 | 10 minutes |\n| 4 | 1 hour |\n| 5 | 6 hours, then we email you |\n---\n## Test before you launch\n- [ ] The same event twice changes nothing\n- [ ] Events in the wrong order still work\n- [ ] A bad signature gets a 401\n- [ ] A slow job does not block the answer\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#0891b2"
+      }
+    },
+    {
       "id": "community-week-planner",
       "name": "Week planner",
       "description": "Five days side by side, for sprint weeks, workshops or study plans. Day in the second cell, plan in the third.",
@@ -2782,31 +3590,55 @@
         ],
         "description": "A dictionary entry for a key term: pronunciation in the kicker, the word as the title, its meaning as the body, examples as rows."
       }
+    },
+    {
+      "id": "community-zero-downtime-schema",
+      "name": "Zero-downtime schema change",
+      "description": "Change a live database without an outage using expand, migrate and contract, with the SQL for each step.",
+      "cat": "Database",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center -->\n^ Database\n# Rename a column while people use it\nExpand, migrate, contract\n---\n## The one-line change that takes you down\n```sql danger.sql {1}\nALTER TABLE users RENAME COLUMN name TO full_name;\n```\n- Old servers still ask for `name`\n- New servers ask for `full_name`\n- During a deploy, both are running\n---\n## Four safe steps\n:::flow style=steps\n- plus | Expand | Add the new column\n- copy | Dual write | Write to both\n- arrows-clockwise | Backfill | Copy old rows\n- minus | Contract | Drop the old one\n:::\n---\n## Backfill in small batches\n```sql backfill.sql {2|3-7|all}\n-- repeat until no rows are updated\nUPDATE users SET full_name = name\nWHERE id IN (\n  SELECT id FROM users\n  WHERE full_name IS NULL\n  LIMIT 1000\n);\n```\n---\n## Each step can be rolled back\n| Step | Rollback | Wait before next |\n|---|---|---|\n| Expand | Drop the empty column | One deploy |\n| Dual write | Turn off the flag | One day |\n| Read from new | Read from old again | One week |\n| Contract | None: check backups first | Done |\n---\n<!-- layout: statement -->\n# Never change the schema and the code in one deploy\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#22d3ee",
+        "font": "mono"
+      }
     }
   ],
   "contributors": [
     {
       "categories": [
+        "Frontend",
+        "AI",
         "Company",
         "Developer",
         "Product",
+        "API",
         "Cloud",
         "Data",
         "Education",
         "Strategy",
+        "Architecture",
+        "Backend",
         "Marketing",
+        "DevOps",
         "Process",
         "Client",
         "Code",
+        "Engineering",
         "Title",
         "Design",
         "Closing",
         "Text",
+        "People",
         "Events",
         "Pitch",
+        "Testing",
         "Features",
         "Media",
-        "Engineering",
         "Nonprofit",
         "Plan",
         "Agenda",
@@ -2815,11 +3647,12 @@
         "Personal",
         "Timeline",
         "Structure",
-        "People",
+        "Security",
+        "Database",
         "Research",
         "Comparison"
       ],
-      "templates": 99,
+      "templates": 152,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",

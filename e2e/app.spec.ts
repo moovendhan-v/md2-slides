@@ -8,6 +8,26 @@ test("list of decks", async ({ page, github }) => {
   await expect(page).toHaveScreenshot("decks.png");
 });
 
+test("a repository with many decks is shown in pages", async ({ page, github }) => {
+  for (let i = 1; i <= 30; i++) github.files[`talks/talk-${String(i).padStart(2, "0")}/deck.md`] = `# Talk number ${i}\n`;
+  const fetched = new Set<string>();
+  page.on("request", (r) => r.url().includes("/api/github/file") && fetched.add(new URL(r.url()).searchParams.get("path") ?? ""));
+  await page.goto("/app");
+  const main = page.locator("main");
+  const covers = main.locator("[data-slide-frame]");
+  await expect(covers).toHaveCount(12);
+  await expect(main.getByText("1–12 of 32 decks")).toBeVisible();
+  // Only the page being looked at is loaded, and nothing is called new that is on GitHub.
+  expect([...fetched].filter((p) => p.startsWith("talks/")).length).toBeLessThanOrEqual(12);
+  await expect(main.getByText("New", { exact: true })).toHaveCount(0);
+  await main.getByRole("button", { name: "Page 3" }).click();
+  await expect(covers).toHaveCount(8);
+  await expect(main.getByText("Talk number 30").first()).toBeVisible();
+  await main.getByLabel("Find a deck").fill("talk-07");
+  await expect(covers).toHaveCount(1);
+  await expect(main.getByText("Talk number 7").first()).toBeVisible();
+});
+
 test("editor", async ({ page, github }) => {
   void github;
   await openDeck(page);

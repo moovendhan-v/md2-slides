@@ -1,0 +1,14 @@
+{
+  "name": "SQL index tuning",
+  "description": "Teach developers to read a query plan and add the right index, with before and after.",
+  "category": "Database",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#f97316",
+    "font": "mono"
+  }
+}

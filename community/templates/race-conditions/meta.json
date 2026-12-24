@@ -1,0 +1,14 @@
+{
+  "name": "Race conditions",
+  "description": "Show how concurrency bugs happen, with a timeline, a reproducing test and three ways to fix them.",
+  "category": "Engineering",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#fb7185",
+    "font": "mono"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Tech debt proposal",
+  "description": "Ask for time to pay down technical debt: what it costs today, what to fix first and what the business gets back.",
+  "category": "Engineering",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#fb923c"
+  }
+}

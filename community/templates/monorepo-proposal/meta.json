@@ -1,0 +1,13 @@
+{
+  "name": "Monorepo proposal",
+  "description": "Argue for (or against) one repository: today's pain, what changes, costs and a trial.",
+  "category": "Engineering",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#f472b6"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "HTTP caching headers",
+  "description": "Explain browser and CDN caching rules with real headers, a decision tree and mistakes to avoid.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#d97706",
+    "font": "mono"
+  }
+}

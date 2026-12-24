@@ -1,0 +1,13 @@
+{
+  "name": "Build versus buy",
+  "description": "Decide whether to build a tool or buy one: needs, true cost over three years, risks and exit.",
+  "category": "Strategy",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#0d9488"
+  }
+}

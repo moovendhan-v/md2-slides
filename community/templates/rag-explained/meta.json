@@ -1,0 +1,14 @@
+{
+  "name": "RAG explained",
+  "description": "Explain retrieval-augmented generation: why models need your documents, the pipeline and how it fails.",
+  "category": "AI",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#a78bfa",
+    "bg": "spotlight"
+  }
+}

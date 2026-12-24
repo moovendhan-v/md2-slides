@@ -1,0 +1,14 @@
+{
+  "name": "Docker image diet",
+  "description": "Shrink a container image step by step, from over a gigabyte to under a hundred megabytes.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#0ea5e9",
+    "font": "grotesk"
+  }
+}

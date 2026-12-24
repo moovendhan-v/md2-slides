@@ -6,11 +6,16 @@ import { Icon } from "@/components/common/icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { loadCommunity } from "@/data/community";
 import { COMMUNITY_TEMPLATES, CONTRIBUTORS, type Contributor } from "@/data";
 import { githubProfile } from "@/lib/github";
 import { cn } from "@/lib/utils";
 
-const slideCount = (md: string) => (md.match(/^---$/gm)?.length ?? 0) + 1;
+/** The template with its deck, which is not part of the page. */
+const withDeck = async (id: string, then: (t: TemplateRecord) => void) => {
+  const t = (await loadCommunity()).find((x) => x.id === id);
+  if (t) then(t);
+};
 
 export function ContributorProfileDialog({
   contributor: directContributor,
@@ -49,7 +54,7 @@ export function ContributorProfileDialog({
   }, [contributor]);
 
   const totalSlides = useMemo(() => {
-    return authorTemplates.reduce((acc, t) => acc + slideCount(t.md), 0);
+    return authorTemplates.reduce((acc, t) => acc + t.slides, 0);
   }, [authorTemplates]);
 
   const categories = useMemo(() => {
@@ -257,7 +262,7 @@ export function ContributorProfileDialog({
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 {filteredTemplates.map((t) => {
-                  const slides = slideCount(t.md);
+                  const slides = t.slides;
                   return (
                     <div
                       key={t.id}
@@ -289,7 +294,7 @@ export function ContributorProfileDialog({
                             size="sm"
                             className="h-7 text-xs text-zinc-400 hover:text-zinc-200"
                             onClick={() => {
-                              onPreviewTemplate(t);
+                              void withDeck(t.id, onPreviewTemplate);
                             }}
                           >
                             <Icon name="eye" className="mr-1" /> Preview
@@ -300,7 +305,7 @@ export function ContributorProfileDialog({
                             size="sm"
                             className="h-7 bg-zinc-100 text-xs font-semibold text-zinc-950 hover:bg-zinc-200"
                             onClick={() => {
-                              onUseTemplate(t);
+                              void withDeck(t.id, onUseTemplate);
                             }}
                           >
                             Use <Icon name="arrow-right" className="ml-1 text-[10px]" />

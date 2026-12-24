@@ -1,0 +1,14 @@
+{
+  "name": "Major upgrade plan",
+  "description": "Plan a big framework or runtime upgrade: why now, what breaks, the order of work and the fallback.",
+  "category": "Engineering",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#d97706",
+    "font": "mono"
+  }
+}

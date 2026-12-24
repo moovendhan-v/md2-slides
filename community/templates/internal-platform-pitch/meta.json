@@ -1,0 +1,14 @@
+{
+  "name": "Internal platform pitch",
+  "description": "Convince leaders and teams to build an internal developer platform with a paved road.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#4ade80",
+    "bg": "grid"
+  }
+}

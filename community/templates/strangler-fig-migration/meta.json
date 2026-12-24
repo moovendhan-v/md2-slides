@@ -1,0 +1,13 @@
+{
+  "name": "Strangler fig migration",
+  "description": "Replace a legacy system piece by piece behind a proxy, without a big-bang rewrite.",
+  "category": "Architecture",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#65a30d"
+  }
+}

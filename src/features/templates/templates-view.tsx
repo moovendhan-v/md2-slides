@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { TemplateRecord, TemplateSource } from "@/engine/types";
 import { Seg } from "@/components/common/controls";
+import { Pager } from "@/components/common/pager";
 import { Icon } from "@/components/common/icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useTemplatesQuery } from "@/hooks/use-queries";
+import { useTemplateCategories, useTemplatesQuery } from "@/hooks/use-queries";
 import { useFileActions } from "@/hooks/use-file-actions";
 import { useUi } from "@/stores/ui";
 import { CONTRIBUTORS, type Contributor } from "@/data";
@@ -17,8 +18,6 @@ import { ContributorProfileDialog } from "@/features/community/contributor-profi
 import { BRAND } from "@/lib/brand";
 
 const PER = 9;
-const DECK_CATS = ["All", "Engineering", "Business", "Marketing", "Education"];
-const SINGLE_CATS = ["All", "Custom", "Architecture", "Diagrams", "Charts", "Cards", "Media", "DevOps", "Debugging", "API"];
 
 type TabSource = "builtin" | "single" | "community" | "contributors";
 
@@ -36,7 +35,13 @@ export function TemplatesView() {
 
   const querySource = (source === "contributors" ? "community" : source) as Exclude<TemplateSource, "all">;
   const { data, isFetching } = useTemplatesQuery({ source: querySource, category, q, page, per: PER });
-  const cats = source === "single" ? SINGLE_CATS : DECK_CATS;
+  const cats = ["All", ...(useTemplateCategories(querySource).data ?? [])];
+
+  const scroller = useRef<HTMLDivElement>(null);
+  const goTo = (n: number) => {
+    setPage(n);
+    scroller.current?.scrollTo({ top: 0 });
+  };
 
   const reset = (fn: () => void) => {
     fn();
@@ -58,15 +63,8 @@ export function TemplatesView() {
     });
   }, [source, q]);
 
-  const info =
-    source === "contributors"
-      ? `${filteredContributors.length} contributor${filteredContributors.length === 1 ? "" : "s"}`
-      : data?.total
-      ? `${data.page * PER + 1}–${Math.min(data.total, (data.page + 1) * PER)} of ${data.total}`
-      : "No templates match";
-
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto">
+    <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-8 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
@@ -111,9 +109,27 @@ export function TemplatesView() {
               { id: "contributors", label: "Contributors" },
             ]}
           />
-          {source !== "contributors" && (
-            <Seg pill value={category} onChange={(v) => reset(() => setCategory(v))} options={cats.map((id) => ({ id, label: id }))} />
-          )}
+          {source !== "contributors" &&
+            (cats.length <= 11 ? (
+              <Seg pill value={category} onChange={(v) => reset(() => setCategory(v))} options={cats.map((id) => ({ id, label: id }))} />
+            ) : (
+              // Too many for buttons.
+              <div className="relative">
+                <select
+                  aria-label="Category"
+                  value={category}
+                  onChange={(e) => reset(() => setCategory(e.target.value))}
+                  className="h-9 appearance-none rounded-md border border-zinc-800 bg-transparent pr-8 pl-3 text-[13px] outline-none focus-visible:border-ring [&>option]:bg-popover"
+                >
+                  {cats.map((c) => (
+                    <option key={c} value={c}>
+                      {c === "All" ? "All categories" : c}
+                    </option>
+                  ))}
+                </select>
+                <Icon name="caret-down" className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-xs text-zinc-500" />
+              </div>
+            ))}
           <div className="relative ml-auto w-full sm:w-60">
             <Icon name="magnifying-glass" className="absolute top-1/2 left-3 -translate-y-1/2 text-zinc-500" />
             <Input
@@ -149,24 +165,7 @@ export function TemplatesView() {
           </div>
         )}
 
-        <div className="flex items-center justify-between text-xs text-zinc-500">
-          <span>{info}</span>
-          {source !== "contributors" && data && data.pages > 1 && (
-            <div className="flex items-center gap-1.5">
-              <Button variant="outline" size="sm" className="h-8 border-zinc-800" disabled={data.page === 0} onClick={() => setPage(data.page - 1)}>
-                <Icon name="caret-left" /> Prev
-              </Button>
-              {Array.from({ length: data.pages }, (_, i) => (
-                <Button key={i} size="sm" variant={i === data.page ? "default" : "ghost"} className="h-8 w-8" onClick={() => setPage(i)}>
-                  {i + 1}
-                </Button>
-              ))}
-              <Button variant="outline" size="sm" className="h-8 border-zinc-800" disabled={data.page >= data.pages - 1} onClick={() => setPage(data.page + 1)}>
-                Next <Icon name="caret-right" />
-              </Button>
-            </div>
-          )}
-        </div>
+        {source !== "contributors" && data && (data.total ? <Pager page={data.page} per={PER} total={data.total} noun="templates" onPage={goTo} /> : <p className="py-12 text-center text-sm text-zinc-500">No templates match</p>)}
       </div>
 
       <TemplatePreviewDialog template={preview} onClose={() => setPreview(null)} />

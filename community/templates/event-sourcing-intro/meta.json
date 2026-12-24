@@ -1,0 +1,14 @@
+{
+  "name": "Event sourcing introduction",
+  "description": "Explain storing changes instead of state, with an example, projections and when it is not worth it.",
+  "category": "Architecture",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#dc2626",
+    "font": "plex"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Zero-downtime schema change",
+  "description": "Change a live database without an outage using expand, migrate and contract, with the SQL for each step.",
+  "category": "Database",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#22d3ee",
+    "font": "mono"
+  }
+}

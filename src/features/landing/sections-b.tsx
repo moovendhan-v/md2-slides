@@ -25,7 +25,6 @@ export function ExportStrip() {
   );
 }
 
-const slideCount = (md: string) => (md.match(/^---$/gm)?.length ?? 0) + 1;
 
 /** How many community templates the landing page shows; the rest are in the app. */
 const SHOWN = 7;
@@ -48,7 +47,7 @@ export function CommunitySection() {
           <div key={t.id} className="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
             <div className="flex items-center gap-2 text-xs text-zinc-500">
               <span className="rounded-full border border-zinc-800 px-2 py-0.5">{t.cat}</span>
-              <span>{slideCount(t.md)} {slideCount(t.md) === 1 ? "slide" : "slides"}</span>
+              <span>{t.slides} {t.slides === 1 ? "slide" : "slides"}</span>
             </div>
             <h3 className="mt-3 text-[16px] font-semibold text-zinc-50">{t.name}</h3>
             <p className="mt-1 flex-1 text-[13px] leading-relaxed text-zinc-400">{t.description}</p>

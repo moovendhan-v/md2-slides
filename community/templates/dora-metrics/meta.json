@@ -1,0 +1,13 @@
+{
+  "name": "DORA metrics review",
+  "description": "A quarterly look at the four delivery metrics: how often you deploy, how long changes take, how often they fail and how fast you recover.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#818cf8"
+  }
+}

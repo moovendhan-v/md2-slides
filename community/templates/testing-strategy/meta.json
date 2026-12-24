@@ -1,0 +1,13 @@
+{
+  "name": "Testing strategy",
+  "description": "Decide what to test where: unit, integration and end-to-end, with speed targets and what not to test.",
+  "category": "Testing",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#65a30d"
+  }
+}

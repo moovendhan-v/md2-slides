@@ -1,0 +1,2601 @@
+{
+  "templates": [
+    {
+      "id": "community-accessibility-audit",
+      "name": "Accessibility audit",
+      "description": "Present audit results: who is affected, what fails, how to fix it in code and in what order.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-ai-agent-architecture",
+      "name": "AI agent architecture",
+      "description": "Describe an AI agent for reviewers: the loop, tools, limits, approval steps and logs.",
+      "cat": "AI",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-all-hands",
+      "name": "All-hands meeting",
+      "description": "A monthly company meeting: wins, numbers, a team spotlight, honest problems, new people and questions.",
+      "cat": "Company",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
+      "id": "community-api-endpoint",
+      "name": "API endpoint",
+      "description": "Document one endpoint: HTTP method in the kicker, path as the title, an example in the code block and parameters as rows.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.15fr] gap-12 p-16\">\n  <div class=\"flex flex-col gap-6\">\n    <div class=\"flex items-center gap-4\">\n      <span class=\"rounded-lg bg-accent text-[#0a0a0c] px-4 py-2 font-mono text-xl font-bold\">{{kicker}}</span>\n      <h2 class=\"font-mono text-4xl font-semibold tracking-tight\">{{title}}</h2>\n    </div>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n    <div class=\"rounded-2xl border border-rule overflow-hidden\">\n      <div class=\"px-5 py-3 bg-panel border-b border-rule text-sm font-semibold uppercase tracking-widest text-muted\">Parameters</div>\n      {{#items}}\n      <div class=\"flex gap-6 px-5 py-3 border-b border-rule last:border-0\">\n        <code class=\"font-mono text-accent w-40 shrink-0\">{{title}}</code>\n        <span class=\"text-muted\">{{text}}</span>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n  <div class=\"rounded-2xl overflow-hidden border border-rule bg-panel self-center\">\n    <div class=\"px-5 py-3 border-b border-rule font-mono text-sm text-muted\">Example</div>\n    <pre class=\"font-mono text-base leading-relaxed p-6 whitespace-pre-wrap break-words\">{{code}}</pre>\n  </div>\n</div>\n",
+      "config": {
+        "id": "api-endpoint",
+        "name": "API endpoint",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]",
+          "code"
+        ],
+        "description": "Document one endpoint: HTTP method in the kicker, path as the title, an example in the code block and parameters as rows."
+      }
+    },
+    {
+      "id": "community-api-launch",
+      "name": "API launch",
+      "description": "Announce a developer API: what it does, a code sample, pricing and next steps.",
+      "cat": "Product",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 5
+    },
+    {
+      "id": "community-api-versioning-policy",
+      "name": "API versioning policy",
+      "description": "Explain how your API changes over time: what counts as breaking, versions, notice periods and sunset.",
+      "cat": "API",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 5
+    },
+    {
+      "id": "community-architecture-stack",
+      "name": "Architecture stack",
+      "description": "System layers stacked top to bottom, like an OSI diagram. One row per layer.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.6fr] gap-14 p-16 items-center\">\n  <div class=\"flex flex-col gap-5\">\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col gap-3\">\n    {{#items}}\n    <div class=\"flex items-center gap-6 rounded-2xl px-7 py-5 border border-rule bg-panel first:bg-accent first:text-[#0a0a0c] first:border-transparent\">\n      <i class=\"ph {{icon}} text-3xl\"></i>\n      <span class=\"text-2xl font-semibold w-48 shrink-0\">{{title}}</span>\n      <span class=\"font-mono opacity-75\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "architecture-stack",
+        "name": "Architecture stack",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "System layers stacked top to bottom, like an OSI diagram. One row per layer."
+      }
+    },
+    {
+      "id": "community-aws-architecture",
+      "name": "AWS architecture",
+      "description": "Services drawn inside nested AWS Cloud, Region and VPC boundaries. One row per service.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-6 p-14\">\n  <div class=\"flex items-end justify-between\">\n    <h2 class=\"font-head text-4xl font-bold tracking-tight\">{{title}}</h2>\n    {{#kicker}}<span class=\"font-mono text-sm text-muted\">{{kicker}}</span>{{/kicker}}\n  </div>\n  <div class=\"relative flex-1 rounded-2xl border-2 border-rule p-6 pt-12\">\n    <span class=\"absolute left-5 top-3 flex items-center gap-2 text-sm font-semibold\"><i class=\"ph ph-cloud text-accent text-xl\"></i>AWS Cloud</span>\n    <div class=\"relative h-full rounded-xl border-2 border-dashed border-accent p-6 pt-12\">\n      <span class=\"absolute left-5 top-3 flex items-center gap-2 text-sm font-semibold text-accent\"><i class=\"ph ph-globe-hemisphere-west text-xl\"></i>Region</span>\n      <div class=\"relative h-full rounded-xl border-2 border-[#22c55e] bg-[color-mix(in_srgb,#22c55e_6%,transparent)] p-6 pt-12\">\n        <span class=\"absolute left-5 top-3 flex items-center gap-2 text-sm font-semibold text-[#22c55e]\"><i class=\"ph ph-lock-simple text-xl\"></i>VPC</span>\n        <div class=\"h-full grid grid-flow-col auto-cols-fr gap-5 items-center\">\n          {{#items}}\n          <div class=\"flex flex-col items-center text-center gap-3\">\n            <div class=\"size-20 rounded-2xl grid place-items-center bg-accent text-[#0a0a0c]\"><i class=\"ph {{icon}} text-4xl\"></i></div>\n            <div class=\"text-lg font-semibold\">{{title}}</div>\n            <div class=\"text-sm text-muted leading-snug\">{{text}}</div>\n          </div>\n          {{/items}}\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "aws-architecture",
+        "name": "AWS architecture",
+        "category": "Cloud",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Services drawn inside nested AWS Cloud, Region and VPC boundaries. One row per service."
+      }
+    },
+    {
+      "id": "community-benchmark-columns",
+      "name": "Benchmark columns",
+      "description": "A column chart for benchmarks. Label in the first cell, a 0 to 100 score in the second. The first column is highlighted.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.5fr] gap-14 p-16\">\n  <div class=\"flex flex-col justify-center gap-5\">\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"grid grid-flow-col auto-cols-fr gap-6 pt-6\">\n    {{#items}}\n    <div class=\"group flex flex-col items-center gap-3\">\n      <div class=\"flex-1 w-full flex flex-col justify-end items-center gap-3 border-b-2 border-rule\">\n        <span class=\"font-mono text-2xl font-bold\">{{text}}</span>\n        <div class=\"w-full rounded-t-xl bg-rule group-first:bg-accent\" style=\"height: {{text}}%\"></div>\n      </div>\n      <span class=\"font-mono text-lg text-muted text-center\">{{title}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "benchmark-columns",
+        "name": "Benchmark columns",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A column chart for benchmarks. Label in the first cell, a 0 to 100 score in the second. The first column is highlighted."
+      }
+    },
+    {
+      "id": "community-big-number",
+      "name": "Big number",
+      "description": "One giant headline number with what it means, plus up to three supporting figures.",
+      "cat": "Data",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col justify-between p-16\">\n  {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n  <div class=\"flex items-end gap-12\">\n    <div class=\"font-head font-black text-[14rem] leading-[0.8] tracking-tighter text-accent\">{{title}}</div>\n    <p class=\"text-3xl font-medium leading-snug max-w-lg pb-4\">{{body}}</p>\n  </div>\n  <div class=\"grid grid-flow-col auto-cols-fr gap-6\">\n    {{#items}}\n    <div class=\"rounded-2xl bg-panel border border-rule p-6\">\n      <div class=\"font-head text-4xl font-bold\">{{title}}</div>\n      <div class=\"text-muted mt-1\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "big-number",
+        "name": "Big number",
+        "category": "Data",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "One giant headline number with what it means, plus up to three supporting figures."
+      }
+    },
+    {
+      "id": "community-big-o-lesson",
+      "name": "Big O lesson",
+      "description": "A computer science lesson on how algorithms scale, with code, numbers and exercises.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-book-summary",
+      "name": "Book summary",
+      "description": "Present a book to a class or book club: the big idea, key lessons, a favourite passage and questions to discuss.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-build-vs-buy",
+      "name": "Build versus buy",
+      "description": "Decide whether to build a tool or buy one: needs, true cost over three years, risks and exit.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-business-model-canvas",
+      "name": "Business model canvas",
+      "description": "The nine-block canvas on one slide. Nine rows in order: partners, activities, resources, value, relationships, channels, segments, costs, revenue.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-6 p-12\">\n  <div class=\"flex items-baseline justify-between gap-8\">\n    <h2 class=\"font-head text-4xl font-bold tracking-tight\">{{title}}</h2>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n  </div>\n  <div class=\"flex-1 min-h-0 grid grid-cols-10 grid-rows-3 gap-3\n    [&>*]:col-span-2\n    [&>*:nth-child(1)]:row-span-2 [&>*:nth-child(1)]:col-start-1 [&>*:nth-child(1)]:row-start-1\n    [&>*:nth-child(2)]:col-start-3 [&>*:nth-child(2)]:row-start-1\n    [&>*:nth-child(3)]:col-start-3 [&>*:nth-child(3)]:row-start-2\n    [&>*:nth-child(4)]:row-span-2 [&>*:nth-child(4)]:col-start-5 [&>*:nth-child(4)]:row-start-1\n    [&>*:nth-child(5)]:col-start-7 [&>*:nth-child(5)]:row-start-1\n    [&>*:nth-child(6)]:col-start-7 [&>*:nth-child(6)]:row-start-2\n    [&>*:nth-child(7)]:row-span-2 [&>*:nth-child(7)]:col-start-9 [&>*:nth-child(7)]:row-start-1\n    [&>*:nth-child(8)]:col-start-1 [&>*:nth-child(8)]:row-start-3 [&>*:nth-child(8)]:col-span-5\n    [&>*:nth-child(9)]:col-start-6 [&>*:nth-child(9)]:row-start-3 [&>*:nth-child(9)]:col-span-5\">\n    {{#items}}\n    <div class=\"min-w-0 overflow-hidden rounded-xl border border-rule bg-panel p-5 flex flex-col gap-3 [&:nth-child(4)]:border-accent [&:nth-child(4)]:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]\">\n      <div class=\"flex items-center gap-2 text-base font-semibold text-accent\"><i class=\"ph {{icon}} text-xl\"></i>{{title}}</div>\n      <div class=\"text-lg leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "business-model-canvas",
+        "name": "Business model canvas",
+        "category": "Strategy",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "The nine-block canvas on one slide. Nine rows in order: partners, activities, resources, value, relationships, channels, segments, costs, revenue."
+      }
+    },
+    {
+      "id": "community-c4-model-tour",
+      "name": "C4 model tour",
+      "description": "Explain a system in four zoom levels: context, containers, components and code.",
+      "cat": "Architecture",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-caching-deep-dive",
+      "name": "Caching deep dive",
+      "description": "Explain caching end to end: where to cache, patterns, invalidation and the failures to plan for.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-campaign-plan",
+      "name": "Campaign plan",
+      "description": "Plan a marketing campaign: goal, audience, message, channels, budget and how you measure it.",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-certificate",
+      "name": "Certificate",
+      "description": "A certificate of completion: the award in the kicker, the name as the title, the reason as the body, date and signature as rows.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full p-10\">\n  <div class=\"h-full border-4 border-accent p-3\">\n    <div class=\"h-full border border-accent flex flex-col items-center justify-between text-center px-20 py-10\">\n      <i class=\"ph ph-medal text-7xl text-accent\"></i>\n      <div class=\"flex flex-col items-center gap-5\">\n        {{#kicker}}<div class=\"text-lg font-semibold uppercase tracking-[0.35em] text-accent\">{{kicker}}</div>{{/kicker}}\n        <div class=\"text-xl italic text-muted\">presented to</div>\n        <h2 class=\"font-head text-7xl font-bold tracking-tight\">{{title}}</h2>\n        <span class=\"h-px w-96 bg-accent\"></span>\n        {{#body}}<p class=\"text-2xl leading-relaxed max-w-3xl\">{{body}}</p>{{/body}}\n      </div>\n      <div class=\"w-full flex justify-around\">\n        {{#items}}\n        <div class=\"w-64 flex flex-col gap-1\"><span class=\"font-head text-2xl italic\">{{text}}</span><span class=\"border-t border-muted pt-2 text-base text-muted\">{{title}}</span></div>\n        {{/items}}\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "certificate",
+        "name": "Certificate",
+        "category": "Education",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A certificate of completion: the award in the kicker, the name as the title, the reason as the body, date and signature as rows."
+      }
+    },
+    {
+      "id": "community-chaos-game-day",
+      "name": "Chaos game day",
+      "description": "Run a planned failure exercise: scenario, hypothesis, safety stop, roles and a debrief.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-chevron-process",
+      "name": "Chevron process",
+      "description": "Steps as connected arrow chevrons, numbered automatically. Best with 3 to 5 steps.",
+      "cat": "Process",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col justify-center gap-14 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"grid grid-flow-col auto-cols-fr\">\n    {{#items}}\n    <div class=\"flex flex-col gap-6\">\n      <div class=\"h-28 flex items-center gap-4 pl-14 pr-10 bg-accent text-[#0a0a0c] [clip-path:polygon(0_0,calc(100%-2.5rem)_0,100%_50%,calc(100%-2.5rem)_100%,0_100%,2.5rem_50%)] first:[clip-path:polygon(0_0,calc(100%-2.5rem)_0,100%_50%,calc(100%-2.5rem)_100%,0_100%)] first:pl-8 even:opacity-80\">\n        <span class=\"font-head text-4xl font-black\">{{index}}</span>\n        <i class=\"ph {{icon}} text-3xl\"></i>\n      </div>\n      <div class=\"pr-8\">\n        <div class=\"text-2xl font-semibold\">{{title}}</div>\n        <div class=\"text-muted mt-1 leading-snug\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "chevron-process",
+        "name": "Chevron process",
+        "category": "Process",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Steps as connected arrow chevrons, numbered automatically. Best with 3 to 5 steps."
+      }
+    },
+    {
+      "id": "community-ci-pipeline",
+      "name": "CI pipeline",
+      "description": "A CI/CD run as connected stages. Status from the icon: check-circle passed, x-circle failed, spinner running, circle queued.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col justify-center gap-14 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"grid grid-flow-col auto-cols-fr\">\n    {{#items}}\n    <div data-i=\"{{icon}}\" class=\"group relative flex flex-col items-center text-center gap-4\">\n      <div class=\"absolute top-10 left-1/2 w-full h-1 bg-rule group-last:hidden\"></div>\n      <div class=\"relative size-20 rounded-full grid place-items-center bg-bg border-4 border-accent group-data-[i=ph-x-circle]:border-[#ef4444] group-data-[i=ph-circle]:border-rule\">\n        <i class=\"ph {{icon}} text-4xl text-accent group-data-[i=ph-x-circle]:text-[#ef4444] group-data-[i=ph-circle]:text-muted group-data-[i=ph-spinner]:animate-spin\"></i>\n      </div>\n      <div class=\"font-mono text-xl font-semibold\">{{title}}</div>\n      <div class=\"font-mono text-muted\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "ci-pipeline",
+        "name": "CI pipeline",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A CI/CD run as connected stages. Status from the icon: check-circle passed, x-circle failed, spinner running, circle queued."
+      }
+    },
+    {
+      "id": "community-cli-reference",
+      "name": "CLI reference",
+      "description": "Commands and what they do, like a man page. Command in the first cell, description in the second.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div class=\"flex items-end justify-between gap-10\">\n    <div>\n      {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n      <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    </div>\n    {{#body}}<p class=\"text-lg text-muted max-w-md text-right\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 flex flex-col justify-center gap-3\">\n    {{#items}}\n    <div class=\"grid grid-cols-[1.1fr_1fr] items-center gap-8 rounded-xl border border-rule bg-panel px-6 py-4\">\n      <code class=\"font-mono text-xl\"><span class=\"text-accent select-none\">$ </span>{{title}}</code>\n      <span class=\"text-lg text-muted\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "cli-reference",
+        "name": "CLI reference",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Commands and what they do, like a man page. Command in the first cell, description in the second."
+      }
+    },
+    {
+      "id": "community-client-proposal",
+      "name": "Client proposal",
+      "description": "A full project proposal: their goal, your approach, timeline, team, price and how to start.",
+      "cat": "Client",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-cloud-cost-breakdown",
+      "name": "Cloud cost breakdown",
+      "description": "Monthly spend as one stacked bar with a legend. Service in the first cell, its share in percent in the second.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col justify-between gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex h-24 rounded-2xl overflow-hidden\">\n    {{#items}}<div class=\"relative h-full border-r-4 border-bg last:border-0 grid place-items-center font-mono text-xl font-bold\" style=\"width: {{text}}%\"><span class=\"absolute inset-0 bg-accent\" style=\"opacity: calc(1.12 - {{index}} * 0.14)\"></span><span class=\"relative\">{{text}}%</span></div>{{/items}}\n  </div>\n  <div class=\"grid grid-cols-3 gap-x-10 gap-y-4\">\n    {{#items}}\n    <div class=\"flex items-center gap-4 text-xl\">\n      <span class=\"size-5 rounded-md bg-accent shrink-0\" style=\"opacity: calc(1.12 - {{index}} * 0.14)\"></span>\n      <span class=\"font-semibold\">{{title}}</span>\n      <span class=\"ml-auto font-mono text-muted\">{{text}}%</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "cloud-cost-breakdown",
+        "name": "Cloud cost breakdown",
+        "category": "Cloud",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Monthly spend as one stacked bar with a legend. Service in the first cell, its share in percent in the second."
+      }
+    },
+    {
+      "id": "community-cloud-cost-savings",
+      "name": "Cloud cost savings",
+      "description": "Show where the cloud money goes, quick wins, bigger changes and how to keep costs down.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-code-explainer",
+      "name": "Code explainer",
+      "description": "Key points on the left, the code they explain in an editor frame on the right.",
+      "cat": "Code",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[2fr_3fr] gap-12 p-16 items-center\">\n  <div class=\"flex flex-col gap-6\">\n    {{#kicker}}<span class=\"self-start text-xs font-semibold tracking-widest uppercase text-accent bg-chip px-3 py-1 rounded-full\">{{kicker}}</span>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-lg text-muted\">{{body}}</p>{{/body}}\n    <ul class=\"flex flex-col gap-3\">\n      {{#items}}\n      <li class=\"flex gap-3 text-lg\"><i class=\"ph ph-check-circle text-accent text-2xl shrink-0\"></i><span>{{title}}</span></li>\n      {{/items}}\n    </ul>\n  </div>\n  <div class=\"rounded-2xl border border-rule bg-panel overflow-hidden\">\n    <div class=\"flex gap-2 px-5 py-4 border-b border-rule\">\n      <span class=\"size-3 rounded-full bg-rule\"></span><span class=\"size-3 rounded-full bg-rule\"></span><span class=\"size-3 rounded-full bg-rule\"></span>\n    </div>\n    <pre class=\"font-mono text-base leading-relaxed p-6 whitespace-pre-wrap break-words\">{{code}}</pre>\n  </div>\n</div>\n",
+      "config": {
+        "id": "code-explainer",
+        "name": "Code explainer",
+        "category": "Code",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title]",
+          "code"
+        ],
+        "description": "Key points on the left, the code they explain in an editor frame on the right."
+      }
+    },
+    {
+      "id": "community-code-fullbleed",
+      "name": "Full-bleed code",
+      "description": "Code fills the slide in an editor frame with a filename tab. The kicker is the filename.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-6 p-12\">\n  <h2 class=\"font-head text-3xl font-bold tracking-tight\">{{title}}</h2>\n  <div class=\"flex-1 min-h-0 rounded-2xl overflow-hidden border border-rule bg-panel flex flex-col\">\n    <div class=\"flex items-end gap-1 px-4 pt-3 border-b border-rule\">\n      <span class=\"flex gap-2 pb-3 pr-4\"><span class=\"size-3 rounded-full bg-[#ff5f57]\"></span><span class=\"size-3 rounded-full bg-[#febc2e]\"></span><span class=\"size-3 rounded-full bg-[#28c840]\"></span></span>\n      <span class=\"rounded-t-lg border border-b-0 border-rule bg-bg px-5 py-2 font-mono text-sm\"><i class=\"ph ph-file-code text-accent mr-2\"></i>{{kicker}}</span>\n    </div>\n    <pre class=\"flex-1 font-mono text-xl leading-relaxed p-8 whitespace-pre-wrap break-words overflow-hidden\">{{code}}</pre>\n  </div>\n</div>\n",
+      "config": {
+        "id": "code-fullbleed",
+        "name": "Full-bleed code",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "code"
+        ],
+        "description": "Code fills the slide in an editor frame with a filename tab. The kicker is the filename."
+      }
+    },
+    {
+      "id": "community-code-review-guide",
+      "name": "Code review guide",
+      "description": "Set expectations for reviews: what to look at, how to write comments and how fast to answer.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-coding-workshop",
+      "name": "Hands-on coding workshop",
+      "description": "Run a hands-on workshop: setup, short theory, timed exercises, hints and a finish line.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-color-block-title",
+      "name": "Color block title",
+      "description": "Bold title on a full-height accent block, with an image or shape on the side.",
+      "cat": "Title",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1.25fr_1fr]\">\n  <div class=\"bg-accent text-[#0a0a0c] flex flex-col justify-between p-16\">\n    {{#kicker}}<span class=\"text-sm font-bold uppercase tracking-[0.3em]\">{{kicker}}</span>{{/kicker}}\n    <h1 class=\"font-head text-7xl font-black leading-[0.95] tracking-tight\">{{title}}</h1>\n    <p class=\"text-xl font-medium max-w-md\">{{body}}</p>\n  </div>\n  <div class=\"relative overflow-hidden bg-panel\">\n    {{#image}}<img src=\"{{image}}\" class=\"absolute inset-0 h-full w-full object-cover\">{{/image}}\n    {{^image}}\n    <div class=\"absolute -right-24 -top-24 size-[30rem] rounded-full bg-accent\"></div>\n    <div class=\"absolute left-12 bottom-12 size-48 rounded-[3rem] border-[1.5rem] border-accent\"></div>\n    <div class=\"absolute right-16 bottom-28 size-16 rounded-full bg-fg\"></div>\n    {{/image}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "color-block-title",
+        "name": "Color block title",
+        "category": "Title",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image"
+        ],
+        "description": "Bold title on a full-height accent block, with an image or shape on the side."
+      }
+    },
+    {
+      "id": "community-color-palette",
+      "name": "Colour palette",
+      "description": "Brand colours as tall swatches. Colour name in the first cell, hex code in the second. Best with 4 to 6 colours.",
+      "cat": "Design",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-14\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr gap-4\">\n    {{#items}}\n    <div class=\"flex flex-col gap-4 first:col-span-2\">\n      <div class=\"flex-1 rounded-3xl border border-rule\" style=\"background: {{text}}\"></div>\n      <div><div class=\"text-xl font-semibold\">{{title}}</div><div class=\"font-mono text-lg text-muted uppercase\">{{text}}</div></div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "color-palette",
+        "name": "Colour palette",
+        "category": "Design",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Brand colours as tall swatches. Colour name in the first cell, hex code in the second. Best with 4 to 6 colours."
+      }
+    },
+    {
+      "id": "community-commit-log",
+      "name": "Commit log",
+      "description": "Changes as a git log with a branch line. Put the short hash in the first cell and the message in the second.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.5fr] gap-14 p-16 items-center\">\n  <div class=\"flex flex-col gap-5\">\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"relative flex flex-col gap-5 pl-14\">\n    <div class=\"absolute left-[1.15rem] top-3 bottom-3 w-1 rounded-full bg-accent\"></div>\n    {{#items}}\n    <div class=\"relative flex items-center gap-5 rounded-xl border border-rule bg-panel px-5 py-4\">\n      <span class=\"absolute -left-[2.85rem] size-6 rounded-full bg-bg border-[5px] border-accent\"></span>\n      <code class=\"font-mono text-lg text-accent\">{{title}}</code>\n      <span class=\"font-mono text-lg\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "commit-log",
+        "name": "Commit log",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Changes as a git log with a branch line. Put the short hash in the first cell and the message in the second."
+      }
+    },
+    {
+      "id": "community-contact-thanks",
+      "name": "Thank you and contact",
+      "description": "A big closing line with contact details as icon rows.",
+      "cat": "Closing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1.3fr_1fr] gap-16 p-16 items-center\">\n  <div class=\"flex flex-col gap-6\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h1 class=\"font-head text-8xl font-black leading-[0.9] tracking-tighter\">{{title}}</h1>\n    {{#body}}<p class=\"text-2xl text-muted max-w-lg\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col gap-4\">\n    {{#items}}\n    <div class=\"flex items-center gap-5 rounded-2xl border border-rule bg-panel px-6 py-5\">\n      <div class=\"size-14 shrink-0 rounded-xl grid place-items-center bg-accent text-[#0a0a0c]\"><i class=\"ph {{icon}} text-2xl\"></i></div>\n      <div>\n        <div class=\"text-sm uppercase tracking-widest text-muted\">{{title}}</div>\n        <div class=\"text-xl font-semibold\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "contact-thanks",
+        "name": "Thank you and contact",
+        "category": "Closing",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A big closing line with contact details as icon rows."
+      }
+    },
+    {
+      "id": "community-customer-journey",
+      "name": "Customer journey",
+      "description": "Journey stages left to right with how the customer feels at each. Use smiley icons for the mood.",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr\">\n    {{#items}}\n    <div data-i=\"{{icon}}\" class=\"group flex flex-col items-center text-center gap-5 px-4 border-l border-rule first:border-0\">\n      <span class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">Stage {{index}}</span>\n      <div class=\"text-2xl font-bold\">{{title}}</div>\n      <div class=\"flex-1 flex flex-col justify-center\">\n        <i class=\"ph {{icon}} text-6xl text-accent group-data-[i=ph-smiley-sad]:text-[#ef4444] group-data-[i=ph-smiley-meh]:text-[#f59e0b] group-data-[i=ph-smiley]:text-[#22c55e]\"></i>\n      </div>\n      <div class=\"text-muted leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "customer-journey",
+        "name": "Customer journey",
+        "category": "Marketing",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Journey stages left to right with how the customer feels at each. Use smiley icons for the mood."
+      }
+    },
+    {
+      "id": "community-data-pipeline-overview",
+      "name": "Data pipeline overview",
+      "description": "Describe a data pipeline: sources, steps, freshness, quality checks and who to call.",
+      "cat": "Data",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-db-table",
+      "name": "Database table",
+      "description": "A table schema as a card: table name as the title, one row per column with its type.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.2fr] gap-14 p-16 items-center\">\n  <div class=\"flex flex-col gap-5\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">Schema</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"rounded-2xl border-2 border-accent overflow-hidden\">\n    <div class=\"flex items-center gap-3 bg-accent text-[#0a0a0c] px-6 py-4 font-mono text-2xl font-bold\"><i class=\"ph ph-table\"></i>{{title}}</div>\n    {{#items}}\n    <div class=\"group flex items-center justify-between px-6 py-3 border-b border-rule last:border-0 font-mono text-lg [&:nth-child(2)]:font-bold\">\n      <span class=\"flex items-center gap-3\"><i class=\"ph ph-key text-accent opacity-0 group-[:nth-child(2)]:opacity-100\"></i>{{title}}</span>\n      <span class=\"text-muted\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "db-table",
+        "name": "Database table",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A table schema as a card: table name as the title, one row per column with its type."
+      }
+    },
+    {
+      "id": "community-dependency-upgrade-plan",
+      "name": "Major upgrade plan",
+      "description": "Plan a big framework or runtime upgrade: why now, what breaks, the order of work and the fallback.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-design-doc-review",
+      "name": "Design doc review",
+      "description": "Walk reviewers through a design doc: context, goals and non-goals, the design, options you rejected and open questions.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-design-system-launch",
+      "name": "Design system launch",
+      "description": "Introduce a shared component library: principles, tokens, first components and how teams adopt it.",
+      "cat": "Design",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-device-mockup",
+      "name": "Device mockup",
+      "description": "A product screenshot in a laptop frame with the pitch beside it. Put the screenshot URL in the image directive.",
+      "cat": "Product",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.5fr] gap-12 p-16 items-center\">\n  <div class=\"flex flex-col gap-6\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n    <ul class=\"flex flex-col gap-3\">{{#items}}<li class=\"flex gap-3 text-lg\"><i class=\"ph ph-check-circle text-2xl text-accent\"></i>{{title}}</li>{{/items}}</ul>\n  </div>\n  <div class=\"flex flex-col items-center\">\n    <div class=\"w-full rounded-t-2xl border-[10px] border-b-0 border-[#1f2937] bg-[#1f2937]\">\n      <div class=\"aspect-[16/10] rounded-md overflow-hidden bg-panel grid place-items-center\">\n        {{#image}}<img src=\"{{image}}\" class=\"h-full w-full object-cover object-top\">{{/image}}{{^image}}<i class=\"ph ph-browser text-8xl text-muted\"></i>{{/image}}\n      </div>\n    </div>\n    <div class=\"w-[112%] h-5 rounded-b-2xl bg-[#374151]\"></div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "device-mockup",
+        "name": "Device mockup",
+        "category": "Product",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[title]"
+        ],
+        "description": "A product screenshot in a laptop frame with the pitch beside it. Put the screenshot URL in the image directive."
+      }
+    },
+    {
+      "id": "community-dns-explained",
+      "name": "DNS explained",
+      "description": "Follow a name from the browser to an address: resolvers, records, caching and common mistakes.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-docker-image-diet",
+      "name": "Docker image diet",
+      "description": "Shrink a container image step by step, from over a gigabyte to under a hundred megabytes.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-dora-metrics",
+      "name": "DORA metrics review",
+      "description": "A quarterly look at the four delivery metrics: how often you deploy, how long changes take, how often they fail and how fast you recover.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-dos-donts",
+      "name": "Do's and don'ts",
+      "description": "Guidelines as do/don't cards. check-circle for a do, x-circle for a don't; colors follow the icon.",
+      "cat": "Text",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-cols-2 gap-5 content-center\">\n    {{#items}}\n    <div data-i=\"{{icon}}\" class=\"group flex items-start gap-5 rounded-2xl border-2 border-accent p-6 data-[i=ph-x-circle]:border-[#ef4444]\">\n      <i class=\"ph {{icon}} text-4xl text-accent group-data-[i=ph-x-circle]:text-[#ef4444] shrink-0\"></i>\n      <div>\n        <div class=\"text-xl font-semibold\">{{title}}</div>\n        <div class=\"text-muted mt-1\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "dos-donts",
+        "name": "Do's and don'ts",
+        "category": "Text",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Guidelines as do/don't cards. check-circle for a do, x-circle for a don't; colors follow the icon."
+      }
+    },
+    {
+      "id": "community-dr-strategy",
+      "name": "DR strategy",
+      "description": "Disaster-recovery options compared, cost rising left to right. Strategy in the first cell, RTO/RPO in the second.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr gap-6\">\n    {{#items}}\n    <div class=\"flex flex-col justify-end gap-4\">\n      <div class=\"text-xl font-semibold\">{{title}}</div>\n      <div class=\"font-mono text-muted\">{{text}}</div>\n      <div class=\"rounded-t-2xl bg-accent\" style=\"height: calc({{index}} * 22%); opacity: calc(0.35 + {{index}} * 0.16)\"></div>\n    </div>\n    {{/items}}\n  </div>\n  <div class=\"flex justify-between border-t-2 border-rule pt-3 font-mono text-sm uppercase tracking-widest text-muted\"><span>Lower cost, slower recovery</span><span>Higher cost, faster recovery →</span></div>\n</div>\n",
+      "config": {
+        "id": "dr-strategy",
+        "name": "DR strategy",
+        "category": "Cloud",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Disaster-recovery options compared, cost rising left to right. Strategy in the first cell, RTO/RPO in the second."
+      }
+    },
+    {
+      "id": "community-empathy-map",
+      "name": "Empathy map",
+      "description": "What a user says, thinks, does and feels, around who they are. Four rows in that order; the title is the person.",
+      "cat": "Design",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full p-12\">\n  <div class=\"h-full grid grid-cols-2 grid-rows-2 gap-5\">\n    {{#items}}\n    <div class=\"rounded-3xl border border-rule bg-panel p-9 flex flex-col gap-3\n      [&:nth-child(even)]:items-end [&:nth-child(even)]:text-right [&:nth-child(n+3)]:justify-end\">\n      <div class=\"flex items-center gap-3 text-accent\"><i class=\"ph {{icon}} text-3xl\"></i><span class=\"text-2xl font-bold\">{{title}}</span></div>\n      <p class=\"text-xl leading-relaxed max-w-[21rem]\">{{text}}</p>\n    </div>\n    {{/items}}\n  </div>\n  <div class=\"absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-72 rounded-full border-[10px] border-bg bg-accent text-[#0a0a0c] flex flex-col items-center justify-center text-center gap-2 p-7\">\n    {{#kicker}}<div class=\"text-xs font-semibold uppercase tracking-widest\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-4xl font-bold leading-none tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-base leading-snug\">{{body}}</p>{{/body}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "empathy-map",
+        "name": "Empathy map",
+        "category": "Design",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "What a user says, thinks, does and feels, around who they are. Four rows in that order; the title is the person."
+      }
+    },
+    {
+      "id": "community-employee-onboarding",
+      "name": "Employee onboarding",
+      "description": "Welcome new colleagues: who we are, the first week, tools, people to know and the 30-60-90 day goals.",
+      "cat": "Company",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-engineering-ladder",
+      "name": "Engineering career ladder",
+      "description": "Explain levels for engineers: scope, expectations, two tracks and how promotion works.",
+      "cat": "People",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-engineering-strategy",
+      "name": "Engineering strategy",
+      "description": "Share a one-year technical direction: diagnosis, a few guiding rules, bets and what you will not do.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-environments",
+      "name": "Environments",
+      "description": "Dev, staging and production side by side with version and URL. Environment in the second cell, details in the third.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr gap-6 content-center\">\n    {{#items}}\n    <div class=\"rounded-3xl border border-rule bg-panel p-8 flex flex-col gap-6 last:border-accent last:border-2\">\n      <div class=\"flex items-center justify-between\">\n        <span class=\"text-3xl font-bold\">{{title}}</span>\n        <i class=\"ph {{icon}} text-3xl text-accent\"></i>\n      </div>\n      <div class=\"font-mono text-lg text-muted leading-relaxed\">{{text}}</div>\n      <div class=\"flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-accent\"><span class=\"size-2.5 rounded-full bg-accent\"></span>healthy</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "environments",
+        "name": "Environments",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Dev, staging and production side by side with version and URL. Environment in the second cell, details in the third."
+      }
+    },
+    {
+      "id": "community-error-spotlight",
+      "name": "Error spotlight",
+      "description": "A bug or error in focus: error code in the kicker, the message as title, the stack trace as code and the fix as the body.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div class=\"flex items-start gap-6\">\n    <div class=\"size-20 shrink-0 rounded-2xl grid place-items-center bg-accent text-[#0a0a0c]\"><i class=\"ph ph-bug text-4xl\"></i></div>\n    <div class=\"flex flex-col gap-2\">\n      {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n      <h2 class=\"font-mono text-4xl font-bold leading-tight\">{{title}}</h2>\n    </div>\n  </div>\n  <pre class=\"flex-1 rounded-2xl border-l-4 border-accent bg-panel font-mono text-lg leading-relaxed p-7 whitespace-pre-wrap break-words overflow-hidden text-muted\">{{code}}</pre>\n  {{#body}}<div class=\"flex items-center gap-4 rounded-2xl bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] px-6 py-5 text-xl\"><i class=\"ph ph-wrench text-2xl text-accent\"></i><span><b>Fix:</b> {{body}}</span></div>{{/body}}\n</div>\n",
+      "config": {
+        "id": "error-spotlight",
+        "name": "Error spotlight",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "code"
+        ],
+        "description": "A bug or error in focus: error code in the kicker, the message as title, the stack trace as code and the fix as the body."
+      }
+    },
+    {
+      "id": "community-event-schedule",
+      "name": "Event schedule",
+      "description": "A conference or workshop agenda. Time in the first cell, session and speaker in the second.",
+      "cat": "Events",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.6fr] gap-14 p-16\">\n  <div class=\"flex flex-col justify-center gap-5\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col justify-center\">\n    {{#items}}\n    <div class=\"flex items-center gap-8 py-5 border-b border-rule last:border-0\">\n      <span class=\"w-28 shrink-0 font-mono text-2xl font-bold text-accent\">{{title}}</span>\n      <span class=\"text-xl\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "event-schedule",
+        "name": "Event schedule",
+        "category": "Events",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A conference or workshop agenda. Time in the first cell, session and speaker in the second."
+      }
+    },
+    {
+      "id": "community-event-sourcing-intro",
+      "name": "Event sourcing introduction",
+      "description": "Explain storing changes instead of state, with an example, projections and when it is not worth it.",
+      "cat": "Architecture",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 5
+    },
+    {
+      "id": "community-event-ticket",
+      "name": "Event ticket",
+      "description": "An invitation as an admission ticket with a tear-off stub. Rows hold the details: date, time, place, dress code.",
+      "cat": "Events",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid place-items-center p-14\">\n  <div class=\"relative w-full h-[30rem] grid grid-cols-[1fr_17rem] rounded-[2rem] bg-accent text-[#0a0a0c]\">\n    <div class=\"p-12 flex flex-col justify-between\">\n      <div>\n        {{#kicker}}<div class=\"text-base font-semibold uppercase tracking-[0.3em]\">{{kicker}}</div>{{/kicker}}\n        <h2 class=\"font-head text-7xl font-black leading-none tracking-tight mt-4\">{{title}}</h2>\n        {{#body}}<p class=\"text-2xl mt-5 max-w-2xl\">{{body}}</p>{{/body}}\n      </div>\n      <div class=\"grid grid-flow-col auto-cols-fr gap-6 border-t-2 border-[#0a0a0c]/30 pt-6\">\n        {{#items}}\n        <div><div class=\"text-base font-medium opacity-70\">{{title}}</div><div class=\"text-2xl font-bold\">{{text}}</div></div>\n        {{/items}}\n      </div>\n    </div>\n    <div class=\"border-l-4 border-dashed border-[#0a0a0c]/40 flex flex-col items-center justify-center gap-6\">\n      <i class=\"ph ph-ticket text-8xl\"></i>\n      <div class=\"font-head text-3xl font-black uppercase tracking-widest\">Admit one</div>\n      <div class=\"h-14 w-44 bg-[repeating-linear-gradient(90deg,#0a0a0c_0_3px,transparent_3px_7px,#0a0a0c_7px_9px,transparent_9px_14px)]\"></div>\n    </div>\n    <span class=\"absolute right-[17rem] translate-x-1/2 -top-6 size-12 rounded-full bg-bg\"></span>\n    <span class=\"absolute right-[17rem] translate-x-1/2 -bottom-6 size-12 rounded-full bg-bg\"></span>\n  </div>\n</div>\n",
+      "config": {
+        "id": "event-ticket",
+        "name": "Event ticket",
+        "category": "Events",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "An invitation as an admission ticket with a tear-off stub. Rows hold the details: date, time, place, dress code."
+      }
+    },
+    {
+      "id": "community-exec-summary",
+      "name": "Executive summary",
+      "description": "Challenge, approach and outcome in three columns. Exactly three rows.",
+      "cat": "Client",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-cols-3 gap-6\">\n    {{#items}}\n    <div class=\"rounded-3xl border border-rule bg-panel p-8 flex flex-col gap-5 last:bg-accent last:text-[#0a0a0c] last:border-transparent\">\n      <div class=\"flex items-center justify-between\"><i class=\"ph {{icon}} text-4xl\"></i><span class=\"font-head text-6xl font-black opacity-20\">0{{index}}</span></div>\n      <div class=\"text-3xl font-bold\">{{title}}</div>\n      <div class=\"text-xl leading-relaxed opacity-80\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "exec-summary",
+        "name": "Executive summary",
+        "category": "Client",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Challenge, approach and outcome in three columns. Exactly three rows."
+      }
+    },
+    {
+      "id": "community-faq-grid",
+      "name": "FAQ grid",
+      "description": "Questions and answers in two columns. Question in the first cell, answer in the second.",
+      "cat": "Text",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"flex-1 grid grid-cols-2 gap-x-14 gap-y-8 content-center\">\n    {{#items}}\n    <div class=\"flex gap-5\">\n      <span class=\"font-head text-3xl font-black text-accent leading-none\">Q</span>\n      <div>\n        <div class=\"text-xl font-semibold\">{{title}}</div>\n        <div class=\"text-muted mt-2 leading-relaxed\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "faq-grid",
+        "name": "FAQ grid",
+        "category": "Text",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[title,text]"
+        ],
+        "description": "Questions and answers in two columns. Question in the first cell, answer in the second."
+      }
+    },
+    {
+      "id": "community-feature-comparison",
+      "name": "Feature comparison",
+      "description": "You versus the alternatives, feature by feature. Our status as the icon (check-circle or x-circle), the feature, then how others compare.",
+      "cat": "Pitch",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"my-auto rounded-2xl border border-rule overflow-hidden\">\n    <div class=\"grid grid-cols-[1.4fr_0.6fr_1fr] gap-6 px-8 py-4 bg-panel border-b border-rule text-sm font-semibold uppercase tracking-widest text-muted\"><span>Feature</span><span class=\"text-accent\">Us</span><span>Others</span></div>\n    {{#items}}\n    <div data-i=\"{{icon}}\" class=\"group grid grid-cols-[1.4fr_0.6fr_1fr] gap-6 items-center px-8 py-4 border-b border-rule last:border-0\">\n      <span class=\"text-xl font-semibold\">{{title}}</span>\n      <i class=\"ph {{icon}} text-3xl text-accent group-data-[i=ph-x-circle]:text-muted\"></i>\n      <span class=\"text-lg text-muted\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "feature-comparison",
+        "name": "Feature comparison",
+        "category": "Pitch",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "You versus the alternatives, feature by feature. Our status as the icon (check-circle or x-circle), the feature, then how others compare."
+      }
+    },
+    {
+      "id": "community-feature-flags",
+      "name": "Feature flags",
+      "description": "Flags with on/off toggles. Flag name in the first cell, on or off in the second.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.4fr] gap-14 p-16 items-center\">\n  <div class=\"flex flex-col gap-5\">\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"rounded-2xl border border-rule bg-panel divide-y divide-rule\">\n    {{#items}}\n    <div class=\"flex items-center justify-between px-7 py-5\">\n      <code class=\"font-mono text-xl\">{{title}}</code>\n      <span data-v=\"{{text}}\" class=\"group w-20 h-10 rounded-full p-1 flex bg-rule data-[v=on]:bg-accent data-[v=on]:justify-end\">\n        <span class=\"size-8 rounded-full bg-white shadow\"></span>\n      </span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "feature-flags",
+        "name": "Feature flags",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Flags with on/off toggles. Flag name in the first cell, on or off in the second."
+      }
+    },
+    {
+      "id": "community-fishbone",
+      "name": "Fishbone diagram",
+      "description": "Causes branching off a spine that leads to the problem (Ishikawa). The title is the problem. Six rows, one per cause.",
+      "cat": "Process",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col p-12\">\n  {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n  <div class=\"flex-1 grid grid-cols-[1fr_19rem] items-center\">\n    <div class=\"relative h-full grid grid-cols-3 grid-rows-2 gap-x-6\">\n      <span class=\"absolute inset-x-0 top-1/2 -translate-y-1/2 h-1.5 rounded-l-full bg-accent\"></span>\n      {{#items}}\n      <div class=\"relative flex flex-col py-6 pr-8 [&:nth-child(n+5)]:justify-end [&:nth-child(n+5)>.fin]:-scale-y-100\">\n        <svg class=\"fin absolute inset-0 h-full w-full\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M62 4 L96 100\" stroke=\"var(--accent)\" stroke-width=\"3\" fill=\"none\" vector-effect=\"non-scaling-stroke\"></path></svg>\n        <div class=\"relative w-[11.5rem] flex flex-col gap-2\">\n          <div class=\"self-start rounded-lg bg-accent px-3 py-1 text-lg font-bold text-[#0a0a0c]\">{{title}}</div>\n          <div class=\"text-lg leading-snug text-muted\">{{text}}</div>\n        </div>\n      </div>\n      {{/items}}\n    </div>\n    <div class=\"rounded-3xl bg-accent text-[#0a0a0c] p-8 min-h-56 flex items-center\">\n      <h2 class=\"font-head text-4xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "fishbone",
+        "name": "Fishbone diagram",
+        "category": "Process",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[title,text]"
+        ],
+        "description": "Causes branching off a spine that leads to the problem (Ishikawa). The title is the problem. Six rows, one per cause."
+      }
+    },
+    {
+      "id": "community-five-forces",
+      "name": "Five forces",
+      "description": "Porter's five forces around the rivalry in your market. Five rows: rivalry first, then new entrants, suppliers, buyers and substitutes.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_2.6fr] gap-10 p-12\">\n  <div class=\"flex flex-col justify-center gap-4\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-4xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-lg text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"relative grid grid-cols-3 grid-rows-3 gap-8\n    [&>*:nth-child(3)]:col-start-2 [&>*:nth-child(3)]:row-start-2\n    [&>*:nth-child(4)]:col-start-2 [&>*:nth-child(4)]:row-start-1\n    [&>*:nth-child(5)]:col-start-1 [&>*:nth-child(5)]:row-start-2\n    [&>*:nth-child(6)]:col-start-3 [&>*:nth-child(6)]:row-start-2\n    [&>*:nth-child(7)]:col-start-2 [&>*:nth-child(7)]:row-start-3\">\n    <span class=\"absolute left-[16%] right-[16%] top-1/2 h-0.5 bg-accent\"></span>\n    <span class=\"absolute top-[16%] bottom-[16%] left-1/2 w-0.5 bg-accent\"></span>\n    {{#items}}\n    <div class=\"relative rounded-2xl border border-rule bg-bg flex\">\n      <div class=\"w-full rounded-2xl bg-panel p-5 flex flex-col items-center justify-center text-center gap-2\">\n        <i class=\"ph {{icon}} text-3xl text-accent\"></i>\n        <div class=\"text-lg font-bold leading-tight\">{{title}}</div>\n        <div class=\"text-base text-muted leading-snug\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "five-forces",
+        "name": "Five forces",
+        "category": "Strategy",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Porter's five forces around the rivalry in your market. Five rows: rivalry first, then new entrants, suppliers, buyers and substitutes."
+      }
+    },
+    {
+      "id": "community-flaky-tests-report",
+      "name": "Flaky tests report",
+      "description": "Show how much flaky tests cost, why they fail and how to get rid of them.",
+      "cat": "Testing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-funnel-steps",
+      "name": "Funnel",
+      "description": "A conversion funnel whose bars narrow step by step. Put the number in the second cell.",
+      "cat": "Data",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.5fr] gap-14 p-16 items-center\">\n  <div class=\"flex flex-col gap-5\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col items-center gap-3\">\n    {{#items}}\n    <div class=\"h-20 rounded-2xl bg-accent text-[#0a0a0c] flex items-center justify-between px-8\" style=\"width: calc(112% - {{index}} * 14%); opacity: calc(1.08 - {{index}} * 0.12)\">\n      <span class=\"text-xl font-semibold\">{{title}}</span>\n      <span class=\"font-head text-3xl font-black\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "funnel-steps",
+        "name": "Funnel",
+        "category": "Data",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A conversion funnel whose bars narrow step by step. Put the number in the second cell."
+      }
+    },
+    {
+      "id": "community-git-branching-guide",
+      "name": "Git branching guide",
+      "description": "Agree how your team branches, merges and releases, with a picture of the history.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 5
+    },
+    {
+      "id": "community-graphql-intro",
+      "name": "GraphQL introduction",
+      "description": "Explain GraphQL to a REST team: queries, schema, resolvers, the N+1 trap and when not to use it.",
+      "cat": "API",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 5
+    },
+    {
+      "id": "community-hackathon-demo",
+      "name": "Hackathon demo",
+      "description": "A three-minute hackathon pitch: hook, demo, how you built it in a weekend and what is next.",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-hero-split-grid",
+      "name": "Category Hub",
+      "description": "Floating frosted-glass modal grid over an illuminated dark backdrop for category selection and tech portals.",
+      "cat": "Navigation",
+      "author": "moovendhan-ops",
+      "authorGithub": "moovendhan-ops",
+      "slides": 1,
+      "html": "<div class=\"relative h-full w-full overflow-hidden flex flex-col items-center justify-between p-10 bg-[#07090e] text-white select-none\">\n  <!-- Background Image or Ambient Glow Backdrop -->\n  {{#image}}\n  <img src=\"{{image}}\" class=\"absolute inset-0 h-full w-full object-cover filter brightness-[0.35] contrast-125\" alt=\"\" />\n  <div class=\"absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/40 to-[#07090e]/90\"></div>\n  {{/image}}\n  {{^image}}\n  <div class=\"absolute inset-0 bg-radial from-slate-900 via-[#07090e] to-[#030407]\"></div>\n  <div class=\"absolute -top-24 -left-24 h-96 w-96 rounded-full bg-blue-600/20 blur-[100px] pointer-events-none\"></div>\n  <div class=\"absolute bottom-10 -right-20 h-96 w-96 rounded-full bg-red-500/15 blur-[120px] pointer-events-none\"></div>\n  <div class=\"absolute top-1/2 left-1/3 -translate-y-1/2 h-80 w-80 rounded-full bg-indigo-500/10 blur-[90px] pointer-events-none\"></div>\n  {{/image}}\n\n  <!-- Header -->\n  <div class=\"relative z-10 flex flex-col items-center text-center pt-2\">\n    <h1 class=\"font-head text-4xl sm:text-5xl font-normal tracking-tight text-white drop-shadow-lg\">\n      {{title}}\n    </h1>\n    {{#kicker}}\n    <span class=\"mt-2 text-[11px] font-semibold tracking-[0.28em] uppercase text-zinc-400\">\n      {{kicker}}\n    </span>\n    {{/kicker}}\n  </div>\n\n  <!-- Center Floating Frosted Glass Card -->\n  <div class=\"relative z-10 my-auto w-full max-w-lg rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 sm:p-10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.15)] backdrop-blur-2xl\">\n    <div class=\"grid grid-cols-3 gap-x-6 gap-y-9 place-items-center\">\n      {{#items}}\n      <div class=\"group flex flex-col items-center justify-center gap-3 text-center cursor-pointer transition-all duration-200 hover:-translate-y-1\">\n        <div class=\"flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.03] text-3xl text-zinc-200 transition-colors group-hover:bg-white/[0.08] group-hover:text-white\">\n          <i class=\"ph {{icon}}\"></i>\n        </div>\n        <span class=\"text-xs font-medium tracking-wide text-zinc-300 transition-colors group-hover:text-white\">\n          {{title}}\n        </span>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "hero-split-grid",
+        "name": "Category Hub",
+        "category": "Navigation",
+        "author": "moovendhan-ops",
+        "slots": [
+          "title",
+          "kicker",
+          "items[icon,title]",
+          "image"
+        ],
+        "description": "Floating frosted-glass modal grid over an illuminated dark backdrop for category selection and tech portals."
+      }
+    },
+    {
+      "id": "community-http-caching-headers",
+      "name": "HTTP caching headers",
+      "description": "Explain browser and CDN caching rules with real headers, a decision tree and mistakes to avoid.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 5
+    },
+    {
+      "id": "community-iceberg",
+      "name": "Iceberg",
+      "description": "What people see above the water, and what lies below it. The first row is the tip; the others are hidden. Best with 5 rows.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full\">\n  <div class=\"absolute inset-x-0 bottom-0 top-[36%] bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] border-t-2 border-accent\"></div>\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n    <path d=\"M44 16.2 L49 7.5 L54 4 L59 6 L62 10.5 L67 16.2 Z\" fill=\"var(--fg)\" fill-opacity=\".92\"></path>\n    <path d=\"M37 16.2 H74 L76 25 L71 36 L59 43 L44 41 L36 33 L34 23 Z\" fill=\"var(--accent)\" fill-opacity=\".35\"></path>\n  </svg>\n  <div class=\"absolute left-14 top-12 w-[26rem]\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-4xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  {{#body}}<p class=\"absolute left-14 top-[21rem] w-[17rem] text-xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n  <div class=\"absolute left-[39.5rem] top-[9rem] w-[32rem]\">\n    {{#items}}\n    <div class=\"flex items-center gap-5 first:h-[6rem] first:justify-center first:text-bg first:mb-8 [&:not(:first-child)]:h-[5.2rem] [&:not(:first-child)]:pl-5\">\n      <i class=\"ph {{icon}} text-4xl\"></i>\n      <div><div class=\"text-2xl font-bold leading-tight\">{{title}}</div><div class=\"text-lg opacity-80 leading-snug\">{{text}}</div></div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "iceberg",
+        "name": "Iceberg",
+        "category": "Strategy",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "What people see above the water, and what lies below it. The first row is the tip; the others are hidden. Best with 5 rows."
+      }
+    },
+    {
+      "id": "community-icon-grid",
+      "name": "Icon grid",
+      "description": "Six features in a clean 3x2 grid with tinted icon tiles.",
+      "cat": "Features",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div class=\"max-w-3xl\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-cols-3 gap-x-10 gap-y-8 content-center\">\n    {{#items}}\n    <div class=\"flex gap-5\">\n      <div class=\"size-16 shrink-0 rounded-2xl grid place-items-center bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-accent\"><i class=\"ph {{icon}} text-3xl\"></i></div>\n      <div>\n        <div class=\"text-xl font-semibold\">{{title}}</div>\n        <div class=\"text-muted mt-1 leading-snug\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "icon-grid",
+        "name": "Icon grid",
+        "category": "Features",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Six features in a clean 3x2 grid with tinted icon tiles."
+      }
+    },
+    {
+      "id": "community-image-story",
+      "name": "Image story",
+      "description": "Full-bleed photo with a dark gradient and the headline at the bottom left.",
+      "cat": "Media",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden bg-panel\">\n  {{#image}}<img src=\"{{image}}\" class=\"absolute inset-0 h-full w-full object-cover\">{{/image}}\n  {{^image}}<div class=\"absolute inset-0 bg-[radial-gradient(60rem_40rem_at_80%_20%,var(--accent),transparent_70%)] opacity-60\"></div>{{/image}}\n  <div class=\"absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent\"></div>\n  <div class=\"relative h-full flex flex-col justify-end gap-5 p-20 text-white\">\n    {{#kicker}}<span class=\"self-start rounded-full bg-accent px-4 py-1.5 text-sm font-semibold uppercase tracking-widest text-black\">{{kicker}}</span>{{/kicker}}\n    <h2 class=\"font-head text-7xl font-black leading-[0.95] tracking-tight max-w-4xl\">{{title}}</h2>\n    {{#body}}<p class=\"text-2xl text-white/80 max-w-2xl\">{{body}}</p>{{/body}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "image-story",
+        "name": "Image story",
+        "category": "Media",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image"
+        ],
+        "description": "Full-bleed photo with a dark gradient and the headline at the bottom left."
+      }
+    },
+    {
+      "id": "community-incident-review",
+      "name": "Incident review",
+      "description": "Blameless postmortem: timeline, impact, root cause and follow-ups.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 5
+    },
+    {
+      "id": "community-internal-platform-pitch",
+      "name": "Internal platform pitch",
+      "description": "Convince leaders and teams to build an internal developer platform with a paved road.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-investment-summary",
+      "name": "Investment summary",
+      "description": "Commercials: line items with prices and the total in the title.",
+      "cat": "Client",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.3fr] gap-14 p-16\">\n  <div class=\"flex flex-col justify-center gap-5\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <div class=\"text-xl text-muted\">Total investment</div>\n    <h2 class=\"font-head text-8xl font-black tracking-tighter\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col justify-center\">\n    {{#items}}\n    <div class=\"flex items-baseline gap-4 py-5 border-b border-rule\">\n      <span class=\"text-xl\">{{title}}</span>\n      <span class=\"flex-1 border-b-2 border-dotted border-rule\"></span>\n      <span class=\"font-mono text-2xl font-semibold\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "investment-summary",
+        "name": "Investment summary",
+        "category": "Client",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Commercials: line items with prices and the total in the title."
+      }
+    },
+    {
+      "id": "community-keyboard-shortcuts",
+      "name": "Keyboard shortcuts",
+      "description": "Shortcuts as key caps. Keys in the first cell (separate with +), action in the second.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"flex-1 grid grid-cols-2 gap-x-12 gap-y-5 content-center\">\n    {{#items}}\n    <div class=\"flex items-center justify-between gap-6 border-b border-rule pb-5\">\n      <span class=\"text-xl\">{{text}}</span>\n      <kbd class=\"shrink-0 rounded-xl border-2 border-rule border-b-[6px] bg-panel px-4 py-2 font-mono text-lg font-semibold\">{{title}}</kbd>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "keyboard-shortcuts",
+        "name": "Keyboard shortcuts",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[title,text]"
+        ],
+        "description": "Shortcuts as key caps. Keys in the first cell (separate with +), action in the second."
+      }
+    },
+    {
+      "id": "community-kubernetes-basics",
+      "name": "Kubernetes basics",
+      "description": "A first lesson on Kubernetes for app developers: pods, deployments, services and how to debug them.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-launch-checklist",
+      "name": "Launch checklist",
+      "description": "A go/no-go checklist. Use check-circle for done and circle for open; the icon shows the state.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.5fr] gap-14 p-16 items-center\">\n  <div class=\"flex flex-col gap-5\">\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-6xl font-bold leading-none tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"grid grid-cols-2 gap-4\">\n    {{#items}}\n    <div class=\"flex items-start gap-4 rounded-2xl border border-rule bg-panel p-5\">\n      <i class=\"ph {{icon}} text-3xl text-accent shrink-0\"></i>\n      <div>\n        <div class=\"text-xl font-semibold\">{{title}}</div>\n        <div class=\"text-muted text-sm mt-1\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "launch-checklist",
+        "name": "Launch checklist",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A go/no-go checklist. Use check-circle for done and circle for open; the icon shows the state."
+      }
+    },
+    {
+      "id": "community-llm-evaluation",
+      "name": "LLM evaluation",
+      "description": "Show how you test an AI feature: a data set, graders, results per version and what blocks a release.",
+      "cat": "AI",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-log-timeline",
+      "name": "Log timeline",
+      "description": "An incident or deploy as timestamped log lines. Time in the first cell, event in the second.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div>\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"flex-1 rounded-2xl border border-rule bg-[#0b0d10] p-8 font-mono text-xl flex flex-col justify-center gap-4\">\n    {{#items}}\n    <div class=\"flex gap-6\">\n      <span class=\"text-white/40 shrink-0\">[{{title}}]</span>\n      <span class=\"text-accent shrink-0\">INFO</span>\n      <span class=\"text-[#e6edf3]\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "log-timeline",
+        "name": "Log timeline",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[title,text]"
+        ],
+        "description": "An incident or deploy as timestamped log lines. Time in the first cell, event in the second."
+      }
+    },
+    {
+      "id": "community-log-to-structured",
+      "name": "Structured logging",
+      "description": "Move from text logs to structured events: before and after, fields, levels and what never to log.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-maturity-stairs",
+      "name": "Maturity stairs",
+      "description": "Levels climbing left to right, from where you are to where you want to be. Best with 4 or 5 rows.",
+      "cat": "Process",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full p-14\">\n  <div class=\"absolute left-14 top-14 w-[34rem]\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"h-full grid grid-flow-col auto-cols-fr items-end gap-3\">\n    {{#items}}\n    <div class=\"rounded-t-2xl border-t-4 border-accent p-5 flex flex-col gap-2\" style=\"height: calc(11rem + ({{index}} - 1) * 5.6rem); background: color-mix(in srgb, var(--accent) calc({{index}} * 9%), var(--bg))\">\n      <div class=\"flex items-center justify-between\"><i class=\"ph {{icon}} text-3xl text-accent\"></i><span class=\"font-mono text-sm text-muted\">Level {{index}}</span></div>\n      <div class=\"text-2xl font-bold leading-tight\">{{title}}</div>\n      <div class=\"text-lg text-muted leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "maturity-stairs",
+        "name": "Maturity stairs",
+        "category": "Process",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Levels climbing left to right, from where you are to where you want to be. Best with 4 or 5 rows."
+      }
+    },
+    {
+      "id": "community-message-queue-patterns",
+      "name": "Message queue patterns",
+      "description": "When to use a queue, delivery guarantees, idempotent consumers and what to do with failed messages.",
+      "cat": "Architecture",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-migration-waves",
+      "name": "Migration waves",
+      "description": "A cloud migration split into numbered waves. Wave name in the second cell, the apps or dates in the third.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr gap-5 items-end\">\n    {{#items}}\n    <div class=\"rounded-2xl border border-rule bg-panel p-6 flex flex-col gap-4\" style=\"min-height: calc(30% + {{index}} * 12%)\">\n      <div class=\"flex items-center justify-between\">\n        <span class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">Wave {{index}}</span>\n        <i class=\"ph {{icon}} text-2xl text-accent\"></i>\n      </div>\n      <div class=\"text-2xl font-semibold\">{{title}}</div>\n      <div class=\"text-muted leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "migration-waves",
+        "name": "Migration waves",
+        "category": "Cloud",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A cloud migration split into numbered waves. Wave name in the second cell, the apps or dates in the third."
+      }
+    },
+    {
+      "id": "community-mission-vision-values",
+      "name": "Mission, vision and values",
+      "description": "Mission and vision as the title and body, with values as numbered cards below.",
+      "cat": "Company",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col justify-between gap-10 p-16\">\n  <div class=\"grid grid-cols-2 gap-12\">\n    <div>\n      <div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">Mission</div>\n      <h2 class=\"font-head text-4xl font-bold leading-tight tracking-tight mt-3\">{{title}}</h2>\n    </div>\n    {{#body}}<div>\n      <div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">Vision</div>\n      <p class=\"text-3xl leading-snug mt-3 text-muted\">{{body}}</p>\n    </div>{{/body}}\n  </div>\n  <div class=\"grid grid-flow-col auto-cols-fr gap-5\">\n    {{#items}}\n    <div class=\"rounded-2xl bg-panel border border-rule p-6 flex flex-col gap-3\">\n      <div class=\"flex items-center justify-between\"><i class=\"ph {{icon}} text-3xl text-accent\"></i><span class=\"font-mono text-muted\">0{{index}}</span></div>\n      <div class=\"text-xl font-semibold\">{{title}}</div>\n      <div class=\"text-muted leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "mission-vision-values",
+        "name": "Mission, vision and values",
+        "category": "Company",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Mission and vision as the title and body, with values as numbered cards below."
+      }
+    },
+    {
+      "id": "community-ml-experiment-report",
+      "name": "ML experiment report",
+      "description": "Report a machine learning experiment: question, data, models compared, errors, and whether to ship it.",
+      "cat": "Data",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-mobile-release-train",
+      "name": "Mobile release train",
+      "description": "Explain a fixed app release schedule: dates, code freeze, store review, staged rollout and hotfixes.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-monorepo-proposal",
+      "name": "Monorepo proposal",
+      "description": "Argue for (or against) one repository: today's pain, what changes, costs and a trial.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-newspaper-front",
+      "name": "Newspaper front page",
+      "description": "An announcement as front-page news: paper name in the kicker, headline as the title, lead as the body, up to three short stories as rows.",
+      "cat": "Title",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col px-16 py-10 gap-6\">\n  <div class=\"border-y-4 border-double border-fg py-3 text-center font-head text-4xl font-bold tracking-wide\">{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}The Daily{{/kicker}}</div>\n  <h2 class=\"font-head text-7xl font-black leading-[1.02] tracking-tight text-center\">{{title}}</h2>\n  <div class=\"flex-1 min-h-0 grid grid-cols-[1.1fr_1fr] gap-10\">\n    <div class=\"flex flex-col gap-5 min-h-0\">\n      <div class=\"relative flex-1 min-h-0 bg-chip grid place-items-center overflow-hidden\">\n        {{#image}}<img src=\"{{image}}\" class=\"absolute inset-0 h-full w-full object-cover grayscale\">{{/image}}\n        {{^image}}<i class=\"ph ph-newspaper text-9xl text-muted\"></i>{{/image}}\n      </div>\n      {{#body}}<p class=\"text-xl leading-snug font-semibold\">{{body}}</p>{{/body}}\n    </div>\n    <div class=\"flex flex-col justify-between border-l border-[color-mix(in_srgb,var(--fg)_40%,transparent)] pl-10\">\n      {{#items}}\n      <div class=\"flex-1 flex flex-col justify-center gap-2 border-t border-[color-mix(in_srgb,var(--fg)_40%,transparent)] first:border-0\">\n        <div class=\"font-head text-2xl font-bold text-accent\">{{title}}</div>\n        <div class=\"text-lg leading-snug\">{{text}}</div>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "newspaper-front",
+        "name": "Newspaper front page",
+        "category": "Title",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[title,text]"
+        ],
+        "description": "An announcement as front-page news: paper name in the kicker, headline as the title, lead as the body, up to three short stories as rows."
+      }
+    },
+    {
+      "id": "community-next-steps",
+      "name": "Next steps",
+      "description": "Closing call to action: the ask on the left, numbered next steps with owners and dates on the right.",
+      "cat": "Client",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.3fr] gap-12 p-16\">\n  <div class=\"rounded-3xl bg-accent text-[#0a0a0c] p-12 flex flex-col justify-between\">\n    {{#kicker}}<span class=\"text-sm font-bold uppercase tracking-[0.3em]\">{{kicker}}</span>{{/kicker}}\n    <h2 class=\"font-head text-6xl font-black leading-[0.95] tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl font-medium\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col justify-center gap-4\">\n    {{#items}}\n    <div class=\"flex items-center gap-6 rounded-2xl border border-rule bg-panel px-6 py-5\">\n      <span class=\"size-12 shrink-0 rounded-full grid place-items-center border-2 border-accent font-mono text-xl font-bold text-accent\">{{index}}</span>\n      <div>\n        <div class=\"text-xl font-semibold\">{{title}}</div>\n        <div class=\"text-muted\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "next-steps",
+        "name": "Next steps",
+        "category": "Client",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Closing call to action: the ask on the left, numbered next steps with owners and dates on the right."
+      }
+    },
+    {
+      "id": "community-nonprofit-impact",
+      "name": "Nonprofit impact report",
+      "description": "Show donors what their money did: the need, results, one personal story, where the money went and how to help.",
+      "cat": "Nonprofit",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
+      "id": "community-now-next-later",
+      "name": "Now, next, later",
+      "description": "A lightweight roadmap in three columns. Three rows: now, next, later; put the items in the third cell.",
+      "cat": "Plan",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-cols-3 gap-6\">\n    {{#items}}\n    <div class=\"rounded-3xl border border-rule p-8 flex flex-col gap-5 first:bg-accent first:text-[#0a0a0c] first:border-transparent [&:nth-child(2)]:bg-panel\">\n      <div class=\"flex items-center justify-between\"><span class=\"font-head text-4xl font-black\">{{title}}</span><i class=\"ph {{icon}} text-3xl\"></i></div>\n      <div class=\"text-xl leading-relaxed opacity-85\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "now-next-later",
+        "name": "Now, next, later",
+        "category": "Plan",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "A lightweight roadmap in three columns. Three rows: now, next, later; put the items in the third cell."
+      }
+    },
+    {
+      "id": "community-numbered-agenda",
+      "name": "Numbered agenda",
+      "description": "Title on the left, a numbered agenda on the right. Best with 3 to 5 items.",
+      "cat": "Agenda",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[2fr_3fr] gap-14 p-16\">\n  <div class=\"flex flex-col justify-between border-r border-rule pr-14\">\n    <div>\n      {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n      <h2 class=\"font-head text-6xl font-bold leading-none tracking-tight mt-3\">{{title}}</h2>\n    </div>\n    {{#body}}<p class=\"text-lg text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <ol class=\"flex flex-col justify-center divide-y divide-rule\">\n    {{#items}}\n    <li class=\"flex items-baseline gap-6 py-5\">\n      <span class=\"font-mono text-2xl text-accent w-10 shrink-0\">0{{index}}</span>\n      <div class=\"flex flex-col gap-1\">\n        <span class=\"text-2xl font-semibold\">{{title}}</span>\n        <span class=\"text-muted\">{{text}}</span>\n      </div>\n    </li>\n    {{/items}}\n  </ol>\n</div>\n",
+      "config": {
+        "id": "numbered-agenda",
+        "name": "Numbered agenda",
+        "category": "Agenda",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Title on the left, a numbered agenda on the right. Best with 3 to 5 items."
+      }
+    },
+    {
+      "id": "community-open-roles",
+      "name": "Open roles",
+      "description": "Hiring slide: roles as cards with team and location. Icon, role, then team and location.",
+      "cat": "Company",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.5fr] gap-14 p-16\">\n  <div class=\"flex flex-col justify-center gap-5\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col justify-center gap-4\">\n    {{#items}}\n    <div class=\"flex items-center gap-5 rounded-2xl border border-rule bg-panel px-6 py-5\">\n      <div class=\"size-14 shrink-0 rounded-xl grid place-items-center bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-accent\"><i class=\"ph {{icon}} text-2xl\"></i></div>\n      <div class=\"flex-1\">\n        <div class=\"text-xl font-semibold\">{{title}}</div>\n        <div class=\"text-muted\">{{text}}</div>\n      </div>\n      <i class=\"ph ph-arrow-up-right text-2xl text-accent\"></i>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "open-roles",
+        "name": "Open roles",
+        "category": "Company",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Hiring slide: roles as cards with team and location. Icon, role, then team and location."
+      }
+    },
+    {
+      "id": "community-open-source-launch",
+      "name": "Open source launch",
+      "description": "Announce an open source project: the itch, a quick start, how it works and how to join in.",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-org-chart",
+      "name": "Org chart",
+      "description": "A leader on top and their team below. The first row is the leader.",
+      "cat": "Company",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"flex-1 flex flex-wrap content-center gap-x-6 gap-y-14\">\n    {{#items}}\n    <div class=\"relative flex flex-col items-center text-center gap-3 rounded-2xl border border-rule bg-panel p-6\n      first:w-80 first:mx-[calc((100%-20rem)/2)] first:bg-accent first:text-[#0a0a0c] first:border-transparent\n      first:after:content-[''] first:after:absolute first:after:top-full first:after:left-1/2 first:after:h-7 first:after:w-0.5 first:after:bg-rule\n      [&:not(:first-child)]:flex-1 [&:not(:first-child)]:min-w-0\n      [&:not(:first-child)]:before:content-[''] [&:not(:first-child)]:before:absolute [&:not(:first-child)]:before:bottom-full [&:not(:first-child)]:before:left-1/2 [&:not(:first-child)]:before:h-7 [&:not(:first-child)]:before:w-0.5 [&:not(:first-child)]:before:bg-rule\n      [&:not(:first-child)]:after:content-[''] [&:not(:first-child)]:after:absolute [&:not(:first-child)]:after:-top-7 [&:not(:first-child)]:after:-left-3 [&:not(:first-child)]:after:-right-3 [&:not(:first-child)]:after:h-0.5 [&:not(:first-child)]:after:bg-rule\n      [&:not(:first-child):nth-child(2)]:after:left-1/2 [&:not(:first-child):last-child]:after:right-1/2\">\n      <span class=\"size-14 rounded-full grid place-items-center border-2 border-current\"><i class=\"ph {{icon}} text-2xl\"></i></span>\n      <div class=\"text-xl font-semibold\">{{title}}</div>\n      <div class=\"opacity-70\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "org-chart",
+        "name": "Org chart",
+        "category": "Company",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "A leader on top and their team below. The first row is the leader."
+      }
+    },
+    {
+      "id": "community-phone-mockup",
+      "name": "Phone mockup",
+      "description": "An app screenshot in a phone frame with features on both sides. Put the screenshot in image. Four rows work best.",
+      "cat": "Product",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-6 px-16 pt-12\">\n  <div class=\"text-center\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"relative flex-1 grid grid-cols-[1fr_1fr] gap-x-[25rem] grid-rows-2 pb-10\">\n    {{#items}}\n    <div class=\"flex flex-col justify-center gap-2 odd:items-end odd:text-right\">\n      <span class=\"size-14 rounded-2xl bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] text-accent grid place-items-center\"><i class=\"ph {{icon}} text-3xl\"></i></span>\n      <div class=\"text-2xl font-bold\">{{title}}</div>\n      <div class=\"text-lg text-muted leading-snug max-w-xs\">{{text}}</div>\n    </div>\n    {{/items}}\n    <div class=\"absolute left-1/2 top-0 -translate-x-1/2 w-[18rem] h-[37rem] rounded-[3rem] border-[10px] border-[#1f2937] bg-[#1f2937]\">\n      <div class=\"relative h-full rounded-[2.3rem] overflow-hidden bg-bg\">\n        {{#image}}<img src=\"{{image}}\" class=\"h-full w-full object-cover object-top\">{{/image}}\n        {{^image}}\n        <div class=\"h-full bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] px-5 pt-16 flex flex-col gap-4\">\n          <div class=\"h-6 w-28 rounded-full bg-accent\"></div>\n          <div class=\"h-32 rounded-2xl bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]\"></div>\n          <div class=\"h-16 rounded-2xl bg-panel border border-rule\"></div>\n          <div class=\"h-16 rounded-2xl bg-panel border border-rule\"></div>\n          <div class=\"h-16 rounded-2xl bg-panel border border-rule\"></div>\n        </div>\n        {{/image}}\n        <span class=\"absolute top-3 left-1/2 -translate-x-1/2 h-6 w-24 rounded-full bg-[#1f2937]\"></span>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "phone-mockup",
+        "name": "Phone mockup",
+        "category": "Product",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[icon,title,text]"
+        ],
+        "description": "An app screenshot in a phone frame with features on both sides. Put the screenshot in image. Four rows work best."
+      }
+    },
+    {
+      "id": "community-pricing-tiers",
+      "name": "Pricing tiers",
+      "description": "Three plan cards with the middle one highlighted. Put the price in the third cell of each row.",
+      "cat": "Business",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div class=\"text-center\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"flex-1 grid grid-cols-3 gap-8 items-center\">\n    {{#items}}\n    <div class=\"rounded-3xl border border-rule bg-panel p-10 flex flex-col gap-5 even:bg-accent even:text-[#0a0a0c] even:border-transparent even:scale-105 even:shadow-2xl\">\n      <i class=\"ph {{icon}} text-4xl\"></i>\n      <div class=\"text-xl font-semibold uppercase tracking-wider\">{{title}}</div>\n      <div class=\"font-head text-5xl font-black tracking-tight\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "pricing-tiers",
+        "name": "Pricing tiers",
+        "category": "Business",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Three plan cards with the middle one highlighted. Put the price in the third cell of each row."
+      }
+    },
+    {
+      "id": "community-priority-matrix",
+      "name": "Priority matrix",
+      "description": "Impact versus effort in a 2x2. Four rows in order: quick wins, big bets, fill-ins, money pits.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-6 p-14\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-cols-[2.5rem_1fr] grid-rows-[1fr_2.5rem] gap-3\">\n    <div class=\"flex items-center justify-center\"><span class=\"-rotate-90 whitespace-nowrap text-sm font-semibold uppercase tracking-widest text-muted\">Impact →</span></div>\n    <div class=\"grid grid-cols-2 grid-rows-2 gap-4\">\n      {{#items}}\n      <div class=\"rounded-2xl border border-rule bg-panel p-6 flex flex-col justify-end gap-2 first:bg-accent first:text-[#0a0a0c] first:border-transparent\">\n        <i class=\"ph {{icon}} text-3xl\"></i>\n        <div class=\"text-2xl font-bold\">{{title}}</div>\n        <div class=\"opacity-75 leading-snug\">{{text}}</div>\n      </div>\n      {{/items}}\n    </div>\n    <div></div>\n    <div class=\"flex items-center justify-center text-sm font-semibold uppercase tracking-widest text-muted\">Effort →</div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "priority-matrix",
+        "name": "Priority matrix",
+        "category": "Strategy",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Impact versus effort in a 2x2. Four rows in order: quick wins, big bets, fill-ins, money pits."
+      }
+    },
+    {
+      "id": "community-problem-solution",
+      "name": "Problem and solution",
+      "description": "The problem on the left, your solution on the right, joined by an arrow. Exactly two rows.",
+      "cat": "Pitch",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"relative flex-1 grid grid-cols-2 gap-16\">\n    {{#items}}\n    <div class=\"rounded-3xl p-12 flex flex-col justify-center gap-6 border border-rule bg-panel even:bg-accent even:text-[#0a0a0c] even:border-transparent\">\n      <i class=\"ph {{icon}} text-6xl\"></i>\n      <div class=\"font-head text-4xl font-bold\">{{title}}</div>\n      <div class=\"text-2xl leading-relaxed opacity-80\">{{text}}</div>\n    </div>\n    {{/items}}\n    <div class=\"absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-20 rounded-full grid place-items-center bg-bg border-2 border-rule\"><i class=\"ph ph-arrow-right text-4xl text-accent\"></i></div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "problem-solution",
+        "name": "Problem and solution",
+        "category": "Pitch",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "The problem on the left, your solution on the right, joined by an arrow. Exactly two rows."
+      }
+    },
+    {
+      "id": "community-product-roadmap",
+      "name": "Product roadmap",
+      "description": "Share where the product is going: vision, themes, a quarterly timeline and what's not planned.",
+      "cat": "Product",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-progress-bars",
+      "name": "Progress bars",
+      "description": "Labelled horizontal bars. Put a percentage (0 to 100) in the second cell.",
+      "cat": "Data",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.5fr] gap-16 p-16 items-center\">\n  <div class=\"flex flex-col gap-5\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col gap-7\">\n    {{#items}}\n    <div>\n      <div class=\"flex justify-between text-xl\"><span class=\"font-semibold\">{{title}}</span><span class=\"font-mono text-accent\">{{text}}%</span></div>\n      <div class=\"mt-3 h-4 rounded-full bg-chip overflow-hidden\"><div class=\"h-full rounded-full bg-accent\" style=\"width: {{text}}%\"></div></div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "progress-bars",
+        "name": "Progress bars",
+        "category": "Data",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Labelled horizontal bars. Put a percentage (0 to 100) in the second cell."
+      }
+    },
+    {
+      "id": "community-progressive-delivery",
+      "name": "Progressive delivery",
+      "description": "Release to 1%, then everyone: canaries, flags, automatic rollback and who watches what.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-project-gantt",
+      "name": "Project Gantt",
+      "description": "Phases as staggered bars on a timeline. Phase in the first cell, dates in the second. Best with 4 or 5 phases.",
+      "cat": "Plan",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 relative flex flex-col justify-center gap-4\">\n    <div class=\"absolute inset-0 grid grid-cols-6 pointer-events-none\">\n      <div class=\"border-l border-rule\"></div><div class=\"border-l border-rule\"></div><div class=\"border-l border-rule\"></div><div class=\"border-l border-rule\"></div><div class=\"border-l border-rule\"></div><div class=\"border-x border-rule\"></div>\n    </div>\n    {{#items}}\n    <div class=\"relative h-16 rounded-xl bg-accent text-[#0a0a0c] flex items-center justify-between px-6\" style=\"margin-left: calc(({{index}} - 1) * 17%); width: 32%\">\n      <span class=\"text-xl font-semibold\">{{title}}</span>\n      <span class=\"font-mono text-sm opacity-75\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "project-gantt",
+        "name": "Project Gantt",
+        "category": "Plan",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Phases as staggered bars on a timeline. Phase in the first cell, dates in the second. Best with 4 or 5 phases."
+      }
+    },
+    {
+      "id": "community-pull-request-card",
+      "name": "Pull request card",
+      "description": "One PR as a GitHub-style card: number in the kicker, title, description in the body, and checks as rows.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid place-items-center p-16\">\n  <div class=\"w-full max-w-[64rem] rounded-3xl border border-rule bg-panel overflow-hidden\">\n    <div class=\"flex items-start gap-5 p-10 border-b border-rule\">\n      <span class=\"flex items-center gap-2 rounded-full bg-accent text-[#0a0a0c] px-4 py-2 font-semibold shrink-0\"><i class=\"ph ph-git-pull-request text-xl\"></i>Open</span>\n      <div>\n        <h2 class=\"font-head text-4xl font-bold leading-tight\">{{title}} <span class=\"text-muted font-normal\">{{kicker}}</span></h2>\n        {{#body}}<p class=\"text-xl text-muted mt-3\">{{body}}</p>{{/body}}\n      </div>\n    </div>\n    <div class=\"divide-y divide-rule\">\n      {{#items}}\n      <div class=\"flex items-center gap-4 px-10 py-4\">\n        <i class=\"ph {{icon}} text-2xl text-accent\"></i>\n        <span class=\"text-lg font-semibold\">{{title}}</span>\n        <span class=\"ml-auto font-mono text-muted\">{{text}}</span>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "pull-request-card",
+        "name": "Pull request card",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "One PR as a GitHub-style card: number in the kicker, title, description in the body, and checks as rows."
+      }
+    },
+    {
+      "id": "community-quiz-question",
+      "name": "Quiz question",
+      "description": "A multiple-choice question with lettered answers. Use circle as the icon, and check-circle on the right answer to reveal it. Best with 4 answers.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-cols-2 auto-rows-fr gap-6 [counter-reset:answer]\">\n    {{#items}}\n    <div data-i=\"{{icon}}\" class=\"group flex items-center gap-7 rounded-3xl border-2 border-rule bg-panel px-8 [counter-increment:answer] data-[i=ph-check-circle]:border-accent data-[i=ph-check-circle]:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]\">\n      <span class=\"size-16 shrink-0 rounded-2xl bg-chip grid place-items-center font-head text-3xl font-bold before:content-[counter(answer,upper-alpha)] group-data-[i=ph-check-circle]:bg-accent group-data-[i=ph-check-circle]:text-[#0a0a0c]\"></span>\n      <div class=\"min-w-0 flex-1\">\n        <div class=\"text-3xl font-semibold leading-tight\">{{title}}</div>\n        {{#text}}<div class=\"text-lg text-muted mt-1\">{{text}}</div>{{/text}}\n      </div>\n      <i class=\"ph ph-check-circle text-5xl text-accent hidden group-data-[i=ph-check-circle]:block\"></i>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "quiz-question",
+        "name": "Quiz question",
+        "category": "Education",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A multiple-choice question with lettered answers. Use circle as the icon, and check-circle on the right answer to reveal it. Best with 4 answers."
+      }
+    },
+    {
+      "id": "community-quote-spotlight",
+      "name": "Quote spotlight",
+      "description": "One big testimonial or quote with the speaker underneath.",
+      "cat": "Quote",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col justify-center gap-10 px-24 py-16\">\n  <i class=\"ph ph-quotes text-8xl text-accent leading-none\"></i>\n  <blockquote class=\"font-head text-5xl font-semibold leading-tight tracking-tight max-w-[60rem]\">{{title}}</blockquote>\n  <div class=\"flex items-center gap-4\">\n    <span class=\"h-px w-16 bg-accent\"></span>\n    <div class=\"flex flex-col\">\n      <span class=\"text-xl font-medium\">{{body}}</span>\n      {{#kicker}}<span class=\"text-sm uppercase tracking-widest text-muted mt-1\">{{kicker}}</span>{{/kicker}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "quote-spotlight",
+        "name": "Quote spotlight",
+        "category": "Quote",
+        "author": "moovendhan-v",
+        "slots": [
+          "title",
+          "body",
+          "kicker"
+        ],
+        "description": "One big testimonial or quote with the speaker underneath."
+      }
+    },
+    {
+      "id": "community-race-conditions",
+      "name": "Race conditions",
+      "description": "Show how concurrency bugs happen, with a timeline, a reproducing test and three ways to fix them.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-rag-explained",
+      "name": "RAG explained",
+      "description": "Explain retrieval-augmented generation: why models need your documents, the pipeline and how it fails.",
+      "cat": "AI",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-rate-limiting-explained",
+      "name": "Rate limiting explained",
+      "description": "Compare rate limiting algorithms and show clients how to behave when they hit the limit.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-react-rendering-tuning",
+      "name": "React rendering tuning",
+      "description": "Find and fix slow React screens: measure, find needless renders and fix the cause.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-realtime-websockets",
+      "name": "Real-time with WebSockets",
+      "description": "Build live features: polling, server-sent events and WebSockets compared, plus reconnects and scaling.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-recipe-card",
+      "name": "Recipe card",
+      "description": "A recipe with a photo, servings and time in the kicker, and ingredients with amounts as rows. Put the photo in image.",
+      "cat": "Personal",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.25fr]\">\n  <div class=\"relative h-full bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] grid place-items-center overflow-hidden\">\n    {{#image}}<img src=\"{{image}}\" class=\"absolute inset-0 h-full w-full object-cover\">{{/image}}\n    {{^image}}<i class=\"ph ph-cooking-pot text-[14rem] text-accent\"></i>{{/image}}\n  </div>\n  <div class=\"flex flex-col justify-center gap-6 px-16 py-12\">\n    {{#kicker}}<div class=\"self-start rounded-full bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] px-5 py-2 text-lg font-semibold text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-6xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted leading-relaxed\">{{body}}</p>{{/body}}\n    <div class=\"flex flex-col\">\n      {{#items}}\n      <div class=\"flex items-baseline gap-3 py-2.5 text-xl\"><span class=\"font-semibold\">{{title}}</span><span class=\"flex-1 border-b-2 border-dotted border-[color-mix(in_srgb,var(--muted)_50%,transparent)]\"></span><span class=\"text-accent\">{{text}}</span></div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "recipe-card",
+        "name": "Recipe card",
+        "category": "Personal",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[title,text]"
+        ],
+        "description": "A recipe with a photo, servings and time in the kicker, and ingredients with amounts as rows. Put the photo in image."
+      }
+    },
+    {
+      "id": "community-release-notes",
+      "name": "Release notes",
+      "description": "A version's changes with type badges. Badge text in the second cell (Added, Fixed…), change in the third.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.6fr] gap-14 p-16 items-center\">\n  <div class=\"flex flex-col gap-5\">\n    <span class=\"self-start rounded-full bg-accent text-[#0a0a0c] px-5 py-2 font-mono text-2xl font-bold\">{{kicker}}</span>\n    <h2 class=\"font-head text-6xl font-bold leading-none tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col divide-y divide-rule\">\n    {{#items}}\n    <div class=\"flex items-center gap-5 py-5\">\n      <span class=\"w-32 shrink-0 flex items-center gap-2 rounded-lg bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] px-3 py-1.5 text-sm font-semibold uppercase tracking-wider text-accent\"><i class=\"ph {{icon}}\"></i>{{title}}</span>\n      <span class=\"text-xl\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "release-notes",
+        "name": "Release notes",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A version's changes with type badges. Badge text in the second cell (Added, Fixed…), change in the third."
+      }
+    },
+    {
+      "id": "community-results-before-after",
+      "name": "Before and after results",
+      "description": "Case-study results: metric, before and after. Write the second cell as before → after.",
+      "cat": "Client",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-cols-2 gap-5 content-center\">\n    {{#items}}\n    <div class=\"flex items-center gap-6 rounded-2xl border border-rule bg-panel p-7\">\n      <div class=\"size-16 shrink-0 rounded-2xl grid place-items-center bg-[color-mix(in_srgb,var(--accent)_16%,transparent)]\"><i class=\"ph {{icon}} text-3xl text-accent\"></i></div>\n      <div>\n        <div class=\"text-muted\">{{title}}</div>\n        <div class=\"font-head text-4xl font-bold tracking-tight mt-1\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "results-before-after",
+        "name": "Before and after results",
+        "category": "Client",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Case-study results: metric, before and after. Write the second cell as before → after."
+      }
+    },
+    {
+      "id": "community-risk-register",
+      "name": "Risk register",
+      "description": "Risks with their mitigations. Icon shows severity (warning-octagon, warning, info), risk in the second cell, mitigation in the third.",
+      "cat": "Plan",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"my-auto rounded-2xl border border-rule overflow-hidden\">\n    <div class=\"grid grid-cols-[4rem_1fr_1.2fr] gap-6 px-6 py-3 bg-panel text-sm font-semibold uppercase tracking-widest text-muted border-b border-rule\"><span></span><span>Risk</span><span>Mitigation</span></div>\n    {{#items}}\n    <div class=\"grid grid-cols-[4rem_1fr_1.2fr] gap-6 items-center px-6 py-5 border-b border-rule last:border-0\">\n      <i class=\"ph {{icon}} text-3xl text-accent\"></i>\n      <span class=\"text-xl font-semibold\">{{title}}</span>\n      <span class=\"text-lg text-muted\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "risk-register",
+        "name": "Risk register",
+        "category": "Plan",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Risks with their mitigations. Icon shows severity (warning-octagon, warning, info), risk in the second cell, mitigation in the third."
+      }
+    },
+    {
+      "id": "community-roadmap-rail",
+      "name": "Roadmap rail",
+      "description": "Numbered milestones on a horizontal rail, from a timeline or list.",
+      "cat": "Timeline",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col justify-between p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-lg text-muted mt-3 max-w-2xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"relative\">\n    <div class=\"absolute left-0 right-0 top-5 h-px bg-rule\"></div>\n    <div class=\"relative grid grid-flow-col auto-cols-fr gap-6\">\n      {{#items}}\n      <div class=\"flex flex-col gap-4\">\n        <div class=\"size-10 rounded-full grid place-items-center bg-bg border-2 border-accent text-accent font-mono text-sm font-semibold\">{{index}}</div>\n        <div class=\"font-head text-3xl font-bold\">{{title}}</div>\n        <div class=\"text-lg text-muted leading-snug\">{{text}}</div>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "roadmap-rail",
+        "name": "Roadmap rail",
+        "category": "Timeline",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Numbered milestones on a horizontal rail, from a timeline or list."
+      }
+    },
+    {
+      "id": "community-rust-for-js-developers",
+      "name": "Rust for JavaScript developers",
+      "description": "A first Rust talk for JavaScript people: ownership, no null, errors as values and where it pays off.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-scope-in-out",
+      "name": "Scope in and out",
+      "description": "SOW scope as a checklist. Use check-circle for in scope and x-circle for out of scope; out-of-scope rows are muted.",
+      "cat": "Client",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.6fr] gap-14 p-16\">\n  <div class=\"flex flex-col justify-center gap-5\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex flex-col justify-center gap-3\">\n    {{#items}}\n    <div data-i=\"{{icon}}\" class=\"group flex items-start gap-4 rounded-2xl border border-rule bg-panel px-6 py-4 data-[i=ph-x-circle]:bg-transparent data-[i=ph-x-circle]:border-dashed\">\n      <i class=\"ph {{icon}} text-3xl text-accent shrink-0 group-data-[i=ph-x-circle]:text-[#ef4444]\"></i>\n      <div class=\"group-data-[i=ph-x-circle]:opacity-60\">\n        <div class=\"text-xl font-semibold\">{{title}}</div>\n        <div class=\"text-muted\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "scope-in-out",
+        "name": "Scope in and out",
+        "category": "Client",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "SOW scope as a checklist. Use check-circle for in scope and x-circle for out of scope; out-of-scope rows are muted."
+      }
+    },
+    {
+      "id": "community-section-divider",
+      "name": "Section divider",
+      "description": "A huge outlined section number with the section title, to open each part of a deck.",
+      "cat": "Structure",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.4fr] items-center gap-12 px-20\">\n  <div class=\"font-head font-black leading-none text-[18rem] tracking-tighter text-transparent [-webkit-text-stroke:3px_var(--accent)]\">{{kicker}}</div>\n  <div class=\"flex flex-col gap-6 border-l-4 border-accent pl-10\">\n    <h2 class=\"font-head text-6xl font-bold leading-[1.05] tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted max-w-xl\">{{body}}</p>{{/body}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "section-divider",
+        "name": "Section divider",
+        "category": "Structure",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body"
+        ],
+        "description": "A huge outlined section number with the section title, to open each part of a deck."
+      }
+    },
+    {
+      "id": "community-secure-code-review",
+      "name": "Secure code review",
+      "description": "Teach a team to spot common security bugs in pull requests, with vulnerable and fixed code.",
+      "cat": "Security",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-service-flow",
+      "name": "Service flow",
+      "description": "A request travelling through services, left to right, with the step under each hop.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col justify-center gap-14 p-16\">\n  <div class=\"text-center\">\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex items-start justify-center\">\n    {{#items}}\n    <div class=\"flex items-start [&:not(:last-child)]:after:content-['→'] after:text-6xl after:text-accent after:mx-4 after:mt-10\">\n      <div class=\"flex flex-col items-center gap-4 w-52 text-center\">\n        <div class=\"size-28 rounded-[1.75rem] grid place-items-center border-2 border-accent bg-[color-mix(in_srgb,var(--accent)_12%,transparent)]\"><i class=\"ph {{icon}} text-6xl text-accent\"></i></div>\n        <div class=\"font-mono text-2xl font-semibold\">{{title}}</div>\n        <div class=\"text-lg text-muted leading-snug\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "service-flow",
+        "name": "Service flow",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A request travelling through services, left to right, with the step under each hop."
+      }
+    },
+    {
+      "id": "community-service-status",
+      "name": "Service status",
+      "description": "A status page: each service with a status icon, its uptime and a 30-day bar strip.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div class=\"flex items-end justify-between\">\n    <h2 class=\"font-head text-5xl font-bold tracking-tight\">{{title}}</h2>\n    {{#kicker}}<span class=\"flex items-center gap-3 rounded-full bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] px-5 py-2 text-lg font-semibold text-accent\"><span class=\"size-3 rounded-full bg-accent animate-pulse\"></span>{{kicker}}</span>{{/kicker}}\n  </div>\n  <div class=\"flex-1 flex flex-col justify-center gap-4\">\n    {{#items}}\n    <div class=\"rounded-2xl border border-rule bg-panel px-7 py-5 flex items-center gap-8\">\n      <i class=\"ph {{icon}} text-3xl text-accent\"></i>\n      <span class=\"text-2xl font-semibold w-56 shrink-0\">{{title}}</span>\n      <div class=\"flex-1 flex gap-1 h-9\"><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span><span class=\"flex-1 rounded-sm bg-accent\"></span></div>\n      <span class=\"font-mono text-xl w-24 text-right\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "service-status",
+        "name": "Service status",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "A status page: each service with a status icon, its uptime and a 30-day bar strip."
+      }
+    },
+    {
+      "id": "community-slo-error-budget",
+      "name": "SLOs and error budgets",
+      "description": "Introduce service level objectives: what to measure, how much failure is allowed and what happens when the budget is gone.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-speaker-profile",
+      "name": "Speaker profile",
+      "description": "Introduce a speaker: photo, name, role, short bio and highlights.",
+      "cat": "People",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[0.9fr_1.4fr] gap-14 p-16 items-center\">\n  <div class=\"relative aspect-square\">\n    <div class=\"absolute inset-0 translate-x-5 translate-y-5 rounded-[2.5rem] bg-accent\"></div>\n    <div class=\"relative h-full rounded-[2.5rem] overflow-hidden bg-panel border border-rule grid place-items-center\">\n      {{#image}}<img src=\"{{image}}\" class=\"h-full w-full object-cover\">{{/image}}{{^image}}<i class=\"ph ph-user text-[10rem] text-muted\"></i>{{/image}}\n    </div>\n  </div>\n  <div class=\"flex flex-col gap-6\">\n    {{#kicker}}<span class=\"self-start rounded-full bg-chip px-4 py-1.5 text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</span>{{/kicker}}\n    <h2 class=\"font-head text-7xl font-black tracking-tight leading-none\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted leading-relaxed\">{{body}}</p>{{/body}}\n    <div class=\"flex flex-col gap-3\">\n      {{#items}}<div class=\"flex items-center gap-4 text-xl\"><i class=\"ph {{icon}} text-2xl text-accent\"></i><span class=\"font-semibold\">{{title}}</span><span class=\"text-muted\">{{text}}</span></div>{{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "speaker-profile",
+        "name": "Speaker profile",
+        "category": "People",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[icon,title,text]"
+        ],
+        "description": "Introduce a speaker: photo, name, role, short bio and highlights."
+      }
+    },
+    {
+      "id": "community-sprint-review",
+      "name": "Sprint review",
+      "description": "Show what the team shipped this sprint, the numbers, demos and what comes next.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-sql-index-tuning",
+      "name": "SQL index tuning",
+      "description": "Teach developers to read a query plan and add the right index, with before and after.",
+      "cat": "Database",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-startup-pitch",
+      "name": "Startup pitch",
+      "description": "A short investor pitch: problem, solution, market, traction, team and the ask.",
+      "cat": "Business",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-stat-rings",
+      "name": "Stat rings",
+      "description": "Percentages as donut rings. Label in the first cell, a 0 to 100 value in the second.",
+      "cat": "Data",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr gap-8 items-center\">\n    {{#items}}\n    <div class=\"flex flex-col items-center gap-5\">\n      <div class=\"size-48 rounded-full grid place-items-center\" style=\"background: conic-gradient(var(--accent) calc({{text}} * 1%), var(--rule) 0)\">\n        <div class=\"size-36 rounded-full bg-bg grid place-items-center font-head text-4xl font-bold\">{{text}}%</div>\n      </div>\n      <div class=\"text-xl font-semibold text-center\">{{title}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "stat-rings",
+        "name": "Stat rings",
+        "category": "Data",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Percentages as donut rings. Label in the first cell, a 0 to 100 value in the second."
+      }
+    },
+    {
+      "id": "community-strangler-fig-migration",
+      "name": "Strangler fig migration",
+      "description": "Replace a legacy system piece by piece behind a proxy, without a big-bang rewrite.",
+      "cat": "Architecture",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-swot-grid",
+      "name": "SWOT grid",
+      "description": "Strengths, weaknesses, opportunities and threats in a 2x2 grid with big initials.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-14\">\n  <h2 class=\"font-head text-4xl font-bold tracking-tight\">{{title}}</h2>\n  <div class=\"flex-1 grid grid-cols-2 grid-rows-2 gap-5\">\n    {{#items}}\n    <div class=\"relative overflow-hidden rounded-3xl border border-rule bg-panel p-8 flex flex-col justify-end gap-2 first:bg-accent first:text-[#0a0a0c] first:border-transparent\">\n      <span class=\"absolute -top-6 right-4 font-head font-black text-[10rem] leading-none opacity-15\">{{index}}</span>\n      <div class=\"text-2xl font-bold first-letter:text-5xl first-letter:font-black\">{{title}}</div>\n      <div class=\"text-lg opacity-80\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "swot-grid",
+        "name": "SWOT grid",
+        "category": "Strategy",
+        "author": "moovendhan-v",
+        "slots": [
+          "title",
+          "items[title,text]"
+        ],
+        "description": "Strengths, weaknesses, opportunities and threats in a 2x2 grid with big initials."
+      }
+    },
+    {
+      "id": "community-tam-sam-som",
+      "name": "Market size (TAM, SAM, SOM)",
+      "description": "Market size as nested circles: total, serviceable and obtainable. Label in the first cell, value in the second, largest first.",
+      "cat": "Pitch",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.1fr] gap-12 p-16 items-center\">\n  <div class=\"flex flex-col gap-6\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n    <div class=\"flex flex-col gap-4\">\n      {{#items}}\n      <div class=\"flex items-center gap-4\">\n        <span class=\"size-5 rounded-full bg-accent shrink-0\" style=\"opacity: calc(0.25 + {{index}} * 0.25)\"></span>\n        <span class=\"text-xl font-semibold w-20\">{{title}}</span>\n        <span class=\"font-head text-3xl font-bold\">{{text}}</span>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n  <div class=\"relative h-full\">\n    {{#items}}\n    <div class=\"absolute left-1/2 bottom-0 -translate-x-1/2 rounded-full border-2 border-accent grid justify-items-center pt-8\" style=\"width: calc(36rem - ({{index}} - 1) * 11rem); height: calc(36rem - ({{index}} - 1) * 11rem); background: color-mix(in srgb, var(--accent) calc({{index}} * 22%), transparent)\">\n      <span class=\"text-lg font-bold\">{{title}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "tam-sam-som",
+        "name": "Market size (TAM, SAM, SOM)",
+        "category": "Pitch",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Market size as nested circles: total, serviceable and obtainable. Label in the first cell, value in the second, largest first."
+      }
+    },
+    {
+      "id": "community-team-grid",
+      "name": "Team grid",
+      "description": "Team members as round avatars with name and role. Use an icon per person.",
+      "cat": "People",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-12 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"flex-1 grid grid-cols-4 gap-8 content-center\">\n    {{#items}}\n    <div class=\"flex flex-col items-center text-center gap-4\">\n      <div class=\"size-36 rounded-full grid place-items-center bg-[color-mix(in_srgb,var(--accent)_18%,transparent)] ring-4 ring-accent ring-offset-4 ring-offset-bg\">\n        <i class=\"ph {{icon}} text-6xl text-accent\"></i>\n      </div>\n      <div>\n        <div class=\"text-2xl font-semibold\">{{title}}</div>\n        <div class=\"text-muted mt-1\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "team-grid",
+        "name": "Team grid",
+        "category": "People",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Team members as round avatars with name and role. Use an icon per person."
+      }
+    },
+    {
+      "id": "community-team-topologies-overview",
+      "name": "Team structure proposal",
+      "description": "Propose how engineering teams are cut: today's friction, new teams, how they interact and the move.",
+      "cat": "People",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-tech-debt-proposal",
+      "name": "Tech debt proposal",
+      "description": "Ask for time to pay down technical debt: what it costs today, what to fix first and what the business gets back.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-tech-stack-grid",
+      "name": "Tech stack grid",
+      "description": "Your stack as a grid of tiles. Icon, tool name and version or role per row.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"flex-1 grid grid-cols-4 gap-5 content-center\">\n    {{#items}}\n    <div class=\"rounded-2xl border border-rule bg-panel p-6 flex flex-col gap-4\">\n      <i class=\"ph {{icon}} text-4xl text-accent\"></i>\n      <div>\n        <div class=\"text-xl font-semibold\">{{title}}</div>\n        <div class=\"font-mono text-sm text-muted mt-1\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "tech-stack-grid",
+        "name": "Tech stack grid",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Your stack as a grid of tiles. Icon, tool name and version or role per row."
+      }
+    },
+    {
+      "id": "community-tech-talk",
+      "name": "Tech talk",
+      "description": "A conference or meetup talk: the problem, a code walkthrough, an architecture diagram and takeaways.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
+      "id": "community-terminal-hero",
+      "name": "Terminal hero",
+      "description": "A headline beside a big terminal window. The first code block is the terminal session.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.35fr] gap-12 p-16 items-center\">\n  <div class=\"flex flex-col gap-6\">\n    {{#kicker}}<div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h1 class=\"font-head text-6xl font-bold leading-[1.02] tracking-tight\">{{title}}</h1>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"rounded-2xl overflow-hidden border border-rule bg-[#0b0d10] shadow-2xl\">\n    <div class=\"flex items-center gap-2 px-5 py-4 border-b border-white/10\"><span class=\"size-3 rounded-full bg-[#ff5f57]\"></span><span class=\"size-3 rounded-full bg-[#febc2e]\"></span><span class=\"size-3 rounded-full bg-[#28c840]\"></span><span class=\"ml-3 font-mono text-sm text-white/50\">zsh</span></div>\n    <pre class=\"font-mono text-lg leading-relaxed p-7 text-[#e6edf3] whitespace-pre-wrap break-words\">{{code}}<span class=\"inline-block w-2.5 h-5 align-middle bg-accent animate-pulse\"></span></pre>\n  </div>\n</div>\n",
+      "config": {
+        "id": "terminal-hero",
+        "name": "Terminal hero",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "code"
+        ],
+        "description": "A headline beside a big terminal window. The first code block is the terminal session."
+      }
+    },
+    {
+      "id": "community-terraform-intro",
+      "name": "Infrastructure as code intro",
+      "description": "Introduce Terraform to a team that still clicks in the cloud console: plan, apply, state and modules.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-testimonial-cards",
+      "name": "Testimonial cards",
+      "description": "Three customer quotes as cards. Icon for the avatar, the person and role in the second cell, the quote in the third.",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr gap-6 items-center\">\n    {{#items}}\n    <figure class=\"rounded-3xl border border-rule bg-panel p-8 flex flex-col gap-6 h-full justify-between even:bg-accent even:text-[#0a0a0c] even:border-transparent\">\n      <i class=\"ph ph-quotes text-5xl opacity-60\"></i>\n      <blockquote class=\"text-2xl font-medium leading-snug\">{{text}}</blockquote>\n      <figcaption class=\"flex items-center gap-4\">\n        <span class=\"size-12 rounded-full grid place-items-center border-2 border-current\"><i class=\"ph {{icon}} text-2xl\"></i></span>\n        <span class=\"text-lg font-semibold\">{{title}}</span>\n      </figcaption>\n    </figure>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "testimonial-cards",
+        "name": "Testimonial cards",
+        "category": "Marketing",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Three customer quotes as cards. Icon for the avatar, the person and role in the second cell, the quote in the third."
+      }
+    },
+    {
+      "id": "community-testing-strategy",
+      "name": "Testing strategy",
+      "description": "Decide what to test where: unit, integration and end-to-end, with speed targets and what not to test.",
+      "cat": "Testing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-thesis-defense",
+      "name": "Thesis defense",
+      "description": "Defend a thesis or present a paper: question, method, results, limits and what it adds.",
+      "cat": "Research",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
+      "id": "community-trip-itinerary",
+      "name": "Trip itinerary",
+      "description": "Share a travel plan with friends or family: days, places to stay, budget and a packing list.",
+      "cat": "Personal",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-typescript-migration",
+      "name": "TypeScript migration",
+      "description": "Plan moving a JavaScript codebase to TypeScript gradually, with settings, order and progress.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-user-persona",
+      "name": "User persona",
+      "description": "A target customer: photo, name and role, a quote, and traits as rows (label, then detail).",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[0.8fr_1.5fr] gap-12 p-16\">\n  <div class=\"flex flex-col items-center justify-center gap-6 rounded-3xl bg-panel border border-rule p-10 text-center\">\n    <div class=\"size-48 rounded-full overflow-hidden ring-4 ring-accent ring-offset-4 ring-offset-bg bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] grid place-items-center\">\n      {{#image}}<img src=\"{{image}}\" class=\"h-full w-full object-cover\">{{/image}}{{^image}}<i class=\"ph ph-user text-8xl text-accent\"></i>{{/image}}\n    </div>\n    <div>\n      <div class=\"font-head text-4xl font-bold\">{{title}}</div>\n      {{#kicker}}<div class=\"text-lg text-accent font-semibold mt-1\">{{kicker}}</div>{{/kicker}}\n    </div>\n    {{#body}}<p class=\"text-lg italic text-muted\">“{{body}}”</p>{{/body}}\n  </div>\n  <div class=\"grid grid-cols-2 gap-5 content-center\">\n    {{#items}}\n    <div class=\"rounded-2xl border border-rule p-6 flex flex-col gap-2\">\n      <div class=\"flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-accent\"><i class=\"ph {{icon}} text-xl\"></i>{{title}}</div>\n      <div class=\"text-lg leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "user-persona",
+        "name": "User persona",
+        "category": "Marketing",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[icon,title,text]"
+        ],
+        "description": "A target customer: photo, name and role, a quote, and traits as rows (label, then detail)."
+      }
+    },
+    {
+      "id": "community-ux-research-findings",
+      "name": "UX research findings",
+      "description": "Share what you learned from user interviews or tests: who you met, key findings, quotes and what to change.",
+      "cat": "Design",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-venn-overlap",
+      "name": "Venn diagram",
+      "description": "Two overlapping circles. Exactly three rows: the left side, the right side, then what they share.",
+      "cat": "Comparison",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-4 p-14\">\n  <div class=\"text-center\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"relative flex-1 mx-auto w-[49rem]\">\n    <div class=\"absolute left-0 top-1/2 -translate-y-1/2 size-[30rem] rounded-full border-2 border-accent bg-[color-mix(in_srgb,var(--accent)_20%,transparent)]\"></div>\n    <div class=\"absolute right-0 top-1/2 -translate-y-1/2 size-[30rem] rounded-full border-2 border-[color-mix(in_srgb,var(--fg)_40%,transparent)] bg-[color-mix(in_srgb,var(--fg)_10%,transparent)]\"></div>\n    {{#items}}\n    <div class=\"absolute top-1/2 -translate-y-1/2 text-center flex flex-col gap-3\n      [&:nth-child(3)]:left-[2rem] [&:nth-child(3)]:w-[15.5rem]\n      [&:nth-child(4)]:right-[2rem] [&:nth-child(4)]:w-[15.5rem]\n      [&:nth-child(5)]:left-1/2 [&:nth-child(5)]:-translate-x-1/2 [&:nth-child(5)]:w-[9rem]\">\n      <div class=\"text-2xl font-bold leading-tight\">{{title}}</div>\n      <div class=\"text-lg leading-snug opacity-80\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "venn-overlap",
+        "name": "Venn diagram",
+        "category": "Comparison",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Two overlapping circles. Exactly three rows: the left side, the right side, then what they share."
+      }
+    },
+    {
+      "id": "community-versus",
+      "name": "Versus",
+      "description": "Two options side by side with a VS badge. Use exactly two rows.",
+      "cat": "Comparison",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div class=\"text-center\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n  </div>\n  <div class=\"relative flex-1 grid grid-cols-2 gap-6\">\n    {{#items}}\n    <div class=\"rounded-3xl p-12 flex flex-col justify-center gap-5 bg-panel border border-rule even:bg-accent even:text-[#0a0a0c] even:border-transparent\">\n      <i class=\"ph {{icon}} text-6xl\"></i>\n      <div class=\"font-head text-4xl font-bold\">{{title}}</div>\n      <div class=\"text-xl leading-relaxed opacity-80\">{{text}}</div>\n    </div>\n    {{/items}}\n    <div class=\"absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-24 rounded-full grid place-items-center bg-bg border-4 border-accent font-head text-3xl font-black text-accent\">VS</div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "versus",
+        "name": "Versus",
+        "category": "Comparison",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Two options side by side with a VS badge. Use exactly two rows."
+      }
+    },
+    {
+      "id": "community-vertical-timeline",
+      "name": "Vertical timeline",
+      "description": "Milestones down a vertical line, with the title and intro on the left.",
+      "cat": "Timeline",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full grid grid-cols-[1fr_1.4fr] gap-16 p-16\">\n  <div class=\"flex flex-col justify-center gap-5\">\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-6xl font-bold leading-none tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"relative flex flex-col justify-center gap-7 pl-12\">\n    <div class=\"absolute left-3 top-6 bottom-6 w-1 rounded-full bg-rule\"></div>\n    {{#items}}\n    <div class=\"relative\">\n      <span class=\"absolute -left-12 top-1 size-7 rounded-full bg-bg border-[5px] border-accent\"></span>\n      <div class=\"font-mono text-sm font-semibold uppercase tracking-widest text-accent\">{{title}}</div>\n      <div class=\"text-2xl font-semibold mt-1\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "vertical-timeline",
+        "name": "Vertical timeline",
+        "category": "Timeline",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Milestones down a vertical line, with the title and intro on the left."
+      }
+    },
+    {
+      "id": "community-web-vitals-report",
+      "name": "Web Vitals report",
+      "description": "Report loading speed, responsiveness and layout stability, with causes and fixes per page.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-webhook-integration-guide",
+      "name": "Webhook integration guide",
+      "description": "Help partners receive your webhooks: events, signature check, retries and a testing checklist.",
+      "cat": "API",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-week-planner",
+      "name": "Week planner",
+      "description": "Five days side by side, for sprint weeks, workshops or study plans. Day in the second cell, plan in the third.",
+      "cat": "Plan",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-10 p-14\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-tight tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-flow-col auto-cols-fr rounded-3xl border border-rule overflow-hidden bg-panel\">\n    {{#items}}\n    <div class=\"flex flex-col border-l border-rule first:border-l-0\">\n      <div class=\"bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] border-b-2 border-accent px-6 py-4 text-xl font-bold\">{{title}}</div>\n      <div class=\"flex-1 p-6 flex flex-col gap-5\">\n        <i class=\"ph {{icon}} text-5xl text-accent\"></i>\n        <div class=\"text-xl leading-relaxed\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "week-planner",
+        "name": "Week planner",
+        "category": "Plan",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Five days side by side, for sprint weeks, workshops or study plans. Day in the second cell, plan in the third."
+      }
+    },
+    {
+      "id": "community-well-architected",
+      "name": "Well-Architected pillars",
+      "description": "The six AWS Well-Architected pillars (or any six principles) as cards with a short assessment each.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col gap-8 p-16\">\n  <div>\n    {{#kicker}}<div class=\"text-sm font-semibold uppercase tracking-widest text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold tracking-tight mt-2\">{{title}}</h2>\n    {{#body}}<p class=\"text-xl text-muted mt-3 max-w-3xl\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex-1 grid grid-cols-3 gap-5 content-center\">\n    {{#items}}\n    <div class=\"rounded-2xl border border-rule bg-panel p-6 border-t-[6px] border-t-accent flex flex-col gap-3\">\n      <div class=\"flex items-center gap-3\"><i class=\"ph {{icon}} text-3xl text-accent\"></i><span class=\"text-xl font-semibold\">{{title}}</span></div>\n      <div class=\"text-muted leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "well-architected",
+        "name": "Well-Architected pillars",
+        "category": "Cloud",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "The six AWS Well-Architected pillars (or any six principles) as cards with a short assessment each."
+      }
+    },
+    {
+      "id": "community-word-definition",
+      "name": "Word definition",
+      "description": "A dictionary entry for a key term: pronunciation in the kicker, the word as the title, its meaning as the body, examples as rows.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"h-full flex flex-col justify-center gap-10 px-24 py-16\">\n  <div class=\"flex items-baseline gap-8 border-b-2 border-accent pb-8\">\n    <h2 class=\"font-head text-8xl font-bold tracking-tight\">{{title}}</h2>\n    {{#kicker}}<span class=\"text-2xl italic text-muted\">{{kicker}}</span>{{/kicker}}\n  </div>\n  {{#body}}<p class=\"font-head text-4xl leading-snug max-w-5xl\">{{body}}</p>{{/body}}\n  <ul class=\"flex flex-col gap-4\">\n    {{#items}}\n    <li class=\"flex gap-5 text-2xl text-muted\"><span class=\"font-mono text-accent\">{{index}}</span><span>{{title}}</span></li>\n    {{/items}}\n  </ul>\n</div>\n",
+      "config": {
+        "id": "word-definition",
+        "name": "Word definition",
+        "category": "Education",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title]"
+        ],
+        "description": "A dictionary entry for a key term: pronunciation in the kicker, the word as the title, its meaning as the body, examples as rows."
+      }
+    },
+    {
+      "id": "community-zero-downtime-schema",
+      "name": "Zero-downtime schema change",
+      "description": "Change a live database without an outage using expand, migrate and contract, with the SQL for each step.",
+      "cat": "Database",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    }
+  ],
+  "contributors": [
+    {
+      "categories": [
+        "Frontend",
+        "AI",
+        "Company",
+        "Developer",
+        "Product",
+        "API",
+        "Cloud",
+        "Data",
+        "Education",
+        "Strategy",
+        "Architecture",
+        "Backend",
+        "Marketing",
+        "DevOps",
+        "Process",
+        "Client",
+        "Code",
+        "Engineering",
+        "Title",
+        "Design",
+        "Closing",
+        "Text",
+        "People",
+        "Events",
+        "Pitch",
+        "Testing",
+        "Features",
+        "Media",
+        "Nonprofit",
+        "Plan",
+        "Agenda",
+        "Business",
+        "Quote",
+        "Personal",
+        "Timeline",
+        "Structure",
+        "Security",
+        "Database",
+        "Research",
+        "Comparison"
+      ],
+      "templates": 152,
+      "github": "moovendhan-v",
+      "name": "Moovendhan V",
+      "role": "Creator & maintainer",
+      "bio": "Creator of md2slides. Focused on developer tooling, Markdown architectures, and interactive slide engines.",
+      "website": "https://github.com/moovendhan-v",
+      "sponsor": "https://github.com/sponsors/moovendhan-v",
+      "color": "#3b82f6"
+    },
+    {
+      "categories": [
+        "Navigation"
+      ],
+      "templates": 1,
+      "github": "moovendhan-ops",
+      "name": "moovendhan-ops",
+      "role": "Template author",
+      "bio": "Slide creator and open-source enthusiast.",
+      "color": "#3b82f6"
+    }
+  ]
+}

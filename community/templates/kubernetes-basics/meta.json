@@ -1,0 +1,13 @@
+{
+  "name": "Kubernetes basics",
+  "description": "A first lesson on Kubernetes for app developers: pods, deployments, services and how to debug them.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#326ce5"
+  }
+}
