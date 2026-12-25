@@ -25,5 +25,13 @@
   ],
   "observability": {
     "enabled": true
+  },
+  // Every branch gets a preview at its own public address. Previews take nothing over from above but the
+  // code and assets: no GitHub sign-in (GitHub only returns to the real site) and no AI (anyone with the
+  // link could spend the account's quota).
+  "previews": {
+    "observability": {
+      "enabled": true
+    }
   }
 }

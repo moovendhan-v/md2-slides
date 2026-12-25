@@ -44,6 +44,8 @@ Environment variables (see `.env.example`):
 | `DISCORD_WEBHOOK_URL` | Optional alerts: crashes in the browser, AI failures, OAuth failures, GitHub rate limits, pushes. No secrets, prompt text or deck content are sent. Without it, crashes are still written to the server log. |
 | `NEXT_PUBLIC_TEMPLATE_SOURCE=remote` | Read/write templates through the Wasm-backed `/api/templates` function instead of the in-browser store. |
 
+Cloudflare builds a preview of every branch at its own public address, with the settings under `previews` in `wrangler.jsonc`. Previews have no sign-in and no AI, so the secrets and the AI quota stay with the real site.
+
 ## Features
 
 - **GitHub sign-in** (OAuth), then pick the repositories to work with — only those are shown, and trees/files load on demand. Live repository browser, per-file dirty state, commit dialog with line diffs — pushes a real commit or opens a pull request.
