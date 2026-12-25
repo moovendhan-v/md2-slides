@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import type { Block } from "@/engine/types";
 import { ACCENTS, VARIANTS } from "@/domain/deck/constants";
 import { isQuote, quoteCells, rowCells, rowOptions } from "@/domain/deck/rows";
+import { stepPlace } from "@/domain/source/arrange";
 import { hasRows } from "@/domain/source/rows";
 import { headSpot, titleSpot, writeSpot } from "@/domain/source/spots";
 import { startComment } from "@/features/comments/use-threads";
@@ -25,7 +26,7 @@ import { useInline } from "@/stores/inline";
 import { useUi } from "@/stores/ui";
 import { useStudioHost } from "../studio-host";
 import { findChosen, rowCount, type Target } from "./chosen";
-import { CardHandle, ColumnHandles, ImageHandle } from "./handles";
+import { CardHandle, ColumnHandles, Grip, ImageHandle } from "./handles";
 import { format } from "./inline-text";
 import { SourceBox } from "./source-box";
 import { DataTools } from "./data-tools";
@@ -257,6 +258,8 @@ function DiagramTool({ src }: { src?: string }) {
   return url && <Tool icon="tree-structure" text="Edit in md2arch" label="Open the diagram in md2arch, in a new tab" onClick={() => window.open(url, "_blank", "noopener")} />;
 }
 
+const MOVES = [["up", "arrow-up", "Move up"], ["down", "arrow-down", "Move down"], ["left", "arrow-left", "Move to the left"], ["right", "arrow-right", "Move to the right"]] as const;
+
 function BlockTools({ at, source }: { at: Target; source: boolean }) {
   const a = useBlockActions();
   const { editSource } = useStudioHost();
@@ -282,6 +285,11 @@ function BlockTools({ at, source }: { at: Target; source: boolean }) {
         {b.type === "cards" && ["1", "2", "3", "4"].includes(whole.args?.cols ?? "") && <Item icon="columns" onClick={() => a.setCols(b, null)}>Columns by itself</Item>}
         {!direct && <Item icon="pencil-simple" onClick={() => setTimeout(toggle)}>Edit as text here</Item>}
         <Item icon="code" onClick={() => { choose(null); editSource(whole.line); }}>Show in Markdown</Item>
+        <DropdownMenuSeparator />
+        {MOVES.map(([dir, icon, label]) => {
+          const step = stepPlace(at.slide, b, dir);
+          return step && <Item key={dir} icon={icon} onClick={() => a.move(b, step.place, step.target)}>{label}</Item>;
+        })}
         <DropdownMenuSeparator />
         <Item icon="copy" onClick={() => a.duplicate(b)}>Duplicate {b.type === "para" ? "text" : b.type}</Item>
         <Item icon="trash" danger onClick={() => a.remove(b)}>Delete {b.type === "para" ? "text" : b.type}</Item>
@@ -386,6 +394,7 @@ export function InlineTools() {
   return createPortal(
     <div data-inline-tools className="pointer-events-none fixed inset-0 z-30">
       <div ref={outer} className={cn("absolute top-0 left-0 rounded-md", b && at.row !== undefined ? "outline-1 outline-blue-500/50 outline-dashed" : "outline-2 outline-blue-500/80")}>
+        {b && <Grip at={at} />}
         {b?.type === "table" && <ColumnHandles at={at} edges={edges} />}
         {b?.type === "image" && <ImageHandle at={at} />}
       </div>

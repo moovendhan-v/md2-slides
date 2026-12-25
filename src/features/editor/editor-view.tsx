@@ -10,6 +10,8 @@ import { useIsNarrow, useUi } from "@/stores/ui";
 import { useWorkspace } from "@/stores/workspace";
 import { useEditor } from "@/stores/editor";
 import { useSession } from "@/stores/session";
+import { DragLayer } from "./arrange/drag-layer";
+import { PartsPanel } from "./arrange/parts-panel";
 import { BlockPicker } from "./block-picker";
 import { BlocksView } from "./blocks/blocks-view";
 import { EditorToolbar, SourceHeader } from "./editor-toolbar";
@@ -33,7 +35,7 @@ import { useFullscreen } from "./use-fullscreen";
 /** Markdown | live preview | customizer, with the pages underneath. */
 export function EditorView() {
   const narrow = useIsNarrow();
-  const { pane, sourceOn, previewOn, pagesOn, customOpen, commentsOpen } = useUi();
+  const { pane, sourceOn, previewOn, pagesOn, customOpen, commentsOpen, partsOpen } = useUi();
   const full = useFullscreen();
   const { editMode, ownActions } = useStudioHost();
   const showEditor = editMode === "markdown" && (narrow ? pane === "editor" : sourceOn);
@@ -78,6 +80,7 @@ export function EditorView() {
             <PreviewPane grow={split ? 100 - splitPct : undefined} />
           ))}
         {customOpen && <CustomizePanel overlay={narrow} />}
+        {partsOpen && showPreview && <PartsPanel overlay={narrow} />}
         {commentsOpen && <CommentsPanel overlay={narrow} />}
       </div>
       {/* Phones: only below the slide, the text needs the room. */}
@@ -87,6 +90,7 @@ export function EditorView() {
       <BlockPicker />
       <CommentPins />
       <InlineTools />
+      <DragLayer />
     </ImageDrop>
   );
 }

@@ -101,6 +101,7 @@ export function SlideStrip() {
                     <button
                       key={part}
                       ref={(el) => void (refs.current[i] = el)}
+                      data-page-drop={i}
                       type="button"
                       onClick={() => actions.jumpToSlide(i)}
                       onKeyDown={(e) => onKeyDown(e, k)}

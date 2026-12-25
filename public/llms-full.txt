@@ -61,7 +61,9 @@ One HTML comment line at the top of a slide, `key: value` pairs separated by `;`
 - bg: hex, CSS gradient, or an image URL or path (darkened automatically)
 - color / titleColor / accent: hex
 - align: left | center | right
-- pad: "vertical horizontal" in cqw (e.g. `4 6`)
+- pad: "vertical horizontal" in cqw (e.g. `4 6`), or all four sides: top right bottom left
+- gap: space between blocks in cqw (e.g. `2`), and between columns as a second number (`2 4`)
+- cols: share of the width for each column split by `|||` (e.g. `60 40`)
 - titleSize: number in cqw (2–10)
 
 ## Blocks

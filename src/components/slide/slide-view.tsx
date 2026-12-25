@@ -76,6 +76,7 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
         <BlockEnvProvider value={env}>
           <div
             ref={ref}
+            data-slide-content={opts.edit}
             style={{
               [FIT_VAR as string]: fit, position: "absolute", inset: 0, pointerEvents: "none", zoom: f.zoom * fit, padding: f.pad, display: customId ? "none" : "flex", flexDirection: "column",
               justifyContent: f.justify, alignItems: f.align, textAlign: f.textAlign, gap: look.gap,
@@ -104,7 +105,7 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
                 <Editable at={headSpot(slide, "body")} text={slide.body} look={env.look} />
               </div>
             )}
-            {hasBlocks && <BlockGroups slide={slide} index={index} anim={f.anim} stagger={f.stagger} clicksOn={clicksOn} />}
+            {hasBlocks && <BlockGroups slide={slide} index={index} frame={f} clicksOn={clicksOn} />}
           </div>
         </BlockEnvProvider>
         <SlideChrome look={look} label={slideNumber(index)} total={total} />

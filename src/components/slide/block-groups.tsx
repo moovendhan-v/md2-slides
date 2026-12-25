@@ -2,7 +2,7 @@
 
 import type { HTMLAttributes } from "react";
 import type { Slide } from "@/engine/types";
-import { animCss } from "@/domain/deck/slide-frame";
+import { animCss, type SlideFrame } from "@/domain/deck/slide-frame";
 import { useBlockEnv } from "./render-context";
 import { blockComponent } from "./blocks/registry";
 
@@ -19,23 +19,25 @@ const hit = (el: Element) => {
 };
 
 /** Column groups (split by `|||`) with per-block animation, reveal and edit overlay. */
-export function BlockGroups({ slide, index, anim, stagger, clicksOn }: { slide: Slide; index: number; anim: string; stagger: number; clicksOn: boolean }) {
+export function BlockGroups({ slide, index, frame, clicksOn }: { slide: Slide; index: number; frame: SlideFrame; clicksOn: boolean }) {
   const { look, opts } = useBlockEnv();
+  const { anim, stagger, blockGap, columnGap, columns } = frame;
   let order = 0;
   return (
-    <div style={{ flexShrink: 0, pointerEvents: "auto", display: "flex", flexWrap: "wrap", gap: "2.4cqw", alignItems: "stretch", marginTop: ".6cqw", alignSelf: "stretch", textAlign: "left" }}>
+    <div style={{ flexShrink: 0, pointerEvents: "auto", display: "flex", flexWrap: columns.length ? "nowrap" : "wrap", gap: `2.4cqw ${columnGap}`, alignItems: "stretch", marginTop: ".6cqw", alignSelf: "stretch", textAlign: "left" }}>
       {slide.groups
         .filter((g) => g.length)
         .map((g, gi) => (
-          <div key={gi} style={{ flex: "1 1 0", minWidth: "24%", display: "flex", flexDirection: "column", gap: "1.5cqw", borderRadius: look.r }}>
-            {g.map((b) => {
+          <div key={gi} data-column={opts.onChoose && gi} style={{ flex: `${columns[gi] ?? 1} 1 0`, minWidth: columns.length ? 0 : "24%", display: "flex", flexDirection: "column", gap: blockGap, borderRadius: look.r }}>
+            {g.map((b, k) => {
               const i = order++;
               const shown = !clicksOn || opts.clicks == null || i < opts.clicks;
               const C = blockComponent(b.type);
               const line = (b.source ?? b).line;
               return (
                 <div
-                  key={b.line + b.type}
+                  // Not by its line: a line added further up would play its entrance again.
+                  key={k + b.type}
                   {...(opts.onChoose && {
                     "data-block": line,
                     className: HOVER,

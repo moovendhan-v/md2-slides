@@ -185,6 +185,13 @@ body:has(.m2s-app) {
 }
 
 /* Mermaid diagrams scale with the slide (they are sized in px by Mermaid). */
+/* A block is being dragged over the slides. */
+.m2s-dragging,
+.m2s-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
 .m2s-mermaid svg {
   width: 100%;
   max-width: 100% !important;
