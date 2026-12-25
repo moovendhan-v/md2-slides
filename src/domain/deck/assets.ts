@@ -10,13 +10,25 @@ export const isRepoImage = (ref: string | undefined): ref is string => !!ref && 
 /** Any reference that can be shown as an image: a path, a web address or an embedded image. */
 export const isImage = (ref: string | undefined): ref is string => !!ref && (/^(https?:\/\/|data:image\/)/i.test(ref) || isRepoImage(ref));
 
+/** `my%20file.svg` → `my file.svg`, as links are written for GitHub. */
+function decoded(ref: string): string {
+  try {
+    return decodeURIComponent(ref);
+  } catch {
+    return ref;
+  }
+}
+
 /**
  * Where in the repository an image path can point: relative to the deck first (as on GitHub),
  * then from the repository's root (how md2slides wrote uploads before).
  */
 export function assetCandidates(deckPath: string, ref: string): string[] {
-  const root = ref.replace(/^(\.?\/)+/, "");
-  return [...new Set(ref.startsWith("/") ? [root] : [resolveRelative(deckPath, ref), root])];
+  const at = (path: string) => {
+    const root = path.replace(/^(\.?\/)+/, "");
+    return path.startsWith("/") ? [root] : [resolveRelative(deckPath, path), root];
+  };
+  return [...new Set([...at(ref), ...at(decoded(ref))])];
 }
 
 /** The path to write in a deck for a repository file: `decks/q3.md` + `assets/a.png` → `../assets/a.png`. */
