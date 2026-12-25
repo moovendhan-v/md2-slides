@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useDeck } from "@/app-shell/deck-context";
 import { assetCandidates } from "@/domain/deck/assets";
 import { stripComments } from "@/domain/source/comments";
+import { stripNotes } from "@/domain/source/notes";
 import { dataUses } from "@/domain/deck/csv";
 import { resolveRelative } from "@/domain/deck/queries";
 import { encodeShare, linkHealth } from "@/domain/share/codec";
@@ -42,15 +43,23 @@ async function loadDeckData(deck: { src: string; path: string; repo: string }) {
 
 /** Build the payload for the active deck, with the files and images it uses. */
 export async function buildPayload(open: { src: string; path: string; repo: string }, s: ShareSettings, now = Date.now()): Promise<SharePayload> {
-  const deck = { ...open, src: stripComments(open.src) };
+  // Left out of the text itself: a link carries the whole of it, whatever the viewer shows.
+  const clean = (md: string) => stripComments(s.notes ? md : stripNotes(md));
+  const deck = { ...open, src: clean(open.src) };
   await Promise.all([loadDeckImages(deck), loadDeckData(deck)]);
   const files = useWorkspace.getState().files;
+  const slides = new Set<string>();
   const imports = collectImports(
     deck.src,
-    (ref, kind) => (kind === "src" ? resolveRelative(deck.path, ref) : ref.replace(/^\.?\//, "")),
+    (ref, kind) => {
+      if (kind === "import") return ref.replace(/^\.?\//, "");
+      const path = resolveRelative(deck.path, ref);
+      slides.add(path);
+      return path;
+    },
     (p) => files[fileKey(deck.repo, p)],
   );
-  for (const p of Object.keys(imports)) if (/\.md$/i.test(p)) imports[p] = stripComments(imports[p]);
+  for (const p of Object.keys(imports)) if (/\.md$/i.test(p)) imports[p] = slides.has(p) ? clean(imports[p]) : stripComments(imports[p]);
   Object.assign(imports, collectDataFiles(deck.src, deck.path, imports, (p) => files[fileKey(deck.repo, p)]));
   const assets = collectAssets(
     deck.src,
@@ -78,7 +87,7 @@ export async function buildPayload(open: { src: string; path: string; repo: stri
  */
 export function useShareLink(settings: ShareSettings, password: string, enabled: boolean): ShareLink | null {
   const { src, path, repo } = useDeck();
-  const [link, setLink] = useState<ShareLink | null>(null);
+  const [made, setMade] = useState<{ link: ShareLink; settings: ShareSettings; password: string } | null>(null);
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
@@ -86,12 +95,13 @@ export function useShareLink(settings: ShareSettings, password: string, enabled:
       const payload = await buildPayload({ src, path, repo }, settings);
       const encoded = await encodeShare(payload, password || undefined);
       const url = `${location.origin}/v#${encoded}`;
-      if (alive) setLink({ url, bytes: url.length, health: linkHealth(url), missingImages: relativeImages(src).filter((r) => !payload.assets?.[r]), payload });
+      if (alive) setMade({ link: { url, bytes: url.length, health: linkHealth(url), missingImages: relativeImages(src).filter((r) => !payload.assets?.[r]), payload }, settings, password });
     }, 150);
     return () => {
       alive = false;
       clearTimeout(t);
     };
   }, [src, path, repo, settings, password, enabled]);
-  return link;
+  // Not the one from before a change: it would still hold the notes, or have no password.
+  return made && made.settings === settings && made.password === password ? made.link : null;
 }
