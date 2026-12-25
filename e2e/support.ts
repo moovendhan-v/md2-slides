@@ -112,12 +112,13 @@ export async function openDeck(page: Page, path = "decks/tour.md") {
   await settled(page);
 }
 
-/** Fonts and images have loaded. */
+/** Fonts and images have loaded, and what comes in with an animation is there. Endless ones, such as a spinner, are not waited for. */
 export async function settled(page: Page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((i) => i.decode().catch(() => undefined)));
   });
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getComputedTiming().endTime === Infinity));
 }
 
 /** No visible control is cut off at the side of the window, and the page doesn't scroll sideways. */
