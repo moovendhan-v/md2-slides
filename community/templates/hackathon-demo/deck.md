@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Team Night Owls · 24 hours
 # Leftover
 Your fridge tells you what to cook

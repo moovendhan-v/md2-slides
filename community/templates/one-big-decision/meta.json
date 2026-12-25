@@ -8,9 +8,13 @@
   },
   "look": {
     "theme": "stone",
-    "mode": "light",
     "accent": "#0f766e",
     "font": "grotesk",
-    "nums": false
+    "nums": false,
+    "mode": "light",
+    "style": "frame",
+    "bgColor": "#f3faf8",
+    "textColor": "#0b2f2b",
+    "headingFont": "Cinzel"
   }
 }

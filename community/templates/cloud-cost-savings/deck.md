@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ FinOps review
 # A third of our bill does nothing
 Where it goes and how we get it back

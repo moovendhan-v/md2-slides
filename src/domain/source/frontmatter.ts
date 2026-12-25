@@ -39,3 +39,16 @@ export function frontMatterEnd(lines: string[]): number {
 export function buildFrontMatter(entries: Record<string, string | number | boolean>): string {
   return ["---", ...Object.entries(entries).map(([k, v]) => `${k}: ${v}`), "---"].join("\n");
 }
+
+/** Text with these entries in its front matter. One it has already keeps its own entries, below the new ones: a second block would be a slide. */
+export function withFrontMatter(entries: Record<string, string | number | boolean>, src: string): string {
+  const end = frontMatterEnd(src.split("\n"));
+  const block = buildFrontMatter(entries);
+  return end < 0 ? `${block}\n${src}` : `${block.slice(0, -3)}${src.slice(src.indexOf("\n") + 1)}`;
+}
+
+/** Names in the front matter. */
+export function metaKeys(src: string): Set<string> {
+  const lines = src.split("\n");
+  return new Set(lines.slice(1, Math.max(1, frontMatterEnd(lines))).map((l) => l.split(":")[0].trim()));
+}

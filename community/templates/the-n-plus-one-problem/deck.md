@@ -1,4 +1,3 @@
-<!-- layout: center; titleSize: 7 -->
 ^ Why is this list so slow?
 # 101 trips to the shop
 One for the list, and one for each thing on it

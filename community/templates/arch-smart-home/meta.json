@@ -8,7 +8,12 @@
   },
   "look": {
     "theme": "stone",
-    "accent": "#0ea5e9",
-    "font": "outfit"
+    "accent": "#0e8fc4",
+    "font": "outfit",
+    "mode": "light",
+    "style": "leaves",
+    "bgColor": "#eef8fb",
+    "textColor": "#0f2e3a",
+    "headingFont": "Outfit"
   }
 }

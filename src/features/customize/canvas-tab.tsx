@@ -2,6 +2,7 @@
 
 import { BGS } from "@/domain/deck/constants";
 import { buildLook } from "@/domain/deck/look";
+import { STYLES } from "@/domain/deck/styles";
 import { useDeck } from "@/app-shell/deck-context";
 import { Section, Seg, SliderRow } from "@/components/common/controls";
 import { useDeckActions } from "@/hooks/use-deck-actions";
@@ -11,6 +12,19 @@ export function CanvasTab() {
   const { setOption } = useDeckActions();
   return (
     <>
+      <Section title="Style">
+        <div className="grid grid-cols-3 gap-2">
+          {["none", ...STYLES].map((id) => (
+            <button key={id} type="button" aria-pressed={(o.style || "none") === id} onClick={() => setOption("style", id)} className="flex flex-col gap-1 text-left">
+              <span
+                className="aspect-video w-full rounded-md"
+                style={{ background: buildLook({ ...o, style: id }).bgCss, boxShadow: (o.style || "none") === id ? "0 0 0 2px var(--foreground)" : "inset 0 0 0 1px var(--border)", containerType: "inline-size" }}
+              />
+              <span className="text-[11px] text-muted-foreground capitalize">{id}</span>
+            </button>
+          ))}
+        </div>
+      </Section>
       <Section title="Background">
         <div className="grid grid-cols-3 gap-2">
           {BGS.map((id) => (

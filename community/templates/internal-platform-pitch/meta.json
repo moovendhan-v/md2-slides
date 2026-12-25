@@ -9,6 +9,10 @@
   "look": {
     "theme": "night",
     "accent": "#4ade80",
-    "bg": "grid"
+    "mode": "dark",
+    "style": "pixels",
+    "bgColor": "#06170c",
+    "textColor": "#e3ffec",
+    "headingFont": "Press Start 2P"
   }
 }

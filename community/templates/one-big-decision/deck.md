@@ -1,4 +1,3 @@
-<!-- layout: center; titleSize: 6 -->
 ^ Decision 14 · open until Friday
 # Where do our background jobs run?
 Thirty minutes. We leave with one answer

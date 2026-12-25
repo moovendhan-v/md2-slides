@@ -2,7 +2,6 @@
 study: Checkout study
 people: 8
 ---
-<!-- layout: center -->
 ^ ${study}
 # What ${people} shoppers taught us
 Usability tests, spring round

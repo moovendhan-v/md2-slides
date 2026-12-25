@@ -2,7 +2,6 @@
 org: Open Shelf
 year: 2027
 ---
-<!-- layout: center -->
 ^ ${org} · Impact report ${year}
 # Every child, a book of their own
 What you made possible this year

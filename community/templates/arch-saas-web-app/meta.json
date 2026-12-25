@@ -9,6 +9,11 @@
   "look": {
     "theme": "zinc",
     "accent": "#3b82f6",
-    "font": "geist"
+    "font": "geist",
+    "mode": "light",
+    "style": "band",
+    "bgColor": "#f4f8ff",
+    "textColor": "#0f1f3d",
+    "headingFont": "Geologica"
   }
 }

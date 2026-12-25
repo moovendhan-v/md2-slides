@@ -1,7 +1,6 @@
 ---
 degree: MSc Environmental Science
 ---
-<!-- layout: center -->
 ^ ${degree}
 # Do street trees cool a city?
 Your name · Supervisor: Dr. Name · University

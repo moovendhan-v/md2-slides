@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ For app developers
 # Kubernetes in 20 minutes
 Only the parts you will touch

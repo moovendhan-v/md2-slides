@@ -32,6 +32,8 @@ export function SlideChrome({ look, label, total }: { look: Look; label: string;
           style={{
             position: "absolute", right: "4cqw", bottom: "2.8cqw", fontSize: "1.15cqw", color: look.muted, fontFamily: look.mono,
             padding: ".3cqw .9cqw", borderRadius: ".6cqw", boxShadow: `inset 0 0 0 1px ${look.rule}`,
+            // A style may have a drawing here.
+            background: look.style ? look.bgSolid : undefined,
           }}
         >
           {label} / {String(total).padStart(2, "0")}

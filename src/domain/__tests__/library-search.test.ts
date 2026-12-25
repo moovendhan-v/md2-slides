@@ -32,6 +32,10 @@ describe("library search", () => {
     expect(library.search("chart", { kind: "block" }).every((h) => h.kind === "block")).toBe(true);
     expect(library.search("code", { limit: 999 })).toHaveLength(20);
   });
+  it("gives a deck with its design, in one front matter", () => {
+    expect(example(library, "tech-talk")!.markdown).toMatch(/^---\ntheme: zinc\n[\s\S]*style: loud\n[\s\S]*speaker: Your Name\nevent: DevConf\n---\n\^ /);
+    expect(example(library, "kubernetes-basics")!.markdown).toMatch(/^---\n[\s\S]*style: waves\n[\s\S]*?---\n/);
+  });
   it("finds nothing for nothing", () => {
     expect(ids("")).toEqual([]);
     expect(ids("the of and")).toEqual([]);

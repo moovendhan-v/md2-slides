@@ -9,7 +9,11 @@
   "look": {
     "theme": "zinc",
     "accent": "#fb923c",
-    "headingFont": "Manrope",
-    "nums": false
+    "nums": false,
+    "mode": "dark",
+    "style": "ticket",
+    "bgColor": "#23140a",
+    "textColor": "#ffeedd",
+    "headingFont": "Staatliches"
   }
 }

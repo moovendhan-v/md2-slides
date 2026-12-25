@@ -8,6 +8,11 @@
   },
   "look": {
     "theme": "zinc",
-    "accent": "#06b6d4"
+    "accent": "#0891b2",
+    "mode": "light",
+    "style": "metro",
+    "bgColor": "#f2fcfe",
+    "textColor": "#083344",
+    "headingFont": "Red Hat Display"
   }
 }

@@ -8,8 +8,12 @@
   },
   "look": {
     "theme": "night",
-    "accent": "#d97706",
-    "bg": "mesh",
-    "font": "grotesk"
+    "accent": "#f59e0b",
+    "font": "grotesk",
+    "mode": "dark",
+    "style": "sunrise",
+    "bgColor": "#1f1503",
+    "textColor": "#fff4db",
+    "headingFont": "Chango"
   }
 }

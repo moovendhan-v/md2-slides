@@ -9,6 +9,11 @@
   "look": {
     "theme": "slate",
     "accent": "#ff9900",
-    "font": "inter"
+    "font": "inter",
+    "mode": "dark",
+    "style": "blueprint",
+    "bgColor": "#232f3e",
+    "textColor": "#fff4e0",
+    "headingFont": "Saira"
   }
 }

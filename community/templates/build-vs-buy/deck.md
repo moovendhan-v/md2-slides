@@ -1,7 +1,6 @@
 ---
 tool: a search engine
 ---
-<!-- layout: center -->
 ^ Decision
 # Should we build ${tool}, or buy it?
 Decide today, review in a year

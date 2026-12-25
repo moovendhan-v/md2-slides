@@ -8,7 +8,12 @@
   },
   "look": {
     "theme": "zinc",
-    "accent": "#f97316",
-    "font": "grotesk"
+    "accent": "#ea580c",
+    "font": "grotesk",
+    "mode": "light",
+    "style": "leaves",
+    "bgColor": "#fff6ee",
+    "textColor": "#43200a",
+    "headingFont": "Zilla Slab"
   }
 }

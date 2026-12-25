@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Safer releases
 # Deploying is not releasing
 Ship the code now, turn it on when you are ready

@@ -1,7 +1,6 @@
 ---
 company: Acme
 ---
-<!-- layout: center -->
 ^ Welcome to ${company}
 # We are glad you are here
 Your first day, week and three months

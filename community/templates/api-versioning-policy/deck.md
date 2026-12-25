@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ API policy
 # We won't break your code on a Tuesday
 How our public API changes

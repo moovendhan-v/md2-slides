@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Growing here
 # What “senior” means to us
 Levels, tracks and promotion

@@ -9,7 +9,11 @@
   "look": {
     "theme": "night",
     "accent": "#22d3ee",
-    "headingFont": "Archivo",
-    "nums": false
+    "nums": false,
+    "mode": "dark",
+    "style": "stripes",
+    "bgColor": "#04222a",
+    "textColor": "#e2fbff",
+    "headingFont": "Righteous"
   }
 }

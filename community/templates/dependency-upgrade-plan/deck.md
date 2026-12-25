@@ -3,7 +3,6 @@ lib: the framework
 from: v4
 to: v6
 ---
-<!-- layout: center -->
 ^ Upgrade plan
 # From ${from} to ${to} in three weeks
 Without a long-lived branch

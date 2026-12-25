@@ -1,5 +1,6 @@
 import type { Deck } from "@/engine/types";
 import { commentsAbove, withoutComments } from "./comments";
+import { frontMatterEnd, metaKeys, writeMeta } from "./frontmatter";
 
 /** Slide-level source edits. All functions are pure: (src, …) → new src. */
 
@@ -76,8 +77,16 @@ export function insertAtLine(src: string, line: number, txt: string) {
 }
 
 export function appendSlides(src: string, md: string): string {
-  const L = src.replace(/\n+$/, "").split("\n");
-  L.push("---", ...md.trim().split("\n"));
+  const lines = md.trim().split("\n");
+  // Variables the slides bring along go to the deck's front matter, unless it has them.
+  const end = frontMatterEnd(lines);
+  const own = metaKeys(src);
+  const deck = lines.slice(1, Math.max(1, end)).reduce((s, l) => {
+    const [, key, value] = l.match(/^([\w-]+):\s*(.*)$/) ?? [];
+    return key && !own.has(key) ? writeMeta(s, key, value) : s;
+  }, src);
+  const L = deck.replace(/\n+$/, "").split("\n");
+  L.push("---", ...lines.slice(end + 1));
   return L.join("\n") + "\n";
 }
 

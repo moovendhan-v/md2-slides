@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Delivery review
 # Are we getting faster and safer?
 The four DORA metrics, this quarter

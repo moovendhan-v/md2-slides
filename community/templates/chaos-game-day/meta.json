@@ -9,7 +9,11 @@
   "look": {
     "theme": "zinc",
     "accent": "#ef4444",
-    "bg": "spotlight",
-    "font": "grotesk"
+    "font": "grotesk",
+    "mode": "dark",
+    "style": "tape",
+    "bgColor": "#1c0909",
+    "textColor": "#fff0f0",
+    "headingFont": "Oswald"
   }
 }

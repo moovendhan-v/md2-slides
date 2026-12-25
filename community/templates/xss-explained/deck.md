@@ -1,4 +1,3 @@
-<!-- layout: center; titleSize: 7 -->
 ^ Cross-site scripting
 # When a comment runs code
 And how to make sure that it stays a comment

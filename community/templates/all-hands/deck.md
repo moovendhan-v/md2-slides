@@ -2,7 +2,6 @@
 company: Acme
 month: May
 ---
-<!-- layout: center -->
 ^ ${company} all-hands
 # ${month} in 30 minutes
 Drop your questions in the chat at any time

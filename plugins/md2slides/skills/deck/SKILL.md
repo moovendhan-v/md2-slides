@@ -29,3 +29,4 @@ Call `read_deck` first. Change what was asked and keep the rest as it is, front 
 - At most five short bullets. Put details in `Note:`, where only the presenter sees them.
 - Vary the slides. Not every slide is a list of bullets.
 - Set the look once in the front matter. Give single slides their own colours only for a reason.
+- One word gives a deck a whole design: `style: blueprint` (or notebook, loud, magazine, console, circle, neon, band, aurora, frame, waves, peaks, skyline, halftone, tape, contour, circuit, confetti, sunrise, tiles, stripes, honeycomb, pixels, terrazzo, orbit, stage, ticket, gingham, metro, bricks, leaves, ledger). Pick one that fits the topic, and give it its own `bgColor`, `textColor`, `accent` and `headingFont`.

@@ -9,7 +9,11 @@
   "look": {
     "theme": "slate",
     "accent": "#38bdf8",
-    "headingFont": "Outfit",
-    "nums": false
+    "nums": false,
+    "mode": "dark",
+    "style": "circle",
+    "bgColor": "#0b1c2c",
+    "textColor": "#e6f5ff",
+    "headingFont": "Familjen Grotesk"
   }
 }

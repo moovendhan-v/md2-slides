@@ -8,7 +8,12 @@
   },
   "look": {
     "theme": "night",
-    "accent": "#d97706",
-    "font": "mono"
+    "accent": "#d99a2b",
+    "font": "mono",
+    "mode": "dark",
+    "style": "ledger",
+    "bgColor": "#17130a",
+    "textColor": "#fdf3dc",
+    "headingFont": "Cutive Mono"
   }
 }

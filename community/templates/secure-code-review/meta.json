@@ -9,6 +9,11 @@
   "look": {
     "theme": "night",
     "accent": "#f43f5e",
-    "font": "plex"
+    "font": "plex",
+    "mode": "dark",
+    "style": "frame",
+    "bgColor": "#190810",
+    "textColor": "#ffe9ef",
+    "headingFont": "Marcellus"
   }
 }

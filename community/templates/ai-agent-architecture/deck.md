@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Architecture
 # An agent that files our bug reports
 What it may do, and what it may not

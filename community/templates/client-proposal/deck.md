@@ -4,7 +4,6 @@ us: Studio Name
 price: €48,000
 weeks: 10
 ---
-<!-- layout: center -->
 ^ Proposal for ${client}
 # A website that sells while you sleep
 ${us}

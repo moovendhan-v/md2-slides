@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Codebase migration
 # JavaScript to TypeScript, file by file
 While features keep shipping

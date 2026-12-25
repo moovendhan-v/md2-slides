@@ -9,6 +9,11 @@
   "look": {
     "theme": "zinc",
     "accent": "#ca8a04",
-    "font": "mono"
+    "font": "mono",
+    "mode": "light",
+    "style": "honeycomb",
+    "bgColor": "#fffbea",
+    "textColor": "#3b2a04",
+    "headingFont": "Signika"
   }
 }

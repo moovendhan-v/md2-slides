@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Platform team
 # A new service in ten minutes, not ten days
 The case for a paved road

@@ -2,7 +2,6 @@
 company: Acme
 raise: $2M seed
 ---
-<!-- layout: center -->
 ^ ${company}
 # Bookkeeping that does itself
 For freelancers who hate spreadsheets.

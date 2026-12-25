@@ -5,6 +5,8 @@
  * Plain TypeScript without the Wasm engine, so the MCP server and the website share it.
  */
 
+import { withFrontMatter } from "@/domain/source/frontmatter";
+
 export type LibraryKind = "deck" | "layout" | "block";
 export const LIBRARY_KINDS: LibraryKind[] = ["deck", "layout", "block"];
 
@@ -15,6 +17,8 @@ export interface LibraryItem {
   category: string;
   description: string;
   markdown: string;
+  /** Front matter that gives a deck its design. */
+  look?: Record<string, string>;
   /** Layouts: what the slide can hold, e.g. `items[icon,title,text]`. */
   slots?: string[];
 }
@@ -35,6 +39,7 @@ interface TemplateLike {
   md: string;
   description?: string;
   code?: boolean;
+  look?: object;
   config?: unknown;
 }
 
@@ -60,6 +65,7 @@ export function libraryItems(src: {
       category: t.cat,
       description: t.description ?? "",
       markdown: t.md,
+      ...(t.code || !t.look ? {} : { look: Object.fromEntries(Object.entries(t.look).map(([k, v]) => [k === "palette" ? "theme" : k, String(v)])) }),
       ...(t.code ? { slots: (t.config as { slots?: string[] } | undefined)?.slots ?? [] } : {}),
     })),
     ...src.layouts.map((l) => ({ id: own(l.id), kind: "layout" as const, name: l.config.name, category: l.config.category, description: l.config.description, markdown: l.sample, slots: l.config.slots })),
@@ -172,9 +178,9 @@ export function example(library: Library, id: string) {
   const item = library.get(id);
   if (!item) return null;
   const use = {
-    deck: "A whole deck. Keep the structure that fits, and replace every text and number with the user's own.",
+    deck: "A whole deck. Keep the structure that fits, and replace every text and number with the user's own. The front matter holds its design: change `style`, `bgColor`, `textColor`, `accent` and `headingFont` for another one.",
     layout: `One slide. Keep the line <!-- layout: custom:${item.id} --> and replace the content.`,
     block: "Put this Markdown on a slide and replace the content.",
   }[item.kind];
-  return { id: item.id, kind: item.kind, name: item.name, description: item.description, ...(item.slots?.length ? { slots: item.slots } : {}), use, markdown: item.markdown };
+  return { id: item.id, kind: item.kind, name: item.name, description: item.description, ...(item.slots?.length ? { slots: item.slots } : {}), use, markdown: item.look ? withFrontMatter(item.look, item.markdown) : item.markdown };
 }

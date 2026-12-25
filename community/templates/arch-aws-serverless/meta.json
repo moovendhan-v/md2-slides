@@ -9,6 +9,11 @@
   "look": {
     "theme": "night",
     "accent": "#a78bfa",
-    "font": "sora"
+    "font": "sora",
+    "mode": "dark",
+    "style": "aurora",
+    "bgColor": "#140f2d",
+    "textColor": "#f5f3ff",
+    "headingFont": "Sora"
   }
 }

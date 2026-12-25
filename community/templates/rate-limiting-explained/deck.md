@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ API protection
 # Slow down, please
 How rate limiting works, and how to pick one

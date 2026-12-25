@@ -9,7 +9,11 @@
   "look": {
     "theme": "night",
     "accent": "#a3e635",
-    "headingFont": "Exo 2",
-    "nums": false
+    "nums": false,
+    "mode": "dark",
+    "style": "neon",
+    "bgColor": "#0c1503",
+    "textColor": "#f6ffe5",
+    "headingFont": "Exo 2"
   }
 }

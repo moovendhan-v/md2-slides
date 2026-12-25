@@ -1,4 +1,3 @@
-<!-- layout: center; titleSize: 8 -->
 ^ With only two small tables
 # Joins, by hand
 If you can match socks, you can join tables

@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Observability
 # Logs you can ask questions
 From sentences to structured events

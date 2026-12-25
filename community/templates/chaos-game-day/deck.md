@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Game day
 # Today we break the database on purpose
 Staging, 14:00 to 16:00

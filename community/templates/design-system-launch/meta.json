@@ -9,6 +9,11 @@
   "look": {
     "theme": "zinc",
     "accent": "#ec4899",
-    "font": "grotesk"
+    "font": "grotesk",
+    "mode": "light",
+    "style": "tiles",
+    "bgColor": "#fff5fa",
+    "textColor": "#3b0a24",
+    "headingFont": "Urbanist"
   }
 }

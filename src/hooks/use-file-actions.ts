@@ -13,7 +13,7 @@ import { useRepoHost } from "@/stores/repo-host";
 import { diagramDeck } from "@/domain/source/diagram-deck";
 import { applyKit } from "@/domain/brand/kit";
 import { readBrandKit } from "@/features/brand/use-brand-kit";
-import { buildFrontMatter, stripFrontMatter } from "@/domain/source/frontmatter";
+import { stripFrontMatter, withFrontMatter } from "@/domain/source/frontmatter";
 import { useDeck } from "@/app-shell/deck-context";
 import { useEditor } from "@/stores/editor";
 import { useContribute } from "@/stores/contribute";
@@ -66,7 +66,7 @@ export function useFileActions() {
 
     const createFromTemplate = async (t: Pick<TemplateRecord, "id" | "name" | "md" | "look">, into?: string) => {
       const look = Object.fromEntries(Object.entries(t.look ?? {}).map(([k, v]) => [k === "palette" ? "theme" : k, v]));
-      const content = `${buildFrontMatter({ title: t.name, ...look })}\n${t.md}\n`;
+      const content = `${withFrontMatter({ title: t.name, ...look }, t.md)}\n`;
       const repo = into ?? targetRepo();
       if (!repo) return toast.error("Connect a repository first");
       // A kit that can't be read must not stop the deck from being created.

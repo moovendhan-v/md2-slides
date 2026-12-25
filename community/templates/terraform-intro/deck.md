@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Infrastructure as code
 # Stop clicking in the console
 A gentle start with Terraform

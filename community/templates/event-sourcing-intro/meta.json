@@ -9,6 +9,11 @@
   "look": {
     "theme": "stone",
     "accent": "#dc2626",
-    "font": "plex"
+    "font": "plex",
+    "mode": "light",
+    "style": "ledger",
+    "bgColor": "#fff7f5",
+    "textColor": "#450a0a",
+    "headingFont": "Special Elite"
   }
 }

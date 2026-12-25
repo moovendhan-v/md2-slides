@@ -15,6 +15,7 @@ theme: zinc            # zinc | slate | stone | night
 mode: dark             # dark | light   (slides only)
 accent: #60a5fa        # any hex
 bg: mesh               # solid | gradient | mesh | grid | dots | spotlight
+style: blueprint       # optional, a whole design in one word: blueprint | notebook | loud | magazine | console | circle | neon | band | aurora | frame | waves | peaks | skyline | halftone | tape | contour | circuit | confetti | sunrise | tiles | stripes | honeycomb | pixels | terrazzo | orbit | stage | ticket | gingham | metro | bricks | leaves | ledger
 font: geist            # geist | grotesk | plex | editorial | mono
 bgColor: #0b1120       # optional: own background instead of the theme's (hex)
 textColor: #f8fafc     # optional: own text colour (hex)

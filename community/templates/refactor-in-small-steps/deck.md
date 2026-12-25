@@ -1,4 +1,3 @@
-<!-- layout: center; titleSize: 7 -->
 ^ No big rewrite
 # Clean up without breaking it
 Four steps. The tests stay green all the way

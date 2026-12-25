@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Events
 # Services that don't wait for each other
 Everything important is an event

@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Team agreement
 # How we use Git
 Short branches, one main line

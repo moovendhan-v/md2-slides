@@ -8,6 +8,11 @@
   },
   "look": {
     "theme": "slate",
-    "accent": "#65a30d"
+    "accent": "#65a30d",
+    "mode": "light",
+    "style": "notebook",
+    "bgColor": "#f8fcee",
+    "textColor": "#24310a",
+    "headingFont": "Gochi Hand"
   }
 }

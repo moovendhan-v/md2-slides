@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Quality
 # Tests that let us sleep
 What we test, where, and what we leave out

@@ -9,7 +9,11 @@
   "look": {
     "theme": "night",
     "accent": "#818cf8",
-    "headingFont": "Red Hat Display",
-    "nums": false
+    "nums": false,
+    "mode": "dark",
+    "style": "orbit",
+    "bgColor": "#101035",
+    "textColor": "#eceeff",
+    "headingFont": "Space Grotesk"
   }
 }

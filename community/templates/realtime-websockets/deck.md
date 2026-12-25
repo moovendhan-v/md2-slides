@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Real time
 # Stop asking “anything new?”
 How live updates reach the browser

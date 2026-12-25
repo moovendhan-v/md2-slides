@@ -8,9 +8,12 @@
   },
   "look": {
     "theme": "zinc",
-    "mode": "light",
     "accent": "#7c3aed",
-    "headingFont": "Manrope",
-    "nums": false
+    "nums": false,
+    "mode": "light",
+    "style": "bricks",
+    "bgColor": "#f7f3ff",
+    "textColor": "#2b1460",
+    "headingFont": "Crete Round"
   }
 }

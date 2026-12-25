@@ -1,4 +1,3 @@
-<!-- layout: center; titleSize: 6.5 -->
 ^ useEffect, and when to leave it
 # Do you need that effect?
 Most of the time: no

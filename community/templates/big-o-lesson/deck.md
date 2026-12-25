@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Lesson 4
 # What happens with a million?
 Big O notation without fear

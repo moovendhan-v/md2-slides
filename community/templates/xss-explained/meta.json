@@ -8,8 +8,12 @@
   },
   "look": {
     "theme": "zinc",
-    "accent": "#f43f5e",
-    "headingFont": "Space Grotesk",
-    "nums": false
+    "accent": "#fb5a76",
+    "nums": false,
+    "mode": "dark",
+    "style": "console",
+    "bgColor": "#1a0509",
+    "textColor": "#ffe3e8",
+    "headingFont": "Cousine"
   }
 }

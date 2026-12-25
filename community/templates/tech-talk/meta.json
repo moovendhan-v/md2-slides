@@ -2,6 +2,18 @@
   "name": "Tech talk",
   "description": "A conference or meetup talk: the problem, a code walkthrough, an architecture diagram and takeaways.",
   "category": "Engineering",
-  "author": { "github": "moovendhan-v", "name": "Moovendhan V" },
-  "look": { "theme": "zinc", "accent": "#fbbf24", "bg": "dots", "font": "mono" }
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#fbbf24",
+    "font": "mono",
+    "mode": "dark",
+    "style": "loud",
+    "bgColor": "#1a1a1a",
+    "textColor": "#fffbe8",
+    "headingFont": "Unbounded"
+  }
 }

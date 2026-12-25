@@ -8,8 +8,12 @@
   },
   "look": {
     "theme": "zinc",
-    "accent": "#2dd4bf",
+    "accent": "#0f9f8f",
     "font": "mono",
-    "bg": "grid"
+    "mode": "light",
+    "style": "circuit",
+    "bgColor": "#f0fbf9",
+    "textColor": "#0b302b",
+    "headingFont": "Chivo Mono"
   }
 }

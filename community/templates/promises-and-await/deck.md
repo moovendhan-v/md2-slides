@@ -1,4 +1,3 @@
-<!-- layout: center; titleSize: 8 -->
 ^ JavaScript that waits
 # I promise
 What await really does, and when it makes you slow

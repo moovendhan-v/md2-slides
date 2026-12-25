@@ -8,6 +8,11 @@
   },
   "look": {
     "theme": "night",
-    "accent": "#38bdf8"
+    "accent": "#38bdf8",
+    "mode": "dark",
+    "style": "band",
+    "bgColor": "#0a1826",
+    "textColor": "#e4f4ff",
+    "headingFont": "Rubik"
   }
 }

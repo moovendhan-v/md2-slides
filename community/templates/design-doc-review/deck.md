@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Design review
 # Move image resizing out of the API
 Author · Reviewers · Decision needed by Friday

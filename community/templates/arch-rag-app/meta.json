@@ -9,6 +9,11 @@
   "look": {
     "theme": "stone",
     "accent": "#d97757",
-    "font": "manrope"
+    "font": "manrope",
+    "mode": "light",
+    "style": "terrazzo",
+    "bgColor": "#fbf1ea",
+    "textColor": "#3a1f14",
+    "headingFont": "Manrope"
   }
 }

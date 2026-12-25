@@ -2,7 +2,6 @@
 team: Platform
 sprint: 24
 ---
-<!-- layout: center -->
 ^ ${team} team · Sprint ${sprint}
 # What we shipped
 Two weeks, one goal: faster deploys.

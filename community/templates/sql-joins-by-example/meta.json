@@ -8,9 +8,12 @@
   },
   "look": {
     "theme": "slate",
-    "mode": "light",
     "accent": "#0369a1",
-    "headingFont": "Outfit",
-    "nums": false
+    "nums": false,
+    "mode": "light",
+    "style": "band",
+    "bgColor": "#f0f9ff",
+    "textColor": "#0c2d48",
+    "headingFont": "Gabarito"
   }
 }

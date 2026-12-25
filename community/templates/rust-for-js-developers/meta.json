@@ -8,7 +8,12 @@
   },
   "look": {
     "theme": "stone",
-    "accent": "#ea580c",
-    "font": "grotesk"
+    "accent": "#ea6a24",
+    "font": "grotesk",
+    "mode": "dark",
+    "style": "bricks",
+    "bgColor": "#1e0f07",
+    "textColor": "#ffeee2",
+    "headingFont": "Black Ops One"
   }
 }

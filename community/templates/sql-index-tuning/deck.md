@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Database clinic
 # 4 seconds to 3 milliseconds
 Reading a query plan, and fixing it

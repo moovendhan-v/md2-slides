@@ -1,4 +1,3 @@
-<!-- layout: center; titleSize: 7 -->
 ^ Half a second, in slow motion
 # You press Enter
 What happens before you see anything

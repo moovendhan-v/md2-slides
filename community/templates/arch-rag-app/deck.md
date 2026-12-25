@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ AI
 # Answers from our own documents
 And where every answer comes from

@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Data platform
 # From a click to a chart in 15 minutes
 How our data pipeline works

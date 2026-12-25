@@ -1,4 +1,3 @@
-<!-- layout: center; titleSize: 7 -->
 ^ Seeing in the dark
 # “Something is slow”
 Three tools that turn this sentence into an answer

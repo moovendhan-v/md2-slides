@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Asynchronous systems
 # Leave a message
 Queues, topics and what can go wrong

@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Database
 # Rename a column while people use it
 Expand, migrate, contract

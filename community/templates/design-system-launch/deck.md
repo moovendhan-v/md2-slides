@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Introducing Bricks
 # One button to rule them out
 We had 23. Now there is one.

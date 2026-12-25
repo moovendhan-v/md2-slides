@@ -9,6 +9,11 @@
   "look": {
     "theme": "zinc",
     "accent": "#326ce5",
-    "font": "plex"
+    "font": "plex",
+    "mode": "light",
+    "style": "waves",
+    "bgColor": "#eef4ff",
+    "textColor": "#0f2350",
+    "headingFont": "Mulish"
   }
 }

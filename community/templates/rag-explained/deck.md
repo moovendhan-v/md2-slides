@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ AI engineering
 # Give the model an open book
 Retrieval-augmented generation, explained
