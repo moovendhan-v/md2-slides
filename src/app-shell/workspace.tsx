@@ -14,6 +14,7 @@ import { ContributeDialog } from "@/features/community/contribute-dialog";
 import { RestoreDialog } from "@/features/drafts/restore-dialog";
 import { SignOutDialog } from "@/features/drafts/sign-out-dialog";
 import { useDraftSaving } from "@/features/drafts/use-draft-saving";
+import { DiagramDialog } from "@/features/editor/diagram-dialog";
 import { EditorView } from "@/features/editor/editor-view";
 import { NewSlideDialog } from "@/features/editor/new-slide-dialog";
 import { PrintRoot } from "@/features/present/print-root";
@@ -31,8 +32,10 @@ import { useSelectedRepos } from "@/hooks/use-selected-repos";
 import { StudioView } from "@/features/studio/studio-view";
 import { TemplatesView } from "@/features/templates/templates-view";
 import { useGlobalKeys } from "@/hooks/use-global-keys";
+import { useFileLink } from "@/hooks/use-file-link";
 import { useMeQuery, useReposQuery } from "@/hooks/use-queries";
 import { isSignedOut } from "@/services/git/github-provider";
+import { readFileLink } from "@/domain/file-link";
 import { useComments } from "@/stores/comments";
 import { usePresent } from "@/stores/present";
 import { useUi, type View } from "@/stores/ui";
@@ -55,6 +58,7 @@ function Shell() {
   useGlobalKeys();
   useRepoHostRegistration();
   useSavedDiagram();
+  useFileLink();
   const login = useMeQuery().data?.user?.login ?? "";
   useDraftSaving(login);
   useEffect(() => useComments.setState({ author: login || null }), [login]);
@@ -73,6 +77,7 @@ function Shell() {
       <ContributeDialog />
       <AiDialog />
       <NewSlideDialog />
+      <DiagramDialog />
       <RepoPickerDialog />
       <ShareDialog />
       <ExportDialog />
@@ -93,8 +98,8 @@ export function Workspace() {
   useEffect(() => {
     if (!repos.data) return;
     const ui = useUi.getState();
-    // First visit: ask which repositories to use instead of loading everything.
-    if (!selected.hasChosen && repos.data.length) ui.openModal("repos");
+    // First visit: ask which repositories to use instead of loading everything. A link to a file chooses its own.
+    if (!selected.hasChosen && repos.data.length && !readFileLink(location.search)) ui.openModal("repos");
     else if (!ui.repoView || !selected.ids.includes(ui.repoView)) ui.set({ repoView: selected.ids[0] ?? null });
   }, [repos.data, selected.hasChosen, selected.ids]);
   if (repos.isPending) return <BootScreen label="Loading your GitHub repositories…" />;

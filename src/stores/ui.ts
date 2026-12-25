@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 export type View = "editor" | "studio" | "templates" | "playground" | "repo" | "profile";
-export type Modal = "palette" | "commit" | "ai" | "newSlide" | "share" | "export" | "repos" | "shortcuts" | "brand" | "signOut" | "import" | "phone" | null;
+export type Modal = "palette" | "commit" | "ai" | "newSlide" | "share" | "export" | "repos" | "shortcuts" | "brand" | "signOut" | "import" | "phone" | "diagram" | null;
 export type CustomTab = "style" | "canvas" | "type" | "slide" | "motion" | "deck";
 
 interface UiState {

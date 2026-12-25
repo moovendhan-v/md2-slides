@@ -48,6 +48,7 @@ export function CommandPalette() {
       { label: "Generate slides with AI", icon: "sparkle", run: () => { useAi.getState().set({ phase: "idle" }); openModal("ai"); } },
       { label: "New slide", icon: "plus", run: inEditor(() => openModal("newSlide")) },
       ...BLOCK_SNIPPETS.map((s) => ({ label: `Insert ${s.label.toLowerCase()}`, icon: "plus-square", run: inEditor(() => deck.insertAtCursor(s.md)) })),
+      { label: "Insert diagram from md2arch", icon: "tree-structure", run: inEditor(() => openModal("diagram")) },
       { label: "Toggle glassmorphism", icon: "drop-half", run: () => { deck.setOption("glass", !options.glass); closeModal(); } },
       { label: "Toggle slide light / dark", icon: "circle-half", run: () => { deck.setOption("mode", options.mode === "light" ? "dark" : "light"); closeModal(); } },
       { label: "Present", icon: "play", run: () => deck.present(), hint: "⌘↵" },

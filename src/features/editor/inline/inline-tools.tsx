@@ -14,6 +14,7 @@ import { IconPicker } from "@/components/common/icon-picker";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useBlockActions } from "@/hooks/use-block-actions";
+import { useDiagramUrl } from "@/hooks/use-diagrams";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { isTyping } from "@/hooks/use-presenter-keys";
 import { portalRoot } from "@/lib/portal";
@@ -250,6 +251,12 @@ function CommentTool({ at }: { at: Target }) {
   return <Tool icon="chat-circle-text" label="Comment" onClick={() => startComment(b ? { slide, target: b.line, raw: src.split("\n")[b.line], what: NOUNS[b.type] ?? b.type } : { slide })} />;
 }
 
+/** For a picture made in md2arch: open what it was drawn from. */
+function DiagramTool({ src }: { src?: string }) {
+  const url = useDiagramUrl(src);
+  return url && <Tool icon="tree-structure" text="Edit in md2arch" label="Open the diagram in md2arch, in a new tab" onClick={() => window.open(url, "_blank", "noopener")} />;
+}
+
 function BlockTools({ at, source }: { at: Target; source: boolean }) {
   const a = useBlockActions();
   const { editSource } = useStudioHost();
@@ -266,6 +273,7 @@ function BlockTools({ at, source }: { at: Target; source: boolean }) {
       {b.data && <DataTools block={b} className={BTN} />}
       {direct && <Tool icon="pencil-simple" text="Edit" label="Edit the content" on={source} onClick={toggle} />}
       {b.type === "image" && <Tool icon="image" text="Image" label="Choose, crop and frame the image" onClick={() => useEditor.getState().set({ pick: whole })} />}
+      {b.type === "image" && <DiagramTool src={b.src} />}
       {(table || rows || direct) && <Line />}
       {styled && b.type !== "image" && <Tool icon="palette" text="Style" label="Other looks, and turning it into something else" onClick={() => useEditor.getState().set({ pick: whole })} />}
       <CommentTool at={at} />

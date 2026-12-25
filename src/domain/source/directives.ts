@@ -74,6 +74,7 @@ export interface AddedImage {
   ref: string;
   /** Attributes that give it its place, from `imageSize`. */
   size: string;
+  alt?: string;
 }
 
 /** Width and height of a slide's content area under a title, in percent of the slide's width. */
@@ -102,7 +103,7 @@ export function addImageToSlide(src: string, deck: Deck, i: number, images: Adde
     let at = L.findIndex((l, n) => n >= start && n <= end && /^Note:/.test(l));
     if (at < 0) at = end + 1;
     while (at > start && !L[at - 1].trim()) at--;
-    L.splice(at, 0, ...(at > start ? [""] : []), ...rest.map((r) => `![](${r.ref})${r.size}`), ...(L[at]?.trim() ? [""] : []));
+    L.splice(at, 0, ...(at > start ? [""] : []), ...rest.map((r) => `![${r.alt ?? ""}](${r.ref})${r.size}`), ...(L[at]?.trim() ? [""] : []));
   }
   const out = L.join("\n");
   return fill ? setLayoutImage(out, slide, images[0].ref) : out;

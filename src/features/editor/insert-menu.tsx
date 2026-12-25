@@ -14,12 +14,14 @@ import { useBlockActions } from "@/hooks/use-block-actions";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
+import { useRepoHost } from "@/stores/repo-host";
 import { useUi } from "@/stores/ui";
 
 /** "/" block inserter: searchable, grouped snippet list with a live rendered preview. */
 export function InsertMenu() {
   const engine = useEngine();
-  const { look } = useDeck();
+  const { look, repo } = useDeck();
+  const fromRepo = useRepoHost((s) => !!s.host) && !!repo;
   const { insertOpen, insertAt, snipHover, set } = useEditor();
   const width = useUi((s) => s.width);
   const actions = useDeckActions();
@@ -52,6 +54,12 @@ export function InsertMenu() {
     if (!insertInto) return actions.insertAtCursor(BLOCK_SNIPPETS[i].md);
     set({ insertOpen: false, insertInto: null });
     blocks.insert(insertInto.line, BLOCK_SNIPPETS[i].md, insertInto.after);
+  };
+  /** The dialog puts it where the block would have gone. */
+  const pickDiagram = () => {
+    setQuery("");
+    set({ insertOpen: false });
+    useUi.getState().openModal("diagram");
   };
   const onSearchKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
     const at = order.indexOf(snipHover);
@@ -113,6 +121,11 @@ export function InsertMenu() {
             </div>
           ))}
           </div>
+          {fromRepo && (
+            <button type="button" onClick={pickDiagram} className="flex h-9 shrink-0 items-center gap-2 border-t border-border px-3 text-left text-[13px] text-foreground/85 hover:bg-muted/70 hover:text-foreground">
+              <Icon name="tree-structure" className="text-violet-400" /> Diagram from md2arch…
+            </button>
+          )}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-3 p-3">
           {preview && <SlideView slide={preview} index={0} total={1} look={thumbLook(look)} />}
