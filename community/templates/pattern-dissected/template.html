@@ -1,0 +1,16 @@
+<div class="flex h-full flex-col justify-center gap-12 p-12">
+  <div>
+    {{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head mt-1 text-5xl font-bold tracking-tight">{{title}}</h2>
+  </div>
+  <div class="flex items-stretch">
+    {{#items}}
+    <div class="group flex min-w-0 flex-auto flex-col text-[#fda4af] [&:nth-child(2)]:text-[#fcd34d] [&:nth-child(3)]:text-[#86efac] [&:nth-child(4)]:text-[#7dd3fc] [&:nth-child(5)]:text-[#c4b5fd] [&:nth-child(6)]:text-[#fdba74]">
+      <div class="whitespace-nowrap bg-[#0c0d10] px-4 py-8 text-center font-mono text-[2.5rem] font-semibold group-first:rounded-l-2xl group-last:rounded-r-2xl">{{title}}</div>
+      <div class="mx-auto h-9 w-[3px] bg-current"></div>
+      <div class="mx-1.5 flex-1 rounded-xl border-t-[.4rem] border-current bg-panel px-4 py-4 text-center"><span class="text-xl leading-snug text-fg">{{text}}</span></div>
+    </div>
+    {{/items}}
+  </div>
+  {{#body}}<p class="text-2xl text-muted">{{body}}</p>{{/body}}
+</div>

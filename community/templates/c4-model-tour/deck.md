@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Architecture, at four zoom levels
 # A map of our booking system
 Context → containers → components → code

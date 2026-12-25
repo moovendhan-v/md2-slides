@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Language tour
 # Rust, if you already know JavaScript
 Three ideas that will feel strange, then useful

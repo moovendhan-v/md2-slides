@@ -97,6 +97,7 @@ export const SYNTAX: [string, string][] = [
   ["|||", "Column break"],
   ["<!-- layout: center -->", "Slide layout — left | center | statement"],
   ["<!-- bg: #111; color: #fff -->", "Per-slide: bg (color / gradient / image URL), color, titleColor, pad (e.g. 4 6), align, titleSize, accent"],
+  ["<!-- pad: 4 6; gap: 2; cols: 60 40 -->", "Spacing: pad around the slide (top/bottom, sides), gap between blocks, cols = width of each column. Or pull the handles on the slide"],
   ["{1|2-3|all}", "Code highlight steps — each click moves to the next group"],
   ["```ts file.ts magic", "Magic move: new lines animate in vs the previous slide's code"],
   ["<<< @/src/file.ts#L1-10 {2}", "Import code from the repo (lines, highlight, magic)"],

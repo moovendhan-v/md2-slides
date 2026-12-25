@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Working together
 # Reviews that people look forward to
 A guide for authors and reviewers

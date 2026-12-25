@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Reorganisation proposal
 # Teams that can finish something alone
 Fewer hand-overs, clearer ownership

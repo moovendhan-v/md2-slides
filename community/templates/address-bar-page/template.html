@@ -1,0 +1,13 @@
+<div class="group/r flex h-full flex-col bg-[#0b1220] text-[#e2e8f0]">
+  <div class="flex shrink-0 items-center gap-6 bg-[#1e293b] px-8 py-5"><div class="flex gap-3"><span class="size-5 rounded-full bg-[#f87171]"></span><span class="size-5 rounded-full bg-[#fbbf24]"></span><span class="size-5 rounded-full bg-[#4ade80]"></span></div><i class="ph ph-arrow-left text-3xl text-[#64748b]"></i><i class="ph ph-arrow-clockwise text-3xl text-[#94a3b8]"></i><div class="flex min-w-0 flex-1 items-center gap-4 rounded-full bg-[#0b1220] px-7 py-3 font-mono text-[1.6rem] text-[#7dd3fc]"><i class="ph ph-lock-simple text-2xl text-[#4ade80]"></i><span class="truncate">{{kicker}}</span></div></div>
+  <div class="flex min-h-0 flex-1 flex-col justify-center px-14 py-9 group-has-[.it]/r:justify-start">
+    <h2 class="font-head text-[6rem] font-bold leading-none tracking-tight group-has-[.it]/r:text-[2.9rem]">{{title}}</h2>
+    {{#body}}<p class="mt-7 max-w-[60rem] text-[1.9rem] leading-snug text-[#94a3b8] group-has-[.it]/r:mt-3 group-has-[.it]/r:text-[1.45rem]">{{body}}</p>{{/body}}
+    <div class="mt-7 hidden min-h-0 flex-1 gap-8 group-has-[.it]/r:flex">
+      {{#code}}<pre class="it min-w-0 flex-1 overflow-hidden whitespace-pre-wrap rounded-2xl border border-white/10 bg-[#020617] p-7 font-mono text-[1.4rem] leading-[1.6] text-[#bae6fd]">{{code}}</pre>{{/code}}
+      <div class="flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-white/10">
+        {{#items}}<div class="it group/i flex flex-1 items-center gap-6 border-b border-white/10 px-7 last:border-0 odd:bg-white/[.03]"><i class="ph {{icon}} flex size-14 shrink-0 items-center justify-center rounded-lg bg-[#94a3b8]/20 text-3xl text-[#cbd5e1] [&.ph-check]:bg-[#4ade80]/20 [&.ph-check]:text-[#4ade80] [&.ph-download-simple]:bg-[#38bdf8]/20 [&.ph-download-simple]:text-[#38bdf8] [&.ph-pencil-simple]:bg-[#fbbf24]/20 [&.ph-pencil-simple]:text-[#fbbf24] [&.ph-plus]:bg-[#4ade80]/20 [&.ph-plus]:text-[#4ade80] [&.ph-trash]:bg-[#f87171]/20 [&.ph-trash]:text-[#f87171] [&.ph-x]:bg-[#f87171]/20 [&.ph-x]:text-[#f87171]"></i><div class="min-w-0 py-2"><div class="font-mono text-[1.55rem] font-semibold leading-tight">{{title}}</div><div class="mt-1 text-xl leading-snug text-[#94a3b8]">{{text}}</div></div></div>{{/items}}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+{
+  "name": "Bytes and fields",
+  "description": "A binary format, a packet or a token, field by field. Rows are the field and its size; the first is at the start. Up to eight.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "accent": "#2dd4bf",
+    "font": "mono",
+    "nums": false
+  }
+}

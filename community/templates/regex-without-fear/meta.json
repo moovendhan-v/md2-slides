@@ -1,0 +1,15 @@
+{
+  "name": "Regular expressions without fear",
+  "description": "Seven signs are enough for most searches. Learn them with a file of names and dates, and know when to stop.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#fb923c",
+    "headingFont": "IBM Plex Mono",
+    "nums": false
+  }
+}

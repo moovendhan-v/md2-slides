@@ -1,0 +1,15 @@
+{
+  "name": "Your first time on call",
+  "description": "What to do when the phone rings at three: the first five minutes, what you may do, whom you may wake, and how to hand over.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#fb7185",
+    "headingFont": "Inter Tight",
+    "nums": false
+  }
+}

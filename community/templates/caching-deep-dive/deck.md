@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Backend talk
 # The fastest query is the one you skip
 Caching, and how it bites back

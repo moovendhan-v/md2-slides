@@ -1,0 +1,15 @@
+{
+  "name": "Debugging story",
+  "description": "A talk about one bug: the symptom, the wrong ideas, the moment you saw it, the fix, and what you changed so it stays gone.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#f59e0b",
+    "font": "grotesk",
+    "nums": false
+  }
+}

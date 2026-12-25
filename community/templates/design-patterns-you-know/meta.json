@@ -1,0 +1,16 @@
+{
+  "name": "Design patterns you already use",
+  "description": "Strategy, observer, adapter, decorator and factory, each in ten lines of today's JavaScript. And the moment to leave a pattern out. Set like a Swiss poster.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#e11d1d",
+    "font": "grotesk",
+    "nums": false
+  }
+}

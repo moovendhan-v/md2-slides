@@ -1,0 +1,10 @@
+<div class="relative h-full overflow-hidden">
+  <div class="absolute left-12 top-11 w-[29rem]">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-2 text-[3.5rem] font-bold leading-[1.05] tracking-tight">{{title}}</h2>{{#body}}<p class="mt-6 text-2xl leading-relaxed text-muted">{{body}}</p>{{/body}}</div>
+  <svg class="absolute right-[24rem] top-0 h-full w-[24rem]" viewBox="0 0 24 45" aria-hidden="true">
+    <path d="M9 0 H15 V13 H9Z" fill="#7dd3fc"></path><path d="M7 0 H17 V3.4 H7Z" fill="#64748b"></path>
+    <path d="M3.6 18.3 H20.4 L18.4 33 H5.6Z" fill="#0ea5e9"></path><path d="M3.4 17 Q7.7 15.4 12 17 T20.6 17 V18.4 H3.6Z" fill="#7dd3fc"></path>
+    <path d="M2.2 10.5 L5.3 33.6 H18.7 L21.8 10.5" fill="none" stroke="#475569" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"></path>
+    <path d="M10.8 34 H13.2 V35.4 H10.8Z" fill="#475569"></path><g fill="#0ea5e9"><path d="M12 36 C13.3 38 13.3 39.4 12 39.4 C10.7 39.4 10.7 38 12 36Z"></path><path d="M12 41 C13.3 43 13.3 44.4 12 44.4 C10.7 44.4 10.7 43 12 41Z"></path></g>
+  </svg>
+  <div>{{#items}}<div class="absolute right-10 w-[20rem] border-l-4 border-accent pl-6 [&:nth-child(1)]:top-[4rem] [&:nth-child(2)]:top-[19rem] [&:nth-child(3)]:top-[35rem]"><div class="text-[1.8rem] font-bold leading-tight">{{title}}</div><div class="mt-1 text-xl leading-snug text-muted">{{text}}</div></div>{{/items}}</div>
+</div>

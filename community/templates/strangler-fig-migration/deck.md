@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Legacy replacement
 # Grow the new system around the old one
 No rewrite. No launch night.

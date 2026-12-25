@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Architecture
 # How our app is built
 One page for new teammates

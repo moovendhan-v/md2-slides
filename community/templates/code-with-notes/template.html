@@ -1,0 +1,17 @@
+<div class="flex h-full flex-col gap-7 p-12">
+  <h2 class="font-head text-[2.9rem] font-bold leading-tight tracking-tight">{{title}}</h2>
+  <div class="flex min-h-0 flex-1 gap-9">
+    <div class="flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl bg-[#0b0f17] text-[#e2e8f0]">
+      {{#kicker}}<div class="border-b border-white/10 px-7 py-3 font-mono text-lg text-[#94a3b8]"><i class="ph ph-file-code mr-2"></i>{{kicker}}</div>{{/kicker}}
+      <pre class="flex-1 overflow-hidden whitespace-pre-wrap break-words p-7 font-mono text-[1.3rem] leading-[1.65]">{{code}}</pre>
+    </div>
+    <div class="flex w-[23rem] shrink-0 flex-col justify-center gap-7 [counter-reset:n]">
+      {{#items}}
+      <div class="relative pl-14 [counter-increment:n] before:absolute before:left-0 before:top-0 before:flex before:size-10 before:items-center before:justify-center before:rounded-full before:bg-accent before:text-xl before:font-bold before:text-bg before:content-[counter(n)]">
+        <div class="text-2xl font-bold leading-snug">{{title}}</div>
+        <div class="mt-1 text-lg leading-snug text-muted">{{text}}</div>
+      </div>
+      {{/items}}
+    </div>
+  </div>
+</div>

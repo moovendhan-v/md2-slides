@@ -8,7 +8,12 @@
   },
   "look": {
     "theme": "stone",
-    "accent": "#d97706",
-    "font": "editorial"
+    "accent": "#a8560a",
+    "font": "editorial",
+    "mode": "light",
+    "style": "magazine",
+    "bgColor": "#f5eee0",
+    "textColor": "#2a1a0e",
+    "headingFont": "Cormorant"
   }
 }

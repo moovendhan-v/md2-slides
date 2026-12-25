@@ -1,0 +1,15 @@
+{
+  "name": "CORS, finally explained",
+  "description": "What the red error in the console protects, who sets the rule, why it works in the terminal, and how to fix it on the right side.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#f87171",
+    "headingFont": "DM Sans",
+    "nums": false
+  }
+}

@@ -8,6 +8,11 @@
   },
   "look": {
     "theme": "stone",
-    "accent": "#8b5cf6"
+    "accent": "#8b5cf6",
+    "mode": "light",
+    "style": "notebook",
+    "bgColor": "#faf7ff",
+    "textColor": "#2a1b4d",
+    "headingFont": "Patrick Hand"
   }
 }

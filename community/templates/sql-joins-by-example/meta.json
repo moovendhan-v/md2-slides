@@ -1,0 +1,19 @@
+{
+  "name": "SQL joins by example",
+  "description": "Joins explained with two tiny tables and one question at a time. The room can work out every answer by hand.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#0369a1",
+    "nums": false,
+    "mode": "light",
+    "style": "band",
+    "bgColor": "#f0f9ff",
+    "textColor": "#0c2d48",
+    "headingFont": "Gabarito"
+  }
+}

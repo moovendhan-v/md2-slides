@@ -8,6 +8,11 @@
   },
   "look": {
     "theme": "stone",
-    "accent": "#2563eb"
+    "accent": "#2563eb",
+    "mode": "light",
+    "style": "loud",
+    "bgColor": "#ffe066",
+    "textColor": "#111111",
+    "headingFont": "Atkinson Hyperlegible"
   }
 }

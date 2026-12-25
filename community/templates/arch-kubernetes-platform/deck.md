@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Platform
 # What runs in our cluster
 Services, data and monitoring

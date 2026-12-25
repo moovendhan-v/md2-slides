@@ -1,0 +1,21 @@
+{
+  "name": "Falling blocks",
+  "description": "Work that piles up, as a block game: six blocks that fit together, and one gap. Rows are the pieces of work. For planning and technical debt.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#f43f5e",
+    "font": "grotesk",
+    "nums": false
+  }
+}

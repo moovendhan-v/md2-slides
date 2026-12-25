@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Frontend performance
 # Why does typing feel slow?
 Finding needless renders in React

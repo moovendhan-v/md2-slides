@@ -1,5 +1,6 @@
 "use client";
 
+import { readPad, writePad } from "@/domain/deck/spacing";
 import { useDeck } from "@/app-shell/deck-context";
 import { Section, Seg, SliderRow, Swatch } from "@/components/common/controls";
 import { Icon } from "@/components/common/icon";
@@ -22,7 +23,8 @@ export function SlideTab() {
   const { deck, current, look } = useDeck();
   const actions = useDeckActions();
   const dir = deck.slides[current]?.dir ?? {};
-  const pad = (dir.pad || "").split(/\s+/).map(Number);
+  const pad = readPad(dir.pad, [5.6, 6.4, 5.6, 6.4]);
+  const gap = (dir.gap || "").split(/\s+/).filter(Boolean).map(Number);
   const rows: [string, string, string[]][] = [
     ["Background", "bg", [...BGS, ...GRADIENTS]],
     ["Text color", "color", TEXT],
@@ -63,8 +65,11 @@ export function SlideTab() {
       </Section>
       <SliderRow label="Content zoom" value={+(dir.zoom || 1)} min={0.5} max={1.4} step={0.05} display={`${dir.zoom || 1}×`} onChange={(v) => actions.setDirective("zoom", String(v))} />
       <SliderRow label="Title size" value={+(dir.titleSize || 4.2)} min={2} max={10} step={0.2} display={dir.titleSize ? `${dir.titleSize}cqw` : "auto"} onChange={(v) => actions.setDirective("titleSize", String(v))} />
-      <SliderRow label="Padding vertical" value={pad[0] || 5.6} min={1} max={12} step={0.2} display={dir.pad ? `${pad[0]}cqw` : "auto"} onChange={(v) => actions.setDirective("pad", `${v} ${pad[1] || 6.4}`)} />
-      <SliderRow label="Padding horizontal" value={pad[1] || 6.4} min={1} max={14} step={0.2} display={dir.pad ? `${pad[1] || pad[0]}cqw` : "auto"} onChange={(v) => actions.setDirective("pad", `${pad[0] || 5.6} ${v}`)} />
+      <p className="text-[11px] leading-relaxed text-muted-foreground">Or point at the slide and pull its blue handles.</p>
+      <SliderRow label="Padding vertical" value={pad[0]} min={1} max={12} step={0.2} display={dir.pad ? `${pad[0]}cqw` : "auto"} onChange={(v) => actions.setDirective("pad", writePad([v, pad[1], v, pad[3]]))} />
+      <SliderRow label="Padding horizontal" value={pad[1]} min={1} max={14} step={0.2} display={dir.pad ? `${pad[1]}cqw` : "auto"} onChange={(v) => actions.setDirective("pad", writePad([pad[0], v, pad[2], v]))} />
+      <SliderRow label="Space between blocks" value={gap[0] ?? 1.5} min={0} max={8} step={0.1} display={dir.gap ? `${gap[0]}cqw` : "auto"} onChange={(v) => actions.setDirective("gap", gap[1] === undefined ? `${v}` : `${v} ${gap[1]}`)} />
+      <SliderRow label="Space between columns" value={gap[1] ?? 2.4} min={0} max={12} step={0.2} display={gap[1] === undefined ? "auto" : `${gap[1]}cqw`} onChange={(v) => actions.setDirective("gap", `${gap[0] ?? 1.5} ${v}`)} />
       <button type="button" onClick={actions.resetSlide} className="flex items-center gap-1.5 self-start text-xs text-muted-foreground hover:text-foreground">
         <Icon name="arrow-counter-clockwise" /> Reset slide overrides
       </button>

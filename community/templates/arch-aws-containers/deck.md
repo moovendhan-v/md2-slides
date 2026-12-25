@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ AWS
 # Our service on AWS
 Traffic, data and background jobs

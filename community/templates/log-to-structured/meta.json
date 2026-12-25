@@ -8,7 +8,12 @@
   },
   "look": {
     "theme": "zinc",
-    "accent": "#65a30d",
-    "font": "plex"
+    "accent": "#a3d93a",
+    "font": "plex",
+    "mode": "dark",
+    "style": "console",
+    "bgColor": "#111a05",
+    "textColor": "#f0fbd8",
+    "headingFont": "Share Tech Mono"
   }
 }

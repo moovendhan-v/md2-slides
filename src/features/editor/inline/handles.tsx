@@ -3,20 +3,24 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from "react";
 import { cardGrid, MAX_CARD_H } from "@/domain/deck/card-grid";
 import { columnWidths, rowOptions } from "@/domain/deck/rows";
+import { stepPlace } from "@/domain/source/arrange";
+import { Icon } from "@/components/common/icon";
 import { useBlockActions } from "@/hooks/use-block-actions";
 import { useHistory } from "@/stores/history";
+import { dragBlock } from "../arrange/drag-block";
 import { findPlaces } from "./use-place";
 import type { Target } from "./chosen";
 
 const KNOB = "pointer-events-auto absolute touch-none rounded-full border-2 border-blue-500 bg-white shadow outline-none focus-visible:ring-2 focus-visible:ring-blue-300";
 
 /** One drag, from press to release, as one step to undo. */
-function useDrag(start: (e: PointerEvent) => ((dx: number, dy: number) => void) | null) {
-  const move = useRef<{ x: number; y: number; run: (dx: number, dy: number) => void } | null>(null);
+export function usePull(start: (e: PointerEvent) => ((dx: number, dy: number, shift: boolean) => void) | null, onEnd?: () => void) {
+  const move = useRef<{ x: number; y: number; run: (dx: number, dy: number, shift: boolean) => void } | null>(null);
   const end = () => {
     if (!move.current) return;
     move.current = null;
     useHistory.getState().setGroup(null);
+    onEnd?.();
   };
   return {
     onPointerDown: (e: PointerEvent<HTMLElement>) => {
@@ -24,11 +28,13 @@ function useDrag(start: (e: PointerEvent) => ((dx: number, dy: number) => void) 
       e.stopPropagation();
       const run = start(e);
       if (!run) return;
+      // Out of the Markdown, whose own undo doesn't know what is changed from here.
+      if (document.activeElement instanceof HTMLTextAreaElement) document.activeElement.blur();
       e.currentTarget.setPointerCapture(e.pointerId);
       useHistory.getState().setGroup(`drag ${Date.now()}`);
       move.current = { x: e.clientX, y: e.clientY, run };
     },
-    onPointerMove: (e: PointerEvent) => move.current?.run(e.clientX - move.current.x, e.clientY - move.current.y),
+    onPointerMove: (e: PointerEvent) => move.current?.run(e.clientX - move.current.x, e.clientY - move.current.y, e.shiftKey),
     onPointerUp: end,
     onPointerCancel: end,
     onLostPointerCapture: end,
@@ -49,7 +55,7 @@ export function CardHandle({ at }: { at: Target }) {
   // Always the newest, as the drag outlives a render.
   const latest = useRef(set);
   latest.current = set;
-  const drag = useDrag(() => {
+  const drag = usePull(() => {
     const el = findPlaces((b.source ?? b).line, undefined, row)?.row;
     if (!el) return null;
     const r = el.getBoundingClientRect();
@@ -78,7 +84,7 @@ export function CardHandle({ at }: { at: Target }) {
 export function ImageHandle({ at }: { at: Target }) {
   const { setImage } = useBlockActions();
   const b = at.block!;
-  const drag = useDrag(() => {
+  const drag = usePull(() => {
     const el = findPlaces(b.line, undefined, undefined)?.block;
     const img = el?.querySelector("[data-image]");
     if (!el || !img) return null;
@@ -111,7 +117,7 @@ function ColumnHandle({ at, col, x }: { at: Target; col: number; x: number }) {
   };
   const latest = useRef(share);
   latest.current = share;
-  const drag = useDrag(() => {
+  const drag = usePull(() => {
     const el = findPlaces((b.source ?? b).line, undefined, undefined)?.block;
     if (!el) return null;
     const unit = el.getBoundingClientRect().width / widths.reduce((a, w) => a + w, 0);
@@ -135,6 +141,38 @@ function ColumnHandle({ at, col, x }: { at: Target; col: number; x: number }) {
       style={{ left: x }}
     >
       <span className="h-full w-0.5 rounded-full bg-transparent transition-colors group-hover:bg-blue-500 group-focus-visible:bg-blue-500 group-active:bg-blue-500" />
+    </button>
+  );
+}
+
+const STEP = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" } as const;
+
+/** Hold of a block, to drag it to another place, or move it with the arrow keys. */
+export function Grip({ at }: { at: Target }) {
+  const { move } = useBlockActions();
+  const b = at.block!;
+  return (
+    <button
+      type="button"
+      aria-label="Move this block"
+      title="Drag to move this block (or use the arrow keys)"
+      onPointerDown={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.currentTarget.focus({ preventScroll: true });
+        dragBlock(e.nativeEvent, b, move);
+      }}
+      onKeyDown={(e) => {
+        const dir = STEP[e.key as keyof typeof STEP];
+        if (!dir) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const step = stepPlace(at.slide, b, dir);
+        if (step) move(b, step.place, step.target);
+      }}
+      className="pointer-events-auto absolute top-1/2 -left-3 grid h-9 w-5 -translate-y-1/2 cursor-grab touch-none place-items-center rounded-md bg-blue-500 text-white shadow outline-none hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-300 active:cursor-grabbing"
+    >
+      <Icon name="dots-six-vertical" className="text-base" />
     </button>
   );
 }

@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Now in beta
 # The Payments API
 Accept payments with three lines of code.

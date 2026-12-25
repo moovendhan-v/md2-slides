@@ -1,0 +1,15 @@
+{
+  "name": "Load balancing explained",
+  "description": "Who gets the next request? Round robin, least busy, hashing, health checks and what goes wrong. A night drive in neon.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#f0abfc",
+    "font": "grotesk",
+    "nums": false
+  }
+}

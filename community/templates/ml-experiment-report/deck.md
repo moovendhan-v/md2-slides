@@ -1,7 +1,6 @@
 ---
 model: churn-v3
 ---
-<!-- layout: center -->
 ^ Experiment report
 # Can we predict who will cancel?
 Results for `${model}`

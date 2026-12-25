@@ -1,0 +1,22 @@
+{
+  "name": "Film poster",
+  "description": "A title slide like a cinema poster: tagline on top, the big title, and the people as the credits (their job, then their name).",
+  "category": "Title",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "image",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "night",
+    "accent": "#fb923c",
+    "font": "grotesk",
+    "nums": false
+  }
+}

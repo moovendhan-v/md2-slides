@@ -9,6 +9,11 @@
   "look": {
     "theme": "slate",
     "accent": "#22d3ee",
-    "font": "mono"
+    "font": "mono",
+    "mode": "dark",
+    "style": "peaks",
+    "bgColor": "#04222a",
+    "textColor": "#dcfbff",
+    "headingFont": "Sarala"
   }
 }

@@ -1,0 +1,12 @@
+<div class="flex h-full items-center gap-14 p-10">
+  <div class="flex flex-1 flex-col gap-6">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head text-[3.5rem] font-bold leading-[1.05] tracking-tight">{{title}}</h2>{{#body}}<p class="text-2xl leading-relaxed text-muted">{{body}}</p>{{/body}}</div>
+  <div class="relative h-[37rem] w-[46rem] shrink-0">
+    <svg class="absolute inset-0 h-full w-full" viewBox="0 0 92 74" stroke="var(--bg)" stroke-width=".9" stroke-linejoin="round" aria-hidden="true">
+      <path d="M1 1 H46 V14 C46 14 54 11 54 18.5 C54 26 46 23 46 23 V37 H28 C28 37 31 45 23.5 45 C16 45 19 37 19 37 H1Z" fill="#2563eb"></path>
+      <path d="M46 1 H91 V37 H73 C73 37 76 29 68.5 29 C61 29 64 37 64 37 H46 V23 C46 23 54 26 54 18.5 C54 11 46 14 46 14Z" fill="#db2777"></path>
+      <path d="M1 37 H19 C19 37 16 45 23.5 45 C31 45 28 37 28 37 H46 V51 C46 51 38 48 38 55.5 C38 63 46 60 46 60 V73 H1Z" fill="#d97706"></path>
+      <path d="M46 37 H64 C64 37 61 29 68.5 29 C76 29 73 37 73 37 H91 V73 H46 V60 C46 60 38 63 38 55.5 C38 48 46 51 46 51Z" fill="#059669"></path>
+    </svg>
+    {{#items}}<div class="absolute w-[17rem] text-white [&:nth-child(2)]:left-[2.4rem] [&:nth-child(2)]:top-[2.2rem] [&:nth-child(3)]:left-[28.2rem] [&:nth-child(3)]:top-[2.2rem] [&:nth-child(4)]:left-[2.4rem] [&:nth-child(4)]:top-[23.6rem] [&:nth-child(5)]:left-[25.8rem] [&:nth-child(5)]:top-[23.6rem]"><i class="ph {{icon}} text-5xl"></i><div class="mt-2 text-[1.7rem] font-bold leading-tight">{{title}}</div><div class="mt-1 text-lg leading-snug">{{text}}</div></div>{{/items}}
+  </div>
+</div>

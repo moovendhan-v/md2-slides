@@ -1,0 +1,8 @@
+<div class="relative flex h-full flex-col items-center justify-between overflow-hidden bg-[#0a0118] px-16 py-11 text-white">
+  <div class="absolute inset-x-0 bottom-0 h-[15rem] bg-[linear-gradient(transparent,rgba(217,70,239,.35)),repeating-linear-gradient(90deg,transparent_0_4.9rem,#a21caf_4.9rem_5rem),repeating-linear-gradient(0deg,#a21caf_0_.1rem,transparent_.1rem_2.5rem)] [mask-image:linear-gradient(transparent,#000)] opacity-60"></div>
+  <div class="relative text-center">{{#kicker}}<div class="text-2xl text-[#67e8f9]">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-4 text-[3.3rem] leading-tight text-[#fde047] [text-shadow:.35rem_.35rem_0_#be185d]">{{title}}</h2></div>
+  <div class="relative flex w-[58rem] flex-col gap-3 font-mono text-[2rem] uppercase [counter-reset:r]">
+    {{#items}}<div class="flex items-baseline gap-8 text-[#f0abfc] [counter-increment:r] before:w-14 before:text-right before:content-[counter(r)'.'] first:text-[2.5rem] first:text-[#fde047] [&:nth-child(2)]:text-[#67e8f9] [&:nth-child(3)]:text-[#86efac]"><span class="min-w-0 flex-1 truncate">{{title}}</span><span class="whitespace-nowrap">{{text}}</span></div>{{/items}}
+  </div>
+  <div class="relative text-2xl text-white/80">{{#body}}{{body}}{{/body}}{{^body}}Insert coin to continue{{/body}}</div>
+</div>

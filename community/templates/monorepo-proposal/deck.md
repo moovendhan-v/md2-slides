@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Proposal
 # One repository instead of eleven
 And what it would cost us

@@ -1,0 +1,22 @@
+{
+  "name": "Video player page",
+  "description": "Your slide inside a video player, with a progress bar and chapters below it. For demos and recordings. Rows are the chapters; the first is playing.",
+  "category": "Client",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]",
+    "code"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#ef4444",
+    "font": "grotesk",
+    "nums": false
+  }
+}

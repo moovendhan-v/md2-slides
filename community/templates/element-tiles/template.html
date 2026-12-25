@@ -1,0 +1,17 @@
+<div class="flex h-full flex-col gap-7 p-12">
+  <div class="flex items-end justify-between gap-10">
+    <div>
+      {{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}
+      <h2 class="font-head mt-1 text-5xl font-bold tracking-tight">{{title}}</h2>
+    </div>
+    {{#body}}<p class="max-w-[28rem] text-right text-xl leading-snug text-muted">{{body}}</p>{{/body}}
+  </div>
+  <div class="grid min-h-0 flex-1 auto-rows-fr grid-cols-5 gap-3 [counter-reset:el]">
+    {{#items}}
+    <div class="relative flex min-h-0 flex-col justify-end bg-[#a7f3d0] p-5 text-[#0a0a0a] [counter-increment:el] before:absolute before:right-5 before:top-4 before:text-xl before:content-[counter(el)] [&:nth-child(5n+2)]:bg-[#bae6fd] [&:nth-child(5n+3)]:bg-[#fde68a] [&:nth-child(5n+4)]:bg-[#fecdd3] [&:nth-child(5n)]:bg-[#ddd6fe]">
+      <div class="font-head text-6xl font-bold leading-none tracking-tight">{{title}}</div>
+      <div class="mt-2 truncate text-xl font-medium">{{text}}</div>
+    </div>
+    {{/items}}
+  </div>
+</div>

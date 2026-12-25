@@ -1,0 +1,22 @@
+{
+  "name": "Falling dominoes",
+  "description": "One small thing falls, and the rest follows: for incidents, dependencies or habits. Four or five rows, the first one starts it.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#dc2626",
+    "font": "grotesk",
+    "nums": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Neon road page",
+  "description": "A sunset with a striped sun over a glowing grid. Rows are neon signs above the road. For keynotes, launches and explaining traffic.",
+  "category": "Creative",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]",
+    "code"
+  ],
+  "look": {
+    "theme": "night",
+    "accent": "#f0abfc",
+    "font": "grotesk",
+    "nums": false
+  }
+}

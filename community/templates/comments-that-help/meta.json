@@ -1,0 +1,16 @@
+{
+  "name": "Comments that help",
+  "description": "When a comment is worth it, when a better name does the job, and how to write the one line somebody will thank you for.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#b45309",
+    "headingFont": "Newsreader",
+    "nums": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "System design interview",
+  "description": "A 45-minute interview from start to finish, on a whiteboard: ask, count, draw, go deep and name the weak spots. The example is a link shortener.",
+  "category": "Architecture",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#2563eb",
+    "font": "grotesk",
+    "nums": false
+  }
+}

@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ HTTP
 # Cache-Control in plain words
 Which header does what

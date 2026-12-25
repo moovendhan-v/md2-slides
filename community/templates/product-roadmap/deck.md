@@ -2,7 +2,6 @@
 product: Relay
 year: 2027
 ---
-<!-- layout: center -->
 ^ Roadmap ${year}
 # Where ${product} is going
 Our bets for the next four quarters.

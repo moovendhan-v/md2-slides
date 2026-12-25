@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Engineering strategy
 # Fewer systems, better run
 The next twelve months

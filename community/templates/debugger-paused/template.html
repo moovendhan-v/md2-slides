@@ -1,0 +1,19 @@
+<div class="flex h-full flex-col gap-6 p-11">
+  <div class="flex items-center gap-6">
+    <h2 class="font-head flex-1 text-[2.9rem] font-bold leading-tight tracking-tight">{{title}}</h2>
+    <div class="flex items-center gap-5 rounded-full bg-panel px-6 py-3 text-2xl"><i class="ph ph-play text-[#22c55e]"></i><i class="ph ph-arrow-bend-up-right"></i><i class="ph ph-arrow-line-down"></i><i class="ph ph-arrow-line-up"></i><i class="ph ph-stop text-[#ef4444]"></i></div>
+  </div>
+  <div class="flex min-h-0 flex-1 overflow-hidden rounded-2xl border border-[#334155] bg-[#0b1120] text-[#e2e8f0]">
+    <div class="flex min-w-0 flex-1 flex-col">
+      <div class="flex items-center gap-3 bg-accent px-6 py-2.5 text-xl font-semibold text-[#1c1206]"><i class="ph ph-pause"></i>Paused{{#kicker}} in {{kicker}}{{/kicker}}</div>
+      <pre class="flex-1 overflow-hidden whitespace-pre-wrap break-words p-7 font-mono text-[1.35rem] leading-[1.7]">{{code}}</pre>
+    </div>
+    <div class="flex w-[27rem] shrink-0 flex-col border-l border-[#334155] bg-[#111a2e]">
+      <div class="px-6 py-3 text-lg font-semibold text-[#94a3b8]">Variables</div>
+      <div class="flex flex-col font-mono text-xl">
+        {{#items}}<div class="flex justify-between gap-5 border-t border-[#1e293b] px-6 py-3 last:bg-accent/20"><span class="text-[#93c5fd]">{{title}}</span><span class="text-right text-[#fdba74]">{{text}}</span></div>{{/items}}
+      </div>
+      {{#body}}<p class="mt-auto border-t border-[#334155] px-6 py-5 text-lg leading-snug text-[#cbd5e1]">{{body}}</p>{{/body}}
+    </div>
+  </div>
+</div>

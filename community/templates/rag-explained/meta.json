@@ -9,6 +9,10 @@
   "look": {
     "theme": "night",
     "accent": "#a78bfa",
-    "bg": "spotlight"
+    "mode": "dark",
+    "style": "notebook",
+    "bgColor": "#1d1733",
+    "textColor": "#f1edff",
+    "headingFont": "Caveat"
   }
 }

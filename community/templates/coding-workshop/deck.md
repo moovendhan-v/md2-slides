@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Bring your laptop
 # Build a URL shortener in 90 minutes
 No experience with servers needed

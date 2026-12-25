@@ -1,0 +1,15 @@
+<div class="group/r relative h-full overflow-hidden bg-white bg-[linear-gradient(#dbeafe_.1rem,transparent_.1rem),linear-gradient(90deg,#dbeafe_.1rem,transparent_.1rem)] bg-[size:2rem_2rem] text-[#1e3a8a]">
+  <div class="absolute inset-y-0 left-[8rem] w-[.2rem] bg-[#fca5a5]"></div>
+  <div class="absolute inset-y-0 left-[2.4rem] flex flex-col justify-around"><span class="size-8 rounded-full bg-[#cbd5e1] shadow-inner"></span><span class="size-8 rounded-full bg-[#cbd5e1] shadow-inner"></span><span class="size-8 rounded-full bg-[#cbd5e1] shadow-inner"></span></div>
+  <div class="flex h-full flex-col justify-center pb-10 pl-[11rem] pr-12 pt-10 group-has-[.it]/r:justify-start">
+    {{#kicker}}<div class="text-2xl italic text-[#dc2626]">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head mt-2 text-[6rem] font-bold leading-none tracking-tight group-has-[.it]/r:text-[3.2rem]"><span class="bg-[linear-gradient(transparent_62%,#fef08a_62%)]">{{title}}</span></h2>
+    {{#body}}<p class="font-head mt-6 max-w-[56rem] text-[1.9rem] italic leading-snug group-has-[.it]/r:mt-3 group-has-[.it]/r:text-[1.5rem]">{{body}}</p>{{/body}}
+    <div class="mt-9 hidden min-h-0 flex-1 items-center gap-10 group-has-[.it]/r:flex">
+      {{#code}}<div class="it relative min-w-0 flex-[1.7] -rotate-1 border border-[#e2e8f0] bg-[#fffdf5] p-8 pt-10 shadow-xl"><span class="absolute -top-4 left-1/2 h-8 w-40 -translate-x-1/2 rotate-2 bg-[#fde68a]/80"></span><pre class="overflow-hidden whitespace-pre-wrap font-mono text-[1.45rem] leading-[1.65] text-[#0f172a]">{{code}}</pre></div>{{/code}}
+      <div class="flex min-w-0 flex-1 flex-col gap-6">
+        {{#items}}<div class="it flex gap-5"><i class="ph ph-arrow-right mt-1 shrink-0 text-3xl text-[#dc2626]"></i><div><div class="font-head text-[1.8rem] font-bold leading-tight">{{title}}</div><div class="mt-1 text-[1.4rem] leading-snug text-[#475569]">{{text}}</div></div></div>{{/items}}
+      </div>
+    </div>
+  </div>
+</div>

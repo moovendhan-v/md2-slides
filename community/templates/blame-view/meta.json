@@ -1,0 +1,22 @@
+{
+  "name": "Who wrote this line?",
+  "description": "Code next to who wrote each line and why, like the blame view of an editor. Rows are the reason and the line of code. Up to eight.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#9333ea",
+    "font": "grotesk",
+    "nums": false
+  }
+}

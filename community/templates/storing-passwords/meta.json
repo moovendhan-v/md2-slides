@@ -1,0 +1,15 @@
+{
+  "name": "How to store a password",
+  "description": "Four attempts, from plain text to a slow hash with salt. What each one gives away on a bad day, and what to use now.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#fb7185",
+    "headingFont": "Bricolage Grotesque",
+    "nums": false
+  }
+}

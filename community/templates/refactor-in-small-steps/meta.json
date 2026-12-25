@@ -1,0 +1,19 @@
+{
+  "name": "Refactoring in small steps",
+  "description": "One messy function, cleaned up in front of the audience in four safe steps, with the tests green after each of them.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#7c3aed",
+    "nums": false,
+    "mode": "light",
+    "style": "bricks",
+    "bgColor": "#f7f3ff",
+    "textColor": "#2b1460",
+    "headingFont": "Crete Round"
+  }
+}

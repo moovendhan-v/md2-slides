@@ -1,0 +1,16 @@
+{
+  "name": "Naming things",
+  "description": "The hard problem, made a little easier: seven small rules, with names before and after, and a game to play with your team.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#be185d",
+    "headingFont": "Fraunces",
+    "nums": false
+  }
+}

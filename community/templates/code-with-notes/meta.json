@@ -1,0 +1,21 @@
+{
+  "name": "Code with numbered notes",
+  "description": "Real code on the left, and up to four numbered notes beside it. Put (1), (2)… in comments of the code to point at a line. The kicker is the file name.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "code",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#38bdf8",
+    "font": "grotesk",
+    "nums": false
+  }
+}

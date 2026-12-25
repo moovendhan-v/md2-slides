@@ -1,0 +1,22 @@
+{
+  "name": "Weather forecast for a release",
+  "description": "The next days as a weather report: what will be calm, and where it may storm. Three to five rows: a weather icon, the day, and what to expect.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#0ea5e9",
+    "font": "grotesk",
+    "nums": false
+  }
+}

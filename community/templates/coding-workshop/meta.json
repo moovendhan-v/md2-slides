@@ -9,6 +9,11 @@
   "look": {
     "theme": "night",
     "accent": "#34d399",
-    "font": "mono"
+    "font": "mono",
+    "mode": "dark",
+    "style": "console",
+    "bgColor": "#031a13",
+    "textColor": "#d6ffee",
+    "headingFont": "VT323"
   }
 }

@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Containers
 # From 1.2 GB to 84 MB
 An image diet in four steps

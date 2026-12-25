@@ -1,0 +1,22 @@
+<div class="relative h-full overflow-hidden bg-[#3b1f24] text-[#f7efe2]">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_52%_72%_at_36%_40%,rgba(255,226,170,.34),transparent_72%)]"></div>
+  <div class="absolute inset-x-0 bottom-0 h-[6.2rem] border-t-[.8rem] border-[#2a1418] bg-[linear-gradient(180deg,#6b4428,#3f2614)]"></div>
+  <div class="absolute left-[8rem] top-[4.6rem] h-[29.5rem] w-[41rem] bg-[linear-gradient(135deg,#f3dc8c,#a17a1b_40%,#f3dc8c_62%,#7c5a10)] p-6 shadow-[0_2rem_4rem_rgba(0,0,0,.6)]">
+    <div class="h-full w-full overflow-hidden bg-[#f5ecd7] p-5 shadow-[inset_0_0_1.2rem_rgba(0,0,0,.45)]">
+      {{#image}}<img src="{{image}}" alt="" class="h-full w-full object-cover">{{/image}}
+      {{^image}}
+      <svg class="h-full w-full" viewBox="0 0 68 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="68" height="46" fill="#1e3a5f"></rect><circle cx="49" cy="15" r="9" fill="#f2b134"></circle>
+        <path d="M0 30 Q17 18 34 29 T68 25 V46 H0Z" fill="#d1495b"></path><path d="M0 37 Q20 28 38 37 T68 34 V46 H0Z" fill="#edae49"></path>
+        <rect x="9" y="7" width="11" height="26" fill="#f5ecd7"></rect><rect x="20" y="13" width="7" height="20" fill="#66a182"></rect><path d="M9 7 L14.5 1 L20 7Z" fill="#d1495b"></path>
+      </svg>
+      {{/image}}
+    </div>
+  </div>
+  <div class="absolute right-[6rem] top-[10rem] w-[20rem] bg-[#faf6ec] p-7 text-[#2b2118] shadow-xl">
+    {{#kicker}}<div class="text-lg italic text-[#7a6a55]">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head mt-1 text-4xl font-bold leading-tight">{{title}}</h2>
+    {{#body}}<p class="mt-3 text-lg leading-relaxed">{{body}}</p>{{/body}}
+    <div class="mt-4 flex flex-col gap-1.5">{{#items}}<div class="flex justify-between gap-4 border-t border-[#ddd0b8] pt-1.5 text-base"><span class="text-[#7a6a55]">{{title}}</span><span class="text-right font-semibold">{{text}}</span></div>{{/items}}</div>
+  </div>
+</div>

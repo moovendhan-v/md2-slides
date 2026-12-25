@@ -184,8 +184,8 @@ export function CardsBlock({ block }: { block: Block }) {
   const rows = block.rows ?? [];
   const { cols, cards } = cardGrid(block);
   const glassy = s === "glass" || base.glass;
-  const bg = s === "outline" ? "transparent" : s === "glass" && !base.glass ? (base.mode === "dark" ? "rgba(255,255,255,.06)" : "rgba(255,255,255,.6)") : glassy ? base.card.bg : base.panel;
-  const ring = s === "outline" ? `inset 0 0 0 1px ${base.rule}` : glassy ? (s === "glass" && !base.glass ? `inset 0 0 0 1px ${base.ink}.14)` : base.card.ring) : `inset 0 0 0 1px ${base.rule}`;
+  const bg = s === "outline" ? "transparent" : s === "glass" && !base.glass ? (base.mode === "dark" ? "rgba(255,255,255,.06)" : "rgba(255,255,255,.6)") : glassy || base.style ? base.card.bg : base.panel;
+  const ring = s === "outline" ? `inset 0 0 0 1px ${base.rule}` : glassy ? (s === "glass" && !base.glass ? `inset 0 0 0 1px ${base.ink}.14)` : base.card.ring) : base.style ? base.card.ring : `inset 0 0 0 1px ${base.rule}`;
   const quote = isQuote(block);
   // Quotes beside each other without boxes, a line between them.
   const lines = s === "quoteLines";

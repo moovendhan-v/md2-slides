@@ -8,6 +8,11 @@
   },
   "look": {
     "theme": "night",
-    "accent": "#818cf8"
+    "accent": "#818cf8",
+    "mode": "dark",
+    "style": "skyline",
+    "bgColor": "#13123a",
+    "textColor": "#ecebff",
+    "headingFont": "Titillium Web"
   }
 }

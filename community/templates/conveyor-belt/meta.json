@@ -1,0 +1,22 @@
+{
+  "name": "Conveyor belt",
+  "description": "Boxes on a belt that pass one station after another. Four or five rows: an icon, the station, and what it does to the box.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#f59e0b",
+    "font": "grotesk",
+    "nums": false
+  }
+}

@@ -1,0 +1,12 @@
+<div class="relative h-full overflow-hidden">
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" fill="none" aria-hidden="true">
+    <g stroke="var(--fg)" stroke-opacity=".16" stroke-width=".14"><circle cx="30" cy="54" r="17"></circle><circle cx="30" cy="54" r="24.5"></circle><circle cx="30" cy="54" r="32"></circle><circle cx="30" cy="54" r="40"></circle><circle cx="30" cy="54" r="48.5"></circle></g>
+    <circle cx="30" cy="54" r="14" fill="var(--accent)" fill-opacity=".18"></circle><circle cx="30" cy="54" r="11.5" fill="var(--accent)"></circle>
+    <g fill="var(--fg)" fill-opacity=".5"><circle cx="5" cy="17" r=".12"></circle><circle cx="72" cy="6" r=".14"></circle><circle cx="50" cy="4" r=".1"></circle><circle cx="76" cy="24" r=".1"></circle><circle cx="8" cy="40" r=".12"></circle><circle cx="64" cy="14" r=".1"></circle></g>
+    <circle cx="33.5" cy="37.4" r="1.4" fill="#f87171"></circle><circle cx="43.5" cy="33.6" r="1.7" fill="#60a5fa"></circle><circle cx="52" cy="30.7" r="1.2" fill="#a78bfa"></circle><circle cx="62.5" cy="30.7" r="2.2" fill="#34d399"></circle><circle cx="38" cy="6.2" r="1.7" fill="#f472b6"></circle>
+  </svg>
+  <div class="absolute left-12 top-10 w-[27rem]">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-[3.3rem] font-bold leading-[1.05] tracking-tight">{{title}}</h2>{{#body}}<p class="mt-4 text-xl leading-relaxed text-muted">{{body}}</p>{{/body}}</div>
+  <div class="absolute right-8 top-7 flex w-[27rem] flex-col gap-3 rounded-2xl bg-panel p-5">
+    {{#items}}<div class="group flex gap-4"><span class="mt-2 size-4 shrink-0 rounded-full bg-[#f87171] group-[:nth-child(2)]:bg-[#60a5fa] group-[:nth-child(3)]:bg-[#a78bfa] group-[:nth-child(4)]:bg-[#34d399] group-[:nth-child(5)]:bg-[#f472b6]"></span><div><div class="text-[1.45rem] font-bold leading-tight">{{title}}</div><div class="text-lg leading-snug text-muted">{{text}}</div></div></div>{{/items}}
+  </div>
+</div>

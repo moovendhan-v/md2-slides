@@ -1,0 +1,9 @@
+<div class="flex h-full flex-col justify-between bg-[linear-gradient(165deg,#0369a1,#38bdf8_70%,#bae6fd)] p-12 text-white">
+  <div class="flex items-start justify-between gap-10"><div>{{#kicker}}<div class="text-2xl font-medium">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-[4.2rem] font-bold leading-none tracking-tight">{{title}}</h2>{{#body}}<p class="mt-5 max-w-[42rem] text-2xl leading-snug">{{body}}</p>{{/body}}</div>
+  <svg class="h-[12rem] w-[17rem] shrink-0" viewBox="0 0 34 24" aria-hidden="true"><circle cx="22" cy="9" r="7.5" fill="#fde047"></circle><path d="M7 22 A5 5 0 0 1 7.6 12 A7 7 0 0 1 20.6 11.4 A5.4 5.4 0 0 1 25 22Z" fill="#fff"></path></svg></div>
+  <div class="flex gap-4">
+    {{#items}}
+    <div class="flex flex-1 flex-col gap-3 rounded-3xl bg-[#082f49]/55 p-7 has-[.ph-cloud-lightning]:bg-[#1e1b4b]"><i class="ph {{icon}} text-[4rem] [&.ph-sun]:text-[#fde047] [&.ph-cloud-lightning]:text-[#fde047]"></i><div class="mt-3 text-[1.7rem] font-bold leading-tight">{{title}}</div><div class="text-xl leading-snug text-[#e0f2fe]">{{text}}</div></div>
+    {{/items}}
+  </div>
+</div>

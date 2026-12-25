@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ At home
 # A house that runs without the internet
 Every part, and how it talks

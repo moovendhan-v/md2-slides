@@ -1,0 +1,21 @@
+{
+  "name": "Chat conversation",
+  "description": "Tell it as messages: rows alternate between the two people, who speaks and what they say. Good for user stories. Up to five.",
+  "category": "Product",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#2563eb",
+    "nums": false
+  }
+}

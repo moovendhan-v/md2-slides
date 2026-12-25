@@ -13,6 +13,8 @@ interface UiState {
   customOpen: boolean;
   /** Comments of the team, in the place of the design panel. */
   commentsOpen: boolean;
+  /** The elements to drag onto a slide, in the same place. */
+  partsOpen: boolean;
   customTab: CustomTab;
   /** Narrow screens show one pane at a time. */
   pane: "editor" | "preview";
@@ -33,6 +35,8 @@ interface UiState {
   toggleSidebar: () => void;
 }
 
+const PANELS = ["customOpen", "commentsOpen", "partsOpen"] as const;
+
 export const useUi = create<UiState>((set) => ({
   view: "repo",
   repoView: null,
@@ -40,6 +44,7 @@ export const useUi = create<UiState>((set) => ({
   sidebarWide: true,
   customOpen: true,
   commentsOpen: false,
+  partsOpen: false,
   customTab: "style",
   pane: "editor",
   sourceOn: true,
@@ -52,7 +57,10 @@ export const useUi = create<UiState>((set) => ({
   setView: (view, repoView) => set((s) => ({ view, repoView: repoView === undefined ? s.repoView : repoView, sidebarOpen: s.width > 760 && view !== "editor" && s.sidebarWide })),
   toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen, ...(s.view !== "editor" && s.width > 760 ? { sidebarWide: !s.sidebarOpen } : {}) })),
   // One panel beside the slides at a time.
-  set: (patch) => set({ ...patch, ...(patch.customOpen ? { commentsOpen: false } : patch.commentsOpen ? { customOpen: false } : {}) }),
+  set: (patch) => {
+    const opened = PANELS.find((p) => patch[p]);
+    set({ ...patch, ...(opened && Object.fromEntries(PANELS.filter((p) => p !== opened).map((p) => [p, false]))) });
+  },
   openModal: (modal) => set({ modal }),
   closeModal: () => set({ modal: null }),
 }));

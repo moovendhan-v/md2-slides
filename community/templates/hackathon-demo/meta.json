@@ -8,8 +8,12 @@
   },
   "look": {
     "theme": "night",
-    "accent": "#ec4899",
-    "bg": "mesh",
-    "font": "grotesk"
+    "accent": "#db2777",
+    "font": "grotesk",
+    "mode": "light",
+    "style": "loud",
+    "bgColor": "#fbcfe8",
+    "textColor": "#1a0a14",
+    "headingFont": "Dela Gothic One"
   }
 }

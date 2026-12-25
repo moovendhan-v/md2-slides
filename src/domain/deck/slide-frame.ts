@@ -31,6 +31,11 @@ export interface SlideFrame {
   fg: string;
   titleColor: string;
   pad: string;
+  /** Space between blocks, and between columns. */
+  blockGap: string;
+  columnGap: string;
+  /** Share of the width each column gets; empty: all the same. */
+  columns: number[];
   zoom: number;
   justify: string;
   align: string;
@@ -94,16 +99,28 @@ function mediaPad(lay: string, dir: Record<string, string>): string | undefined 
   }[lay];
 }
 
+/** Widths from `cols: 60 40`, when there is one for each column. */
+export function columnShares(cols: string | undefined, count: number): number[] {
+  const w = (cols ?? "").split(/[\s/,]+/).filter(Boolean).map(Number);
+  return count > 1 && w.length === count && w.every((x) => x >= 5 && x <= 100) ? w : [];
+}
+
+const space = (v: string | undefined, or: number) => (v !== undefined && +v >= 0 && +v <= 20 ? +v : or);
+
 export function slideFrame(sl: Slide, idx: number, look: Look, animate: boolean): SlideFrame {
   const dir = sl.dir || {};
   const nb = blockCount(sl);
-  const lay = sl.layout || (!nb ? (idx === 0 ? "center" : "statement") : "left");
+  const cover = idx === 0 && !nb && !sl.layout ? look.style?.cover : undefined;
+  const lay = sl.layout || (!nb ? (idx === 0 && !cover ? "center" : "statement") : "left");
   const isMedia = MEDIA_LAYOUTS.includes(lay);
   const center = lay === "center";
-  const multi = sl.groups.filter((g) => g.length).length > 1;
+  const count = sl.groups.filter((g) => g.length).length;
+  const [gap, between] = (dir.gap ?? "").split(/\s+/).filter(Boolean);
+  const multi = count > 1;
   const full = lay === "image-full";
+  const align = dir.align || (isMedia ? undefined : look.style?.align);
   const bg = dir.bg ? ((/^(https?:|\.|\/|data:|blob:)/.test(dir.bg) || isRepoImage(dir.bg)) ? `linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url("${dir.bg.replace(/["\\\n]/g, encodeURIComponent)}") center/cover` : dir.bg) : look.bgCss;
-  const base = !nb ? (lay === "statement" ? 5.6 : 6.6) : nb > 2 || multi ? 3.4 : 4.2;
+  const base = !nb ? (lay === "statement" && !cover ? 5.6 : 6.6) : nb > 2 || multi ? 3.4 : 4.2;
   const anim = animate ? dir.animate || look.anim : "none";
   return {
     layout: lay,
@@ -112,10 +129,13 @@ export function slideFrame(sl: Slide, idx: number, look: Look, animate: boolean)
     fg: dir.color || (full ? "#fafafa" : look.fg),
     titleColor: dir.titleColor || dir.color || (full ? "#fafafa" : look.fg),
     pad: dir.pad ? dir.pad.split(/\s+/).map((x) => x + "cqw").join(" ") : mediaPad(lay, dir) || look.pad,
+    blockGap: space(gap, 1.5) + "cqw",
+    columnGap: space(between, 2.4) + "cqw",
+    columns: columnShares(dir.cols, count),
     zoom: +dir.zoom || 1,
-    justify: nb && !isMedia ? "flex-start" : "center",
-    align: dir.align === "right" ? "flex-end" : dir.align === "center" || center ? "center" : "flex-start",
-    textAlign: (dir.align as SlideFrame["textAlign"]) || (center ? "center" : "left"),
+    justify: nb && !isMedia ? (look.style?.justify ?? "flex-start") : cover ?? "center",
+    align: align === "right" ? "flex-end" : align === "center" || center ? "center" : "flex-start",
+    textAlign: (align as SlideFrame["textAlign"]) || (center ? "center" : "left"),
     titleSize: dir.titleSize ? dir.titleSize + "cqw" : (base * look.titleScale).toFixed(2) + "cqw",
     titleMax: nb ? "100%" : "86%",
     media: isMedia ? mediaFrame(lay, dir, look) : null,

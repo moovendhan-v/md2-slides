@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Integration guide
 # We call you
 Receiving webhooks from our platform

@@ -1,3 +1,4 @@
+import { STYLES } from "@/domain/deck/styles";
 import { ANIM_TEMPLATES, ANIMS, BGS, FONTS, LAYOUTS, PALETTES, TRANSITIONS } from "@/domain/deck/constants";
 import { tileIcon } from "@/domain/arch/icon";
 import { parseArch, type ArchItem } from "@/domain/arch/parse";
@@ -75,6 +76,7 @@ const DECK_KEYS: [string, string, readonly string[] | null][] = [
   ["theme", "Colours", Object.keys(PALETTES)],
   ["mode", "Dark or light", ["dark", "light"]],
   ["accent", "Accent colour, e.g. #60a5fa", null],
+  ["style", "A whole design in one word", STYLES],
   ["bg", "Background", BGS],
   ["bgColor", "Own background colour", null],
   ["textColor", "Own text colour", null],

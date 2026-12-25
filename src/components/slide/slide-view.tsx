@@ -55,6 +55,8 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
         env.opts.onChoose!({ line: slide.startLine, part: name }, index);
       },
     };
+  // A slide with colours of its own keeps them.
+  const styled = slide.dir.bg || slide.dir.color ? null : look.style;
   const hasBlocks = slide.groups.some((g) => g.length);
   const clicksOn = slide.dir.clicks ? slide.dir.clicks !== "false" : look.clicks;
   const { ref, fit } = useFitToSlide([slide, look, f], f.zoom);
@@ -76,6 +78,7 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
         <BlockEnvProvider value={env}>
           <div
             ref={ref}
+            data-slide-content={opts.edit}
             style={{
               [FIT_VAR as string]: fit, position: "absolute", inset: 0, pointerEvents: "none", zoom: f.zoom * fit, padding: f.pad, display: customId ? "none" : "flex", flexDirection: "column",
               justifyContent: f.justify, alignItems: f.align, textAlign: f.textAlign, gap: look.gap,
@@ -86,7 +89,7 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
                 {...part("kicker")}
                 style={{
                   flexShrink: 0, pointerEvents: "auto", animation: animCss(f.anim, 0, f.stagger), fontSize: "1.25cqw", letterSpacing: ".14em", textTransform: "uppercase",
-                  color: env.look.accent, background: env.look.chip, padding: ".5cqw 1.1cqw", borderRadius: "99cqw", fontWeight: 600, whiteSpace: "nowrap",
+                  color: env.look.accent, background: env.look.chip, padding: ".5cqw 1.1cqw", borderRadius: "99cqw", fontWeight: 600, whiteSpace: "nowrap", ...styled?.kicker,
                 }}
               >
                 <PlainEditable at={headSpot(slide, "kicker")} text={slide.kicker} look={env.look} />
@@ -94,7 +97,7 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
             )}
             {slide.title && (
               <div {...part("title")} style={{ flexShrink: 0, pointerEvents: "auto", position: "relative", maxWidth: f.titleMax, animation: animCss(f.anim, 1, f.stagger) }}>
-                <div style={{ fontFamily: look.headFont, fontSize: f.titleSize, lineHeight: 1.05, letterSpacing: look.headLs, fontWeight: look.headW, textWrap: "balance", color: f.titleColor }}>
+                <div style={{ fontFamily: look.headFont, fontSize: f.titleSize, lineHeight: 1.05, letterSpacing: look.headLs, fontWeight: look.headW, textWrap: "balance", color: f.titleColor, ...styled?.title }}>
                   <Editable at={titleSpot(slide)} text={slide.title} look={env.look} />
                 </div>
               </div>
@@ -104,7 +107,7 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
                 <Editable at={headSpot(slide, "body")} text={slide.body} look={env.look} />
               </div>
             )}
-            {hasBlocks && <BlockGroups slide={slide} index={index} anim={f.anim} stagger={f.stagger} clicksOn={clicksOn} />}
+            {hasBlocks && <BlockGroups slide={slide} index={index} frame={f} clicksOn={clicksOn} />}
           </div>
         </BlockEnvProvider>
         <SlideChrome look={look} label={slideNumber(index)} total={total} />

@@ -1,0 +1,22 @@
+{
+  "name": "Address bar page",
+  "description": "A browser window with a big address bar: the label is the address. Rows look like a list of requests, coloured by GET, POST, PATCH or DELETE through their icon.",
+  "category": "API",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]",
+    "code"
+  ],
+  "look": {
+    "theme": "slate",
+    "accent": "#38bdf8",
+    "font": "plex",
+    "nums": false
+  }
+}

@@ -8,7 +8,12 @@
   },
   "look": {
     "theme": "slate",
-    "accent": "#60a5fa",
-    "font": "plex"
+    "accent": "#9bd0ff",
+    "font": "plex",
+    "mode": "dark",
+    "style": "blueprint",
+    "bgColor": "#17324d",
+    "textColor": "#eaf6ff",
+    "headingFont": "Share Tech"
   }
 }

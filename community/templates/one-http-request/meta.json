@@ -1,0 +1,19 @@
+{
+  "name": "The life of one HTTP request",
+  "description": "You press Enter, and half a second later there is a page. Everything in between, and where to look when it breaks.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#818cf8",
+    "nums": false,
+    "mode": "dark",
+    "style": "orbit",
+    "bgColor": "#101035",
+    "textColor": "#eceeff",
+    "headingFont": "Space Grotesk"
+  }
+}

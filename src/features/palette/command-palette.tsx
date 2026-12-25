@@ -70,6 +70,7 @@ export function CommandPalette() {
       { label: "Import PowerPoint (.pptx)", icon: "microsoft-powerpoint-logo", run: () => startImport() },
       { label: "Brand kit: logo, colours and fonts", icon: "seal-check", run: () => openModal("brand") },
       { label: "Design: theme, fonts and motion", icon: "sliders-horizontal", run: inEditor(() => { set({ customOpen: true }); closeModal(); }) },
+      { label: "Elements to drag onto the slide", icon: "shapes", run: inEditor(() => { set({ partsOpen: true, previewOn: true, pane: "preview" }); closeModal(); }) },
     ];
   }, [deck, file, options, openModal, closeModal, setView, set, sync]);
 

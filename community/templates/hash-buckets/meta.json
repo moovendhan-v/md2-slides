@@ -1,0 +1,21 @@
+{
+  "name": "Hash map buckets",
+  "description": "Keys go through one funnel and land in numbered buckets. Five rows at most: the key, and what is in its bucket.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#f97316",
+    "font": "mono",
+    "nums": false
+  }
+}

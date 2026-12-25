@@ -2,7 +2,6 @@
 campaign: Bring Your Own Cup
 budget: $60k
 ---
-<!-- layout: center -->
 ^ Campaign plan
 # ${campaign}
 A spring campaign for our refill programme

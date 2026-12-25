@@ -2,7 +2,6 @@
 speaker: Your Name
 event: DevConf
 ---
-<!-- layout: center -->
 ^ ${event}
 # Caching without tears
 How we cut API latency by 70%. ${speaker}

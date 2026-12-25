@@ -9,6 +9,11 @@
   "look": {
     "theme": "night",
     "accent": "#fb7185",
-    "font": "mono"
+    "font": "mono",
+    "mode": "dark",
+    "style": "stage",
+    "bgColor": "#1c0711",
+    "textColor": "#ffeaf1",
+    "headingFont": "Limelight"
   }
 }

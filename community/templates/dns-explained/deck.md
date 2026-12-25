@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ How the internet works
 # It's always DNS
 What happens before the first byte

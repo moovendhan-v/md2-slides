@@ -1,0 +1,19 @@
+{
+  "name": "XSS: when a comment runs code",
+  "description": "How a text field turns into a program, the three ways it happens, and the four habits that stop it. For everyone who builds pages.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#fb5a76",
+    "nums": false,
+    "mode": "dark",
+    "style": "console",
+    "bgColor": "#1a0509",
+    "textColor": "#ffe3e8",
+    "headingFont": "Cousine"
+  }
+}

@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ CI health
 # 14 tests that cry wolf
 What flaky tests cost us, and the way out

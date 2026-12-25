@@ -1,0 +1,13 @@
+<div class="group/r relative h-full overflow-hidden bg-[linear-gradient(#1a0533,#4a0d67_45%,#db2777_64%,#120224_64%)] text-white">
+  <div class="absolute left-1/2 top-[11rem] size-[25rem] -translate-x-1/2 rounded-full bg-[linear-gradient(#f59e0b,#e11d48_60%,#9d174d)] opacity-95 [clip-path:inset(0_0_28%_0)] group-has-[.it]/r:opacity-35"></div>
+  <svg class="absolute inset-x-0 bottom-0 h-[16.2rem] w-full" viewBox="0 0 80 16.2" preserveAspectRatio="none" fill="none" stroke="#22d3ee" stroke-width=".12" aria-hidden="true"><path d="M0 .1 H80 M0 .9 H80 M0 2.1 H80 M0 3.9 H80 M0 6.6 H80 M0 10.4 H80 M0 15.6 H80 M40 0 V16.2 M36 0 L24 16.2 M44 0 L56 16.2 M32 0 L8 16.2 M48 0 L72 16.2 M28 0 L-8 16.2 M52 0 L88 16.2 M24 0 L-24 16.2 M56 0 L104 16.2 M18 0 L-46 16.2 M62 0 L126 16.2 M11 0 L-70 16.2 M69 0 L150 16.2 M3 0 L-100 16.2 M77 0 L180 16.2"></path></svg>
+  <div class="relative flex h-full flex-col items-center justify-center px-12 py-10 text-center group-has-[.it]/r:justify-start">
+    {{#kicker}}<div class="rounded-full bg-[#1a0533]/85 px-6 py-1 text-2xl font-semibold tracking-[.12em] text-[#67e8f9]">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head mt-3 text-[7rem] font-black italic leading-[.95] tracking-tight [text-shadow:0_0_2rem_#f0abfc,0_.3rem_0_#86198f] group-has-[.it]/r:mt-1 group-has-[.it]/r:text-[3.6rem]">{{title}}</h2>
+    {{#body}}<p class="mt-7 max-w-[52rem] rounded-2xl bg-[#120224]/85 px-7 py-3 text-[1.9rem] font-medium leading-snug group-has-[.it]/r:mt-2 group-has-[.it]/r:bg-transparent group-has-[.it]/r:p-0 group-has-[.it]/r:text-[1.5rem]">{{body}}</p>{{/body}}
+    <div class="mt-8 hidden min-h-0 w-full flex-1 items-center gap-7 group-has-[.it]/r:flex">
+      {{#code}}<pre class="it min-w-0 flex-[1.6] overflow-hidden whitespace-pre-wrap rounded-2xl border-2 border-[#22d3ee] bg-[#0d0221]/90 p-7 text-left font-mono text-[1.4rem] leading-[1.6] text-[#a5f3fc] shadow-[0_0_2rem_rgba(34,211,238,.45)]">{{code}}</pre>{{/code}}
+      <div class="flex min-w-0 flex-1 gap-6 [pre+&]:flex-col">{{#items}}<div class="it flex min-w-0 flex-1 flex-col justify-center rounded-2xl border-2 border-[#f0abfc] bg-[#0d0221]/85 px-5 py-7 shadow-[0_0_1.8rem_rgba(240,171,252,.5)] even:border-[#22d3ee] even:shadow-[0_0_1.8rem_rgba(34,211,238,.5)]"><div class="text-[1.7rem] font-bold leading-tight">{{title}}</div><div class="mt-2 text-xl leading-snug text-[#e9d5ff]">{{text}}</div></div>{{/items}}</div>
+    </div>
+  </div>
+</div>

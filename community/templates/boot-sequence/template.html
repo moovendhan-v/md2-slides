@@ -1,0 +1,14 @@
+<div class="relative h-full overflow-hidden bg-[#020a04] p-14 font-mono text-[#86efac] [text-shadow:0_0_.9rem_rgba(74,222,128,.55)]">
+  <div class="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,.4)_0_.16rem,transparent_.16rem_.42rem)]"></div>
+  <div class="absolute inset-0 shadow-[inset_0_0_14rem_#000]"></div>
+  <div class="relative flex h-full flex-col">
+    {{#kicker}}<div class="text-xl opacity-70">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head mt-2 text-[3.4rem] font-bold leading-tight text-[#bbf7d0]">{{title}}</h2>
+    <div class="mt-9 flex flex-col gap-3 text-[1.5rem] leading-snug">
+      {{#items}}
+      <div class="group flex gap-6"><span class="whitespace-nowrap">[<i class="ph {{icon}} mx-2 inline-block translate-y-[.15rem] [&.ph-x]:text-[#f87171] [&.ph-clock]:text-[#fde047]"></i>]</span><span class="font-bold">{{title}}</span><span class="opacity-75 group-has-[.ph-x]:text-[#fca5a5]">{{text}}</span></div>
+      {{/items}}
+    </div>
+    <div class="mt-auto text-[1.5rem]">&gt; {{#body}}{{body}}{{/body}}<span class="ml-2 inline-block h-7 w-4 translate-y-1 bg-[#86efac]"></span></div>
+  </div>
+</div>

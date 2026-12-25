@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ AI quality
 # “It looks good” is not a test
 How we evaluate our support assistant

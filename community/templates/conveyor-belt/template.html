@@ -1,0 +1,14 @@
+<div class="relative h-full overflow-hidden bg-[#e7e5e4] text-[#1c1917]">
+  <div class="absolute left-12 right-12 top-10">{{#kicker}}<div class="text-xl font-semibold text-[#b45309]">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-5xl font-bold tracking-tight">{{title}}</h2></div>
+  <div class="absolute inset-x-0 bottom-[7.5rem] h-14 bg-[#1c1917] bg-[repeating-linear-gradient(115deg,#1c1917_0_2rem,#44403c_2rem_2.4rem)]"></div>
+  <svg class="absolute inset-x-0 bottom-[4.4rem] h-[3.4rem] w-full" viewBox="0 0 160 6.8" aria-hidden="true"><g fill="#78716c" stroke="#1c1917" stroke-width=".8"><circle cx="8" cy="3.4" r="2.8"></circle><circle cx="26" cy="3.4" r="2.8"></circle><circle cx="44" cy="3.4" r="2.8"></circle><circle cx="62" cy="3.4" r="2.8"></circle><circle cx="80" cy="3.4" r="2.8"></circle><circle cx="98" cy="3.4" r="2.8"></circle><circle cx="116" cy="3.4" r="2.8"></circle><circle cx="134" cy="3.4" r="2.8"></circle><circle cx="152" cy="3.4" r="2.8"></circle></g></svg>
+  <div class="absolute inset-x-12 bottom-[11rem] top-[12rem] flex gap-6">
+    {{#items}}
+    <div class="group flex flex-1 flex-col">
+      <div class="flex-1 rounded-2xl bg-white p-5 shadow"><div class="text-[1.5rem] font-bold leading-tight">{{title}}</div><div class="mt-2 text-lg leading-snug text-[#57534e]">{{text}}</div></div>
+      <div class="mx-auto h-10 w-3 bg-[#78716c]"></div>
+      <div class="relative mx-auto flex size-[8rem] items-center justify-center bg-[#d6a15c] text-6xl shadow-[inset_0_-1rem_0_rgba(120,70,20,.25)] group-last:bg-accent"><span class="absolute inset-x-0 top-5 h-3 bg-[#f3d5a5]/70"></span><i class="ph {{icon}} relative mt-5"></i></div>
+    </div>
+    {{/items}}
+  </div>
+</div>

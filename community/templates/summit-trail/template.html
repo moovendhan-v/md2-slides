@@ -1,0 +1,30 @@
+<div class="relative h-full overflow-hidden bg-[linear-gradient(180deg,#bfdbfe,#fef3c7_80%)] text-[#0f172a]">
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="14" cy="27" r="5" fill="#fff7ed"></circle>
+    <path d="M0 33 L12 24 L22 31 L34 21 L48 33 L80 26 V45 H0Z" fill="#a5b4fc" opacity=".7"></path>
+    <path d="M6 45 L30 29 L40 23 L51 14 L61 6.5 L68 15 L74 20 L80 27 V45Z" fill="#334155"></path>
+    <path d="M61 6.5 L54.4 11.4 L57.5 12.4 L59.5 11.3 L62 13.6 L64 12 L66.2 12.9Z" fill="#f8fafc"></path>
+    <path d="M0 45 L16 39 L36 42 L58 38 L80 42 V45Z" fill="#14532d"></path>
+    <path d="M12 40 L25 36.5 L22 33 L38 30 L35.5 26 L50 21.5 L48 17 L57 13 L61 6.5" fill="none" stroke="var(--accent)" stroke-width=".45" stroke-dasharray="1.1 .8" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  <div class="absolute left-12 top-10 w-[36rem]">
+    {{#kicker}}<div class="text-xl font-semibold text-[#9a3412]">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head mt-1 text-5xl font-bold leading-[1.05] tracking-tight">{{title}}</h2>
+  </div>
+  <div>
+    {{#items}}
+    <div class="absolute w-[19rem]
+      [&:nth-child(1)]:left-[12rem] [&:nth-child(1)]:top-[40rem]
+      [&:nth-child(2)]:left-[22rem] [&:nth-child(2)]:top-[33rem]
+      [&:nth-child(3)]:left-[35.5rem] [&:nth-child(3)]:top-[26rem]
+      [&:nth-child(4)]:left-[48rem] [&:nth-child(4)]:top-[17rem]
+      [&:nth-child(5)]:left-[61rem] [&:nth-child(5)]:top-[6.5rem]">
+      <div class="absolute -left-3 -top-3 size-6 rounded-full border-4 border-white bg-accent shadow-lg"></div>
+      <div class="ml-6 -mt-6 w-fit max-w-[17rem] rounded-xl bg-white px-4 py-2.5 shadow-xl">
+        <div class="text-xl font-bold leading-tight">{{title}}</div>
+        <div class="text-base leading-snug text-[#475569]">{{text}}</div>
+      </div>
+    </div>
+    {{/items}}
+  </div>
+</div>

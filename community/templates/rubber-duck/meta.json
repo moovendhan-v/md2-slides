@@ -1,0 +1,21 @@
+{
+  "name": "Rubber duck",
+  "description": "Explain it to the duck: a big rubber duck that asks up to four questions. For debugging, reviews and thinking out loud.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#0284c7",
+    "font": "grotesk",
+    "nums": false
+  }
+}

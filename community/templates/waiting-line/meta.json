@@ -1,0 +1,22 @@
+{
+  "name": "People in a line",
+  "description": "Small figures wait in front of a counter, each with a thought. For queues, support or a scheduler. Three to five rows, the first one is next.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#7c3aed",
+    "font": "grotesk",
+    "nums": false
+  }
+}

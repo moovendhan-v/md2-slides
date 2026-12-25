@@ -1,0 +1,17 @@
+<div class="flex h-full items-center gap-14 p-12">
+  <div class="flex w-[30rem] shrink-0 flex-col gap-6">
+    {{#kicker}}<div class="font-mono text-xl text-muted"><i class="ph ph-git-branch mr-2 text-accent"></i>{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head text-[3.9rem] font-bold leading-none tracking-tight">{{title}}</h2>
+    {{#body}}<p class="text-2xl leading-relaxed text-muted">{{body}}</p>{{/body}}
+    {{#code}}<pre class="whitespace-pre-wrap break-words rounded-xl bg-[#0b0f17] px-6 py-5 font-mono text-xl leading-relaxed text-[#e2e8f0]">{{code}}</pre>{{/code}}
+  </div>
+  <div class="min-w-0 flex-1 overflow-hidden rounded-2xl border-2 border-rule">
+    <div class="flex items-center gap-3 bg-panel px-7 py-4 text-xl font-semibold"><i class="ph ph-tree-structure text-accent"></i>What lives where</div>
+    {{#items}}
+    <div class="flex items-center gap-5 border-t border-rule px-7 py-4">
+      <i class="ph {{icon}} text-3xl text-accent"></i>
+      <span class="w-[12rem] shrink-0 font-mono text-xl font-semibold">{{title}}</span><span class="text-lg leading-snug text-muted">{{text}}</span>
+    </div>
+    {{/items}}
+  </div>
+</div>

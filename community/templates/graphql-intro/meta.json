@@ -8,6 +8,11 @@
   },
   "look": {
     "theme": "night",
-    "accent": "#e879f9"
+    "accent": "#e879f9",
+    "mode": "dark",
+    "style": "honeycomb",
+    "bgColor": "#210a2a",
+    "textColor": "#fdeeff",
+    "headingFont": "Tomorrow"
   }
 }

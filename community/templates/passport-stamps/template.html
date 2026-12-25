@@ -1,0 +1,27 @@
+<div class="flex h-full items-center justify-center bg-[#7f1d2d] p-9">
+  <div class="relative flex h-full w-full overflow-hidden rounded-3xl bg-[#fbf3df] text-[#3b2f22] shadow-2xl">
+    <div class="absolute inset-0 opacity-40 bg-[repeating-radial-gradient(circle_at_18%_110%,transparent_0_1.4rem,#d9c69a_1.4rem_1.5rem),repeating-radial-gradient(circle_at_95%_-10%,transparent_0_1.8rem,#e6b8a8_1.8rem_1.9rem)]"></div>
+    <div class="relative flex w-[27rem] shrink-0 flex-col justify-between border-r-2 border-dashed border-[#c8b48a] p-11 shadow-[inset_-2.5rem_0_3rem_-2rem_rgba(80,55,20,.25)]">
+      <div>
+        {{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}
+        <h2 class="font-head mt-3 text-[3.6rem] font-bold leading-[1.02] tracking-tight">{{title}}</h2>
+        {{#body}}<p class="mt-6 text-xl leading-relaxed text-[#6b5a43]">{{body}}</p>{{/body}}
+      </div>
+      <div class="font-mono text-base tracking-[.18em] text-[#8a7655]">P&lt;TEAM&lt;&lt;ON&lt;THE&lt;ROAD&lt;&lt;&lt;</div>
+    </div>
+    <div class="relative grid flex-1 auto-rows-fr grid-cols-3 place-items-center gap-2 p-7">
+      {{#items}}
+      <div class="flex size-[13rem] flex-col items-center justify-center gap-1 rounded-full border-[.35rem] border-double border-[#1d4ed8] p-5 text-center text-[#1d4ed8] opacity-90 mix-blend-multiply odd:-rotate-12 even:rotate-6
+        [&:nth-child(2)]:h-[10rem] [&:nth-child(2)]:w-[14rem] [&:nth-child(2)]:rounded-xl [&:nth-child(2)]:border-[#b91c1c] [&:nth-child(2)]:text-[#b91c1c]
+        [&:nth-child(3)]:border-[#15803d] [&:nth-child(3)]:text-[#15803d]
+        [&:nth-child(4)]:h-[10rem] [&:nth-child(4)]:w-[14rem] [&:nth-child(4)]:rounded-xl [&:nth-child(4)]:border-[#7e22ce] [&:nth-child(4)]:text-[#7e22ce]
+        [&:nth-child(5)]:border-[#c2410c] [&:nth-child(5)]:text-[#c2410c]
+        [&:nth-child(6)]:h-[10rem] [&:nth-child(6)]:w-[14rem] [&:nth-child(6)]:rounded-xl [&:nth-child(6)]:border-[#0f766e] [&:nth-child(6)]:text-[#0f766e]">
+        <i class="ph {{icon}} text-3xl"></i>
+        <div class="text-xl font-bold uppercase leading-tight tracking-wide">{{title}}</div>
+        <div class="font-mono text-base">{{text}}</div>
+      </div>
+      {{/items}}
+    </div>
+  </div>
+</div>

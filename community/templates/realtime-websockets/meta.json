@@ -9,6 +9,10 @@
   "look": {
     "theme": "zinc",
     "accent": "#10b981",
-    "bg": "mesh"
+    "mode": "dark",
+    "style": "circuit",
+    "bgColor": "#03180f",
+    "textColor": "#dcffee",
+    "headingFont": "Quantico"
   }
 }

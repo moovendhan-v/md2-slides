@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Reliability
 # How unreliable are we allowed to be?
 SLOs and error budgets for our team

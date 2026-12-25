@@ -1,7 +1,6 @@
 ---
 name: tinyq
 ---
-<!-- layout: center -->
 ^ Now open source
 # ${name}
 A job queue that fits in one file

@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ For REST developers
 # Ask for exactly what you need
 GraphQL in one lunch break

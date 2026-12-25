@@ -1,0 +1,12 @@
+<div class="group/r h-full bg-[radial-gradient(circle_at_12%_18%,#c4b5fd,transparent_42%),radial-gradient(circle_at_88%_12%,#fbcfe8,transparent_45%),radial-gradient(circle_at_75%_90%,#a5f3fc,transparent_48%),radial-gradient(circle_at_20%_95%,#fde68a,transparent_40%)] p-9 text-[#1e1b4b]">
+  <div class="flex h-full flex-col justify-center gap-6 has-[.it]:justify-start">
+    <div class="rounded-[2.4rem] border border-white/80 bg-white/50 p-14 shadow-[0_1rem_3rem_rgba(76,29,149,.14)] group-has-[.it]/r:flex group-has-[.it]/r:items-end group-has-[.it]/r:justify-between group-has-[.it]/r:gap-10 group-has-[.it]/r:border-0 group-has-[.it]/r:bg-transparent group-has-[.it]/r:p-2 group-has-[.it]/r:shadow-none">
+      <div>{{#kicker}}<div class="text-2xl font-semibold text-accent group-has-[.it]/r:text-xl">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-3 text-[6.2rem] font-bold leading-[.98] tracking-tight group-has-[.it]/r:mt-1 group-has-[.it]/r:text-[3.2rem]">{{title}}</h2></div>
+      {{#body}}<p class="mt-6 text-[1.9rem] leading-snug text-[#4c4577] group-has-[.it]/r:mt-0 group-has-[.it]/r:max-w-[25rem] group-has-[.it]/r:text-xl">{{body}}</p>{{/body}}
+    </div>
+    <div class="hidden min-h-0 flex-1 grid-cols-4 grid-rows-2 gap-5 group-has-[.it]/r:grid">
+      {{#code}}<pre class="it col-span-2 row-span-2 overflow-hidden whitespace-pre-wrap rounded-[1.8rem] bg-[#1e1b4b] p-8 font-mono text-[1.35rem] leading-[1.6] text-[#ddd6fe] shadow-xl">{{code}}</pre>{{/code}}
+      {{#items}}<div class="it group/i flex flex-col justify-between rounded-[1.8rem] border border-white/80 bg-white/60 p-7 shadow-[0_.8rem_2rem_rgba(76,29,149,.12)] first:col-span-2 first:row-span-2 first:bg-[linear-gradient(140deg,#7c3aed,#db2777)] first:p-10 first:text-white [&:nth-child(4)]:last:col-span-2"><i class="ph {{icon}} text-[2.6rem] text-accent group-first/i:text-[6rem] group-first/i:text-white"></i><div><div class="text-[1.55rem] font-bold leading-tight group-first/i:text-[3rem]">{{title}}</div><div class="mt-1.5 text-lg leading-snug opacity-75 group-first/i:mt-3 group-first/i:text-2xl group-first/i:opacity-90">{{text}}</div></div></div>{{/items}}
+    </div>
+  </div>
+</div>

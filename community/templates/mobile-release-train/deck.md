@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Mobile releases
 # The train leaves every second Tuesday
 With or without your feature

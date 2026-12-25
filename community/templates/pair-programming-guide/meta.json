@@ -1,0 +1,16 @@
+{
+  "name": "Pair programming, a friendly guide",
+  "description": "Two people, one task: the two roles, four ways to do it, what to say, and when it is better to work alone.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#e11d48",
+    "headingFont": "Quicksand",
+    "nums": false
+  }
+}

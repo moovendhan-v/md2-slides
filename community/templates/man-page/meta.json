@@ -1,0 +1,22 @@
+{
+  "name": "Manual page",
+  "description": "Your tool or idea as a page of the terminal manual. The code is the synopsis; rows are options and what they do.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "code",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#4ade80",
+    "font": "mono",
+    "nums": false
+  }
+}

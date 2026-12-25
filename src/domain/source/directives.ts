@@ -22,7 +22,8 @@ const render = (map: Record<string, string>) =>
   Object.keys(map).length ? `<!-- ${Object.entries(map).map(([a, b]) => `${a}: ${b}`).join("; ")} -->` : null;
 
 function findLine(L: string[], start: number, test: (l: string) => boolean) {
-  for (let i = start; i < Math.min(L.length, start + SCAN); i++) if (test(L[i])) return i;
+  // A short slide ends before that: what follows belongs to the next one.
+  for (let i = start; i < Math.min(L.length, start + SCAN) && L[i].trim() !== "---"; i++) if (test(L[i])) return i;
   return -1;
 }
 

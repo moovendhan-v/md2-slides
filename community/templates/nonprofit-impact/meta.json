@@ -8,7 +8,11 @@
   },
   "look": {
     "theme": "stone",
-    "accent": "#22c55e",
-    "bg": "gradient"
+    "accent": "#3f9e2f",
+    "mode": "light",
+    "style": "sunrise",
+    "bgColor": "#f0fbe9",
+    "textColor": "#1c3311",
+    "headingFont": "Grandstander"
   }
 }

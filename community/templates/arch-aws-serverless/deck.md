@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Serverless
 # No servers to look after
 An API that costs nothing while it sleeps

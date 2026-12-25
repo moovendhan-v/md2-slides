@@ -1,0 +1,16 @@
+{
+  "name": "Microservices or monolith",
+  "description": "One big app or many small ones: what each costs, how to tell which one you need, and a road from one to the other. In loud colours.",
+  "category": "Architecture",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#ec4899",
+    "font": "grotesk",
+    "nums": false
+  }
+}

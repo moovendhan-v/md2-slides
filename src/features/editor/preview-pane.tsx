@@ -240,7 +240,7 @@ function CommentsButton() {
 function PreviewHeader({ alone }: { alone: boolean }) {
   const { deck, current } = useDeck();
   const actions = useDeckActions();
-  const { pagesOn, slideZoom, customOpen, set } = useUi();
+  const { pagesOn, slideZoom, customOpen, partsOpen, set } = useUi();
   const full = useFullscreen();
   const { ownActions, sourceElsewhere } = useStudioHost();
   const n = deck.slides.length;
@@ -254,6 +254,12 @@ function PreviewHeader({ alone }: { alone: boolean }) {
         <Icon name="paint-brush" className="text-base" />
         <span className="hidden @[34rem]/ph:inline">Design</span>
       </button>
+      {!sourceElsewhere && (
+        <button type="button" data-keep-chosen aria-pressed={partsOpen} aria-label="Elements" title="Elements to drag onto the slide" onClick={() => set({ partsOpen: !partsOpen })} className={cn("flex h-8 items-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground hover:bg-accent hover:text-foreground", partsOpen && "bg-accent text-foreground")}>
+          <Icon name="shapes" className="text-base" />
+          <span className="hidden @[38rem]/ph:inline">Elements</span>
+        </button>
+      )}
       {!sourceElsewhere && <History />}
       </div>
       <div className="flex items-center gap-1 text-[13px]">

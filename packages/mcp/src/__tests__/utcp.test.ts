@@ -11,7 +11,7 @@ const names = (d: string) => JSON.parse(readFileSync(join(d, ".utcp_config.json"
 describe("UTCP", () => {
   it("lists tools on the host that serves them", () => {
     const m = utcpManual("https://example.test/");
-    expect(m.tools.map((t) => t.name)).toEqual(["get_syntax", "list_blocks", "list_templates", "validate_deck", "create_deck_link"]);
+    expect(m.tools.map((t) => t.name)).toEqual(["get_syntax", "search_library", "get_example", "list_blocks", "list_templates", "validate_deck", "create_deck_link"]);
     expect(m.tools.every((t) => t.tool_call_template.url.startsWith("https://example.test/") && !t.tool_call_template.url.includes("test//"))).toBe(true);
   });
 

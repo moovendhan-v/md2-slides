@@ -1,0 +1,15 @@
+{
+  "name": "Who may do what: Linux permissions",
+  "description": "rwxr-xr-x, read out loud. What 755 means, why the script won't start, and why 777 is never the answer.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#4ade80",
+    "headingFont": "Fira Sans",
+    "nums": false
+  }
+}

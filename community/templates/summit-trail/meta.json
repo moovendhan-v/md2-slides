@@ -1,0 +1,21 @@
+{
+  "name": "Climb to the summit",
+  "description": "A big goal as a mountain climb: the first row is base camp, the last one the summit. Exactly five rows.",
+  "category": "Strategy",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#ea580c",
+    "font": "grotesk",
+    "nums": false
+  }
+}

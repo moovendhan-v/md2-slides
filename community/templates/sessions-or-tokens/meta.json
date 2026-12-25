@@ -1,0 +1,15 @@
+{
+  "name": "Sessions or tokens?",
+  "description": "How a website remembers that you signed in: cookies with a session, or a signed token, what each is good at, and where not to keep them.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#2dd4bf",
+    "headingFont": "Sora",
+    "nums": false
+  }
+}

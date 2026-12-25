@@ -1,0 +1,6 @@
+<div class="flex h-full items-center gap-12 bg-accent px-12 py-9 text-white">
+  <div class="flex w-[22rem] shrink-0 flex-col gap-6">{{#kicker}}<div class="text-2xl font-medium">{{kicker}}</div>{{/kicker}}<h2 class="font-head text-[4.6rem] font-black leading-[.95] tracking-tight">{{title}}</h2>{{#body}}<p class="text-2xl leading-snug">{{body}}</p>{{/body}}</div>
+  <div class="grid h-full flex-1 auto-rows-fr grid-cols-4 gap-2.5 rounded-3xl bg-[#1f1235] p-4">
+    {{#items}}<div class="relative flex items-center justify-center rounded-xl bg-white p-3 text-center text-[1.3rem] font-semibold leading-tight text-[#1f1235] has-[.ph-check]:bg-[#fbcfe8]"><i class="ph {{icon}} absolute hidden size-[6.2rem] items-center justify-center rounded-full border-[.6rem] border-accent opacity-60 [&.ph-check]:flex [&.ph-check]:before:hidden"></i><span class="relative">{{title}}</span></div>{{/items}}
+  </div>
+</div>

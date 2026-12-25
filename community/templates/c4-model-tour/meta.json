@@ -8,6 +8,11 @@
   },
   "look": {
     "theme": "zinc",
-    "accent": "#3b82f6"
+    "accent": "#3b82f6",
+    "mode": "light",
+    "style": "contour",
+    "bgColor": "#eef4fd",
+    "textColor": "#10264a",
+    "headingFont": "Epilogue"
   }
 }

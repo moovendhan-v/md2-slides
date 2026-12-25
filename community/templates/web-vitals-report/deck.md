@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Site speed
 # How fast do we feel?
 Core Web Vitals from real visitors

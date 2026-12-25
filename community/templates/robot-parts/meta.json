@@ -1,0 +1,22 @@
+{
+  "name": "Robot and its parts",
+  "description": "A friendly robot with four lines to its parts: brain, eyes, hands, memory. For AI agents and automation. Exactly four rows: left top, left bottom, right top, right bottom.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#7c3aed",
+    "font": "grotesk",
+    "nums": false
+  }
+}

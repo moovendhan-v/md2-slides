@@ -1,0 +1,21 @@
+{
+  "name": "Merge conflict",
+  "description": "Two opinions that both make sense, shown as a merge conflict. Exactly two rows: whose side, and what it says. The body is how you resolve it.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#f97316",
+    "font": "grotesk",
+    "nums": false
+  }
+}

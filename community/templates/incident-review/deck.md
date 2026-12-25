@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Postmortem · INC-142
 # Checkout latency spike
 Blameless review · 42 minutes of degraded service

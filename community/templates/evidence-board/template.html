@@ -1,0 +1,24 @@
+<div class="relative h-full overflow-hidden bg-[#b88552] text-[#1c1917]">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(92,56,24,.28)_0_.12rem,transparent_.14rem),radial-gradient(circle_at_70%_60%,rgba(255,228,190,.28)_0_.1rem,transparent_.12rem)] bg-[size:1.3rem_1.1rem,1.7rem_1.9rem]"></div>
+  <div class="absolute inset-0 shadow-[inset_0_0_9rem_rgba(60,32,8,.55)]"></div>
+  <div class="relative flex h-full flex-col gap-5 p-11">
+    <div class="flex items-center gap-7">
+      <h2 class="font-head -rotate-1 bg-[#fffbeb] px-7 py-3 text-5xl font-bold tracking-tight shadow-lg">{{title}}</h2>
+      {{#kicker}}<div class="rotate-1 bg-accent px-4 py-1.5 text-xl font-semibold text-bg shadow">{{kicker}}</div>{{/kicker}}
+    </div>
+    <div class="relative min-h-0 flex-1">
+      <div class="grid h-full grid-cols-3 content-center gap-x-10 gap-y-7">
+        {{#items}}
+        <div class="relative flex min-h-[13.5rem] flex-col gap-2 bg-[#fffdf5] p-6 pt-8 shadow-xl odd:-rotate-2 even:rotate-1 [&:nth-child(3n)]:rotate-2 [&:nth-child(3n+2)]:bg-[#fef08a] [&:nth-child(4)]:bg-[#dbeafe]">
+          <div class="flex items-start gap-3"><i class="ph {{icon}} text-3xl"></i><div class="text-2xl font-bold leading-tight">{{title}}</div></div>
+          <div class="text-xl leading-snug text-[#44403c]">{{text}}</div>
+          <div class="absolute left-1/2 top-2 size-5 -translate-x-1/2 rounded-full bg-accent shadow-[inset_-.2rem_-.2rem_.3rem_rgba(0,0,0,.35),0_.35rem_.4rem_rgba(0,0,0,.35)]"></div>
+        </div>
+        {{/items}}
+      </div>
+      <svg class="absolute inset-0 h-full w-full" viewBox="0 0 716 320" preserveAspectRatio="none" fill="none" stroke="var(--accent)" stroke-width="2.4" aria-hidden="true">
+        <path d="M108 24 Q232 58 358 24 Q486 60 608 24" vector-effect="non-scaling-stroke"></path>
+      </svg>
+    </div>
+  </div>
+</div>

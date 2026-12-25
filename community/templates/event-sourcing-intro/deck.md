@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Architecture talk
 # Your bank never stores just a balance
 An introduction to event sourcing

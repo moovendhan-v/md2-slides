@@ -1,0 +1,9 @@
+<div class="relative h-full overflow-hidden">
+  <div class="absolute inset-x-12 top-9 text-center">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-[3.1rem] font-bold leading-tight tracking-tight">{{title}}</h2></div>
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" aria-hidden="true"><g fill="none" stroke="var(--fg)" stroke-width=".22"><path d="M17 13.6 L6.5 21.8 M17 13.6 L27.5 21.8 M63 17.8 L52.5 26 M63 17.8 L73.5 26"></path></g><path d="M39.2 12 H40.8 V41 H39.2Z" fill="var(--fg)"></path><path d="M33 43 C33 40.6 36 40.4 40 40.4 C44 40.4 47 40.6 47 43Z" fill="var(--fg)"></path><path d="M17 13.6 L63 17.8" stroke="var(--accent)" stroke-width="1" stroke-linecap="round"></path><circle cx="40" cy="15.7" r="1.7" fill="var(--accent)"></circle></svg>
+  <div>
+    {{#items}}
+    <div class="absolute w-[22rem] bg-panel px-5 py-3 text-center odd:left-[6rem] even:right-[6rem] even:bg-accent even:text-bg [&:nth-child(1)]:top-[21.8rem] [&:nth-child(1)]:rounded-t-xl [&:nth-child(1)]:border-t-4 [&:nth-child(1)]:border-fg [&:nth-child(2)]:top-[26rem] [&:nth-child(2)]:rounded-t-xl [&:nth-child(2)]:border-t-4 [&:nth-child(2)]:border-fg [&:nth-child(3)]:top-[27.4rem] [&:nth-child(4)]:top-[31.6rem] [&:nth-child(5)]:top-[33rem] [&:nth-child(6)]:top-[37.2rem]"><div class="h-[4.6rem] overflow-hidden"><div class="text-[1.45rem] font-bold leading-tight">{{title}}</div><div class="mt-0.5 text-lg leading-snug opacity-80">{{text}}</div></div></div>
+    {{/items}}
+  </div>
+</div>

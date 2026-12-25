@@ -1,0 +1,18 @@
+<div class="flex h-full flex-col justify-between p-12">
+  <div>
+    {{#kicker}}<div class="font-mono text-xl text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head mt-2 text-5xl font-bold tracking-tight">{{title}}</h2>
+  </div>
+  <div class="relative">
+    <div class="absolute left-0 right-0 top-[2.9rem] h-[.3rem] bg-[repeating-linear-gradient(90deg,var(--accent)_0_.8rem,transparent_.8rem_1.4rem)]"></div>
+    <div class="relative flex gap-5 [counter-reset:h]">
+      {{#items}}
+      <div class="flex-1 [counter-increment:h]">
+        <div class="mx-auto flex size-24 items-center justify-center rounded-full border-4 border-accent bg-bg text-[2.6rem] text-accent"><i class="ph {{icon}}"></i></div>
+        <div class="mt-6 rounded-2xl bg-panel p-5 text-center"><div class="text-2xl font-bold leading-tight before:mr-2 before:text-accent before:content-[counter(h)]">{{title}}</div><div class="mt-2 text-lg leading-snug text-muted">{{text}}</div></div>
+      </div>
+      {{/items}}
+    </div>
+  </div>
+  {{#body}}<p class="max-w-[58rem] text-2xl leading-snug text-muted">{{body}}</p>{{/body}}
+</div>

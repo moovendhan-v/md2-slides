@@ -98,7 +98,7 @@ export function useDeckActions() {
         const sl = slideAt();
         if (!sl) return;
         let s = src();
-        for (const k of ["bg", "color", "titleColor", "accent", "align", "titleSize", "pad", "transition", "animate", "zoom"]) s = setDirective(s, sl, k, null);
+        for (const k of ["bg", "color", "titleColor", "accent", "align", "titleSize", "pad", "gap", "cols", "transition", "animate", "zoom"]) s = setDirective(s, sl, k, null);
         apply(s);
       },
       duplicateSlide: (i: number) => {

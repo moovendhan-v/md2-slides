@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import type { Block } from "@/engine/types";
 import type { RowOptions } from "@/domain/deck/rows";
+import { moveBlock, placeBlock, type Place } from "@/domain/source/arrange";
 import { duplicateBlock, removeBlock, setImageArg, setFenceArg } from "@/domain/source/blocks";
 import * as rows from "@/domain/source/rows";
 import { insertBlock } from "@/domain/source/slide-text";
@@ -28,6 +29,11 @@ export function useBlockActions() {
     const at = (row?: number, col?: number) => {
       const chosen = useInline.getState().chosen;
       if (chosen) useInline.setState({ chosen: { ...chosen, row, col } });
+    };
+    const land = (r: { src: string; line: number }) => {
+      apply(r.src);
+      useEditor.getState().show(r.line);
+      useInline.setState({ chosen: { line: r.line }, source: false });
     };
     return {
       change,
@@ -69,6 +75,16 @@ export function useBlockActions() {
       remove: (b: Block) => {
         change((s) => removeBlock(s, b.source ?? b));
         useInline.setState({ chosen: null });
+      },
+      /** To another place on the slides. It stays chosen there. */
+      move: (b: Block, place: Place, target?: Block) => {
+        stopTyping();
+        land(moveBlock(src(), b.source ?? b, place, target));
+      },
+      /** A new block, where it was dropped. */
+      put: (md: string, place: Place, target?: Block) => {
+        stopTyping();
+        land(placeBlock(src(), md, place, target));
       },
       /** Put a block on the slide at `line` and choose it. */
       insert: (line: number, md: string, after?: number) => {

@@ -1,0 +1,15 @@
+{
+  "name": "The event loop, explained",
+  "description": "Why JavaScript prints things in a surprising order: the stack, the two queues, a puzzle for the room, and how to keep a page smooth.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#fde047",
+    "headingFont": "Space Grotesk",
+    "nums": false
+  }
+}

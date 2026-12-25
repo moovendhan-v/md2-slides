@@ -1,0 +1,19 @@
+{
+  "name": "Logs, metrics, traces",
+  "description": "Three ways to see what a system does, which question each one answers, and one slow evening solved with all three.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#a3e635",
+    "nums": false,
+    "mode": "dark",
+    "style": "neon",
+    "bgColor": "#0c1503",
+    "textColor": "#f6ffe5",
+    "headingFont": "Exo 2"
+  }
+}

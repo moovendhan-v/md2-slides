@@ -1,0 +1,21 @@
+{
+  "name": "Commit graph with a side branch",
+  "description": "A branch leaves main and comes back, drawn as big dots and lines. Exactly six rows, oldest first: two on main, two on the branch, the merge, and what came after.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "accent": "#a3e635",
+    "font": "grotesk",
+    "nums": false
+  }
+}

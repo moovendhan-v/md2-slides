@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Bugs you can't reproduce
 # We sold seat 14A twice
 Race conditions, explained

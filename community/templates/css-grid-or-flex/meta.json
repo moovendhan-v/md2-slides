@@ -1,0 +1,16 @@
+{
+  "name": "CSS: grid or flexbox?",
+  "description": "One question decides it. With small examples to try, the two lines worth knowing by heart, and the mistakes everybody makes once.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#db2777",
+    "headingFont": "Unbounded",
+    "nums": false
+  }
+}

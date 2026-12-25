@@ -1,0 +1,13 @@
+<div class="flex h-full items-center justify-center bg-[#fde68a] p-10 text-[#1f2937]">
+  <div class="relative h-full w-[66rem] rounded-[2rem] bg-[#27272a] p-8 shadow-2xl">
+    <span class="absolute left-4 top-4 size-3.5 rounded-full bg-[#71717a]"></span><span class="absolute right-4 top-4 size-3.5 rounded-full bg-[#71717a]"></span><span class="absolute bottom-4 left-4 size-3.5 rounded-full bg-[#71717a]"></span><span class="absolute bottom-4 right-4 size-3.5 rounded-full bg-[#71717a]"></span>
+    <div class="flex h-[31rem] flex-col overflow-hidden rounded-2xl bg-[#fffbeb]">
+      <div class="flex items-center gap-5 px-9 pb-3 pt-6"><span class="flex size-14 shrink-0 items-center justify-center rounded-lg bg-[#1f2937] text-3xl font-black text-white">A</span><h2 class="font-head flex-1 border-b-2 border-[#d6d3d1] text-[2.6rem] font-bold leading-tight">{{title}}</h2>{{#kicker}}<span class="text-xl">{{kicker}}</span>{{/kicker}}</div>
+      <div class="grid flex-1 grid-cols-2 content-center gap-x-10 px-9 [counter-reset:t]">{{#items}}<div class="flex items-baseline gap-3 border-b border-[#e7e5e4] py-2 [counter-increment:t]"><span class="text-lg font-bold text-accent before:content-[counter(t)]"></span><span class="text-[1.45rem] font-semibold">{{title}}</span><span class="ml-auto text-right text-base text-[#57534e]">{{text}}</span></div>{{/items}}</div>
+      <div class="relative flex h-[12rem] items-center justify-center bg-[linear-gradient(#f43f5e_33%,#fb923c_33%_66%,#facc15_66%)]">
+        <svg class="h-[9.5rem]" viewBox="0 0 76 19" aria-hidden="true"><rect width="76" height="19" rx="9.5" fill="#27272a"></rect><rect x="24" y="4" width="28" height="11" rx="1.5" fill="#52525b"></rect><path d="M24 4 H32 A9 9 0 0 1 32 15 H24Z" fill="#78350f"></path><g fill="#fff"><circle cx="11" cy="9.5" r="6.6"></circle><circle cx="65" cy="9.5" r="6.6"></circle></g><g fill="none" stroke="#27272a" stroke-width="1.6" stroke-dasharray="2 2.19"><circle cx="11" cy="9.5" r="4"></circle><circle cx="65" cy="9.5" r="4"></circle></g></svg>
+      </div>
+    </div>
+    <div class="absolute bottom-0 left-1/2 flex h-[5.2rem] w-[38rem] -translate-x-1/2 items-center justify-between bg-[#3f3f46] px-16 [clip-path:polygon(4%_0,96%_0,100%_100%,0_100%)]"><span class="size-5 rounded-full bg-[#18181b]"></span><span class="text-lg text-[#e4e4e7]">{{body}}</span><span class="size-5 rounded-full bg-[#18181b]"></span></div>
+  </div>
+</div>

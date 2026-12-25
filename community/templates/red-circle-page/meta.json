@@ -1,0 +1,23 @@
+{
+  "name": "Red circle page",
+  "description": "A Swiss poster: one huge red circle, a strict grid and thin lines. With rows it becomes a numbered list, with code a quiet listing.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]",
+    "code"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#e11d1d",
+    "font": "grotesk",
+    "nums": false
+  }
+}

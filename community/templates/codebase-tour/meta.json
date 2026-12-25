@@ -1,0 +1,15 @@
+{
+  "name": "Tour of a codebase",
+  "description": "Bring a new developer into your code in an hour: the map, one request from start to end, the odd corners, and a first change.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#22d3ee",
+    "font": "grotesk",
+    "nums": false
+  }
+}

@@ -1,0 +1,16 @@
+<div class="flex h-full items-center gap-16 px-14 py-9">
+  <div class="flex flex-1 flex-col gap-6">
+    {{#kicker}}<div class="font-mono text-xl text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head text-[3.5rem] font-bold leading-[1.06] tracking-tight">{{title}}</h2>
+    {{#body}}<p class="text-2xl leading-relaxed text-muted">{{body}}</p>{{/body}}
+  </div>
+  <div class="flex h-full w-[43rem] shrink-0 flex-col gap-2.5 rounded-xl border-x-[1.4rem] border-y-[.9rem] border-[#27272a] bg-[#09090b] p-3 shadow-2xl">
+    {{#items}}
+    <div class="group flex min-h-0 flex-1 items-center gap-5 rounded border border-[#3f3f46] bg-[linear-gradient(180deg,#3f3f46,#27272a)] px-5 text-white">
+      <div class="grid shrink-0 grid-cols-6 gap-1.5"><span class="h-7 w-2 rounded-sm bg-[#09090b]"></span><span class="h-7 w-2 rounded-sm bg-[#09090b]"></span><span class="h-7 w-2 rounded-sm bg-[#09090b]"></span><span class="h-7 w-2 rounded-sm bg-[#09090b]"></span><span class="h-7 w-2 rounded-sm bg-[#09090b]"></span><span class="h-7 w-2 rounded-sm bg-[#09090b]"></span></div>
+      <div class="min-w-0 flex-1"><div class="truncate font-mono text-[1.35rem] font-bold leading-tight">{{title}}</div><div class="truncate text-lg text-[#d4d4d8]">{{text}}</div></div>
+      <i class="ph {{icon}} flex size-9 items-center justify-center rounded-full bg-[#22c55e] text-xl font-bold text-[#052e16] shadow-[0_0_1.2rem_#22c55e] [&.ph-warning]:bg-[#facc15] [&.ph-warning]:shadow-[0_0_1.2rem_#facc15] [&.ph-x]:bg-[#ef4444] [&.ph-x]:text-white [&.ph-x]:shadow-[0_0_1.2rem_#ef4444]"></i>
+    </div>
+    {{/items}}
+  </div>
+</div>

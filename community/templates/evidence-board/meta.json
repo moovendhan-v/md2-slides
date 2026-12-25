@@ -1,0 +1,21 @@
+{
+  "name": "Detective evidence board",
+  "description": "What you know so far, pinned to a cork board and tied together with red string. Three to six notes, each a finding and a detail.",
+  "category": "Research",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#dc2626",
+    "font": "grotesk",
+    "nums": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "SSH keys, explained",
+  "description": "A lock you give away and a key you keep. How to make one, where it goes, and what to do when the laptop is gone.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#059669",
+    "headingFont": "Work Sans",
+    "nums": false
+  }
+}

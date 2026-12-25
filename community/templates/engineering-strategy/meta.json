@@ -9,6 +9,11 @@
   "look": {
     "theme": "stone",
     "accent": "#4f46e5",
-    "font": "editorial"
+    "font": "editorial",
+    "mode": "light",
+    "style": "magazine",
+    "bgColor": "#eef0fb",
+    "textColor": "#17164a",
+    "headingFont": "Libre Caslon Display"
   }
 }

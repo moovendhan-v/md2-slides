@@ -8,7 +8,11 @@
   },
   "look": {
     "theme": "night",
-    "accent": "#f97316",
-    "bg": "mesh"
+    "accent": "#f2590d",
+    "mode": "light",
+    "style": "halftone",
+    "bgColor": "#ffe3d1",
+    "textColor": "#1c0f08",
+    "headingFont": "Luckiest Guy"
   }
 }

@@ -1,0 +1,17 @@
+<div class="flex h-full flex-col gap-7 p-12">
+  <div class="flex items-end justify-between gap-10"><h2 class="font-head text-5xl font-bold tracking-tight">{{title}}</h2>{{#kicker}}<div class="shrink-0 font-mono text-xl text-muted">{{kicker}}</div>{{/kicker}}</div>
+  <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border-2 border-rule">
+    <div class="absolute inset-y-0 left-[18rem] right-0 bg-[repeating-linear-gradient(90deg,transparent_0_calc(20%-1px),var(--rule)_calc(20%-1px)_20%)]"></div>
+    <div class="absolute inset-y-0 left-[calc(18rem+39.5rem)] w-[3px] bg-[#dc2626]"></div>
+    {{#items}}
+    <div class="group relative flex flex-1 items-center border-b border-rule last:border-0 odd:bg-panel/60">
+      <div class="w-[18rem] shrink-0 truncate px-6 font-mono text-xl">{{title}}</div>
+      <div class="relative h-9 flex-1">
+        <div class="absolute inset-y-0 left-0 w-[22%] rounded bg-accent group-[:nth-child(4)]:left-[22%] group-[:nth-child(4)]:w-[18%] group-[:nth-child(4)]:bg-[#7c3aed] group-[:nth-child(5)]:left-[22%] group-[:nth-child(5)]:w-[31%] group-[:nth-child(5)]:bg-[#d97706] group-[:nth-child(6)]:left-[40%] group-[:nth-child(6)]:w-[13%] group-[:nth-child(6)]:bg-[#d97706] group-[:nth-child(7)]:left-[53%] group-[:nth-child(7)]:w-[12%] group-[:nth-child(7)]:bg-[#059669] group-[:nth-child(8)]:left-[68%] group-[:nth-child(8)]:w-[20%] group-[:nth-child(8)]:bg-[#94a3b8]"></div>
+        <div class="absolute left-[24%] top-1/2 -translate-y-1/2 whitespace-nowrap bg-bg/80 px-1.5 font-mono text-lg group-[:nth-child(4)]:left-[42%] group-[:nth-child(5)]:left-[55%] group-[:nth-child(6)]:left-[55%] group-[:nth-child(7)]:left-[67%] group-[:nth-child(8)]:left-[89.5%]">{{text}}</div>
+      </div>
+    </div>
+    {{/items}}
+  </div>
+  {{#body}}<p class="flex items-center gap-3 text-xl text-muted"><span class="h-6 w-[3px] bg-[#dc2626]"></span>{{body}}</p>{{/body}}
+</div>

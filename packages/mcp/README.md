@@ -46,9 +46,11 @@ Claude reads the syntax, writes `decks/q3.md` with `create_deck`, fixes anything
 
 | Tool | What it does |
 | --- | --- |
-| `get_syntax` | The full md2slides Markdown spec |
+| `get_syntax` | The md2slides Markdown spec, or only the parts you name (`basics, chart`) |
+| `search_library` | The decks, layouts and blocks that fit a topic: a short list, without Markdown |
+| `get_example` | The Markdown of one of them |
 | `list_blocks` | Ready-made blocks (cards, stats, flows, code, charts, architecture, Mermaid…) |
-| `list_templates` | Built-in and community templates, with author GitHub profiles |
+| `list_templates` | Browse all templates by category, with author GitHub profiles |
 | `validate_deck` | Parse with the engine: slide count, titles, problems |
 | `create_deck` / `update_deck` | Validate, then write the `.md` inside the workspace (never outside it, never overwriting by accident) |
 | `read_deck` | Read an existing deck |
@@ -72,7 +74,7 @@ claude mcp add utcp -e UTCP_CONFIG_FILE="$PWD/.utcp_config.json" -- npx -y @utcp
 
 | Entry | What it gives the agent |
 | --- | --- |
-| `md2slides` | The website's tools, listed at [`/utcp.json`](https://md2slides.cybertechmind.com/utcp.json): `get_syntax`, `list_blocks`, `list_templates`, `validate_deck`, `create_deck_link`. The deck is sent to the website to be checked; it is not stored. |
+| `md2slides` | The website's tools, listed at [`/utcp.json`](https://md2slides.cybertechmind.com/utcp.json): `get_syntax`, `search_library`, `get_example`, `list_blocks`, `list_templates`, `validate_deck`, `create_deck_link`. The deck is sent to the website to be checked; it is not stored. |
 | `md2slides_files` | This package, for reading and writing `.md` files on your computer (all the tools above). Remove it if you only want links. |
 
 `@utcp/code-mode-mcp` is made by the UTCP project. It runs code that the agent writes, so only add tools you trust to its config.

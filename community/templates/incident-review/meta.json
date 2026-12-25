@@ -2,6 +2,17 @@
   "name": "Incident review",
   "description": "Blameless postmortem: timeline, impact, root cause and follow-ups.",
   "category": "Engineering",
-  "author": { "github": "moovendhan-v", "name": "Moovendhan V" },
-  "look": { "theme": "zinc", "accent": "#f87171" }
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#dc2626",
+    "mode": "light",
+    "style": "tape",
+    "bgColor": "#fff4f4",
+    "textColor": "#2c0b0b",
+    "headingFont": "Archivo Narrow"
+  }
 }

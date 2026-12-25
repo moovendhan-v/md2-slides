@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Proposal
 # Six weeks that give us back every Friday
 Paying down the debt in our checkout code

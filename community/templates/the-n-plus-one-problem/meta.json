@@ -1,0 +1,19 @@
+{
+  "name": "The N+1 problem",
+  "description": "A page with 101 queries, how to see it, and how to get down to two. With an example in SQL and one with an ORM.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#fb923c",
+    "nums": false,
+    "mode": "dark",
+    "style": "ticket",
+    "bgColor": "#23140a",
+    "textColor": "#ffeedd",
+    "headingFont": "Staatliches"
+  }
+}

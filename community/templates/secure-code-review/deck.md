@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Security training
 # Five bugs to catch in every review
 With the fix for each

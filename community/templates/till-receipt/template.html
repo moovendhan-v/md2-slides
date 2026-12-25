@@ -1,0 +1,21 @@
+<div class="flex h-full items-stretch gap-16 px-16">
+  <div class="flex flex-1 flex-col justify-center gap-6">
+    {{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head text-6xl font-bold leading-[1.05] tracking-tight">{{title}}</h2>
+    {{#body}}<p class="max-w-[32rem] text-2xl leading-relaxed text-muted">{{body}}</p>{{/body}}
+  </div>
+  <div class="relative w-[30rem] shrink-0 self-start">
+    <div class="absolute inset-x-[-1.2rem] top-0 h-5 rounded-b-xl bg-[#27272a]"></div>
+    <div class="relative mt-2 bg-[#fffdf7] px-9 pb-12 pt-8 font-mono text-[#1c1917] shadow-2xl [clip-path:polygon(0_0,100%_0,100%_98%,95%_100%,90%_98%,85%_100%,80%_98%,75%_100%,70%_98%,65%_100%,60%_98%,55%_100%,50%_98%,45%_100%,40%_98%,35%_100%,30%_98%,25%_100%,20%_98%,15%_100%,10%_98%,5%_100%,0_98%)]">
+      <div class="text-center text-3xl font-bold tracking-[.2em]">RECEIPT</div>
+      <div class="mt-1 text-center text-base text-[#78716c]">thank you for your trust</div>
+      <div class="my-5 border-t-2 border-dashed border-[#a8a29e]"></div>
+      <div class="flex flex-col gap-3 text-xl">
+        {{#items}}
+        <div class="flex items-baseline gap-3 last:mt-3 last:border-t-2 last:border-dashed last:border-[#a8a29e] last:pt-5 last:text-3xl last:font-bold"><span class="leading-tight">{{title}}</span><span class="flex-1 border-b-2 border-dotted border-[#d6d3d1]"></span><span class="whitespace-nowrap">{{text}}</span></div>
+        {{/items}}
+      </div>
+      <div class="mt-7 h-16 bg-[repeating-linear-gradient(90deg,#1c1917_0_.18rem,transparent_.18rem_.42rem,#1c1917_.42rem_.5rem,transparent_.5rem_.92rem,#1c1917_.92rem_1.25rem,transparent_1.25rem_1.5rem)]"></div>
+    </div>
+  </div>
+</div>

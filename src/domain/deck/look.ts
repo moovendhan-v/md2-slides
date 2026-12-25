@@ -1,4 +1,5 @@
 import { FONTS, PALETTES } from "./constants";
+import { styleParts, styleRadius, type StyleParts } from "./styles";
 import { cleanFont } from "./web-fonts";
 
 /** Deck-level options read from front-matter (with defaults). */
@@ -10,6 +11,8 @@ export interface DeckOptions {
   bgColor: string;
   textColor: string;
   bg: string;
+  /** One of STYLES, or "" for the plain look. */
+  style: string;
   glass: boolean;
   font: string;
   /** Google Fonts instead of the font pair's ("" = the pair's). */
@@ -34,6 +37,7 @@ export interface DeckOptions {
 
 const ASPECTS = { "16:9": "16 / 9", "4:3": "4 / 3", "1:1": "1 / 1" } as const;
 
+const HEX = /^#[0-9a-f]{6}$/i;
 const hexOr = (v: string | undefined) => (v && /^#[0-9a-f]{6}$/i.test(v) ? v : "");
 
 export function deckOptions(m: Record<string, string>): DeckOptions {
@@ -45,11 +49,12 @@ export function deckOptions(m: Record<string, string>): DeckOptions {
     bgColor: hexOr(m.bgColor),
     textColor: hexOr(m.textColor),
     bg: m.bg || "solid",
+    style: m.style || "",
     glass: m.glass === "true",
     font: m.font || "geist",
     headingFont: cleanFont(m.headingFont),
     bodyFont: cleanFont(m.bodyFont),
-    radius: m.radius != null ? +m.radius : 12,
+    radius: m.radius != null ? +m.radius : styleRadius(m.style),
     density: (["compact", "roomy"].includes(m.density) ? m.density : "normal") as DeckOptions["density"],
     aspectKey,
     footer: m.footer || "",
@@ -113,6 +118,8 @@ export interface Look {
   footer: string;
   card: CardSurface;
   ink: string;
+  /** The deck style's own label, title and placement; null without one. */
+  style: StyleParts | null;
 }
 
 export const hexA = (h: string, a: number) => {
@@ -171,13 +178,16 @@ export function buildLook(o: DeckOptions): Look {
     ring: `inset 0 0 0 1px ${dark ? "rgba(255,255,255,.14)" : "rgba(255,255,255,.8)"}, 0 1cqw 3cqw ${ink}.12)`,
     blur: "blur(1.4cqw) saturate(1.4)",
   };
+  const style = styleParts(o.style, { bg, fg, accent: HEX.test(acc) ? acc : "#60a5fa", dark, a: hexA, mix: mixHex });
+  const plainBg = background(o.bg, bg, acc, dark, rule, ink);
   return {
+    style,
     mode: dark ? "dark" : "light",
     glass: o.glass,
     aspect: ASPECTS[o.aspectKey],
     fg, muted, panel, rule, ink,
     accent: acc,
-    bgCss: background(o.bg, bg, acc, dark, rule, ink),
+    bgCss: style ? [...style.layers, plainBg].join(", ") : plainBg,
     bgSolid: bg,
     font: o.bodyFont ? `"${o.bodyFont}", ${F.body}` : F.body,
     headFont: o.headingFont ? `"${o.headingFont}", ${F.head}` : F.head,
@@ -185,24 +195,22 @@ export function buildLook(o: DeckOptions): Look {
     mono: F.mono, headW: o.headingFont ? 700 : F.w, headLs: o.headingFont ? "-.02em" : F.ls,
     radius: o.radius > 0 ? "1.2cqw" : "0",
     r: o.radius / 10 + "cqw",
-    pad: `${5.6 * d}cqw ${6.4 * d}cqw`,
+    pad: style?.pad ? style.pad.split(" ").map((n) => `${+(+n * d).toFixed(2)}cqw`).join(" ") : `${5.6 * d}cqw ${6.4 * d}cqw`,
     gap: `${1.8 * d}cqw`,
     sp: d,
     chip: hexA(acc, dark ? 0.14 : 0.1),
     codeBg: dark ? "rgba(0,0,0,.35)" : panel,
     bodySize: (2 * o.bodyScale * (o.fontScale || 1)).toFixed(2) + "cqw",
     bulletSize: (1.95 * o.bodyScale * (o.fontScale || 1)).toFixed(2) + "cqw",
-    titleScale: o.titleScale * (o.fontScale || 1),
+    titleScale: o.titleScale * (o.fontScale || 1) * (style?.titleScale ?? 1),
     anim: o.animate,
     stagger: o.stagger,
     codeSize: (1.45 * (o.codeScale || 1) * (o.fontScale || 1)).toFixed(2) + "cqw",
     tableSize: (1.6 * (o.fontScale || 1)).toFixed(2) + "cqw",
     bar: o.bar, logo: o.logo, clicks: o.clicks, nums: o.nums, footer: o.footer,
-    card: o.glass ? glassCard : { bg: panel, ring: `inset 0 0 0 1px ${rule}`, blur: "none" },
+    card: o.glass ? glassCard : style?.card ? { ...style.card, blur: "none" } : { bg: panel, ring: `inset 0 0 0 1px ${rule}`, blur: "none" },
   };
 }
-
-const HEX = /^#[0-9a-f]{6}$/i;
 
 /** A slide with light text in a light deck (or the other way round): its small text, cards and lines follow, to stay readable. */
 export function slideLook(look: Look, dir: Record<string, string>): Look {

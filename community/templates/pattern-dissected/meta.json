@@ -1,0 +1,21 @@
+{
+  "name": "Pattern taken apart",
+  "description": "A regular expression, a URL, a cron line or a command, cut into coloured pieces with what each piece means. Rows are the piece and its meaning. Up to six.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#a78bfa",
+    "font": "grotesk",
+    "nums": false
+  }
+}

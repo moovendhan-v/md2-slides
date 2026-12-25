@@ -1,4 +1,3 @@
-<!-- layout: center -->
 ^ Audit results
 # Can everyone use our shop?
 Tested with a keyboard, a screen reader and 200% zoom

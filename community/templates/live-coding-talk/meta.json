@@ -1,0 +1,15 @@
+{
+  "name": "Live coding talk, without the risk",
+  "description": "Build a function in front of the audience: the code grows from slide to slide, with a test before and after. The example is a debounce.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#38bdf8",
+    "font": "grotesk",
+    "nums": false
+  }
+}

@@ -1,0 +1,14 @@
+<div class="relative h-full overflow-hidden">
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" fill="none" stroke-width=".7" stroke-linecap="round" aria-hidden="true">
+    <path d="M-2 31 H82" stroke="var(--accent)"></path><path d="M19 31 C24 31 23 18.5 29 18.5 H46 C52 18.5 51 31 57 31" stroke="#f472b6"></path>
+  </svg>
+  <div class="absolute left-12 top-10 max-w-[62rem]">{{#kicker}}<div class="font-mono text-xl text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-5xl font-bold tracking-tight">{{title}}</h2></div>
+  <div>
+    {{#items}}
+    <div class="group absolute w-0 [&:nth-child(1)]:left-[6rem] [&:nth-child(1)]:top-[31rem] [&:nth-child(2)]:left-[19rem] [&:nth-child(2)]:top-[31rem] [&:nth-child(3)]:left-[31rem] [&:nth-child(3)]:top-[18.5rem] [&:nth-child(4)]:left-[45rem] [&:nth-child(4)]:top-[18.5rem] [&:nth-child(5)]:left-[57rem] [&:nth-child(5)]:top-[31rem] [&:nth-child(6)]:left-[71rem] [&:nth-child(6)]:top-[31rem]">
+      <div class="absolute -left-5 -top-5 size-10 rounded-full border-[.55rem] border-accent bg-bg group-[:nth-child(3)]:border-[#f472b6] group-[:nth-child(4)]:border-[#f472b6] group-[:nth-child(5)]:bg-accent"></div>
+      <div class="absolute -left-[5.8rem] top-9 w-[11.6rem] text-center"><div class="text-xl font-bold leading-tight">{{title}}</div><div class="mt-1 text-base leading-snug text-muted">{{text}}</div></div>
+    </div>
+    {{/items}}
+  </div>
+</div>

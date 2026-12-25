@@ -1,0 +1,22 @@
+{
+  "name": "Bingo card",
+  "description": "A game for a long meeting or a talk: sixteen squares to cross off. Rows are the squares; those with the icon check are already crossed.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#db2777",
+    "font": "grotesk",
+    "nums": false
+  }
+}

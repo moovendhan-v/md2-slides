@@ -1,0 +1,21 @@
+{
+  "name": "Big status code",
+  "description": "One status or exit code, very big, with what it means and what to do. The title is the code. Good to open a talk about errors.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#fb7185",
+    "font": "mono",
+    "nums": false
+  }
+}

@@ -8,6 +8,11 @@
   },
   "look": {
     "theme": "slate",
-    "accent": "#f472b6"
+    "accent": "#f472b6",
+    "mode": "dark",
+    "style": "tiles",
+    "bgColor": "#1c1220",
+    "textColor": "#fdeaf5",
+    "headingFont": "Lexend Deca"
   }
 }

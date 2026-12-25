@@ -9,6 +9,11 @@
   "look": {
     "theme": "slate",
     "accent": "#10b981",
-    "font": "space"
+    "font": "space",
+    "mode": "dark",
+    "style": "metro",
+    "bgColor": "#0c1f1a",
+    "textColor": "#e9fff6",
+    "headingFont": "Overpass"
   }
 }

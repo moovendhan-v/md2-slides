@@ -1,0 +1,16 @@
+{
+  "name": "Incident as a detective case",
+  "description": "A whole incident review told as a case: the crime, the board, the interview, the culprit and how it never happens again.",
+  "category": "Engineering",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#dc2626",
+    "font": "grotesk",
+    "nums": false
+  }
+}

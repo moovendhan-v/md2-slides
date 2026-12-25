@@ -1,0 +1,15 @@
+{
+  "name": "Error messages people can use",
+  "description": "Turn “Something went wrong” into help: the three parts of a good message, before and after, who reads it, and a checklist.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#fb7185",
+    "headingFont": "Archivo",
+    "nums": false
+  }
+}

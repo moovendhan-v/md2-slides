@@ -9,6 +9,10 @@
   "look": {
     "theme": "zinc",
     "accent": "#34d399",
-    "bg": "grid"
+    "mode": "dark",
+    "style": "contour",
+    "bgColor": "#0b1f1c",
+    "textColor": "#e0fbf4",
+    "headingFont": "Newsreader"
   }
 }

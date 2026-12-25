@@ -1,0 +1,22 @@
+{
+  "name": "Passport stamps",
+  "description": "What you reached so far, as stamps in a travel passport. Up to six rows: a place or milestone, and the date.",
+  "category": "Events",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#b91c1c",
+    "font": "editorial",
+    "nums": false
+  }
+}
