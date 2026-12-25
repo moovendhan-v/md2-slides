@@ -150,6 +150,16 @@ GitHub Actions --> Vercel: deploy
 - **Link size:** typical decks produce links of a few KB. The dialog warns when a link gets long enough that chat apps may cut it off, and a QR code is available for rooms.
 - **Images:** images with relative repo paths are not included; the dialog lists them.
 
+## Phone as a remote
+
+Press **Phone** in the presenter and scan the code with your phone's camera. No app and no sign-in needed.
+- **On the phone:** next and back, the slide on the screen and the one after it, your notes, the clock, all slides to jump to, a black screen, and a laser pointer you move with your finger. Swiping the slide works too.
+- **On the computer:** **Slide only** (S) shows nothing but the slide, so your notes are not on the projector.
+- The phone comes back by itself after its screen was locked, and when you present again in the same tab. **Disconnect** makes the code useless.
+- **Privacy:** the code holds a random secret in the URL fragment. Both sides derive the room and an AES-GCM key from it, and the relay (`worker/relay.js`, a Durable Object) passes on messages it can't read. It stores nothing.
+- It works on the website, in the editor and in share links. The offline HTML export, the React package and the VS Code extension have no relay, so they don't show the button.
+- The relay runs in the site's Worker. `next dev` and `next start` don't have it: use `npm run preview` to try it locally.
+
 ## Export
 
 **Export** (editor toolbar or ⌘K) generates files in the browser:

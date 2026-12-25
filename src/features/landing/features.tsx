@@ -10,7 +10,7 @@ const FEATURES: [string, string, string][] = [
   ["share-network", "Share without a server", "The deck travels inside the link, optionally password-encrypted. Nothing is uploaded."],
   ["file-html", "Export anywhere", "One offline HTML presentation with the full presenter, PDF, or plain Markdown."],
   ["paint-brush", "Your brand, set once", "Logo, colours and fonts live in the repo, and every new deck starts with them."],
-  ["presentation-chart", "A real presenter", "Speaker notes, timer, pen, laser, overview, click reveals and a synced speaker window."],
+  ["presentation-chart", "A real presenter", "Speaker notes, timer, pen, click reveals and a speaker window. Scan a code and your phone is the remote."],
   ["sparkle", "AI drafts", "Describe a talk and get a first deck in md2slides Markdown, checked by the same parser."],
   ["code", "VS Code extension", "Open any .md as slides beside the editor, insert slides and blocks from live previews."],
 ];

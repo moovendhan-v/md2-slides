@@ -17,6 +17,7 @@ import { useDraftSaving } from "@/features/drafts/use-draft-saving";
 import { EditorView } from "@/features/editor/editor-view";
 import { NewSlideDialog } from "@/features/editor/new-slide-dialog";
 import { PrintRoot } from "@/features/present/print-root";
+import { PhoneRemote } from "@/features/remote/phone-remote";
 import { EditorPresenter } from "@/features/present/editor-presenter";
 import { PlaygroundView } from "@/features/playground/playground-view";
 import { useSavedDiagram } from "@/features/playground/use-saved-diagram";
@@ -47,6 +48,8 @@ const VIEWS: Record<View, () => React.ReactNode> = {
   profile: () => <ProfileView />,
 };
 
+const WITH_PHONE = { notes: true, share: true, phone: PhoneRemote };
+
 function Shell() {
   useGlobalKeys();
   useRepoHostRegistration();
@@ -75,7 +78,7 @@ function Shell() {
       <SignOutDialog />
       <RestoreDialog />
       <ShortcutsDialog />
-      {presenting && <EditorPresenter />}
+      {presenting && <EditorPresenter mode={WITH_PHONE} />}
       {printing && <PrintRoot />}
     </div>
   );

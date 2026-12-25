@@ -3,21 +3,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { DeckProvider, useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
-import { seedLogos } from "@/components/slide/arch-logos";
-import { seedMermaid } from "@/components/slide/mermaid-render";
 import { SlideView } from "@/components/slide/slide-view";
 import { slideLabel } from "@/domain/deck/queries";
 import { slideNumber } from "@/domain/deck/paginate";
 import { expiresIn, type SharePayload } from "@/domain/share/payload";
-import { Presenter } from "@/features/present/presenter";
+import { Presenter, type PresenterMode } from "@/features/present/presenter";
 import { usePresenterKeys } from "@/hooks/use-presenter-keys";
 import { useViewportWidth } from "@/hooks/use-viewport-width";
 import { usePresent } from "@/stores/present";
-import { assetCandidates } from "@/domain/deck/assets";
-import { fileKey, useWorkspace } from "@/stores/workspace";
+import { seedDeck } from "./seed";
 import { useSlideSync } from "./use-slide-sync";
-
-const REPO = "share";
 
 function download(name: string, text: string) {
   const a = document.createElement("a");
@@ -30,7 +25,7 @@ function download(name: string, text: string) {
 const btn = "flex h-8 items-center gap-1.5 rounded-md border border-zinc-800 px-2.5 text-[13px] text-zinc-300 hover:bg-zinc-900";
 
 /** Read-only deck: scrollable slides, presenter, optional speaker window. */
-function PlayerShell({ payload, speaker }: { payload: SharePayload; speaker: boolean }) {
+function PlayerShell({ payload, speaker, phone }: { payload: SharePayload; speaker: boolean; phone?: PresenterMode["phone"] }) {
   const { deck, look } = useDeck();
   const presenting = usePresent((s) => s.active);
   const [audience, setAudience] = useState(false);
@@ -110,7 +105,7 @@ function PlayerShell({ payload, speaker }: { payload: SharePayload; speaker: boo
           Made with md2slides · this deck lives only in the link, nothing is stored on a server
         </footer>
       </main>
-      {presenting && <Presenter mode={{ notes: payload.opts.notes && (speaker || !audience), share: false, side: speaker || !audience }} />}
+      {presenting && <Presenter mode={{ notes: payload.opts.notes && (speaker || !audience), share: false, side: speaker || !audience, phone }} />}
     </div>
   );
 }
@@ -120,41 +115,16 @@ function PlayerShell({ payload, speaker }: { payload: SharePayload; speaker: boo
  * Seeds the workspace with the payload so the normal deck pipeline (Wasm
  * parse, pagination, renderer, presenter) runs unchanged.
  */
-export function Player({ payload, speaker = false }: { payload: SharePayload; speaker?: boolean }) {
+export function Player({ payload, speaker = false, phone }: { payload: SharePayload; speaker?: boolean; phone?: PresenterMode["phone"] }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const key = fileKey(REPO, payload.path);
-    const images: string[] = [];
-    const files: Record<string, string> = {};
-
-    for (const [p, text] of Object.entries(payload.files ?? {})) {
-      files[fileKey(REPO, p)] = text;
-    }
-
-    if (payload.assets) {
-      for (const [ref, dataUrl] of Object.entries(payload.assets)) {
-        // Where `useAsset` looks first for this reference.
-        const path = assetCandidates(payload.path, ref)[0];
-        files[fileKey(REPO, path)] = dataUrl;
-        images.push(path);
-      }
-    }
-
-    files[key] = payload.md;
-    seedMermaid(payload.svg);
-    seedLogos(payload.logos);
-    useWorkspace.setState({
-      files,
-      orig: files,
-      paths: { [REPO]: [payload.path, ...Object.keys(payload.files ?? {}), ...images] },
-      activeKey: key,
-    });
+    seedDeck(payload);
     setReady(true);
   }, [payload]);
   if (!ready) return null;
   return (
     <DeckProvider>
-      <PlayerShell payload={payload} speaker={speaker} />
+      <PlayerShell payload={payload} speaker={speaker} phone={phone} />
     </DeckProvider>
   );
 }

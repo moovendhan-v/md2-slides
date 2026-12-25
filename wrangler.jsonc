@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "md2-slides",
-  "main": ".open-next/worker.js",
+  "main": "worker/index.js",
   "compatibility_date": "2026-09-25",
   "vars": {
     "WORKERS_AI_MODEL": "@cf/meta/llama-3.1-8b-instruct-fast",
@@ -23,12 +23,21 @@
       "service": "md2-slides"
     }
   ],
+  // Rooms where a presenting computer and its phones meet (worker/relay.js). Nothing is stored in them.
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "RemoteRoom"
+      ]
+    }
+  ],
   "observability": {
     "enabled": true
   },
   // Every branch gets a preview at its own public address. Previews take nothing over from above but the
   // code and assets: no GitHub sign-in (GitHub only returns to the real site) and no AI (anyone with the
-  // link could spend the account's quota).
+  // link could spend the account's quota). The phone remote does work: each preview has its own rooms.
   "previews": {
     "observability": {
       "enabled": true

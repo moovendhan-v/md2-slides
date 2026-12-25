@@ -24,6 +24,7 @@ const GROUPS: { title: string; keys: [string, string[]][] }[] = [
       ["Pen", ["D"]],
       ["Laser pointer", ["L"]],
       ["Black screen", ["B"]],
+      ["Only the slide", ["S"]],
       ["Full screen", ["F"]],
       ["Exit", ["Esc"]],
     ],
