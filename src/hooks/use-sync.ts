@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServices } from "@/app-shell/services";
+import { isDataFile } from "@/domain/deck/csv";
 import { queryKeys } from "@/hooks/use-queries";
 import { splitKey, useWorkspace, type ReloadResult } from "@/stores/workspace";
 
@@ -54,6 +55,17 @@ export function useSync() {
         } catch (e) {
           console.warn("Failed to reload active file:", e);
         }
+        // The files its charts are made from.
+        const now = useWorkspace.getState();
+        const data = Object.keys(now.files).filter((k) => splitKey(k).repo === activeRepoId && isDataFile(k) && now.orig[k] != null);
+        await Promise.allSettled(
+          data.map(async (k) => {
+            const { path } = splitKey(k);
+            const text = await git.readFile(activeRepoId, path, branch);
+            useWorkspace.getState().reloadFile(k, text);
+            qc.setQueryData(queryKeys.file(activeRepoId, path, branch), text);
+          }),
+        );
       }
 
       if (showToast && t) {

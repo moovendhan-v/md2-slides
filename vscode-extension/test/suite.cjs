@@ -53,5 +53,30 @@ exports.run = async function run() {
   assert.equal((await suggested("```arch\nUser => postg"))[0], "PostgreSQL");
   assert.deepEqual((await suggested("```arch\nUser => Shop")).slice(0, 2), ["Shop", "Shopify"], "a name of your own stays first");
   assert.deepEqual(await suggested("Just some prose"), []);
+
+  // Charts from .csv files: read on request, sent again when they change, and nothing else is readable.
+  const { bindWebview } = require("../.vscode-test/bind.cjs");
+  const sent = [];
+  let say;
+  const webview = { asWebviewUri: (u) => u, cspSource: "", postMessage: async (m) => sent.push(m), onDidReceiveMessage: (fn) => ((say = fn), { dispose() {} }) };
+  const bound = bindWebview(webview, doc, ext.extensionUri);
+  const last = (p) => sent.filter((m) => m.type === "data" && m.path === p).at(-1);
+  say({ type: "ready" });
+  await until(() => sent.some((m) => m.type === "dataFiles" && m.paths.includes("data/sales.csv")), "the list of .csv files");
+  say({ type: "readData", path: "data/sales.csv" });
+  await until(() => last("data/sales.csv")?.text?.startsWith("Month,Revenue"), "the contents of a .csv file");
+  for (const p of ["data/none.csv", "demo.md", "../package.json", "../outside.csv"]) {
+    say({ type: "readData", path: p });
+    await until(() => last(p), p);
+    assert.equal(last(p).text, null, `${p} is not read`);
+  }
+  const csv = await vscode.workspace.openTextDocument(vscode.Uri.file(path.join(__dirname, "..", "sample", "data", "sales.csv")));
+  const edit = new vscode.WorkspaceEdit();
+  edit.insert(csv.uri, new vscode.Position(csv.lineCount, 0), "May,260,101\n");
+  await vscode.workspace.applyEdit(edit);
+  await until(() => last("data/sales.csv").text.includes("May,260"), "the numbers being typed");
+  await vscode.window.showTextDocument(csv);
+  await vscode.commands.executeCommand("workbench.action.files.revert");
+  bound.dispose();
   console.log("md2slides VS Code integration tests passed");
 };

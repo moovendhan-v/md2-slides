@@ -1,4 +1,5 @@
 import { assetCandidates, isRepoImage } from "@/domain/deck/assets";
+import { collectData } from "@/domain/deck/csv";
 
 /** Everything a viewer needs to show a deck, carried inside the share link itself. */
 export interface SharePayload {
@@ -66,6 +67,12 @@ export function collectImports(md: string, resolve: (ref: string, kind: "src" | 
     if (text != null) out[path] = text;
   }
   return out;
+}
+
+/** The files with data that the deck and the slides it imports show. */
+export function collectDataFiles(md: string, deckPath: string, imports: Record<string, string>, read: (path: string) => string | undefined): Record<string, string> {
+  const decks = [[md, deckPath], ...Object.entries(imports).filter(([p]) => /\.md$/i.test(p)).map(([p, text]) => [text, p])];
+  return Object.assign({}, ...decks.map(([text, path]) => collectData(text, path, read)));
 }
 
 /** Every image path in a deck that points into its repository. */

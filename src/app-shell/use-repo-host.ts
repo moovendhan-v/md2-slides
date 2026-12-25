@@ -3,8 +3,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { ensureFile, queryKeys } from "@/hooks/use-queries";
-import { useRepoHost, type RepoHost } from "@/stores/repo-host";
-import { splitKey, useWorkspace } from "@/stores/workspace";
+import { useRepoHost, type LoadData, type RepoHost } from "@/stores/repo-host";
+import { fileKey, splitKey, useWorkspace } from "@/stores/workspace";
 import { useServices } from "./services";
 
 /** Let slides and the brand kit read files of the user's repositories from GitHub. */
@@ -39,7 +39,19 @@ export function useRepoHostRegistration() {
         return useWorkspace.getState().files[key] ?? null;
       },
     };
-    useRepoHost.setState({ host });
-    return () => useRepoHost.setState({ host: null });
+    const loadData: LoadData = async (repo, candidates) => {
+      const ws = useWorkspace.getState();
+      const known = ws.paths[repo];
+      for (const path of known ? candidates.filter((p) => known.includes(p)) : candidates) {
+        try {
+          if ((await host.readText(fileKey(repo, path))) != null) return true;
+        } catch {
+          // Not there: perhaps at the next one.
+        }
+      }
+      return false;
+    };
+    useRepoHost.setState({ host, loadData });
+    return () => useRepoHost.setState({ host: null, loadData: null });
   }, [git, qc]);
 }

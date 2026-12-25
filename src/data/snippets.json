@@ -83,6 +83,7 @@
   {"label":"Anim · Floating Panel","md":":::anim style=float template=glass\n- rocket | Orbiting the Edge Cloud | Low latency delivery\n:::","icon":"ph-cloud","cat":"Animation"},
   {"label":"Math LaTeX","md":":::math\nE = mc^2\n:::","icon":"ph-function","cat":"Data"},
   {"label":"CSV Table / Chart","md":":::csv style=table\nMonth,Sales,Growth\nJan,120,+15%\nFeb,180,+50%\n:::","icon":"ph-table","cat":"Data"},
+  {"label":"Chart from a CSV file","md":":::csv style=column file=data.csv\n:::","icon":"ph-file-csv","cat":"Data"},
   {"label":"Counter · Animated stats","md":":::counter style=flip\n99.98% | Uptime | Global SLA\n100M+ | Queries | Handled per day\n:::","icon":"ph-timer","cat":"Data"}
 ]
 

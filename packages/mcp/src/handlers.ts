@@ -1,5 +1,6 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
+import { isDataFile } from "../../../src/domain/deck/csv";
 import type { SlideEngine } from "../../../src/engine/engine";
 import { previewLink, validateDeck, type Validation } from "../../../src/engine/deck-tools";
 
@@ -53,11 +54,24 @@ export async function writeDeck(ctx: Context, args: WriteArgs, mode: "create" | 
     /** Absolute location, so the user knows where the deck landed. */
     file: full,
     validation,
-    preview: await previewLink(ctx, markdown, args.path),
+    preview: await previewLink(ctx, markdown, args.path, (p) => readData(ctx, p)),
     next: "Commit and push this file: it appears in the md2slides dashboard (Repositories) and in the VS Code extension. The preview link opens it right away.",
   };
 }
 
 export function readDeck(ctx: Pick<Context, "root">, path: string): string {
   return readFileSync(resolveInRoot(ctx.root, path), "utf8");
+}
+
+/** A data file the deck's charts are made from, or undefined. Only .csv and .tsv files of the workspace, links out of it not followed. */
+export function readData(ctx: Pick<Context, "root">, path: string): string | undefined {
+  if (!isDataFile(path) || isAbsolute(path)) return undefined;
+  try {
+    const root = realpathSync(ctx.root);
+    const file = realpathSync(resolve(root, path));
+    const rel = relative(root, file);
+    return rel.startsWith("..") || isAbsolute(rel) || !isDataFile(file) ? undefined : readFileSync(file, "utf8");
+  } catch {
+    return undefined;
+  }
 }

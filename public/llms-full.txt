@@ -241,6 +241,18 @@ Q4,3.1M,1.3M
 :::
 ```
 
+Data from a file of the repository: `file=` is a path relative to the deck (or from the repository's root with `/`), ending in `.csv` or `.tsv`. The slide follows the file: change the file, and the chart changes. Close the block even when it is empty.
+
+```
+:::csv style=line file=../data/sales.csv last=12
+Month,Revenue,Costs
+:::
+```
+
+- The line inside names the columns to show, the first being the labels. Without it, charts show the first column and up to five columns with numbers, tables show all.
+- `last=12` / `first=10`: only that many rows. Without them, the first 12 rows of a table or bar chart, the first 24 columns, or the last 400 points of a line are shown.
+- Commas, semicolons and tabs are understood, and numbers such as `$1,200.50`, `1.200,50 €` or `12%`. Write spaces in the path as `%20`.
+
 ### Counter — animated counting numbers
 Rows: `value | Label | Sublabel`. Value supports prefix (`$`, `€`) and suffix (`%`, `ms`, `K`, `M`).
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useEditor } from "@/stores/editor";
+import { useRepoHost } from "@/stores/repo-host";
 import { fileKey, useWorkspace } from "@/stores/workspace";
 import { onHost, post } from "./bridge";
 import type { EmbedSettings } from "./protocol";
@@ -23,6 +24,21 @@ export function useVscodeSync(): EmbedSettings | null {
     let synced = "";
     let timer: ReturnType<typeof setTimeout> | undefined;
 
+    /** Files asked for, until the extension answers. */
+    const asked = new Map<string, ((found: boolean) => void)[]>();
+    useRepoHost.setState({
+      loadData: async (_repo, candidates) => {
+        for (const path of candidates) {
+          const found = await new Promise<boolean>((done) => {
+            asked.set(path, [...(asked.get(path) ?? []), done]);
+            post({ type: "readData", path });
+          });
+          if (found) return true;
+        }
+        return false;
+      },
+    });
+
     const offHost = onHost((m) => {
       if (m.type === "init") {
         key = fileKey("vscode", m.fileName);
@@ -33,6 +49,18 @@ export function useVscodeSync(): EmbedSettings | null {
         clearTimeout(timer);
         synced = m.text;
         if (useWorkspace.getState().files[key] !== m.text) useWorkspace.setState((s) => ({ files: { ...s.files, [key]: m.text } }));
+      } else if (m.type === "data") {
+        const file = fileKey("vscode", m.path);
+        useWorkspace.setState((s) => {
+          const files = { ...s.files };
+          if (m.text === null) delete files[file];
+          else files[file] = m.text;
+          return { files };
+        });
+        asked.get(m.path)?.forEach((done) => done(m.text !== null));
+        asked.delete(m.path);
+      } else if (m.type === "dataFiles") {
+        useWorkspace.setState((s) => ({ paths: { vscode: [...new Set([...(s.paths.vscode ?? []).filter((p) => fileKey("vscode", p) === key), ...m.paths])] } }));
       } else if (m.type === "cursor") {
         if (useEditor.getState().curLine !== m.line) useEditor.getState().set({ curLine: m.line });
       }
@@ -56,6 +84,7 @@ export function useVscodeSync(): EmbedSettings | null {
     post({ type: "ready" });
     return () => {
       clearTimeout(timer);
+      useRepoHost.setState({ loadData: null });
       offHost();
       offEdits();
       offJumps();

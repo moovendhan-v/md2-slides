@@ -60,6 +60,8 @@ export interface Block {
   arch?: boolean;
   /** Height left for a diagram on its slide, in cqw (set by `domain/deck/paginate`). */
   room?: number;
+  /** What a `:::csv` block with `file=` reads (set by `domain/deck/csv`); `rows` then holds the part it shows. */
+  data?: { ref: string; state: "ready" | "loading" | "missing"; head: string[]; columns: string[]; total: number; chosen: number };
   /** Set on row chunks of a split block: the full original block (for editing). */
   source?: Block;
   /** First code line index of a split code chunk (keeps numbering/highlights). */

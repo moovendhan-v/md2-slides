@@ -1,10 +1,10 @@
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { decodeShare } from "@/domain/share/codec";
 import { loadNodeEngine } from "@/engine/node";
-import { resolveInRoot, validateDeck, writeDeck, type Context } from "../handlers";
+import { readData, resolveInRoot, validateDeck, writeDeck, type Context } from "../handlers";
 
 const engine = loadNodeEngine(() => readFileSync(join(process.cwd(), "public/wasm/slide_engine_bg.wasm")));
 const ctx = (): Context => ({ engine, root: mkdtempSync(join(tmpdir(), "m2s-mcp-")), appUrl: "https://example.test/" });
@@ -27,6 +27,22 @@ describe("md2slides MCP handlers", () => {
     expect(r.preview.startsWith("https://example.test/v#")).toBe(true);
     const payload = await decodeShare(r.preview.split("#")[1]);
     expect(payload).toMatchObject({ md: GOOD, path: "decks/intro.md", name: "intro" });
+  });
+
+  it("puts the data of charts into the preview link, and only that", async () => {
+    const c = ctx();
+    mkdirSync(join(c.root, "data"));
+    writeFileSync(join(c.root, "data/sales.csv"), "Month,Revenue,Note\nJan,5,private\n");
+    const markdown = "# Sales\n\n:::csv style=column file=../data/sales.csv\n:::\n";
+    const r = await writeDeck(c, { path: "decks/sales.md", markdown }, "create");
+    if (!r.written) throw new Error("not written");
+    expect((await decodeShare(r.preview.split("#")[1])).files).toEqual({ "data/sales.csv": "Month,Revenue\nJan,5" });
+    // Nothing outside the workspace, also not through a link, and only data.
+    const outside = join(mkdtempSync(join(tmpdir(), "m2s-out-")), "secret.csv");
+    writeFileSync(outside, "a,b\n1,2");
+    symlinkSync(outside, join(c.root, "data/link.csv"));
+    writeFileSync(join(c.root, ".env"), "KEY=1");
+    for (const p of ["data/link.csv", "../secret.csv", outside, ".env"]) expect(readData(c, p)).toBeUndefined();
   });
 
   it("refuses unsafe paths, accidental overwrites and invalid decks", async () => {

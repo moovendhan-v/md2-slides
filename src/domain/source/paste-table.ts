@@ -1,3 +1,4 @@
+import { chartStyle, toNumber } from "@/domain/deck/csv";
 import { splitOptions, withOptions } from "@/domain/deck/rows";
 import { parseOutline } from "./outline";
 import { addColumn } from "./rows";
@@ -75,21 +76,7 @@ function cellText(t: string): string {
 
 const line = (cells: string[]) => `| ${cells.map((c) => c || " ").join(" | ")} |`;
 
-/** A number as spreadsheets show it (`$1,200.50`, `1.200,50 €`, `12%`), or null. */
-export function toNumber(cell: string): number | null {
-  const t = cell.replace(/[\s'’]/g, "").replace(/^(?:[A-Z]{3}|[$€£¥₹])/, "").replace(/(?:[A-Z]{3}|[$€£¥₹%])$/, "");
-  if (!/^-?\d[\d.,]*$/.test(t)) return null;
-  const [dot, comma] = [t.lastIndexOf("."), t.lastIndexOf(",")];
-  let plain = t;
-  if (dot >= 0 && comma >= 0) plain = dot > comma ? t.replaceAll(",", "") : t.replaceAll(".", "").replace(",", ".");
-  else if (comma >= 0) plain = /^-?\d{1,3}(,\d{2,3})*,\d{3}$/.test(t) ? t.replaceAll(",", "") : t.replace(",", ".");
-  else if (/\..*\./.test(t)) plain = t.replaceAll(".", "");
-  const n = Number(plain);
-  return Number.isFinite(n) ? n : null;
-}
-
 const isYear = (c: string) => /^(19|20)\d\d$/.test(c);
-const isTime = (c: string) => isYear(c) || /^(Q[1-4]|H[12])\b|^\d{1,4}[-/.]\d{1,2}([-/.]\d{1,4})?$|^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(c);
 
 /** Only numbers were copied, without the names above them. */
 const hasNoHead = ({ rows }: Grid) =>
@@ -125,7 +112,7 @@ export function gridChart(grid: Grid): string | null {
   const series = head.map((_, i) => i).filter((i) => i && rows.every((r) => (toNumber(r[i]) ?? -1) >= 0));
   if (!series.length || series.length > 5) return null;
   const labels = rows.map((r) => cellText(r[0]));
-  const style = rows.length > 3 && rows.every((r) => isTime(r[0])) ? "line" : rows.length > 8 || labels.some((l) => l.length > 14) ? "bar" : "column";
+  const style = chartStyle(labels);
   const value = (c: string) => `${toNumber(c)}${c.trim().endsWith("%") ? "%" : ""}`;
   if (series.length === 1) {
     const [i] = series;

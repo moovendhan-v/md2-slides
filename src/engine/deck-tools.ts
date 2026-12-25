@@ -1,3 +1,4 @@
+import { collectData } from "@/domain/deck/csv";
 import { encodeShare } from "@/domain/share/codec";
 import type { SlideEngine } from "./engine";
 
@@ -22,8 +23,9 @@ export function validateDeck(ctx: { engine: SlideEngine }, markdown: string): Va
 }
 
 /** A view-only link that carries the deck itself (same format as the app's share links). */
-export async function previewLink(ctx: { appUrl: string }, markdown: string, path = "deck.md"): Promise<string> {
+export async function previewLink(ctx: { appUrl: string }, markdown: string, path = "deck.md", read?: (path: string) => string | undefined): Promise<string> {
   const name = path.split("/").pop()!.replace(/\.md$/, "") || "deck";
-  const encoded = await encodeShare({ v: 1, md: markdown, path, name, created: Date.now(), opts: { notes: true, download: true, present: false } });
+  const files = read ? collectData(markdown, path, read) : {};
+  const encoded = await encodeShare({ v: 1, md: markdown, ...(Object.keys(files).length ? { files } : {}), path, name, created: Date.now(), opts: { notes: true, download: true, present: false } });
   return `${ctx.appUrl.replace(/\/+$/, "")}/v#${encoded}`;
 }

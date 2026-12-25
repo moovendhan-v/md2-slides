@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.13 — 2026-12-25
+
+- Charts and tables from a `.csv` file of your folder: `:::csv style=line file=../data/sales.csv`. They follow the file while you edit it. Click one and press Data to choose the file, columns and rows.
+- Numbers such as `1,200`, `$5` or `1.200,50 €` are drawn at their real size, and long line charts show a few labels instead of all.
+
 ## 0.3.12 — 2026-12-25
 
 - Paste cells from Excel or Google Sheets onto a slide: they become a table, or a chart with one click. Into a table that is there, they fill it in from the cell you clicked.
