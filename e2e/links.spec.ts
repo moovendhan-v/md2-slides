@@ -45,3 +45,13 @@ test("a link starts a new deck in a repository, with a diagram on it", async ({ 
   await page.goto("/app?repo=acme/decks");
   await expect(page.getByLabel("Deck Markdown")).toHaveValue(/# Untitled deck/);
 });
+
+test("a link to the site has a picture, and names the site's own address", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", /^https:\/\/md2slides\.cybertechmind\.com\/?$/);
+  const picture = new URL((await page.locator("meta[property='og:image']").getAttribute("content")) ?? "");
+  expect(picture.origin).toBe("https://md2slides.cybertechmind.com");
+  const res = await request.get(picture.pathname + picture.search);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toBe("image/png");
+});
