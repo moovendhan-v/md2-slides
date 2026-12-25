@@ -1,0 +1,15 @@
+<div class="flex h-full flex-col gap-7 p-11">
+  <div class="flex items-end justify-between gap-10"><div>{{#kicker}}<div class="font-mono text-xl text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-5xl font-bold tracking-tight">{{title}}</h2></div>{{#body}}<p class="max-w-[27rem] text-xl leading-snug text-muted">{{body}}</p>{{/body}}</div>
+  <div class="relative min-h-0 flex-1 font-mono">
+    <div class="absolute bottom-0 left-[22rem] top-0 flex w-[12rem] items-center justify-center bg-accent text-3xl font-bold text-bg [clip-path:polygon(0_0,100%_14%,100%_86%,0_100%)]">hash()</div>
+    <div class="flex h-full flex-col gap-3 [counter-reset:b_-1]">
+      {{#items}}
+      <div class="flex min-h-0 flex-1 items-center [counter-increment:b]">
+        <div class="w-[22rem] shrink-0 truncate pr-5 text-right text-2xl">“{{title}}”<i class="ph ph-arrow-right ml-4 align-middle text-accent"></i></div><div class="w-[12rem] shrink-0"></div>
+        <i class="ph ph-arrow-right mx-4 text-2xl text-accent"></i>
+        <div class="flex h-full max-h-[5.6rem] min-w-0 flex-1 items-center overflow-hidden rounded-xl border-2 border-fg/25 bg-panel"><span class="flex h-full w-16 shrink-0 items-center justify-center bg-fg/10 text-2xl font-bold text-accent before:content-[counter(b)]"></span><span class="truncate px-6 text-2xl">{{text}}</span></div>
+      </div>
+      {{/items}}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+{
+  "name": "Monitor with sticky notes",
+  "description": "A big screen with your message, and yellow notes stuck around it. Up to four rows are the notes.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#2563eb",
+    "font": "grotesk",
+    "nums": false
+  }
+}

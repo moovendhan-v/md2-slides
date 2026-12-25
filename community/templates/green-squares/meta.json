@@ -1,0 +1,21 @@
+{
+  "name": "A year in small squares",
+  "description": "The wall of small squares developers know from their profile page, as decoration above two to four facts. The squares are a drawing and don't show your own numbers.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "accent": "#22c55e",
+    "font": "grotesk",
+    "nums": false
+  }
+}

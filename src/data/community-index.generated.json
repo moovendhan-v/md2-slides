@@ -242,6 +242,29 @@
       "slides": 6
     },
     {
+      "id": "community-binary-tree",
+      "name": "Binary tree",
+      "description": "Seven round nodes on three levels, joined by lines: for search trees, decisions or a family of modules. Exactly seven rows: the top, then two, then four, left to right.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden\">\n  <div class=\"absolute left-12 top-10 w-[25rem]\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[3.2rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2></div>\n  {{#body}}<p class=\"absolute right-12 top-11 w-[21rem] text-xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" stroke=\"var(--accent)\" stroke-width=\".35\" aria-hidden=\"true\"><path d=\"M40 9 L22 21.5 M40 9 L58 21.5 M22 21.5 L12 34 M22 21.5 L32 34 M58 21.5 L48 34 M58 21.5 L68 34\"></path></svg>\n  <div>\n    {{#items}}\n    <div class=\"group absolute h-0 w-0 [&:nth-child(1)]:left-[40rem] [&:nth-child(1)]:top-[9rem] [&:nth-child(2)]:left-[22rem] [&:nth-child(2)]:top-[21.5rem] [&:nth-child(3)]:left-[58rem] [&:nth-child(3)]:top-[21.5rem] [&:nth-child(4)]:left-[12rem] [&:nth-child(4)]:top-[34rem] [&:nth-child(5)]:left-[32rem] [&:nth-child(5)]:top-[34rem] [&:nth-child(6)]:left-[48rem] [&:nth-child(6)]:top-[34rem] [&:nth-child(7)]:left-[68rem] [&:nth-child(7)]:top-[34rem]\">\n      <div class=\"absolute -left-[3.2rem] -top-[3.2rem] flex size-[6.4rem] items-center justify-center rounded-full border-4 border-accent bg-bg text-[1.7rem] font-bold group-first:bg-accent group-first:text-white\">{{title}}</div>\n      <div class=\"absolute -left-[7rem] top-[3.6rem] w-[14rem] text-center text-lg leading-snug text-muted group-[:nth-child(2)]:-left-[14rem] group-[:nth-child(2)]:-top-[1.6rem] group-[:nth-child(2)]:w-[10rem] group-[:nth-child(2)]:text-right group-[:nth-child(3)]:left-[4rem] group-[:nth-child(3)]:-top-[1.6rem] group-[:nth-child(3)]:w-[10rem] group-[:nth-child(3)]:text-left\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "binary-tree",
+        "name": "Binary tree",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Seven round nodes on three levels, joined by lines: for search trees, decisions or a family of modules. Exactly seven rows: the top, then two, then four, left to right."
+      }
+    },
+    {
       "id": "community-bingo-card",
       "name": "Bingo card",
       "description": "A game for a long meeting or a talk: sixteen squares to cross off. Rows are the squares; those with the icon check are already crossed.",
@@ -263,6 +286,15 @@
         ],
         "description": "A game for a long meeting or a talk: sixteen squares to cross off. Rows are the squares; those with the icon check are already crossed."
       }
+    },
+    {
+      "id": "community-bisect-the-bug",
+      "name": "Find it with git bisect",
+      "description": "Something broke in the last 1,000 changes. How to find the one in ten steps, by hand first and then while you get a coffee.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
     },
     {
       "id": "community-blame-view",
@@ -479,6 +511,29 @@
       "slides": 6
     },
     {
+      "id": "community-cassette-tape",
+      "name": "Cassette tape",
+      "description": "A music tape with a handwritten label, two reels and a side A. For playlists, retrospectives or a changelog with feeling. Up to six rows.",
+      "cat": "Creative",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center justify-center bg-[#fde68a] p-10 text-[#1f2937]\">\n  <div class=\"relative h-full w-[66rem] rounded-[2rem] bg-[#27272a] p-8 shadow-2xl\">\n    <span class=\"absolute left-4 top-4 size-3.5 rounded-full bg-[#71717a]\"></span><span class=\"absolute right-4 top-4 size-3.5 rounded-full bg-[#71717a]\"></span><span class=\"absolute bottom-4 left-4 size-3.5 rounded-full bg-[#71717a]\"></span><span class=\"absolute bottom-4 right-4 size-3.5 rounded-full bg-[#71717a]\"></span>\n    <div class=\"flex h-[31rem] flex-col overflow-hidden rounded-2xl bg-[#fffbeb]\">\n      <div class=\"flex items-center gap-5 px-9 pb-3 pt-6\"><span class=\"flex size-14 shrink-0 items-center justify-center rounded-lg bg-[#1f2937] text-3xl font-black text-white\">A</span><h2 class=\"font-head flex-1 border-b-2 border-[#d6d3d1] text-[2.6rem] font-bold leading-tight\">{{title}}</h2>{{#kicker}}<span class=\"text-xl\">{{kicker}}</span>{{/kicker}}</div>\n      <div class=\"grid flex-1 grid-cols-2 content-center gap-x-10 px-9 [counter-reset:t]\">{{#items}}<div class=\"flex items-baseline gap-3 border-b border-[#e7e5e4] py-2 [counter-increment:t]\"><span class=\"text-lg font-bold text-accent before:content-[counter(t)]\"></span><span class=\"text-[1.45rem] font-semibold\">{{title}}</span><span class=\"ml-auto text-right text-base text-[#57534e]\">{{text}}</span></div>{{/items}}</div>\n      <div class=\"relative flex h-[12rem] items-center justify-center bg-[linear-gradient(#f43f5e_33%,#fb923c_33%_66%,#facc15_66%)]\">\n        <svg class=\"h-[9.5rem]\" viewBox=\"0 0 76 19\" aria-hidden=\"true\"><rect width=\"76\" height=\"19\" rx=\"9.5\" fill=\"#27272a\"></rect><rect x=\"24\" y=\"4\" width=\"28\" height=\"11\" rx=\"1.5\" fill=\"#52525b\"></rect><path d=\"M24 4 H32 A9 9 0 0 1 32 15 H24Z\" fill=\"#78350f\"></path><g fill=\"#fff\"><circle cx=\"11\" cy=\"9.5\" r=\"6.6\"></circle><circle cx=\"65\" cy=\"9.5\" r=\"6.6\"></circle></g><g fill=\"none\" stroke=\"#27272a\" stroke-width=\"1.6\" stroke-dasharray=\"2 2.19\"><circle cx=\"11\" cy=\"9.5\" r=\"4\"></circle><circle cx=\"65\" cy=\"9.5\" r=\"4\"></circle></g></svg>\n      </div>\n    </div>\n    <div class=\"absolute bottom-0 left-1/2 flex h-[5.2rem] w-[38rem] -translate-x-1/2 items-center justify-between bg-[#3f3f46] px-16 [clip-path:polygon(4%_0,96%_0,100%_100%,0_100%)]\"><span class=\"size-5 rounded-full bg-[#18181b]\"></span><span class=\"text-lg text-[#e4e4e7]\">{{body}}</span><span class=\"size-5 rounded-full bg-[#18181b]\"></span></div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "cassette-tape",
+        "name": "Cassette tape",
+        "category": "Creative",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A music tape with a handwritten label, two reels and a side A. For playlists, retrospectives or a changelog with feeling. Up to six rows."
+      }
+    },
+    {
       "id": "community-certificate",
       "name": "Certificate",
       "description": "A certificate of completion: the award in the kicker, the name as the title, the reason as the body, date and signature as rows.",
@@ -531,6 +586,29 @@
           "items[title,text]"
         ],
         "description": "Tell it as messages: rows alternate between the two people, who speaks and what they say. Good for user stories. Up to five."
+      }
+    },
+    {
+      "id": "community-chess-move",
+      "name": "Chess move",
+      "description": "A chessboard with one bold move, next to your plan. For strategy, trade-offs and long games. Two to four rows, one for each move ahead.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center gap-14 p-10\">\n  <svg class=\"h-full shrink-0 rounded-xl\" viewBox=\"0 0 64 64\" aria-hidden=\"true\">\n    <defs><pattern id=\"b\" width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\"><rect width=\"16\" height=\"16\" fill=\"#e7d3ae\"></rect><path d=\"M8 0 H16 V8 H8Z M0 8 H8 V16 H0Z\" fill=\"#8a5a36\"></path></pattern></defs>\n    <rect width=\"64\" height=\"64\" fill=\"url(#b)\"></rect><rect x=\"16\" y=\"48\" width=\"8\" height=\"8\" fill=\"var(--accent)\" opacity=\".6\"></rect><rect x=\"24\" y=\"32\" width=\"8\" height=\"8\" fill=\"var(--accent)\" opacity=\".85\"></rect>\n    <path d=\"M20 52 V36 H25.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.4\"></path><path d=\"M28 36 L24.6 34 V38Z\" fill=\"var(--accent)\"></path>\n    <g fill=\"#1c1917\"><g id=\"p\"><circle cx=\"44\" cy=\"18.6\" r=\"1.7\"></circle><path d=\"M42.6 20 H45.4 L46.6 22.6 H41.4Z\"></path></g><use href=\"#p\" x=\"8\"></use><use href=\"#p\" x=\"-16\" y=\"-8\"></use><use href=\"#p\" x=\"-24\"></use><path d=\"M40.6 6.8 H47.4 L48 4 L46 5 L44 1.6 L42 5 L40 4Z\"></path></g>\n    <g fill=\"#fffbeb\" stroke=\"#44403c\" stroke-width=\".25\"><circle cx=\"44\" cy=\"50.6\" r=\"1.7\"></circle><path d=\"M42.6 52 H45.4 L46.6 54.6 H41.4Z\"></path><circle cx=\"52\" cy=\"50.6\" r=\"1.7\"></circle><path d=\"M50.6 52 H53.4 L54.6 54.6 H49.4Z\"></path><circle cx=\"60\" cy=\"50.6\" r=\"1.7\"></circle><path d=\"M58.6 52 H61.4 L62.6 54.6 H57.4Z\"></path>\n    <path d=\"M25.2 38.8 H31 C31 36 30.6 34 28.4 33 L27.8 32.3 L27.2 33.2 C25.8 34 25 35.2 24.9 36.3 L26 36.9 L27.4 36 C27.4 37 25.6 37.4 25.2 38.8Z\"></path></g>\n  </svg>\n  <div class=\"min-w-0 flex-1\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-2 text-[3.4rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"mt-5 text-xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n    <div class=\"mt-7 [counter-reset:m]\">{{#items}}<div class=\"flex gap-5 border-t border-rule py-4 [counter-increment:m]\"><span class=\"font-head w-10 text-3xl font-bold text-accent before:content-[counter(m)'.']\"></span><div><div class=\"text-2xl font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-lg leading-snug text-muted\">{{text}}</div></div></div>{{/items}}</div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "chess-move",
+        "name": "Chess move",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A chessboard with one bold move, next to your plan. For strategy, trade-offs and long games. Two to four rows, one for each move ahead."
       }
     },
     {
@@ -838,6 +916,15 @@
       }
     },
     {
+      "id": "community-comments-that-help",
+      "name": "Comments that help",
+      "description": "When a comment is worth it, when a better name does the job, and how to write the one line somebody will thank you for.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
       "id": "community-commit-graph",
       "name": "Commit graph with a side branch",
       "description": "A branch leaves main and comes back, drawn as big dots and lines. Exactly six rows, oldest first: two on main, two on the branch, the merge, and what came after.",
@@ -905,6 +992,15 @@
         ],
         "description": "A big closing line with contact details as icon rows."
       }
+    },
+    {
+      "id": "community-containers-from-zero",
+      "name": "Containers from zero",
+      "description": "For people who have never started one: what a container is, a first Dockerfile, ports and volumes, and what is lost when it stops.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
     },
     {
       "id": "community-conveyor-belt",
@@ -1360,7 +1456,7 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 1,
-      "html": "<div class=\"relative h-full overflow-hidden bg-[#b88552] text-[#1c1917]\">\n  <div class=\"absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(92,56,24,.28)_0_.12rem,transparent_.14rem),radial-gradient(circle_at_70%_60%,rgba(255,228,190,.28)_0_.1rem,transparent_.12rem)] bg-[size:1.3rem_1.1rem,1.7rem_1.9rem]\"></div>\n  <div class=\"absolute inset-0 shadow-[inset_0_0_9rem_rgba(60,32,8,.55)]\"></div>\n  <div class=\"relative flex h-full flex-col gap-5 p-11\">\n    <div class=\"flex items-center gap-7\">\n      <h2 class=\"font-head -rotate-1 bg-[#fffbeb] px-7 py-3 text-5xl font-bold tracking-tight shadow-lg\">{{title}}</h2>\n      {{#kicker}}<div class=\"rotate-1 bg-accent px-4 py-1.5 text-xl font-semibold text-white shadow\">{{kicker}}</div>{{/kicker}}\n    </div>\n    <div class=\"relative min-h-0 flex-1\">\n      <div class=\"grid h-full grid-cols-3 content-center gap-x-10 gap-y-7\">\n        {{#items}}\n        <div class=\"relative flex min-h-[13.5rem] flex-col gap-2 bg-[#fffdf5] p-6 pt-8 shadow-xl odd:-rotate-2 even:rotate-1 [&:nth-child(3n)]:rotate-2 [&:nth-child(3n+2)]:bg-[#fef08a] [&:nth-child(4)]:bg-[#dbeafe]\">\n          <div class=\"flex items-start gap-3\"><i class=\"ph {{icon}} text-3xl\"></i><div class=\"text-2xl font-bold leading-tight\">{{title}}</div></div>\n          <div class=\"text-xl leading-snug text-[#44403c]\">{{text}}</div>\n          <div class=\"absolute left-1/2 top-2 size-5 -translate-x-1/2 rounded-full bg-accent shadow-[inset_-.2rem_-.2rem_.3rem_rgba(0,0,0,.35),0_.35rem_.4rem_rgba(0,0,0,.35)]\"></div>\n        </div>\n        {{/items}}\n      </div>\n      <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 716 320\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\" aria-hidden=\"true\">\n        <path d=\"M108 24 Q232 58 358 24 Q486 60 608 24\" vector-effect=\"non-scaling-stroke\"></path>\n      </svg>\n    </div>\n  </div>\n</div>\n",
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#b88552] text-[#1c1917]\">\n  <div class=\"absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(92,56,24,.28)_0_.12rem,transparent_.14rem),radial-gradient(circle_at_70%_60%,rgba(255,228,190,.28)_0_.1rem,transparent_.12rem)] bg-[size:1.3rem_1.1rem,1.7rem_1.9rem]\"></div>\n  <div class=\"absolute inset-0 shadow-[inset_0_0_9rem_rgba(60,32,8,.55)]\"></div>\n  <div class=\"relative flex h-full flex-col gap-5 p-11\">\n    <div class=\"flex items-center gap-7\">\n      <h2 class=\"font-head -rotate-1 bg-[#fffbeb] px-7 py-3 text-5xl font-bold tracking-tight shadow-lg\">{{title}}</h2>\n      {{#kicker}}<div class=\"rotate-1 bg-accent px-4 py-1.5 text-xl font-semibold text-bg shadow\">{{kicker}}</div>{{/kicker}}\n    </div>\n    <div class=\"relative min-h-0 flex-1\">\n      <div class=\"grid h-full grid-cols-3 content-center gap-x-10 gap-y-7\">\n        {{#items}}\n        <div class=\"relative flex min-h-[13.5rem] flex-col gap-2 bg-[#fffdf5] p-6 pt-8 shadow-xl odd:-rotate-2 even:rotate-1 [&:nth-child(3n)]:rotate-2 [&:nth-child(3n+2)]:bg-[#fef08a] [&:nth-child(4)]:bg-[#dbeafe]\">\n          <div class=\"flex items-start gap-3\"><i class=\"ph {{icon}} text-3xl\"></i><div class=\"text-2xl font-bold leading-tight\">{{title}}</div></div>\n          <div class=\"text-xl leading-snug text-[#44403c]\">{{text}}</div>\n          <div class=\"absolute left-1/2 top-2 size-5 -translate-x-1/2 rounded-full bg-accent shadow-[inset_-.2rem_-.2rem_.3rem_rgba(0,0,0,.35),0_.35rem_.4rem_rgba(0,0,0,.35)]\"></div>\n        </div>\n        {{/items}}\n      </div>\n      <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 716 320\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\" aria-hidden=\"true\">\n        <path d=\"M108 24 Q232 58 358 24 Q486 60 608 24\" vector-effect=\"non-scaling-stroke\"></path>\n      </svg>\n    </div>\n  </div>\n</div>\n",
       "config": {
         "id": "evidence-board",
         "name": "Detective evidence board",
@@ -1624,6 +1720,29 @@
       "slides": 5
     },
     {
+      "id": "community-green-squares",
+      "name": "A year in small squares",
+      "description": "The wall of small squares developers know from their profile page, as decoration above two to four facts. The squares are a drawing and don't show your own numbers.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col justify-between p-12\">\n  <div class=\"flex items-end justify-between gap-12\"><div>{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[3.6rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2></div>{{#body}}<p class=\"max-w-[25rem] text-xl leading-relaxed text-muted\">{{body}}</p>{{/body}}</div>\n  <svg class=\"w-full\" viewBox=\"0 0 69.7 11.95\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"0\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"0\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"0\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"0\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"0\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"0\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"1.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"1.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"1.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"1.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"1.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"1.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"1.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"3.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"3.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"3.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"3.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"3.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"3.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"3.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"5.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"5.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"5.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"5.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"5.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"5.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"5.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"7\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"7\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"7\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"7\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"7\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"7\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"7\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"8.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"8.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"8.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"8.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"8.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"8.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"8.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"10.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"10.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"10.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"10.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"10.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"10.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"10.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"12.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"12.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"12.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"12.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"12.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"12.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"12.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"14\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"14\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"14\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"14\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"14\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"14\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"14\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"15.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"15.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"15.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"15.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"15.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"15.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"15.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"17.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"17.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"17.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"17.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"17.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"17.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"17.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"19.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"19.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"19.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"19.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"19.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"19.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"19.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"21\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"21\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"21\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"21\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"21\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"21\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"21\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"22.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"22.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"22.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"22.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"22.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"22.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"22.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"24.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"24.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"24.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"24.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"24.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"24.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"24.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"26.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"26.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"26.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"26.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"26.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"26.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"26.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"28\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"28\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"28\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"28\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"28\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"28\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"28\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"29.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"29.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"29.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"29.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"29.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"29.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"29.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"31.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"31.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"31.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"31.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"31.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"31.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"31.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"33.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"33.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"33.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"33.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"33.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"33.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"33.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"35\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"35\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"35\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"35\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"35\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"35\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"35\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"36.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"36.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"36.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"36.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"36.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"36.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"36.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"38.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"38.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"38.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"38.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"38.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"38.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"38.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"40.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"40.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"40.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"40.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"40.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"40.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"40.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"42\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"42\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"42\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"42\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"42\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"42\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"42\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"43.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"43.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"43.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"43.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"43.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"43.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"43.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"45.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"45.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"45.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"45.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"45.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"45.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"45.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"47.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"47.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"47.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"47.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"47.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"47.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"47.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"49\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"49\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"49\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"49\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"49\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"49\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"49\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"50.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"50.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"50.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"50.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"50.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"50.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"50.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"52.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"52.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"52.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"52.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"52.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"52.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"52.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"54.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"54.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"54.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"54.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"54.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"54.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"54.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"56\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"56\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"56\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"56\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"56\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"56\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"56\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"57.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"57.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"57.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"57.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"57.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"57.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"57.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"59.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"59.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"59.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"59.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"59.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"59.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"59.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"61.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"61.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"61.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"61.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"61.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"61.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"61.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"63\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"63\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"63\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"63\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"63\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"63\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"63\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"64.75\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"64.75\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"64.75\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"64.75\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"64.75\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"64.75\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"64.75\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"66.5\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"66.5\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"66.5\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"66.5\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"66.5\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"66.5\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"66.5\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect><rect x=\"68.25\" y=\"0\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"68.25\" y=\"1.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"1\" fill=\"var(--accent)\"></rect><rect x=\"68.25\" y=\"3.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"68.25\" y=\"5.25\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"68.25\" y=\"7\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.55\" fill=\"var(--accent)\"></rect><rect x=\"68.25\" y=\"8.75\" width=\"1.45\" height=\"1.45\" rx=\".3\" fill=\"var(--panel)\"></rect><rect x=\"68.25\" y=\"10.5\" width=\"1.45\" height=\"1.45\" rx=\".3\" opacity=\"0.3\" fill=\"var(--accent)\"></rect></svg>\n  <div class=\"flex gap-6\">{{#items}}<div class=\"flex-1 border-t-4 border-accent pt-4\"><div class=\"text-[1.9rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-xl leading-snug text-muted\">{{text}}</div></div>{{/items}}</div>\n</div>\n",
+      "config": {
+        "id": "green-squares",
+        "name": "A year in small squares",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "The wall of small squares developers know from their profile page, as decoration above two to four facts. The squares are a drawing and don't show your own numbers."
+      }
+    },
+    {
       "id": "community-hackathon-demo",
       "name": "Hackathon demo",
       "description": "A three-minute hackathon pitch: hook, demo, how you built it in a weekend and what is next.",
@@ -1631,6 +1750,29 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 6
+    },
+    {
+      "id": "community-hash-buckets",
+      "name": "Hash map buckets",
+      "description": "Keys go through one funnel and land in numbered buckets. Five rows at most: the key, and what is in its bucket.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col gap-7 p-11\">\n  <div class=\"flex items-end justify-between gap-10\"><div>{{#kicker}}<div class=\"font-mono text-xl text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2></div>{{#body}}<p class=\"max-w-[27rem] text-xl leading-snug text-muted\">{{body}}</p>{{/body}}</div>\n  <div class=\"relative min-h-0 flex-1 font-mono\">\n    <div class=\"absolute bottom-0 left-[22rem] top-0 flex w-[12rem] items-center justify-center bg-accent text-3xl font-bold text-bg [clip-path:polygon(0_0,100%_14%,100%_86%,0_100%)]\">hash()</div>\n    <div class=\"flex h-full flex-col gap-3 [counter-reset:b_-1]\">\n      {{#items}}\n      <div class=\"flex min-h-0 flex-1 items-center [counter-increment:b]\">\n        <div class=\"w-[22rem] shrink-0 truncate pr-5 text-right text-2xl\">“{{title}}”<i class=\"ph ph-arrow-right ml-4 align-middle text-accent\"></i></div><div class=\"w-[12rem] shrink-0\"></div>\n        <i class=\"ph ph-arrow-right mx-4 text-2xl text-accent\"></i>\n        <div class=\"flex h-full max-h-[5.6rem] min-w-0 flex-1 items-center overflow-hidden rounded-xl border-2 border-fg/25 bg-panel\"><span class=\"flex h-full w-16 shrink-0 items-center justify-center bg-fg/10 text-2xl font-bold text-accent before:content-[counter(b)]\"></span><span class=\"truncate px-6 text-2xl\">{{text}}</span></div>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "hash-buckets",
+        "name": "Hash map buckets",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Keys go through one funnel and land in numbered buckets. Five rows at most: the key, and what is in its bucket."
+      }
     },
     {
       "id": "community-hero-split-grid",
@@ -1677,6 +1819,15 @@
         ],
         "description": "A leaderboard from an arcade machine: numbers worth celebrating. Rows are a name and a score. Up to six, best first."
       }
+    },
+    {
+      "id": "community-how-long-will-it-take",
+      "name": "“How long will it take?”",
+      "description": "Estimates without fear: why we are always wrong, how to answer with a range, and how to say it before it is late.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
     },
     {
       "id": "community-http-caching-headers",
@@ -1907,9 +2058,41 @@
       "slides": 6
     },
     {
+      "id": "community-leaky-bucket",
+      "name": "Leaky bucket",
+      "description": "Water runs in, a bucket holds it, and drops leave at a steady speed. For rate limits, queues and overload. Exactly three rows: in, inside, out.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden\">\n  <div class=\"absolute left-12 top-11 w-[29rem]\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-2 text-[3.5rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"mt-6 text-2xl leading-relaxed text-muted\">{{body}}</p>{{/body}}</div>\n  <svg class=\"absolute right-[24rem] top-0 h-full w-[24rem]\" viewBox=\"0 0 24 45\" aria-hidden=\"true\">\n    <path d=\"M9 0 H15 V13 H9Z\" fill=\"#7dd3fc\"></path><path d=\"M7 0 H17 V3.4 H7Z\" fill=\"#64748b\"></path>\n    <path d=\"M3.6 18.3 H20.4 L18.4 33 H5.6Z\" fill=\"#0ea5e9\"></path><path d=\"M3.4 17 Q7.7 15.4 12 17 T20.6 17 V18.4 H3.6Z\" fill=\"#7dd3fc\"></path>\n    <path d=\"M2.2 10.5 L5.3 33.6 H18.7 L21.8 10.5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"></path>\n    <path d=\"M10.8 34 H13.2 V35.4 H10.8Z\" fill=\"#475569\"></path><g fill=\"#0ea5e9\"><path d=\"M12 36 C13.3 38 13.3 39.4 12 39.4 C10.7 39.4 10.7 38 12 36Z\"></path><path d=\"M12 41 C13.3 43 13.3 44.4 12 44.4 C10.7 44.4 10.7 43 12 41Z\"></path></g>\n  </svg>\n  <div>{{#items}}<div class=\"absolute right-10 w-[20rem] border-l-4 border-accent pl-6 [&:nth-child(1)]:top-[4rem] [&:nth-child(2)]:top-[19rem] [&:nth-child(3)]:top-[35rem]\"><div class=\"text-[1.8rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-xl leading-snug text-muted\">{{text}}</div></div>{{/items}}</div>\n</div>\n",
+      "config": {
+        "id": "leaky-bucket",
+        "name": "Leaky bucket",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Water runs in, a bucket holds it, and drops leave at a steady speed. For rate limits, queues and overload. Exactly three rows: in, inside, out."
+      }
+    },
+    {
       "id": "community-library-in-ten-minutes",
       "name": "Introduce a library",
       "description": "Show other developers your library: the pain, the smallest example, the pieces, when not to use it, and how to help.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-linux-permissions",
+      "name": "Who may do what: Linux permissions",
+      "description": "rwxr-xr-x, read out loud. What 755 means, why the script won't start, and why 777 is never the answer.",
       "cat": "Developer",
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
@@ -2181,6 +2364,29 @@
       "slides": 7
     },
     {
+      "id": "community-monitor-notes",
+      "name": "Monitor with sticky notes",
+      "description": "A big screen with your message, and yellow notes stuck around it. Up to four rows are the notes.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#cbd5e1]\">\n  <div class=\"absolute inset-x-0 bottom-0 h-[6rem] bg-[#92613a]\"></div>\n  <div class=\"absolute bottom-[4.4rem] left-1/2 h-[6rem] w-[9rem] -translate-x-1/2 bg-[#64748b]\"></div><div class=\"absolute bottom-[3.4rem] left-1/2 h-5 w-[24rem] -translate-x-1/2 rounded-full bg-[#475569]\"></div>\n  <div class=\"absolute left-1/2 top-7 h-[31rem] w-[54rem] -translate-x-1/2 rounded-3xl bg-[#1e293b] p-5 shadow-2xl\"><div class=\"flex h-full flex-col justify-center rounded-xl bg-accent px-[8.5rem] text-center text-white\">{{#kicker}}<div class=\"text-xl font-medium\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-3 text-[3.4rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"mt-5 text-2xl leading-snug\">{{body}}</p>{{/body}}</div></div>\n  <div>{{#items}}<div class=\"absolute flex h-[12.5rem] w-[13.5rem] flex-col bg-[#fde047] p-5 text-[#422006] shadow-xl [&:nth-child(1)]:left-[5.5rem] [&:nth-child(1)]:top-[3.5rem] [&:nth-child(1)]:-rotate-3 [&:nth-child(2)]:right-[5.5rem] [&:nth-child(2)]:top-[5rem] [&:nth-child(2)]:rotate-3 [&:nth-child(2)]:bg-[#f9a8d4] [&:nth-child(3)]:left-[7rem] [&:nth-child(3)]:top-[21.5rem] [&:nth-child(3)]:rotate-2 [&:nth-child(3)]:bg-[#86efac] [&:nth-child(4)]:right-[6.5rem] [&:nth-child(4)]:top-[22.5rem] [&:nth-child(4)]:-rotate-2 [&:nth-child(4)]:bg-[#fdba74]\"><div class=\"text-[1.4rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-2 text-lg leading-snug\">{{text}}</div></div>{{/items}}</div>\n</div>\n",
+      "config": {
+        "id": "monitor-notes",
+        "name": "Monitor with sticky notes",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A big screen with your message, and yellow notes stuck around it. Up to four rows are the notes."
+      }
+    },
+    {
       "id": "community-monorepo-proposal",
       "name": "Monorepo proposal",
       "description": "Argue for (or against) one repository: today's pain, what changes, costs and a trial.",
@@ -2347,6 +2553,15 @@
       "slides": 6
     },
     {
+      "id": "community-one-http-request",
+      "name": "The life of one HTTP request",
+      "description": "You press Enter, and half a second later there is a page. Everything in between, and where to look when it breaks.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
       "id": "community-open-roles",
       "name": "Open roles",
       "description": "Hiring slide: roles as cards with team and location. Icon, role, then team and location.",
@@ -2478,6 +2693,15 @@
         ],
         "description": "An app screenshot in a phone frame with features on both sides. Put the screenshot in image. Four rows work best."
       }
+    },
+    {
+      "id": "community-pick-a-data-structure",
+      "name": "Pick the right data structure",
+      "description": "List, set, map, queue, tree: what each is good at, what it is bad at, and one slow function made 1,000 times faster.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
     },
     {
       "id": "community-pointer-map",
@@ -2655,6 +2879,15 @@
         ],
         "description": "Phases as staggered bars on a timeline. Phase in the first cell, dates in the second. Best with 4 or 5 phases."
       }
+    },
+    {
+      "id": "community-promises-and-await",
+      "name": "Promises and await",
+      "description": "From callbacks to await: how to wait for one thing, for many, and what happens when one of them fails.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
     },
     {
       "id": "community-pull-request-card",
@@ -3176,6 +3409,52 @@
       }
     },
     {
+      "id": "community-split-diff",
+      "name": "Before and after, side by side",
+      "description": "Two columns as in a code review: the old line in red, the new one in green. Up to six rows, old first.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col gap-6 p-11\">\n  <div class=\"flex items-end justify-between gap-10\"><div>{{#kicker}}<div class=\"font-mono text-xl text-muted\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[2.8rem] font-bold leading-tight tracking-tight\">{{title}}</h2></div></div>\n  <div class=\"flex min-h-0 flex-col overflow-hidden rounded-2xl border-2 border-rule font-mono text-[1.45rem] text-[#1f2937] [counter-reset:d]\">\n    {{#items}}\n    <div class=\"grid min-h-[4.7rem] grid-cols-2 border-rule [counter-increment:d] [&:not(:last-child)]:border-b-2\"><div class=\"flex items-center bg-[#fee2e2]\"><span class=\"flex h-full w-14 shrink-0 items-center justify-center bg-[#fecaca] text-lg text-[#991b1b] before:content-[counter(d)]\"></span><span class=\"px-3 font-bold text-[#b91c1c]\">−</span><span class=\"py-3 pr-4 leading-snug\">{{title}}</span></div><div class=\"flex items-center bg-[#dcfce7]\"><span class=\"flex h-full w-14 shrink-0 items-center justify-center bg-[#bbf7d0] text-lg text-[#166534] before:content-[counter(d)]\"></span><span class=\"px-3 font-bold text-[#15803d]\">+</span><span class=\"py-3 pr-4 leading-snug\">{{text}}</span></div></div>\n    {{/items}}\n  </div>\n  {{#body}}<p class=\"text-2xl text-muted\">{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "split-diff",
+        "name": "Before and after, side by side",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Two columns as in a code review: the old line in red, the new one in green. Up to six rows, old first."
+      }
+    },
+    {
+      "id": "community-spreadsheet-grid",
+      "name": "Spreadsheet",
+      "description": "Numbers in a sheet everybody knows, with column letters and a formula bar. The body is the formula. Up to seven rows: a name, a value and a note.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col bg-white text-[#1f2937]\">\n  <div class=\"flex items-center gap-5 bg-accent px-9 py-5 text-white\"><i class=\"ph ph-table text-4xl\"></i><h2 class=\"font-head flex-1 text-[2.3rem] font-bold tracking-tight\">{{title}}</h2>{{#kicker}}<span class=\"text-xl\">{{kicker}}</span>{{/kicker}}</div>\n  <div class=\"flex items-center gap-5 border-b-2 border-[#d1d5db] px-9 py-3 text-xl\"><span class=\"w-16 rounded border border-[#d1d5db] py-1 text-center font-semibold\">C3</span><span class=\"font-serif text-2xl italic text-[#6b7280]\">fx</span><span class=\"font-mono\">{{body}}</span></div>\n  <div class=\"grid grid-cols-[4.5rem_6rem_1fr_1.35fr] bg-[#f3f4f6] text-center text-lg font-semibold text-[#6b7280] [&>span]:border-b-2 [&>span]:border-r-2 [&>span]:border-[#d1d5db] [&>span]:py-1.5\"><span></span><span>A</span><span>B</span><span class=\"bg-accent/20 text-accent\">C</span></div>\n  <div class=\"flex min-h-0 flex-1 flex-col [counter-reset:r]\">\n    {{#items}}\n    <div class=\"group grid min-h-0 max-h-[5rem] flex-1 grid-cols-[4.5rem_6rem_1fr_1.35fr] text-[1.6rem] [counter-increment:r] [&>*]:flex [&>*]:items-center [&>*]:border-b-2 [&>*]:border-r-2 [&>*]:border-[#e5e7eb]\"><span class=\"justify-center bg-[#f3f4f6] text-lg font-semibold text-[#6b7280] before:content-[counter(r)] group-[:nth-child(3)]:bg-accent/20\"></span><i class=\"ph {{icon}} justify-center text-3xl text-accent\"></i><span class=\"px-6 font-semibold\">{{title}}</span><span class=\"px-6 group-[:nth-child(3)]:outline group-[:nth-child(3)]:outline-[3px] group-[:nth-child(3)]:-outline-offset-2 group-[:nth-child(3)]:outline-accent\">{{text}}</span></div>\n    {{/items}}\n  </div>\n  <div class=\"flex gap-2 border-t-2 border-[#d1d5db] bg-[#f3f4f6] px-9 text-lg\"><span class=\"border-b-4 border-accent bg-white px-6 py-2 font-semibold text-accent\">Sheet 1</span><span class=\"px-6 py-2 text-[#6b7280]\">Old, do not use</span><span class=\"px-6 py-2 text-[#6b7280]\">Old 2</span></div>\n</div>\n",
+      "config": {
+        "id": "spreadsheet-grid",
+        "name": "Spreadsheet",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Numbers in a sheet everybody knows, with column letters and a formula bar. The body is the formula. Up to seven rows: a name, a value and a note."
+      }
+    },
+    {
       "id": "community-sprint-review",
       "name": "Sprint review",
       "description": "Show what the team shipped this sprint, the numbers, demos and what comes next.",
@@ -3235,6 +3514,29 @@
       }
     },
     {
+      "id": "community-state-machine",
+      "name": "State machine",
+      "description": "Four states in a ring, with arrows that show the way round. Exactly four rows: a state, and what moves it on. The body stands in the middle.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden\">\n  <div class=\"absolute inset-x-12 top-9 text-center\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[2.9rem] font-bold tracking-tight\">{{title}}</h2></div>\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\".28\" stroke-dasharray=\".9 .7\" aria-hidden=\"true\"><path d=\"M28 15.5 H50.5 M64 21 V29.5 M52 37 H29.5 M16 31.5 V23\"></path><g fill=\"var(--accent)\" stroke=\"none\"><path d=\"M52 15.5 L50 14.5 V16.5Z\"></path><path d=\"M64 31.2 L63 29.2 H65Z\"></path><path d=\"M28 37 L30 36 V38Z\"></path><path d=\"M16 21.3 L15 23.3 H17Z\"></path></g></svg>\n  <div>\n    {{#items}}\n    <div class=\"absolute flex h-[11rem] w-[24rem] flex-col items-center justify-center rounded-[2.2rem] border-2 border-accent bg-panel px-6 text-center [&:nth-child(1)]:left-[4rem] [&:nth-child(1)]:top-[10rem] [&:nth-child(1)]:bg-accent [&:nth-child(1)]:text-bg [&:nth-child(2)]:right-[4rem] [&:nth-child(2)]:top-[10rem] [&:nth-child(3)]:bottom-[2.5rem] [&:nth-child(3)]:right-[4rem] [&:nth-child(4)]:bottom-[2.5rem] [&:nth-child(4)]:left-[4rem]\"><div class=\"text-[2rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-2 text-xl leading-snug opacity-80\">{{text}}</div></div>\n    {{/items}}\n  </div>\n  {{#body}}<p class=\"absolute left-[28rem] right-[28rem] top-[22.5rem] text-center text-2xl leading-snug text-muted\">{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "state-machine",
+        "name": "State machine",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Four states in a ring, with arrows that show the way round. Exactly four rows: a state, and what moves it on. The body stands in the middle."
+      }
+    },
+    {
       "id": "community-status-code",
       "name": "Big status code",
       "description": "One status or exit code, very big, with what it means and what to do. The title is the code. Good to open a talk about errors.",
@@ -3256,6 +3558,15 @@
         ],
         "description": "One status or exit code, very big, with what it means and what to do. The title is the code. Good to open a talk about errors."
       }
+    },
+    {
+      "id": "community-storing-passwords",
+      "name": "How to store a password",
+      "description": "Four attempts, from plain text to a slow hash with salt. What each one gives away on a bad day, and what to use now.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
     },
     {
       "id": "community-strangler-fig-migration",
@@ -3791,6 +4102,29 @@
       }
     },
     {
+      "id": "community-waiting-line",
+      "name": "People in a line",
+      "description": "Small figures wait in front of a counter, each with a thought. For queues, support or a scheduler. Three to five rows, the first one is next.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#ede9fe] text-[#2e1065]\">\n  <div class=\"absolute left-12 right-12 top-10\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2>{{#body}}<p class=\"mt-3 max-w-[50rem] text-xl leading-snug opacity-75\">{{body}}</p>{{/body}}</div>\n  <div class=\"absolute inset-x-0 bottom-0 h-[4.5rem] bg-[#c4b5fd]\"></div>\n  <div class=\"absolute bottom-[4.5rem] left-10 h-[21rem] w-[12rem] rounded-t-xl bg-accent\"><div class=\"-mx-4 h-14 rounded-t-xl bg-[repeating-linear-gradient(90deg,#fff_0_1.75rem,#a78bfa_1.75rem_3.5rem)]\"></div><div class=\"mx-4 mt-3 flex h-[8rem] items-center justify-center rounded-lg bg-[#2e1065] text-6xl text-[#fde68a]\"><i class=\"ph ph-cpu\"></i></div><div class=\"-mx-3 mt-3 h-4 rounded bg-[#4c1d95]\"></div></div>\n  <div class=\"absolute bottom-[4.5rem] left-[17rem] right-8 flex items-end gap-4\">\n    {{#items}}\n    <div class=\"flex flex-1 flex-col items-center\"><div class=\"relative w-full rounded-2xl bg-white p-4 text-center\"><div class=\"text-[1.35rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-base leading-snug opacity-75\">{{text}}</div><span class=\"absolute -bottom-2 left-1/2 size-4 -translate-x-1/2 rotate-45 bg-white\"></span></div>\n    <svg class=\"mt-5 h-[12rem] [div:nth-child(3n+1)>&]:text-[#db2777] [div:nth-child(3n+2)>&]:text-[#0d9488] [div:nth-child(3n)>&]:text-[#ea580c]\" viewBox=\"0 0 12 24\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"4\" r=\"3.3\" fill=\"#fcd9b6\" stroke=\"#2e1065\" stroke-width=\".5\"></circle><path d=\"M2 17 V11.5 A4 4 0 0 1 10 11.5 V17Z\" fill=\"currentColor\"></path><path d=\"M3.2 17 H5.6 V24 H3.2Z M6.4 17 H8.8 V24 H6.4Z\" fill=\"#2e1065\"></path></svg></div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "waiting-line",
+        "name": "People in a line",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Small figures wait in front of a counter, each with a thought. For queues, support or a scheduler. Three to five rows, the first one is next."
+      }
+    },
+    {
       "id": "community-web-vitals-report",
       "name": "Web Vitals report",
       "description": "Report loading speed, responsiveness and layout stability, with causes and fixes per page.",
@@ -3928,6 +4262,7 @@
         "Architecture",
         "Backend",
         "Marketing",
+        "Creative",
         "DevOps",
         "Client",
         "Code",
@@ -3954,7 +4289,7 @@
         "Database",
         "Comparison"
       ],
-      "templates": 232,
+      "templates": 252,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",

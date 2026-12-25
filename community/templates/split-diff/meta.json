@@ -1,0 +1,22 @@
+{
+  "name": "Before and after, side by side",
+  "description": "Two columns as in a code review: the old line in red, the new one in green. Up to six rows, old first.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#16a34a",
+    "font": "mono",
+    "nums": false
+  }
+}

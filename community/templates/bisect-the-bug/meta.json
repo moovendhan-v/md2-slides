@@ -1,0 +1,15 @@
+{
+  "name": "Find it with git bisect",
+  "description": "Something broke in the last 1,000 changes. How to find the one in ten steps, by hand first and then while you get a coffee.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#a3e635",
+    "headingFont": "Chivo",
+    "nums": false
+  }
+}

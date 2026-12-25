@@ -1,0 +1,15 @@
+{
+  "name": "“How long will it take?”",
+  "description": "Estimates without fear: why we are always wrong, how to answer with a range, and how to say it before it is late.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#facc15",
+    "headingFont": "Barlow",
+    "nums": false
+  }
+}

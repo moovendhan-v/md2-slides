@@ -1,0 +1,21 @@
+{
+  "name": "Chess move",
+  "description": "A chessboard with one bold move, next to your plan. For strategy, trade-offs and long games. Two to four rows, one for each move ahead.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "accent": "#eab308",
+    "font": "editorial",
+    "nums": false
+  }
+}

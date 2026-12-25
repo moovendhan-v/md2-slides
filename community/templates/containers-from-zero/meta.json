@@ -1,0 +1,16 @@
+{
+  "name": "Containers from zero",
+  "description": "For people who have never started one: what a container is, a first Dockerfile, ports and volumes, and what is lost when it stops.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#0369a1",
+    "headingFont": "Nunito",
+    "nums": false
+  }
+}

@@ -1,0 +1,11 @@
+<div class="relative h-full overflow-hidden bg-[#ede9fe] text-[#2e1065]">
+  <div class="absolute left-12 right-12 top-10">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-5xl font-bold tracking-tight">{{title}}</h2>{{#body}}<p class="mt-3 max-w-[50rem] text-xl leading-snug opacity-75">{{body}}</p>{{/body}}</div>
+  <div class="absolute inset-x-0 bottom-0 h-[4.5rem] bg-[#c4b5fd]"></div>
+  <div class="absolute bottom-[4.5rem] left-10 h-[21rem] w-[12rem] rounded-t-xl bg-accent"><div class="-mx-4 h-14 rounded-t-xl bg-[repeating-linear-gradient(90deg,#fff_0_1.75rem,#a78bfa_1.75rem_3.5rem)]"></div><div class="mx-4 mt-3 flex h-[8rem] items-center justify-center rounded-lg bg-[#2e1065] text-6xl text-[#fde68a]"><i class="ph ph-cpu"></i></div><div class="-mx-3 mt-3 h-4 rounded bg-[#4c1d95]"></div></div>
+  <div class="absolute bottom-[4.5rem] left-[17rem] right-8 flex items-end gap-4">
+    {{#items}}
+    <div class="flex flex-1 flex-col items-center"><div class="relative w-full rounded-2xl bg-white p-4 text-center"><div class="text-[1.35rem] font-bold leading-tight">{{title}}</div><div class="mt-1 text-base leading-snug opacity-75">{{text}}</div><span class="absolute -bottom-2 left-1/2 size-4 -translate-x-1/2 rotate-45 bg-white"></span></div>
+    <svg class="mt-5 h-[12rem] [div:nth-child(3n+1)>&]:text-[#db2777] [div:nth-child(3n+2)>&]:text-[#0d9488] [div:nth-child(3n)>&]:text-[#ea580c]" viewBox="0 0 12 24" aria-hidden="true"><circle cx="6" cy="4" r="3.3" fill="#fcd9b6" stroke="#2e1065" stroke-width=".5"></circle><path d="M2 17 V11.5 A4 4 0 0 1 10 11.5 V17Z" fill="currentColor"></path><path d="M3.2 17 H5.6 V24 H3.2Z M6.4 17 H8.8 V24 H6.4Z" fill="#2e1065"></path></svg></div>
+    {{/items}}
+  </div>
+</div>

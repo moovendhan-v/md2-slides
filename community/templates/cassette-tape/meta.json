@@ -1,0 +1,22 @@
+{
+  "name": "Cassette tape",
+  "description": "A music tape with a handwritten label, two reels and a side A. For playlists, retrospectives or a changelog with feeling. Up to six rows.",
+  "category": "Creative",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#f43f5e",
+    "font": "rounded",
+    "nums": false
+  }
+}

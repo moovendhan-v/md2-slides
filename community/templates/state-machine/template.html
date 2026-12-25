@@ -1,0 +1,10 @@
+<div class="relative h-full overflow-hidden">
+  <div class="absolute inset-x-12 top-9 text-center">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-[2.9rem] font-bold tracking-tight">{{title}}</h2></div>
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" fill="none" stroke="var(--accent)" stroke-width=".28" stroke-dasharray=".9 .7" aria-hidden="true"><path d="M28 15.5 H50.5 M64 21 V29.5 M52 37 H29.5 M16 31.5 V23"></path><g fill="var(--accent)" stroke="none"><path d="M52 15.5 L50 14.5 V16.5Z"></path><path d="M64 31.2 L63 29.2 H65Z"></path><path d="M28 37 L30 36 V38Z"></path><path d="M16 21.3 L15 23.3 H17Z"></path></g></svg>
+  <div>
+    {{#items}}
+    <div class="absolute flex h-[11rem] w-[24rem] flex-col items-center justify-center rounded-[2.2rem] border-2 border-accent bg-panel px-6 text-center [&:nth-child(1)]:left-[4rem] [&:nth-child(1)]:top-[10rem] [&:nth-child(1)]:bg-accent [&:nth-child(1)]:text-bg [&:nth-child(2)]:right-[4rem] [&:nth-child(2)]:top-[10rem] [&:nth-child(3)]:bottom-[2.5rem] [&:nth-child(3)]:right-[4rem] [&:nth-child(4)]:bottom-[2.5rem] [&:nth-child(4)]:left-[4rem]"><div class="text-[2rem] font-bold leading-tight">{{title}}</div><div class="mt-2 text-xl leading-snug opacity-80">{{text}}</div></div>
+    {{/items}}
+  </div>
+  {{#body}}<p class="absolute left-[28rem] right-[28rem] top-[22.5rem] text-center text-2xl leading-snug text-muted">{{body}}</p>{{/body}}
+</div>

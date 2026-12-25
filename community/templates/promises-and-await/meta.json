@@ -1,0 +1,15 @@
+{
+  "name": "Promises and await",
+  "description": "From callbacks to await: how to wait for one thing, for many, and what happens when one of them fails.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#22d3ee",
+    "headingFont": "Archivo",
+    "nums": false
+  }
+}

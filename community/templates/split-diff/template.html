@@ -1,0 +1,9 @@
+<div class="flex h-full flex-col gap-6 p-11">
+  <div class="flex items-end justify-between gap-10"><div>{{#kicker}}<div class="font-mono text-xl text-muted">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-[2.8rem] font-bold leading-tight tracking-tight">{{title}}</h2></div></div>
+  <div class="flex min-h-0 flex-col overflow-hidden rounded-2xl border-2 border-rule font-mono text-[1.45rem] text-[#1f2937] [counter-reset:d]">
+    {{#items}}
+    <div class="grid min-h-[4.7rem] grid-cols-2 border-rule [counter-increment:d] [&:not(:last-child)]:border-b-2"><div class="flex items-center bg-[#fee2e2]"><span class="flex h-full w-14 shrink-0 items-center justify-center bg-[#fecaca] text-lg text-[#991b1b] before:content-[counter(d)]"></span><span class="px-3 font-bold text-[#b91c1c]">−</span><span class="py-3 pr-4 leading-snug">{{title}}</span></div><div class="flex items-center bg-[#dcfce7]"><span class="flex h-full w-14 shrink-0 items-center justify-center bg-[#bbf7d0] text-lg text-[#166534] before:content-[counter(d)]"></span><span class="px-3 font-bold text-[#15803d]">+</span><span class="py-3 pr-4 leading-snug">{{text}}</span></div></div>
+    {{/items}}
+  </div>
+  {{#body}}<p class="text-2xl text-muted">{{body}}</p>{{/body}}
+</div>

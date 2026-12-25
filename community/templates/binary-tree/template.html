@@ -1,0 +1,13 @@
+<div class="relative h-full overflow-hidden">
+  <div class="absolute left-12 top-10 w-[25rem]">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-[3.2rem] font-bold leading-[1.05] tracking-tight">{{title}}</h2></div>
+  {{#body}}<p class="absolute right-12 top-11 w-[21rem] text-xl leading-relaxed text-muted">{{body}}</p>{{/body}}
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" stroke="var(--accent)" stroke-width=".35" aria-hidden="true"><path d="M40 9 L22 21.5 M40 9 L58 21.5 M22 21.5 L12 34 M22 21.5 L32 34 M58 21.5 L48 34 M58 21.5 L68 34"></path></svg>
+  <div>
+    {{#items}}
+    <div class="group absolute h-0 w-0 [&:nth-child(1)]:left-[40rem] [&:nth-child(1)]:top-[9rem] [&:nth-child(2)]:left-[22rem] [&:nth-child(2)]:top-[21.5rem] [&:nth-child(3)]:left-[58rem] [&:nth-child(3)]:top-[21.5rem] [&:nth-child(4)]:left-[12rem] [&:nth-child(4)]:top-[34rem] [&:nth-child(5)]:left-[32rem] [&:nth-child(5)]:top-[34rem] [&:nth-child(6)]:left-[48rem] [&:nth-child(6)]:top-[34rem] [&:nth-child(7)]:left-[68rem] [&:nth-child(7)]:top-[34rem]">
+      <div class="absolute -left-[3.2rem] -top-[3.2rem] flex size-[6.4rem] items-center justify-center rounded-full border-4 border-accent bg-bg text-[1.7rem] font-bold group-first:bg-accent group-first:text-white">{{title}}</div>
+      <div class="absolute -left-[7rem] top-[3.6rem] w-[14rem] text-center text-lg leading-snug text-muted group-[:nth-child(2)]:-left-[14rem] group-[:nth-child(2)]:-top-[1.6rem] group-[:nth-child(2)]:w-[10rem] group-[:nth-child(2)]:text-right group-[:nth-child(3)]:left-[4rem] group-[:nth-child(3)]:-top-[1.6rem] group-[:nth-child(3)]:w-[10rem] group-[:nth-child(3)]:text-left">{{text}}</div>
+    </div>
+    {{/items}}
+  </div>
+</div>

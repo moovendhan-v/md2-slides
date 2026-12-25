@@ -1,0 +1,22 @@
+{
+  "name": "Spreadsheet",
+  "description": "Numbers in a sheet everybody knows, with column letters and a formula bar. The body is the formula. Up to seven rows: a name, a value and a note.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#15803d",
+    "font": "system",
+    "nums": false
+  }
+}

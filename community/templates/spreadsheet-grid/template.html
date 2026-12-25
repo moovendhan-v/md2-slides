@@ -1,0 +1,11 @@
+<div class="flex h-full flex-col bg-white text-[#1f2937]">
+  <div class="flex items-center gap-5 bg-accent px-9 py-5 text-white"><i class="ph ph-table text-4xl"></i><h2 class="font-head flex-1 text-[2.3rem] font-bold tracking-tight">{{title}}</h2>{{#kicker}}<span class="text-xl">{{kicker}}</span>{{/kicker}}</div>
+  <div class="flex items-center gap-5 border-b-2 border-[#d1d5db] px-9 py-3 text-xl"><span class="w-16 rounded border border-[#d1d5db] py-1 text-center font-semibold">C3</span><span class="font-serif text-2xl italic text-[#6b7280]">fx</span><span class="font-mono">{{body}}</span></div>
+  <div class="grid grid-cols-[4.5rem_6rem_1fr_1.35fr] bg-[#f3f4f6] text-center text-lg font-semibold text-[#6b7280] [&>span]:border-b-2 [&>span]:border-r-2 [&>span]:border-[#d1d5db] [&>span]:py-1.5"><span></span><span>A</span><span>B</span><span class="bg-accent/20 text-accent">C</span></div>
+  <div class="flex min-h-0 flex-1 flex-col [counter-reset:r]">
+    {{#items}}
+    <div class="group grid min-h-0 max-h-[5rem] flex-1 grid-cols-[4.5rem_6rem_1fr_1.35fr] text-[1.6rem] [counter-increment:r] [&>*]:flex [&>*]:items-center [&>*]:border-b-2 [&>*]:border-r-2 [&>*]:border-[#e5e7eb]"><span class="justify-center bg-[#f3f4f6] text-lg font-semibold text-[#6b7280] before:content-[counter(r)] group-[:nth-child(3)]:bg-accent/20"></span><i class="ph {{icon}} justify-center text-3xl text-accent"></i><span class="px-6 font-semibold">{{title}}</span><span class="px-6 group-[:nth-child(3)]:outline group-[:nth-child(3)]:outline-[3px] group-[:nth-child(3)]:-outline-offset-2 group-[:nth-child(3)]:outline-accent">{{text}}</span></div>
+    {{/items}}
+  </div>
+  <div class="flex gap-2 border-t-2 border-[#d1d5db] bg-[#f3f4f6] px-9 text-lg"><span class="border-b-4 border-accent bg-white px-6 py-2 font-semibold text-accent">Sheet 1</span><span class="px-6 py-2 text-[#6b7280]">Old, do not use</span><span class="px-6 py-2 text-[#6b7280]">Old 2</span></div>
+</div>

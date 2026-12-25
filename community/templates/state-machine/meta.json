@@ -1,0 +1,21 @@
+{
+  "name": "State machine",
+  "description": "Four states in a ring, with arrows that show the way round. Exactly four rows: a state, and what moves it on. The body stands in the middle.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "night",
+    "accent": "#22d3ee",
+    "font": "grotesk",
+    "nums": false
+  }
+}

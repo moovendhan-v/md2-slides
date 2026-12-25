@@ -1,0 +1,16 @@
+{
+  "name": "Pick the right data structure",
+  "description": "List, set, map, queue, tree: what each is good at, what it is bad at, and one slow function made 1,000 times faster.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#ea580c",
+    "headingFont": "Figtree",
+    "nums": false
+  }
+}

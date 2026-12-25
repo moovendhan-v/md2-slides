@@ -1,0 +1,22 @@
+{
+  "name": "Binary tree",
+  "description": "Seven round nodes on three levels, joined by lines: for search trees, decisions or a family of modules. Exactly seven rows: the top, then two, then four, left to right.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#0d9488",
+    "font": "grotesk",
+    "nums": false
+  }
+}
