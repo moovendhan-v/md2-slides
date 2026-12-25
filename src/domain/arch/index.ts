@@ -1,8 +1,8 @@
-import { layoutArch, type PlacedGroup, type PlacedNode } from "./layout";
-import { parseArch, type ArchProblem } from "./parse";
+import { layoutArch, shiftPlaced, type PlacedGroup, type PlacedNode } from "./layout";
+import { parseArch, type ArchItem, type ArchProblem } from "./parse";
 import { routeArch, type Route } from "./route";
 
-export { FRAME, NAME, ROLE, TILE, scaleFor } from "./layout";
+export { FRAME, GRID, NAME, ROLE, TILE, scaleFor } from "./layout";
 export { parseArch } from "./parse";
 export type { ArchProblem } from "./parse";
 
@@ -37,12 +37,19 @@ export function archDiagram(code: string[]): Diagram {
         d = { ...placed, routes, problems: arch.problems };
       }
     }
+    // Moving one thing by hand never rearranges the others: the best layout is chosen without it.
+    if (hasMove(arch.root)) {
+      const placed = shiftPlaced(d, arch.root);
+      d = { ...placed, routes: routeArch(placed, arch.edges).routes, problems: arch.problems };
+    }
     d = crop(d);
   }
   if (cache.size > 60) cache.delete(cache.keys().next().value!);
   cache.set(key, d);
   return d;
 }
+
+const hasMove = (item: ArchItem): boolean => !!item.move || (item.kind === "group" && item.children.some(hasMove));
 
 /** Arrows and labels can reach past the things they join: move everything so it starts at 0. */
 function crop(d: Diagram): Diagram {

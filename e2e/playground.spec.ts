@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import type { Locator, Page } from "@playwright/test";
 import { expect, expectNothingCutOff, test } from "./support";
 
 const diagram = /^Architecture diagram/;
@@ -91,6 +92,111 @@ test("templates load as you scroll", async ({ page, github, errors }) => {
   await page.getByPlaceholder("Search templates…").fill("zzzz");
   await expect(page.getByText("No templates match")).toBeVisible();
   // Custom layouts load Tailwind from its CDN, which these tests don't reach.
+  const other = errors.filter((e) => e !== "tailwind is not defined");
+  errors.splice(0, errors.length, ...other);
+});
+
+const middle = async (l: Locator): Promise<[number, number]> => {
+  const b = (await l.boundingBox())!;
+  return [b.x + b.width / 2, b.y + b.height / 2];
+};
+async function drag(page: Page, from: [number, number], to: [number, number]) {
+  await page.mouse.move(...from);
+  await page.mouse.down();
+  await page.mouse.move(from[0] + 8, from[1] + 8, { steps: 3 });
+  await page.mouse.move(...to, { steps: 6 });
+  await page.mouse.up();
+}
+
+test("changing a diagram in its picture changes its text", async ({ page, github }) => {
+  void github;
+  await page.goto("/playground");
+  const text = page.getByLabel("Diagram as text");
+  const thing = (name: string) => page.getByRole("button", { name: `${name}, change it` });
+  await text.fill("User -> API: calls\nCloud {\n  API | rest\n  Redis\n}\nAPI -> Redis");
+
+  // Click: another icon, another name.
+  await thing("Redis").click();
+  await page.getByLabel("Search logos and icons").fill("postg");
+  await page.getByRole("button", { name: "Use PostgreSQL" }).click();
+  await expect(text).toHaveValue(/\n {2}Redis \[postgresql\]\n/);
+  await page.getByLabel("Name", { exact: true }).fill("Orders");
+  await page.keyboard.press("Enter");
+  await expect(text).toHaveValue("User -> API: calls\nCloud {\n  API | rest\n  Orders [postgresql]\n}\nAPI -> Orders");
+  await page.keyboard.press("Escape");
+
+  // Drag: a thing, a box, into a box.
+  let at = await middle(thing("Orders"));
+  await drag(page, at, [at[0] + 30, at[1] + 60]);
+  await expect(text).toHaveValue(/Orders \[postgresql\] @\+\d+\+\d+\n/);
+  await expect(thing("Orders")).toHaveAttribute("aria-pressed", "true");
+  const cloud = (await page.getByRole("button", { name: "Cloud, a box" }).boundingBox())!;
+  await drag(page, [cloud.x + 60, cloud.y + 14], [cloud.x + 60, cloud.y + 94]);
+  await expect(text).toHaveValue(/Cloud @[+-]\d+\+\d+ \{/);
+  await page.getByRole("button", { name: "Tidy up" }).click();
+  await expect(text).not.toHaveValue(/@/);
+  const api = await middle(thing("API"));
+  await drag(page, await middle(thing("User")), [api[0], api[1] + 40]);
+  await expect(text).toHaveValue(/\n {2}User\n\}/);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(text).not.toHaveValue(/\n {2}User\n/);
+
+  // An arrow that points at the wrong thing.
+  await page.getByRole("button", { name: "Arrow from User to API" }).press("Enter");
+  await page.getByRole("button", { name: "Dashed", exact: true }).click();
+  await expect(text).toHaveValue(/User --> API: calls/);
+  await page.keyboard.press("Escape");
+  await drag(page, await middle(page.locator("[data-end=to]")), await middle(thing("Orders")));
+  await expect(text).toHaveValue(/User --> Orders: calls/);
+  // A new arrow, something new, and gone again.
+  await thing("Orders").hover();
+  await drag(page, await middle(page.getByRole("button", { name: "Draw an arrow from Orders" })), await middle(thing("User")));
+  await expect(text).toHaveValue(/\nOrders -> User$/);
+  at = await middle(thing("API"));
+  await drag(page, await middle(page.getByRole("button", { name: "Add Kafka" })), [at[0], at[1] + 40]);
+  await expect(text).toHaveValue(/\n {2}Kafka\n\}/);
+  await thing("Kafka").press("Delete");
+  await expect(text).not.toHaveValue(/Kafka/);
+  await page.keyboard.press("Control+z");
+  await expect(text).toHaveValue(/Kafka/);
+  // A name is kept when the next thing is clicked right away.
+  await thing("Kafka").click();
+  await page.getByLabel("Name", { exact: true }).fill("Events");
+  await thing("API").click();
+  await expect(text).toHaveValue(/\n {2}Events( \[kafka\])?\n/);
+  await expect(page.getByLabel("Name", { exact: true })).toHaveValue("API");
+});
+
+test.describe("on a touch screen", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test("a tap opens what can be changed", async ({ page, github }) => {
+    void github;
+    await page.goto("/playground");
+    await page.getByRole("button", { name: "Next.js, change it" }).tap();
+    await page.getByRole("button", { name: "Use React" }).tap();
+    await expect(page.getByLabel("Diagram as text")).toHaveValue(/Next\.js \[react\] \| frontend/);
+  });
+});
+
+test("the search and the categories of the templates stay in reach", async ({ page, github, errors }) => {
+  void github;
+  await page.goto("/app");
+  await page.getByRole("complementary", { name: "Navigation" }).getByRole("button", { name: "Templates", exact: true }).click();
+  const place = page.getByRole("navigation", { name: "Pages" });
+  // Single slides come first.
+  await expect(page.locator("main [role=button]").first()).toContainText("1 slide ");
+  await page.getByRole("button", { name: "Community", exact: true }).click();
+  await expect(place).toContainText(/^1–12 of \d{3}/);
+  await page.locator("main > div").first().evaluate((el) => el.scrollTo(0, el.scrollHeight));
+  await expect(place).not.toContainText(/^1–12 of/);
+  await expect(page.getByPlaceholder("Search templates…")).toBeInViewport();
+  await page.getByRole("button", { name: "Category" }).click();
+  await page.getByLabel("Search categories").fill("data");
+  await page.getByRole("dialog").getByRole("button", { name: "Database", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Category: Database" })).toBeInViewport();
+  await expect(page.locator("main [role=button]").first()).toContainText("Database");
+  await page.getByRole("button", { name: "Show all categories" }).click();
+  await expect(place).toContainText(/^1–12 of \d{3}/);
   const other = errors.filter((e) => e !== "tailwind is not defined");
   errors.splice(0, errors.length, ...other);
 });

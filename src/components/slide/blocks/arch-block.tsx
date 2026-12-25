@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useId, useMemo, type CSSProperties } from "react";
+import { useEffect, useId, useMemo, type CSSProperties, type ReactNode } from "react";
 import type { Block } from "@/engine/types";
-import { archDiagram, FRAME, NAME, ROLE, TILE } from "@/domain/arch";
+import { archDiagram, FRAME, NAME, ROLE, TILE, type Diagram } from "@/domain/arch";
 import { boxIcon, tileIcon, vendorColor, type TileIcon } from "@/domain/arch/icon";
 import { hexA, type Look } from "@/domain/deck/look";
 import { Icon } from "@/components/common/icon";
@@ -43,10 +43,12 @@ interface ArchViewProps {
   size: (h: number) => string;
   /** Font size of the note about a mistake. Without it there is none. */
   noteSize?: string;
+  /** Put over the picture, in the same measure (1em is ten pixels of the diagram). Not part of the picture itself. */
+  overlay?: (d: Diagram) => ReactNode;
 }
 
 /** The drawing itself, on a slide or on its own (the React package's ArchDiagram). */
-export function ArchView({ code, look, size, noteSize }: ArchViewProps) {
+export function ArchView({ code, look, size, noteSize, overlay }: ArchViewProps) {
   const logos = useLogos();
   const id = useId().replace(/[^\w-]/g, "");
   const d = useMemo(() => archDiagram(code.split("\n")), [code]);
@@ -76,13 +78,14 @@ export function ArchView({ code, look, size, noteSize }: ArchViewProps) {
       {/* A container of its own: the diagram is never wider than its column. */}
       <div style={{ containerType: "inline-size", width: "100%" }}>
         {d.nodes.length + d.groups.length > 0 && (
-          <div role="img" aria-label={describe(d)} style={{ fontSize: `min(1em, ${1000 / d.w}cqw)`, width: "fit-content", margin: "0 auto" }}>
+          <div style={{ fontSize: `min(1em, ${1000 / d.w}cqw)`, width: "fit-content", margin: "0 auto", position: "relative" }}>
+          <div role="img" aria-label={describe(d)} style={{ width: "fit-content" }}>
             <div style={{ position: "relative", width: em(d.w), height: em(d.h) }}>
               {d.groups.map((g, i) => {
                 const icon = icons.groups[i];
                 const color = vendorColor(icon) ?? (g.depth === 0 ? look.accent : quiet);
                 return (
-                  <div key={g.group.id} style={{ ...abs(g.x, g.y, g.w, g.h), boxSizing: "border-box", border: `${em(1.5)} solid ${hexA(color, 0.55)}`, borderRadius: em(14), background: hexA(color, dark ? 0.06 : 0.05) }}>
+                  <div key={g.group.id} data-arch={g.group.id} style={{ ...abs(g.x, g.y, g.w, g.h), boxSizing: "border-box", border: `${em(1.5)} solid ${hexA(color, 0.55)}`, borderRadius: em(14), background: hexA(color, dark ? 0.06 : 0.05) }}>
                     <div style={{ position: "absolute", left: em(12), top: em(10), display: "flex", alignItems: "center", gap: em(8), height: em(26) }}>
                       {icon && <span style={{ display: "grid", placeItems: "center", width: em(26), height: em(26), borderRadius: em(6), background: "#fff", ...(dark ? {} : { boxShadow: `inset 0 0 0 ${em(1)} rgba(0,0,0,.12)` }) }}>{picture(icon, 18)}</span>}
                       <span style={{ ...label, fontSize: em(15), lineHeight: 1.4, fontWeight: 600, color: look.fg }}>{g.group.name}</span>
@@ -102,7 +105,7 @@ export function ArchView({ code, look, size, noteSize }: ArchViewProps) {
                   const head = `url(#${id}-${r.kind === "main" ? "main" : "other"})`;
                   return (
                     <path
-                      key={i} data-points={r.points.map((p) => p.join(",")).join(" ")} data-both={r.both || undefined} d={rounded(r.points)} fill="none" stroke={lineColor(r.kind)}
+                      key={i} data-arch-edge={r.edge} data-points={r.points.map((p) => p.join(",")).join(" ")} data-both={r.both || undefined} d={rounded(r.points)} fill="none" stroke={lineColor(r.kind)}
                       strokeWidth={r.kind === "main" ? 2.4 : 1.8} strokeDasharray={r.kind === "dashed" ? "7 5" : undefined} markerEnd={head} markerStart={r.both ? head : undefined}
                     />
                   );
@@ -111,13 +114,13 @@ export function ArchView({ code, look, size, noteSize }: ArchViewProps) {
               {d.routes.map(
                 (r, i) =>
                   r.label && (
-                    <div key={i} style={{ ...abs(r.label.x, r.label.y, r.label.w, r.label.h), display: "flex", justifyContent: "center", alignItems: "center" }}>
+                    <div key={i} data-arch-edge={r.edge} style={{ ...abs(r.label.x, r.label.y, r.label.w, r.label.h), display: "flex", justifyContent: "center", alignItems: "center" }}>
                       <span style={{ ...label, fontFamily: look.mono, fontSize: em(ROLE.size), lineHeight: ROLE.line / ROLE.size, color: r.kind === "main" ? look.accent : look.muted }}>{r.label.text}</span>
                     </div>
                   ),
               )}
               {d.nodes.map((n, i) => (
-                <div key={n.node.id} style={abs(n.x, n.y, n.w, n.h)}>
+                <div key={n.node.id} data-arch={n.node.id} style={abs(n.x, n.y, n.w, n.h)}>
                   <div
                     style={{
                       ...abs(n.cx - n.x - TILE / 2, n.cy - n.y - TILE / 2, TILE, TILE), display: "grid", placeItems: "center", borderRadius: em(15), background: "#fff",
@@ -141,6 +144,8 @@ export function ArchView({ code, look, size, noteSize }: ArchViewProps) {
                 </div>
               ))}
             </div>
+          </div>
+          {overlay?.(d)}
           </div>
         )}
       </div>
