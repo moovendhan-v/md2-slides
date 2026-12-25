@@ -202,6 +202,24 @@ export function buildLook(o: DeckOptions): Look {
   };
 }
 
+const HEX = /^#[0-9a-f]{6}$/i;
+
+/** A slide with light text in a light deck (or the other way round): its small text, cards and lines follow, to stay readable. */
+export function slideLook(look: Look, dir: Record<string, string>): Look {
+  const fg = dir.color ?? "";
+  const dark = HEX.test(fg) && brightness(fg) > 0.5;
+  if (!HEX.test(fg) || dark === (look.mode === "dark")) return look;
+  const bg = HEX.test(dir.bg ?? "") ? dir.bg : dark ? "#18181b" : "#ffffff";
+  const panel = mixHex(bg, fg, 0.1);
+  const rule = hexA(fg, 0.16);
+  return {
+    ...look, mode: dark ? "dark" : "light", fg, muted: mixHex(fg, bg, 0.22), panel, rule, ink: dark ? "rgba(255,255,255," : "rgba(0,0,0,", codeBg: dark ? "rgba(0,0,0,.35)" : panel,
+    // The accent was chosen for the other background.
+    accent: Math.abs(brightness(look.accent) - brightness(bg)) < 0.3 ? mixHex(look.accent, fg, 0.6) : look.accent,
+    chip: hexA(fg, 0.12), card: look.glass ? look.card : { bg: panel, ring: `inset 0 0 0 1px ${rule}`, blur: "none" },
+  };
+}
+
 /** Look for thumbnails: no numbers or footer chrome. */
 export const thumbLook = (look: Look): Look => ({ ...look, nums: false, footer: "" });
 

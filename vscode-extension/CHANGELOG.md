@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.10 — 2026-12-25
+
+- Lists in lists: indent an item to put it below the one before, up to four levels.
+- Column charts of `:::csv` blocks with their bars back, and different colours for four or five series.
+- Small text and cards stay readable on a dark slide in a light deck, and the other way round.
+- Cards and steps can go without an icon: `- | Title | Text`.
+
 ## 0.3.9 — 2026-12-25
 
 - Edit on the slide: click a title, card, list point or table cell and type. Tab goes on to the next one, and past the last cell of a table to a new row.

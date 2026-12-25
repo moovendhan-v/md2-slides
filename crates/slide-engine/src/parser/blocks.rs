@@ -275,15 +275,16 @@ fn table(cx: &mut Ctx, start: usize, first: &str) -> usize {
 }
 
 fn list(cx: &mut Ctx, start: usize, first: &str) -> usize {
-    let mut items = vec![first.to_string()];
+    // The space before an item says how deep it is, so it stays.
+    let mut items = vec![cx.lines[start].trim_end().to_string()];
     let mut i = start;
     while i + 1 < cx.lines.len() && list_marker(cx.lines[i + 1].trim_start()) {
         i += 1;
-        items.push(cx.lines[i].trim().to_string());
+        items.push(cx.lines[i].trim_end().to_string());
     }
     let style = if is_numbered(first) {
         "number"
-    } else if items.iter().any(|x| is_check_item(x)) {
+    } else if items.iter().any(|x| is_check_item(x.trim_start())) {
         "check"
     } else {
         "dot"

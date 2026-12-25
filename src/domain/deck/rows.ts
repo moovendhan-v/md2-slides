@@ -30,7 +30,21 @@ export const rowCells = (r: string) => splitOptions(r).text.replace(/^\s*[-*]\s+
 export const rowOptions = (r: string) => splitOptions(r).options;
 
 /** Strip list markers, checkbox and options from a list row. */
-export const listText = (r: string) => splitOptions(r).text.replace(/^([-*]|\d+\.)\s+(\[[ x]\]\s*)?/i, "");
+export const listText = (r: string) => splitOptions(r).text.replace(/^\s*([-*]|\d+\.)\s+(\[[ x]\]\s*)?/i, "");
+
+/** How deep each item of a list is, and its number among the items beside it. */
+export function listLevels(rows: string[]): { level: number; n: number }[] {
+  const open: { indent: number; n: number }[] = [];
+  return rows.map((r) => {
+    const indent = r.match(/^\s*/)![0].replaceAll("\t", "    ").length;
+    while (open.length > 1 && indent < open[open.length - 1].indent) open.pop();
+    const top = open[open.length - 1];
+    // One space more is a slip, not a level.
+    if (!top || (indent > top.indent + 1 && open.length < 4)) open.push({ indent, n: 1 });
+    else top.n++;
+    return { level: open.length - 1, n: open[open.length - 1].n };
+  });
+}
 
 /** `accent` or a hex colour, as a hex colour. Anything else is no colour. */
 export const rowColor = (options: RowOptions, accent: string): string | undefined => {

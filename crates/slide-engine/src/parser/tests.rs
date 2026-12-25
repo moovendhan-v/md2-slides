@@ -6,6 +6,14 @@ fn p(src: &str) -> Deck {
 }
 
 #[test]
+fn list_items_keep_their_depth() {
+    let d = parse("# T\n- a\n  - b\n    - [ ] c\n- d", &NoFiles);
+    let b = &d.slides[0].groups[0][0];
+    assert_eq!(b.rows.as_ref().unwrap(), &["- a", "  - b", "    - [ ] c", "- d"]);
+    assert_eq!(b.args.as_ref().unwrap().get("style").unwrap(), "check");
+}
+
+#[test]
 fn front_matter_and_vars() {
     let d = p("---\ntitle: Demo\nteam: Core\n---\n^ ${team}\n# Hello ${team}\nSub line");
     assert_eq!(d.meta.get("title").unwrap(), "Demo");
