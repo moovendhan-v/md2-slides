@@ -1,0 +1,18 @@
+<div class="flex h-full flex-col gap-8 p-12">
+  <div class="flex items-end justify-between gap-10">
+    <div>
+      {{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}
+      <h2 class="font-head mt-1 text-5xl font-bold tracking-tight">{{title}}</h2>
+    </div>
+    <i class="ph ph-timer text-6xl text-accent"></i>
+  </div>
+  <div class="flex min-h-0 flex-1 flex-col justify-center gap-3">
+    {{#items}}
+    <div class="group flex items-center gap-6">
+      <div class="h-14 w-[2%] shrink-0 rounded-r-xl bg-accent opacity-40 group-[:nth-child(2)]:w-[6%] group-[:nth-child(2)]:opacity-50 group-[:nth-child(3)]:w-[13%] group-[:nth-child(3)]:opacity-60 group-[:nth-child(4)]:w-[24%] group-[:nth-child(4)]:opacity-75 group-[:nth-child(5)]:w-[39%] group-[:nth-child(5)]:opacity-90 group-[:nth-child(6)]:w-[58%] group-[:nth-child(6)]:opacity-100"></div>
+      <div class="leading-tight"><div class="font-mono text-3xl font-bold">{{text}}</div><div class="text-xl text-muted">{{title}}</div></div>
+    </div>
+    {{/items}}
+  </div>
+  {{#body}}<p class="text-xl text-muted">{{body}}</p>{{/body}}
+</div>

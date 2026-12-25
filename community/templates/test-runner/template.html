@@ -1,0 +1,17 @@
+<div class="flex h-full gap-12 p-12">
+  <div class="flex w-[24rem] shrink-0 flex-col justify-center gap-6">
+    <h2 class="font-head text-[3.4rem] font-bold leading-[1.05] tracking-tight">{{title}}</h2>
+    {{#body}}<p class="text-2xl leading-relaxed text-muted">{{body}}</p>{{/body}}
+  </div>
+  <div class="flex min-w-0 flex-1 flex-col self-center overflow-hidden rounded-2xl bg-[#0c0d10] font-mono text-[#e4e4e7] shadow-2xl">
+    <div class="flex items-center gap-3 border-b border-white/10 px-7 py-4 text-xl text-[#a1a1aa]"><span class="text-[#4ade80]">$</span>{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}npm test{{/kicker}}</div>
+    <div class="flex flex-col py-3">
+      {{#items}}
+      <div class="flex items-center gap-5 px-7 py-3 text-[1.35rem] has-[.ph-x]:bg-[#7f1d1d]/50 has-[.ph-minus]:opacity-60">
+        <i class="ph {{icon}} flex size-8 shrink-0 items-center justify-center rounded-md bg-[#166534] text-xl text-[#bbf7d0] [&.ph-x]:bg-[#dc2626] [&.ph-x]:text-white [&.ph-minus]:bg-[#3f3f46] [&.ph-minus]:text-[#d4d4d8]"></i>
+        <span class="min-w-0 flex-1 leading-snug">{{title}}</span><span class="text-lg text-[#a1a1aa]">{{text}}</span>
+      </div>
+      {{/items}}
+    </div>
+  </div>
+</div>

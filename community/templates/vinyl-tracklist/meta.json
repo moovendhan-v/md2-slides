@@ -1,0 +1,21 @@
+{
+  "name": "Record and track list",
+  "description": "An agenda or release as an album: the title on the sleeve, rows as numbered tracks with their length. Up to seven.",
+  "category": "Agenda",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "accent": "#f59e0b",
+    "font": "editorial",
+    "nums": false
+  }
+}

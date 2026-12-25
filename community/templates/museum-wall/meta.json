@@ -1,0 +1,22 @@
+{
+  "name": "Museum piece",
+  "description": "One thing on show: your picture (or the painting that comes with it) in a frame under a spotlight, with a small label beside it.",
+  "category": "Media",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "image",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "accent": "#c9a227",
+    "font": "editorial",
+    "nums": false
+  }
+}

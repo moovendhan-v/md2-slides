@@ -1,0 +1,22 @@
+{
+  "name": "Latency ladder",
+  "description": "Six things from fast to slow, each with a bar longer than the one before. The bars show the order, not the exact scale.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#f43f5e",
+    "font": "grotesk",
+    "nums": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Comic strip",
+  "description": "A story in up to four panels. Each row is a panel: an icon as the hero, what they say, and the caption.",
+  "category": "Education",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#facc15",
+    "headingFont": "Bangers",
+    "bodyFont": "Comic Neue",
+    "nums": false
+  }
+}

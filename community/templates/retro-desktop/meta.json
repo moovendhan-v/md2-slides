@@ -1,0 +1,22 @@
+{
+  "name": "Nineties desktop",
+  "description": "A look back, or an “it is time to update” slide, as windows on an old computer. Up to four windows, each a name and what it says.",
+  "category": "Technology",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#1d4ed8",
+    "headingFont": "Silkscreen",
+    "bodyFont": "Pixelify Sans",
+    "nums": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Repository front page",
+  "description": "Introduce a project the way developers first meet it: the folder tree on one side, what it is on the other. Rows are an icon, a path and what lives there.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "code",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "accent": "#818cf8",
+    "font": "grotesk",
+    "nums": false
+  }
+}

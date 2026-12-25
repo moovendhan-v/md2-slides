@@ -1,0 +1,8 @@
+<div class="relative flex h-full flex-col justify-between overflow-hidden bg-accent p-12 text-[#160a0c]">
+  <h2 class="font-head absolute -left-3 top-1 text-[27rem] font-black leading-[.95] tracking-[-.07em]">{{title}}</h2>
+  <div class="relative ml-auto w-[24rem] text-right">{{#kicker}}<div class="text-4xl font-bold leading-tight">{{kicker}}</div>{{/kicker}}</div>
+  <div class="relative flex items-end gap-10">
+    {{#body}}<p class="w-[27rem] shrink-0 text-2xl font-medium leading-snug">{{body}}</p>{{/body}}
+    <div class="flex flex-1 gap-4">{{#items}}<div class="flex-1 rounded-xl bg-[#160a0c] p-5 text-white"><div class="text-xl font-bold leading-snug">{{title}}</div><div class="mt-1 text-lg leading-snug text-white/75">{{text}}</div></div>{{/items}}</div>
+  </div>
+</div>

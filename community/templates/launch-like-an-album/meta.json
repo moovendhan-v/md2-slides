@@ -1,0 +1,16 @@
+{
+  "name": "Launch like an album",
+  "description": "A product release told as a record: the poster, the track list, the facts on the label and the tour dates.",
+  "category": "Marketing",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "mode": "dark",
+    "accent": "#f472b6",
+    "font": "grotesk",
+    "nums": false
+  }
+}

@@ -1,0 +1,16 @@
+<div class="flex h-full flex-col gap-7 p-12">
+  <div class="flex items-center gap-6">
+    <div class="flex size-16 shrink-0 items-center justify-center rounded-xl bg-accent text-4xl text-[#111]"><i class="ph ph-airplane-takeoff"></i></div>
+    <h2 class="font-head flex-1 text-5xl font-bold tracking-tight">{{title}}</h2>
+    {{#kicker}}<div class="font-mono text-2xl text-muted">{{kicker}}</div>{{/kicker}}
+  </div>
+  <div class="flex min-h-0 flex-1 flex-col gap-2 rounded-2xl bg-[#0c0d10] p-6 font-mono shadow-2xl">
+    {{#items}}
+    <div class="flex min-h-0 max-h-[6rem] flex-1 items-stretch gap-2 text-3xl font-semibold uppercase text-[#ffd84a]">
+      <div class="relative flex w-20 items-center justify-center overflow-hidden rounded-lg bg-[#1d1f25]"><i class="ph {{icon}}"></i><span class="absolute inset-x-0 top-1/2 h-px bg-black/50"></span></div>
+      <div class="relative flex min-w-0 flex-1 items-center overflow-hidden rounded-lg bg-[#1d1f25] px-6 tracking-[.12em]"><span class="truncate">{{title}}</span><span class="absolute inset-x-0 top-1/2 h-px bg-black/50"></span></div>
+      <div class="relative flex w-[21rem] items-center overflow-hidden rounded-lg bg-[#1d1f25] px-6 tracking-[.08em] text-white"><span class="truncate">{{text}}</span><span class="absolute inset-x-0 top-1/2 h-px bg-black/50"></span></div>
+    </div>
+    {{/items}}
+  </div>
+</div>

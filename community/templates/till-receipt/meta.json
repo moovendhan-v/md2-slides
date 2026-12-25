@@ -1,0 +1,22 @@
+{
+  "name": "Till receipt",
+  "description": "What it costs, or what you get, printed on a paper receipt. Each row is an item and its price; the last one is the total.",
+  "category": "Business",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#16a34a",
+    "font": "grotesk",
+    "nums": false
+  }
+}

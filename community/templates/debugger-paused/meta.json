@@ -1,0 +1,22 @@
+{
+  "name": "Paused in the debugger",
+  "description": "Show the moment a bug becomes visible: the code, and the variables as they are at that line. Rows are a name and its value.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "code",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "accent": "#f59e0b",
+    "font": "grotesk",
+    "nums": false
+  }
+}

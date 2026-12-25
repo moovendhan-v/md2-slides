@@ -1,0 +1,22 @@
+{
+  "name": "Engineering blueprint",
+  "description": "A plan as a technical drawing: your picture (or the exploded box) on grid paper, with numbered notes. Up to five.",
+  "category": "Engineering",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "image",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "accent": "#7dd3fc",
+    "font": "mono",
+    "nums": false
+  }
+}

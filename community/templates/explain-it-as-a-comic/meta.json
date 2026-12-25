@@ -1,0 +1,17 @@
+{
+  "name": "Explain it as a comic",
+  "description": "A hard idea in a few comic pages, with a hero, a villain and a recap. The example explains online tricks (phishing).",
+  "category": "Education",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#ea580c",
+    "headingFont": "Bangers",
+    "bodyFont": "Comic Neue",
+    "nums": false
+  }
+}

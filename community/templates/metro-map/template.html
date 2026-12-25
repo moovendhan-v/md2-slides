@@ -1,0 +1,27 @@
+<div class="relative h-full overflow-hidden">
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" fill="none" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" opacity=".32" aria-hidden="true">
+    <path d="M-2 13 H46 L70 37 V47" stroke="#0ea5e9"></path>
+    <path d="M30 47 V37 L44 23 L56 9 H82" stroke="#22c55e"></path>
+    <path d="M-2 33 H8 L18 23 V-2" stroke="#f59e0b"></path>
+  </svg>
+  <div class="absolute left-14 top-11 flex items-center gap-6">
+    <div class="flex size-16 items-center justify-center rounded-full bg-accent text-4xl font-black text-white">M</div>
+    <div>
+      {{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}
+      <h2 class="font-head bg-bg pr-4 text-5xl font-bold tracking-tight">{{title}}</h2>
+    </div>
+  </div>
+  <div class="absolute inset-x-0 top-1/2 h-5 -translate-y-1/2 bg-accent"></div>
+  <div class="absolute inset-x-10 inset-y-0 flex">
+    {{#items}}
+    <div class="group relative flex-1">
+      <div class="absolute left-1/2 top-1/2 size-11 -translate-x-1/2 -translate-y-1/2 rounded-full border-[.6rem] border-fg bg-bg"></div>
+      <div class="absolute left-1/2 w-[calc(100%+1rem)] -translate-x-1/2 px-2 text-center group-odd:bottom-[calc(50%+2.4rem)] group-even:top-[calc(50%+2.4rem)]">
+        <div class="mx-auto w-fit bg-bg px-2 text-2xl font-bold leading-tight">{{title}}</div>
+        <div class="mx-auto mt-1 w-fit bg-bg px-2 text-lg leading-snug text-muted">{{text}}</div>
+      </div>
+    </div>
+    {{/items}}
+  </div>
+  {{#body}}<p class="absolute bottom-10 left-14 max-w-[60rem] bg-bg pr-3 text-xl text-muted">{{body}}</p>{{/body}}
+</div>

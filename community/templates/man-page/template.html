@@ -1,0 +1,12 @@
+<div class="flex h-full flex-col bg-[#0a0c0a] px-16 py-11 font-mono text-[1.35rem] leading-snug text-[#d4e7d4]">
+  <div class="flex justify-between text-lg text-[#7c927c]"><span class="uppercase">{{title}}(1)</span><span>User commands</span><span class="uppercase">{{title}}(1)</span></div>
+  <div class="mt-6 font-bold text-white">NAME</div>
+  <div class="pl-14"><h2 class="inline text-3xl font-bold text-accent">{{title}}</h2>{{#kicker}} - {{kicker}}{{/kicker}}</div>
+  {{#code}}<div class="mt-6 font-bold text-white">SYNOPSIS</div>
+  <pre class="whitespace-pre-wrap pl-14 font-mono">{{code}}</pre>{{/code}}
+  {{#body}}<div class="mt-6 font-bold text-white">DESCRIPTION</div>
+  <p class="max-w-[60rem] pl-14">{{body}}</p>{{/body}}
+  <div class="mt-6 font-bold text-white">OPTIONS</div>
+  <div class="flex flex-col gap-2 pl-14">{{#items}}<div class="flex gap-6"><span class="w-[16rem] shrink-0 font-bold text-accent">{{title}}</span><span>{{text}}</span></div>{{/items}}</div>
+  <div class="mt-auto flex"><span class="bg-[#d4e7d4] px-2 text-[#0a0c0a]">Manual page {{title}}(1) line 1 (press q to quit)</span></div>
+</div>

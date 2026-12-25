@@ -1,0 +1,16 @@
+{
+  "name": "Roadmap as a journey",
+  "description": "A year plan people remember: departures, the line with its stops, the climb, and the stamps you already have.",
+  "category": "Plan",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#0284c7",
+    "font": "grotesk",
+    "nums": false
+  }
+}

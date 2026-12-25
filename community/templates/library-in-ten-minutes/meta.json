@@ -1,0 +1,15 @@
+{
+  "name": "Introduce a library",
+  "description": "Show other developers your library: the pain, the smallest example, the pieces, when not to use it, and how to help.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#818cf8",
+    "font": "grotesk",
+    "nums": false
+  }
+}

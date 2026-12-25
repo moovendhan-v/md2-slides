@@ -1,0 +1,29 @@
+<div class="relative h-full overflow-hidden bg-[#0b3a75] font-mono text-[#e0f2fe]">
+  <div class="absolute inset-0 bg-[linear-gradient(rgba(186,230,253,.13)_1px,transparent_1px),linear-gradient(90deg,rgba(186,230,253,.13)_1px,transparent_1px),linear-gradient(rgba(186,230,253,.22)_1px,transparent_1px),linear-gradient(90deg,rgba(186,230,253,.22)_1px,transparent_1px)] bg-[size:1rem_1rem,1rem_1rem,5rem_5rem,5rem_5rem]"></div>
+  <div class="absolute inset-6 border-2 border-[#bae6fd]/70"></div>
+  <div class="absolute left-14 top-14 h-[31rem] w-[46rem]">
+    {{#image}}<img src="{{image}}" alt="" class="h-full w-full object-contain">{{/image}}
+    {{^image}}
+    <svg class="h-full w-full" viewBox="0 0 80 52" fill="none" stroke="#e0f2fe" stroke-width=".35" stroke-linejoin="round" aria-hidden="true">
+      <path d="M40 3 L62 11 L40 19 L18 11Z M18 11 V15 L40 23 L62 15 V11"></path>
+      <path d="M40 20 L62 28 L40 36 L18 28Z M18 28 V32 L40 40 L62 32 V28" fill="rgba(125,211,252,.16)"></path>
+      <path d="M40 23.5 L52 28 L40 32.5 L28 28Z"></path>
+      <path d="M18 36 L40 44 L62 36 M18 36 V42 L40 50 L62 42 V36 M40 44 V50"></path>
+      <path d="M18 15 V28 M62 15 V28 M40 23 V20 M18 32 V36 M62 32 V36 M40 40 V44" stroke-dasharray="1 1" opacity=".7"></path>
+      <path d="M68 11 V42 M66.5 11 H69.5 M66.5 42 H69.5 M10 11 H16 M10 28 H16 M10 42 H16" opacity=".8"></path>
+    </svg>
+    {{/image}}
+  </div>
+  <div class="absolute right-14 top-14 flex w-[22rem] flex-col gap-7 [counter-reset:note]">
+    {{#items}}
+    <div class="relative pl-14 [counter-increment:note] before:absolute before:left-0 before:top-0 before:flex before:size-10 before:items-center before:justify-center before:rounded-full before:border-2 before:border-[#e0f2fe] before:text-lg before:font-bold before:content-[counter(note)]">
+      <div class="text-2xl font-bold leading-snug">{{title}}</div>
+      <div class="mt-1 text-lg leading-snug text-[#bae6fd]">{{text}}</div>
+    </div>
+    {{/items}}
+  </div>
+  <div class="absolute bottom-6 right-6 flex w-[56rem] border-2 border-[#bae6fd]/70 bg-[#0b3a75]">
+    <div class="flex-1 px-6 py-3"><h2 class="font-head text-3xl font-bold leading-tight">{{title}}</h2>{{#body}}<p class="mt-1 text-base text-[#bae6fd]">{{body}}</p>{{/body}}</div>
+    {{#kicker}}<div class="flex w-[13rem] items-center justify-center border-l-2 border-[#bae6fd]/70 px-4 text-center text-lg">{{kicker}}</div>{{/kicker}}
+  </div>
+</div>

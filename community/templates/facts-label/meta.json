@@ -1,0 +1,22 @@
+{
+  "name": "Nutrition facts label",
+  "description": "What is inside your product, team or plan, as the label on a food packet. Rows are a name and an amount; the kicker is the name of the label.",
+  "category": "Product",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#ea580c",
+    "font": "grotesk",
+    "nums": false
+  }
+}

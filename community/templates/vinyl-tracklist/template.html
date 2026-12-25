@@ -1,0 +1,22 @@
+<div class="flex h-full items-center gap-14 p-14">
+  <div class="relative h-[31rem] w-[41rem] shrink-0">
+    <div class="absolute right-0 top-1/2 size-[29rem] -translate-y-1/2 rounded-full bg-[#0a0a0a] bg-[repeating-radial-gradient(circle,#161616_0_.12rem,#0a0a0a_.12rem_.34rem)] shadow-2xl">
+      <div class="absolute inset-0 rounded-full bg-[conic-gradient(from_20deg,transparent_0_8%,rgba(255,255,255,.14)_12%,transparent_17%_52%,rgba(255,255,255,.12)_58%,transparent_64%)]"></div>
+      <div class="absolute left-1/2 top-1/2 flex size-[10rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent"><div class="size-4 rounded-full bg-[#0a0a0a]"></div></div>
+    </div>
+    <div class="absolute left-0 top-0 flex size-[31rem] flex-col justify-between overflow-hidden rounded-md bg-accent p-9 text-[#1c1206] shadow-[1rem_0_2.5rem_rgba(0,0,0,.35)]">
+      <div class="absolute -bottom-28 -right-24 size-[24rem] rounded-full border-[3.4rem] border-[#1c1206]/15"></div>
+      <div class="absolute -bottom-10 -right-6 size-[13rem] rounded-full border-[2.4rem] border-[#1c1206]/15"></div>
+      {{#kicker}}<div class="relative text-xl font-semibold">{{kicker}}</div>{{/kicker}}
+      <h2 class="font-head relative text-[4.6rem] font-bold leading-[.98] tracking-tight">{{title}}</h2>
+    </div>
+  </div>
+  <div class="flex min-w-0 flex-1 flex-col [counter-reset:track]">
+    {{#items}}
+    <div class="flex items-baseline gap-5 border-b border-rule py-[.95rem] [counter-increment:track] before:w-7 before:text-xl before:text-accent before:content-[counter(track)]">
+      <span class="min-w-0 flex-1 text-2xl font-semibold leading-tight">{{title}}</span><span class="whitespace-nowrap font-mono text-lg text-muted">{{text}}</span>
+    </div>
+    {{/items}}
+    {{#body}}<p class="mt-6 text-lg text-muted">{{body}}</p>{{/body}}
+  </div>
+</div>

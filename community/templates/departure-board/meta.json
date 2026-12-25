@@ -1,0 +1,20 @@
+{
+  "name": "Airport departure board",
+  "description": "Your agenda or roadmap on a split-flap board. Rows are flights: an icon, where it goes, and when. Up to seven.",
+  "category": "Agenda",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#facc15",
+    "font": "mono",
+    "nums": false
+  }
+}

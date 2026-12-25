@@ -1,0 +1,16 @@
+{
+  "name": "Architecture decision, in one sitting",
+  "description": "Get a team to decide one technical question: the context, the options side by side, the choice, its price, and when to look again.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#0f766e",
+    "font": "grotesk",
+    "nums": false
+  }
+}

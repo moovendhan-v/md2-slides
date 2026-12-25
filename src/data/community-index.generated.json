@@ -233,6 +233,52 @@
       "slides": 6
     },
     {
+      "id": "community-blueprint-sheet",
+      "name": "Engineering blueprint",
+      "description": "A plan as a technical drawing: your picture (or the exploded box) on grid paper, with numbered notes. Up to five.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#0b3a75] font-mono text-[#e0f2fe]\">\n  <div class=\"absolute inset-0 bg-[linear-gradient(rgba(186,230,253,.13)_1px,transparent_1px),linear-gradient(90deg,rgba(186,230,253,.13)_1px,transparent_1px),linear-gradient(rgba(186,230,253,.22)_1px,transparent_1px),linear-gradient(90deg,rgba(186,230,253,.22)_1px,transparent_1px)] bg-[size:1rem_1rem,1rem_1rem,5rem_5rem,5rem_5rem]\"></div>\n  <div class=\"absolute inset-6 border-2 border-[#bae6fd]/70\"></div>\n  <div class=\"absolute left-14 top-14 h-[31rem] w-[46rem]\">\n    {{#image}}<img src=\"{{image}}\" alt=\"\" class=\"h-full w-full object-contain\">{{/image}}\n    {{^image}}\n    <svg class=\"h-full w-full\" viewBox=\"0 0 80 52\" fill=\"none\" stroke=\"#e0f2fe\" stroke-width=\".35\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <path d=\"M40 3 L62 11 L40 19 L18 11Z M18 11 V15 L40 23 L62 15 V11\"></path>\n      <path d=\"M40 20 L62 28 L40 36 L18 28Z M18 28 V32 L40 40 L62 32 V28\" fill=\"rgba(125,211,252,.16)\"></path>\n      <path d=\"M40 23.5 L52 28 L40 32.5 L28 28Z\"></path>\n      <path d=\"M18 36 L40 44 L62 36 M18 36 V42 L40 50 L62 42 V36 M40 44 V50\"></path>\n      <path d=\"M18 15 V28 M62 15 V28 M40 23 V20 M18 32 V36 M62 32 V36 M40 40 V44\" stroke-dasharray=\"1 1\" opacity=\".7\"></path>\n      <path d=\"M68 11 V42 M66.5 11 H69.5 M66.5 42 H69.5 M10 11 H16 M10 28 H16 M10 42 H16\" opacity=\".8\"></path>\n    </svg>\n    {{/image}}\n  </div>\n  <div class=\"absolute right-14 top-14 flex w-[22rem] flex-col gap-7 [counter-reset:note]\">\n    {{#items}}\n    <div class=\"relative pl-14 [counter-increment:note] before:absolute before:left-0 before:top-0 before:flex before:size-10 before:items-center before:justify-center before:rounded-full before:border-2 before:border-[#e0f2fe] before:text-lg before:font-bold before:content-[counter(note)]\">\n      <div class=\"text-2xl font-bold leading-snug\">{{title}}</div>\n      <div class=\"mt-1 text-lg leading-snug text-[#bae6fd]\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n  <div class=\"absolute bottom-6 right-6 flex w-[56rem] border-2 border-[#bae6fd]/70 bg-[#0b3a75]\">\n    <div class=\"flex-1 px-6 py-3\"><h2 class=\"font-head text-3xl font-bold leading-tight\">{{title}}</h2>{{#body}}<p class=\"mt-1 text-base text-[#bae6fd]\">{{body}}</p>{{/body}}</div>\n    {{#kicker}}<div class=\"flex w-[13rem] items-center justify-center border-l-2 border-[#bae6fd]/70 px-4 text-center text-lg\">{{kicker}}</div>{{/kicker}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "blueprint-sheet",
+        "name": "Engineering blueprint",
+        "category": "Engineering",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[title,text]"
+        ],
+        "description": "A plan as a technical drawing: your picture (or the exploded box) on grid paper, with numbered notes. Up to five."
+      }
+    },
+    {
+      "id": "community-board-game",
+      "name": "Board game path",
+      "description": "Steps as squares on a game board that you follow around the corner. Best with eight rows: an icon, the step, and a note.",
+      "cat": "Process",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col gap-6 bg-[#fef6e4] p-11 text-[#1f1235]\">\n  <div class=\"flex items-center justify-between gap-8\">\n    <h2 class=\"font-head text-5xl font-bold tracking-tight\">{{title}}</h2>\n    <div class=\"flex items-center gap-4\">\n      {{#kicker}}<div class=\"text-2xl font-medium\">{{kicker}}</div>{{/kicker}}\n      <div class=\"grid size-16 rotate-12 grid-cols-2 place-items-center rounded-2xl border-4 border-[#1f1235] bg-white p-2\"><span class=\"size-3 rounded-full bg-[#1f1235]\"></span><span class=\"size-3 rounded-full bg-[#1f1235]\"></span><span class=\"size-3 rounded-full bg-[#1f1235]\"></span><span class=\"size-3 rounded-full bg-[#1f1235]\"></span></div>\n    </div>\n  </div>\n  <div class=\"relative min-h-0 flex-1\">\n    <div class=\"absolute bottom-[25%] left-[12%] right-[10%] top-[25%] rounded-r-[9rem] border-[1.6rem] border-l-0 border-[#1f1235]\"></div>\n    <div class=\"relative grid h-full grid-cols-4 grid-rows-2 gap-x-9 gap-y-12 [counter-reset:sq]\">\n      {{#items}}\n      <div class=\"relative flex flex-col justify-center gap-2 rounded-3xl border-4 border-[#1f1235] bg-[#f9a8d4] p-6 shadow-[0_.6rem_0_#1f1235] [counter-increment:sq] before:absolute before:-left-4 before:-top-4 before:flex before:size-11 before:items-center before:justify-center before:rounded-full before:border-4 before:border-[#1f1235] before:bg-white before:text-xl before:font-bold before:text-[#1f1235] before:content-[counter(sq)]\n        [&:nth-child(4n+2)]:bg-[#fde047] [&:nth-child(4n+3)]:bg-[#86efac] [&:nth-child(4n)]:bg-[#93c5fd]\n        [&:nth-child(5)]:col-start-4 [&:nth-child(5)]:row-start-2 [&:nth-child(6)]:col-start-3 [&:nth-child(6)]:row-start-2 [&:nth-child(7)]:col-start-2 [&:nth-child(7)]:row-start-2 [&:nth-child(8)]:col-start-1 [&:nth-child(8)]:row-start-2 [&:nth-child(8)]:bg-accent [&:nth-child(8)]:text-white\">\n        <i class=\"ph {{icon}} text-4xl\"></i>\n        <div class=\"text-2xl font-bold leading-tight\">{{title}}</div>\n        <div class=\"text-lg leading-snug\">{{text}}</div>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "board-game",
+        "name": "Board game path",
+        "category": "Process",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Steps as squares on a game board that you follow around the corner. Best with eight rows: an icon, the step, and a note."
+      }
+    },
+    {
       "id": "community-book-summary",
       "name": "Book summary",
       "description": "Present a book to a class or book club: the big idea, key lessons, a favourite passage and questions to discuss.",
@@ -273,6 +319,29 @@
       }
     },
     {
+      "id": "community-byte-layout",
+      "name": "Bytes and fields",
+      "description": "A binary format, a packet or a token, field by field. Rows are the field and its size; the first is at the start. Up to eight.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col justify-center gap-10 p-12\">\n  <div class=\"flex items-end justify-between gap-10\">\n    <h2 class=\"font-head text-[2.9rem] font-bold leading-tight tracking-tight\">{{title}}</h2>\n    {{#kicker}}<div class=\"shrink-0 rounded-lg bg-accent px-4 py-2 font-mono text-xl font-bold text-bg\">{{kicker}}</div>{{/kicker}}\n  </div>\n  <div class=\"grid grid-cols-4 gap-0 border-l-2 border-t-2 border-fg font-mono [counter-reset:f]\">\n    {{#items}}\n    <div class=\"relative flex h-[10.5rem] flex-col justify-end border-b-2 border-r-2 border-fg bg-panel p-5 [counter-increment:f] before:absolute before:left-5 before:top-4 before:text-lg before:text-accent before:content-['#'_counter(f)] [&:nth-child(4n+1)]:bg-accent/20\">\n      <div class=\"text-2xl font-bold leading-tight\">{{title}}</div>\n      <div class=\"mt-1 text-lg text-muted\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n  {{#body}}<p class=\"text-xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "byte-layout",
+        "name": "Bytes and fields",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A binary format, a packet or a token, field by field. Rows are the field and its size; the first is at the start. Up to eight."
+      }
+    },
+    {
       "id": "community-c4-model-tour",
       "name": "C4 model tour",
       "description": "Explain a system in four zoom levels: context, containers, components and code.",
@@ -298,6 +367,15 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 7
+    },
+    {
+      "id": "community-case-file-incident",
+      "name": "Incident as a detective case",
+      "description": "A whole incident review told as a case: the crime, the board, the interview, the culprit and how it never happens again.",
+      "cat": "Engineering",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
     },
     {
       "id": "community-certificate",
@@ -330,6 +408,29 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 7
+    },
+    {
+      "id": "community-chat-thread",
+      "name": "Chat conversation",
+      "description": "Tell it as messages: rows alternate between the two people, who speaks and what they say. Good for user stories. Up to five.",
+      "cat": "Product",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full gap-14 px-14 py-12\">\n  <div class=\"flex w-[25rem] shrink-0 flex-col justify-center gap-6\">\n    {{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-5xl font-bold leading-[1.08] tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-2xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex min-w-0 flex-1 flex-col justify-center gap-4 rounded-[2.5rem] bg-panel p-9\">\n    {{#items}}\n    <div class=\"group flex max-w-[34rem] flex-col gap-1 even:items-end even:self-end\">\n      <div class=\"px-5 text-base font-medium text-muted\">{{title}}</div>\n      <div class=\"rounded-[1.6rem] px-6 py-4 text-[1.4rem] leading-snug group-odd:rounded-bl-md group-odd:bg-bg group-odd:shadow-sm group-even:rounded-br-md group-even:bg-accent group-even:text-white\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "chat-thread",
+        "name": "Chat conversation",
+        "category": "Product",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Tell it as messages: rows alternate between the two people, who speaks and what they say. Good for user stories. Up to five."
+      }
     },
     {
       "id": "community-chevron-process",
@@ -496,6 +597,38 @@
       "slides": 6
     },
     {
+      "id": "community-code-with-notes",
+      "name": "Code with numbered notes",
+      "description": "Real code on the left, and up to four numbered notes beside it. Put (1), (2)… in comments of the code to point at a line. The kicker is the file name.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col gap-7 p-12\">\n  <h2 class=\"font-head text-[2.9rem] font-bold leading-tight tracking-tight\">{{title}}</h2>\n  <div class=\"flex min-h-0 flex-1 gap-9\">\n    <div class=\"flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl bg-[#0b0f17] text-[#e2e8f0]\">\n      {{#kicker}}<div class=\"border-b border-white/10 px-7 py-3 font-mono text-lg text-[#94a3b8]\"><i class=\"ph ph-file-code mr-2\"></i>{{kicker}}</div>{{/kicker}}\n      <pre class=\"flex-1 overflow-hidden whitespace-pre-wrap break-words p-7 font-mono text-[1.3rem] leading-[1.65]\">{{code}}</pre>\n    </div>\n    <div class=\"flex w-[23rem] shrink-0 flex-col justify-center gap-7 [counter-reset:n]\">\n      {{#items}}\n      <div class=\"relative pl-14 [counter-increment:n] before:absolute before:left-0 before:top-0 before:flex before:size-10 before:items-center before:justify-center before:rounded-full before:bg-accent before:text-xl before:font-bold before:text-bg before:content-[counter(n)]\">\n        <div class=\"text-2xl font-bold leading-snug\">{{title}}</div>\n        <div class=\"mt-1 text-lg leading-snug text-muted\">{{text}}</div>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "code-with-notes",
+        "name": "Code with numbered notes",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "code",
+          "items[title,text]"
+        ],
+        "description": "Real code on the left, and up to four numbered notes beside it. Put (1), (2)… in comments of the code to point at a line. The kicker is the file name."
+      }
+    },
+    {
+      "id": "community-codebase-tour",
+      "name": "Tour of a codebase",
+      "description": "Bring a new developer into your code in an hour: the map, one request from start to end, the odd corners, and a first change.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 5
+    },
+    {
       "id": "community-coding-workshop",
       "name": "Hands-on coding workshop",
       "description": "Run a hands-on workshop: setup, short theory, timed exercises, hints and a finish line.",
@@ -548,6 +681,28 @@
           "items[title,text]"
         ],
         "description": "Brand colours as tall swatches. Colour name in the first cell, hex code in the second. Best with 4 to 6 colours."
+      }
+    },
+    {
+      "id": "community-comic-strip",
+      "name": "Comic strip",
+      "description": "A story in up to four panels. Each row is a panel: an icon as the hero, what they say, and the caption.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col gap-5 bg-[#fffdf5] p-9 text-[#111]\">\n  <div class=\"flex items-end justify-between gap-8\">\n    <h2 class=\"font-head -rotate-1 border-4 border-[#111] bg-accent px-7 py-2 text-5xl font-normal tracking-wide shadow-[.5rem_.5rem_0_#111]\">{{title}}</h2>\n    {{#kicker}}<div class=\"border-4 border-[#111] bg-white px-5 py-2 text-xl font-bold\">{{kicker}}</div>{{/kicker}}\n  </div>\n  <div class=\"grid min-h-0 flex-1 grid-cols-[1.15fr_1fr] grid-rows-2 gap-5\">\n    {{#items}}\n    <div class=\"relative overflow-hidden border-[.35rem] border-[#111] bg-[#7dd3fc] bg-[radial-gradient(circle,rgba(17,17,17,.2)_0_.16rem,transparent_.18rem)] bg-[size:.9rem_.9rem] [&:nth-child(2)]:bg-[#fda4af] [&:nth-child(3)]:bg-[#bef264] [&:nth-child(4)]:bg-[#fcd34d]\">\n      <div class=\"absolute bottom-[-1.6rem] left-5 text-[13rem] leading-none text-[#111]\"><i class=\"ph {{icon}}\"></i></div>\n      <div class=\"absolute right-5 top-5 max-w-[21rem] rounded-[2rem] border-4 border-[#111] bg-white px-6 py-3 text-center text-[1.7rem] font-bold leading-tight\">\n        {{title}}\n        <span class=\"absolute -bottom-[1.05rem] left-7 size-7 rotate-45 border-b-4 border-r-4 border-[#111] bg-white\"></span>\n      </div>\n      {{#text}}<div class=\"absolute bottom-0 right-0 max-w-[21rem] border-l-4 border-t-4 border-[#111] bg-[#fffbeb] px-5 py-2 text-xl font-bold leading-snug\">{{text}}</div>{{/text}}\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "comic-strip",
+        "name": "Comic strip",
+        "category": "Education",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "A story in up to four panels. Each row is a panel: an icon as the hero, what they say, and the caption."
       }
     },
     {
@@ -648,6 +803,52 @@
           "items[title,text]"
         ],
         "description": "A table schema as a card: table name as the title, one row per column with its type."
+      }
+    },
+    {
+      "id": "community-debugger-paused",
+      "name": "Paused in the debugger",
+      "description": "Show the moment a bug becomes visible: the code, and the variables as they are at that line. Rows are a name and its value.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col gap-6 p-11\">\n  <div class=\"flex items-center gap-6\">\n    <h2 class=\"font-head flex-1 text-[2.9rem] font-bold leading-tight tracking-tight\">{{title}}</h2>\n    <div class=\"flex items-center gap-5 rounded-full bg-panel px-6 py-3 text-2xl\"><i class=\"ph ph-play text-[#22c55e]\"></i><i class=\"ph ph-arrow-bend-up-right\"></i><i class=\"ph ph-arrow-line-down\"></i><i class=\"ph ph-arrow-line-up\"></i><i class=\"ph ph-stop text-[#ef4444]\"></i></div>\n  </div>\n  <div class=\"flex min-h-0 flex-1 overflow-hidden rounded-2xl border border-[#334155] bg-[#0b1120] text-[#e2e8f0]\">\n    <div class=\"flex min-w-0 flex-1 flex-col\">\n      <div class=\"flex items-center gap-3 bg-accent px-6 py-2.5 text-xl font-semibold text-[#1c1206]\"><i class=\"ph ph-pause\"></i>Paused{{#kicker}} in {{kicker}}{{/kicker}}</div>\n      <pre class=\"flex-1 overflow-hidden whitespace-pre-wrap break-words p-7 font-mono text-[1.35rem] leading-[1.7]\">{{code}}</pre>\n    </div>\n    <div class=\"flex w-[27rem] shrink-0 flex-col border-l border-[#334155] bg-[#111a2e]\">\n      <div class=\"px-6 py-3 text-lg font-semibold text-[#94a3b8]\">Variables</div>\n      <div class=\"flex flex-col font-mono text-xl\">\n        {{#items}}<div class=\"flex justify-between gap-5 border-t border-[#1e293b] px-6 py-3 last:bg-accent/20\"><span class=\"text-[#93c5fd]\">{{title}}</span><span class=\"text-right text-[#fdba74]\">{{text}}</span></div>{{/items}}\n      </div>\n      {{#body}}<p class=\"mt-auto border-t border-[#334155] px-6 py-5 text-lg leading-snug text-[#cbd5e1]\">{{body}}</p>{{/body}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "debugger-paused",
+        "name": "Paused in the debugger",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "code",
+          "items[title,text]"
+        ],
+        "description": "Show the moment a bug becomes visible: the code, and the variables as they are at that line. Rows are a name and its value."
+      }
+    },
+    {
+      "id": "community-departure-board",
+      "name": "Airport departure board",
+      "description": "Your agenda or roadmap on a split-flap board. Rows are flights: an icon, where it goes, and when. Up to seven.",
+      "cat": "Agenda",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col gap-7 p-12\">\n  <div class=\"flex items-center gap-6\">\n    <div class=\"flex size-16 shrink-0 items-center justify-center rounded-xl bg-accent text-4xl text-[#111]\"><i class=\"ph ph-airplane-takeoff\"></i></div>\n    <h2 class=\"font-head flex-1 text-5xl font-bold tracking-tight\">{{title}}</h2>\n    {{#kicker}}<div class=\"font-mono text-2xl text-muted\">{{kicker}}</div>{{/kicker}}\n  </div>\n  <div class=\"flex min-h-0 flex-1 flex-col gap-2 rounded-2xl bg-[#0c0d10] p-6 font-mono shadow-2xl\">\n    {{#items}}\n    <div class=\"flex min-h-0 max-h-[6rem] flex-1 items-stretch gap-2 text-3xl font-semibold uppercase text-[#ffd84a]\">\n      <div class=\"relative flex w-20 items-center justify-center overflow-hidden rounded-lg bg-[#1d1f25]\"><i class=\"ph {{icon}}\"></i><span class=\"absolute inset-x-0 top-1/2 h-px bg-black/50\"></span></div>\n      <div class=\"relative flex min-w-0 flex-1 items-center overflow-hidden rounded-lg bg-[#1d1f25] px-6 tracking-[.12em]\"><span class=\"truncate\">{{title}}</span><span class=\"absolute inset-x-0 top-1/2 h-px bg-black/50\"></span></div>\n      <div class=\"relative flex w-[21rem] items-center overflow-hidden rounded-lg bg-[#1d1f25] px-6 tracking-[.08em] text-white\"><span class=\"truncate\">{{text}}</span><span class=\"absolute inset-x-0 top-1/2 h-px bg-black/50\"></span></div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "departure-board",
+        "name": "Airport departure board",
+        "category": "Agenda",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Your agenda or roadmap on a split-flap board. Rows are flights: an icon, where it goes, and when. Up to seven."
       }
     },
     {
@@ -771,6 +972,29 @@
           "items[title,text]"
         ],
         "description": "Disaster-recovery options compared, cost rising left to right. Strategy in the first cell, RTO/RPO in the second."
+      }
+    },
+    {
+      "id": "community-element-tiles",
+      "name": "Periodic table tiles",
+      "description": "Skills, tools or values as chemical elements. Each row is a tile: a symbol of one or two letters, then its name. Up to fifteen.",
+      "cat": "Company",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col gap-7 p-12\">\n  <div class=\"flex items-end justify-between gap-10\">\n    <div>\n      {{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}\n      <h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2>\n    </div>\n    {{#body}}<p class=\"max-w-[28rem] text-right text-xl leading-snug text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"grid min-h-0 flex-1 auto-rows-fr grid-cols-5 gap-3 [counter-reset:el]\">\n    {{#items}}\n    <div class=\"relative flex min-h-0 flex-col justify-end bg-[#a7f3d0] p-5 text-[#0a0a0a] [counter-increment:el] before:absolute before:right-5 before:top-4 before:text-xl before:content-[counter(el)] [&:nth-child(5n+2)]:bg-[#bae6fd] [&:nth-child(5n+3)]:bg-[#fde68a] [&:nth-child(5n+4)]:bg-[#fecdd3] [&:nth-child(5n)]:bg-[#ddd6fe]\">\n      <div class=\"font-head text-6xl font-bold leading-none tracking-tight\">{{title}}</div>\n      <div class=\"mt-2 truncate text-xl font-medium\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "element-tiles",
+        "name": "Periodic table tiles",
+        "category": "Company",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Skills, tools or values as chemical elements. Each row is a tile: a symbol of one or two letters, then its name. Up to fifteen."
       }
     },
     {
@@ -924,6 +1148,28 @@
       }
     },
     {
+      "id": "community-evidence-board",
+      "name": "Detective evidence board",
+      "description": "What you know so far, pinned to a cork board and tied together with red string. Three to six notes, each a finding and a detail.",
+      "cat": "Research",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#b88552] text-[#1c1917]\">\n  <div class=\"absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(92,56,24,.28)_0_.12rem,transparent_.14rem),radial-gradient(circle_at_70%_60%,rgba(255,228,190,.28)_0_.1rem,transparent_.12rem)] bg-[size:1.3rem_1.1rem,1.7rem_1.9rem]\"></div>\n  <div class=\"absolute inset-0 shadow-[inset_0_0_9rem_rgba(60,32,8,.55)]\"></div>\n  <div class=\"relative flex h-full flex-col gap-5 p-11\">\n    <div class=\"flex items-center gap-7\">\n      <h2 class=\"font-head -rotate-1 bg-[#fffbeb] px-7 py-3 text-5xl font-bold tracking-tight shadow-lg\">{{title}}</h2>\n      {{#kicker}}<div class=\"rotate-1 bg-accent px-4 py-1.5 text-xl font-semibold text-white shadow\">{{kicker}}</div>{{/kicker}}\n    </div>\n    <div class=\"relative min-h-0 flex-1\">\n      <div class=\"grid h-full grid-cols-3 content-center gap-x-10 gap-y-7\">\n        {{#items}}\n        <div class=\"relative flex min-h-[13.5rem] flex-col gap-2 bg-[#fffdf5] p-6 pt-8 shadow-xl odd:-rotate-2 even:rotate-1 [&:nth-child(3n)]:rotate-2 [&:nth-child(3n+2)]:bg-[#fef08a] [&:nth-child(4)]:bg-[#dbeafe]\">\n          <div class=\"flex items-start gap-3\"><i class=\"ph {{icon}} text-3xl\"></i><div class=\"text-2xl font-bold leading-tight\">{{title}}</div></div>\n          <div class=\"text-xl leading-snug text-[#44403c]\">{{text}}</div>\n          <div class=\"absolute left-1/2 top-2 size-5 -translate-x-1/2 rounded-full bg-accent shadow-[inset_-.2rem_-.2rem_.3rem_rgba(0,0,0,.35),0_.35rem_.4rem_rgba(0,0,0,.35)]\"></div>\n        </div>\n        {{/items}}\n      </div>\n      <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 716 320\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\" aria-hidden=\"true\">\n        <path d=\"M108 24 Q232 58 358 24 Q486 60 608 24\" vector-effect=\"non-scaling-stroke\"></path>\n      </svg>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "evidence-board",
+        "name": "Detective evidence board",
+        "category": "Research",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "What you know so far, pinned to a cork board and tied together with red string. Three to six notes, each a finding and a detail."
+      }
+    },
+    {
       "id": "community-exec-summary",
       "name": "Executive summary",
       "description": "Challenge, approach and outcome in three columns. Exactly three rows.",
@@ -943,6 +1189,38 @@
           "items[icon,title,text]"
         ],
         "description": "Challenge, approach and outcome in three columns. Exactly three rows."
+      }
+    },
+    {
+      "id": "community-explain-it-as-a-comic",
+      "name": "Explain it as a comic",
+      "description": "A hard idea in a few comic pages, with a hero, a villain and a recap. The example explains online tricks (phishing).",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-facts-label",
+      "name": "Nutrition facts label",
+      "description": "What is inside your product, team or plan, as the label on a food packet. Rows are a name and an amount; the kicker is the name of the label.",
+      "cat": "Product",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center gap-16 bg-accent px-16\">\n  <div class=\"flex-1 text-[#1c0a02]\">\n    <h2 class=\"font-head text-[4.6rem] font-black leading-[.98] tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"mt-7 max-w-[31rem] text-2xl font-medium leading-relaxed\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"w-[28rem] shrink-0 border-[.3rem] border-[#111] bg-white p-5 text-[#111] shadow-[1rem_1rem_0_rgba(28,10,2,.3)]\">\n    <div class=\"text-[3.3rem] font-black leading-none tracking-tight\">{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}The facts{{/kicker}}</div>\n    <div class=\"mt-3 border-b-[1.1rem] border-[#111] pb-2 text-lg\">Serving size: one team, every day</div>\n    <div>\n      {{#items}}\n      <div class=\"flex items-baseline justify-between gap-6 border-b-2 border-[#111] py-2 text-[1.35rem] first:border-b-[.6rem] first:text-4xl first:font-black\"><span class=\"font-bold leading-tight\">{{title}}</span><span class=\"whitespace-nowrap\">{{text}}</span></div>\n      {{/items}}\n    </div>\n    <div class=\"mt-3 text-sm leading-snug\">Amounts are rounded. Best enjoyed fresh.</div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "facts-label",
+        "name": "Nutrition facts label",
+        "category": "Product",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "What is inside your product, team or plan, as the label on a food packet. Rows are a name and an amount; the kicker is the name of the label."
       }
     },
     {
@@ -1010,6 +1288,30 @@
           "items[title,text]"
         ],
         "description": "Flags with on/off toggles. Flag name in the first cell, on or off in the second."
+      }
+    },
+    {
+      "id": "community-film-poster",
+      "name": "Film poster",
+      "description": "A title slide like a cinema poster: tagline on top, the big title, and the people as the credits (their job, then their name).",
+      "cat": "Title",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#1a0b2e] text-[#fff7ed]\">\n  <div class=\"absolute inset-0 bg-[linear-gradient(180deg,#1a0b2e_0%,#5b1a5e_42%,#e2583e_74%,#fdba74_100%)]\"></div>\n  {{#image}}<img src=\"{{image}}\" alt=\"\" class=\"absolute inset-0 h-full w-full object-cover opacity-70\">{{/image}}\n  {{^image}}\n  <div class=\"absolute left-1/2 top-[8rem] size-[25rem] -translate-x-1/2 rounded-full bg-[linear-gradient(180deg,#ffedd5,var(--accent))] opacity-90\"></div>\n  <svg class=\"absolute inset-x-0 bottom-0 h-[27rem] w-full\" viewBox=\"0 0 80 27\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n    <path d=\"M0 14 L9 8 L16 13 L27 4 L38 14 L47 9 L58 15 L68 6 L80 13 V27 H0Z\" fill=\"#7a2452\"></path>\n    <path d=\"M0 19 L12 13 L22 18 L34 12 L46 20 L60 13 L70 18 L80 15 V27 H0Z\" fill=\"#3f1240\"></path>\n    <path d=\"M0 23 L20 18 L40 22 L62 18 L80 22 V27 H0Z\" fill=\"#14071f\"></path>\n  </svg>\n  {{/image}}\n  <div class=\"absolute inset-x-0 bottom-0 h-[24rem] bg-[linear-gradient(0deg,#0d0416_30%,transparent)]\"></div>\n  <div class=\"relative flex h-full flex-col items-center px-16 py-11 text-center\">\n    {{#kicker}}<div class=\"text-2xl font-medium tracking-[.12em]\">{{kicker}}</div>{{/kicker}}\n    <div class=\"flex-1\"></div>\n    <h2 class=\"font-head text-[7.6rem] font-black uppercase leading-[.88] tracking-[-.02em] [text-shadow:0_.4rem_2.5rem_rgba(13,4,22,.65)]\">{{title}}</h2>\n    {{#body}}<p class=\"mt-6 text-2xl text-[#fed7aa]\">{{body}}</p>{{/body}}\n    <div class=\"mt-7 flex max-w-[64rem] flex-wrap justify-center gap-x-7 gap-y-1\">\n      {{#items}}<div class=\"text-xl uppercase\"><span class=\"mr-2 text-base text-[#fdba74]\">{{title}}</span><span class=\"font-semibold tracking-wide\">{{text}}</span></div>{{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "film-poster",
+        "name": "Film poster",
+        "category": "Title",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[title,text]"
+        ],
+        "description": "A title slide like a cinema poster: tagline on top, the big title, and the people as the credits (their job, then their name)."
       }
     },
     {
@@ -1290,6 +1592,29 @@
       "slides": 6
     },
     {
+      "id": "community-latency-ladder",
+      "name": "Latency ladder",
+      "description": "Six things from fast to slow, each with a bar longer than the one before. The bars show the order, not the exact scale.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col gap-8 p-12\">\n  <div class=\"flex items-end justify-between gap-10\">\n    <div>\n      {{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}\n      <h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2>\n    </div>\n    <i class=\"ph ph-timer text-6xl text-accent\"></i>\n  </div>\n  <div class=\"flex min-h-0 flex-1 flex-col justify-center gap-3\">\n    {{#items}}\n    <div class=\"group flex items-center gap-6\">\n      <div class=\"h-14 w-[2%] shrink-0 rounded-r-xl bg-accent opacity-40 group-[:nth-child(2)]:w-[6%] group-[:nth-child(2)]:opacity-50 group-[:nth-child(3)]:w-[13%] group-[:nth-child(3)]:opacity-60 group-[:nth-child(4)]:w-[24%] group-[:nth-child(4)]:opacity-75 group-[:nth-child(5)]:w-[39%] group-[:nth-child(5)]:opacity-90 group-[:nth-child(6)]:w-[58%] group-[:nth-child(6)]:opacity-100\"></div>\n      <div class=\"leading-tight\"><div class=\"font-mono text-3xl font-bold\">{{text}}</div><div class=\"text-xl text-muted\">{{title}}</div></div>\n    </div>\n    {{/items}}\n  </div>\n  {{#body}}<p class=\"text-xl text-muted\">{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "latency-ladder",
+        "name": "Latency ladder",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Six things from fast to slow, each with a bar longer than the one before. The bars show the order, not the exact scale."
+      }
+    },
+    {
       "id": "community-launch-checklist",
       "name": "Launch checklist",
       "description": "A go/no-go checklist. Use check-circle for done and circle for open; the icon shows the state.",
@@ -1311,6 +1636,33 @@
         ],
         "description": "A go/no-go checklist. Use check-circle for done and circle for open; the icon shows the state."
       }
+    },
+    {
+      "id": "community-launch-like-an-album",
+      "name": "Launch like an album",
+      "description": "A product release told as a record: the poster, the track list, the facts on the label and the tour dates.",
+      "cat": "Marketing",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-library-in-ten-minutes",
+      "name": "Introduce a library",
+      "description": "Show other developers your library: the pain, the smallest example, the pieces, when not to use it, and how to help.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
+      "id": "community-live-coding-talk",
+      "name": "Live coding talk, without the risk",
+      "description": "Build a function in front of the audience: the code grows from slide to slide, with a test before and after. The example is a debounce.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-llm-evaluation",
@@ -1353,6 +1705,39 @@
       "slides": 6
     },
     {
+      "id": "community-make-it-fast",
+      "name": "Performance story",
+      "description": "How you made something faster: what people felt, where the time went, the two changes, the proof, and what you left alone.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-man-page",
+      "name": "Manual page",
+      "description": "Your tool or idea as a page of the terminal manual. The code is the synopsis; rows are options and what they do.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col bg-[#0a0c0a] px-16 py-11 font-mono text-[1.35rem] leading-snug text-[#d4e7d4]\">\n  <div class=\"flex justify-between text-lg text-[#7c927c]\"><span class=\"uppercase\">{{title}}(1)</span><span>User commands</span><span class=\"uppercase\">{{title}}(1)</span></div>\n  <div class=\"mt-6 font-bold text-white\">NAME</div>\n  <div class=\"pl-14\"><h2 class=\"inline text-3xl font-bold text-accent\">{{title}}</h2>{{#kicker}} - {{kicker}}{{/kicker}}</div>\n  {{#code}}<div class=\"mt-6 font-bold text-white\">SYNOPSIS</div>\n  <pre class=\"whitespace-pre-wrap pl-14 font-mono\">{{code}}</pre>{{/code}}\n  {{#body}}<div class=\"mt-6 font-bold text-white\">DESCRIPTION</div>\n  <p class=\"max-w-[60rem] pl-14\">{{body}}</p>{{/body}}\n  <div class=\"mt-6 font-bold text-white\">OPTIONS</div>\n  <div class=\"flex flex-col gap-2 pl-14\">{{#items}}<div class=\"flex gap-6\"><span class=\"w-[16rem] shrink-0 font-bold text-accent\">{{title}}</span><span>{{text}}</span></div>{{/items}}</div>\n  <div class=\"mt-auto flex\"><span class=\"bg-[#d4e7d4] px-2 text-[#0a0c0a]\">Manual page {{title}}(1) line 1 (press q to quit)</span></div>\n</div>\n",
+      "config": {
+        "id": "man-page",
+        "name": "Manual page",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "code",
+          "items[title,text]"
+        ],
+        "description": "Your tool or idea as a page of the terminal manual. The code is the synopsis; rows are options and what they do."
+      }
+    },
+    {
       "id": "community-maturity-stairs",
       "name": "Maturity stairs",
       "description": "Levels climbing left to right, from where you are to where you want to be. Best with 4 or 5 rows.",
@@ -1383,6 +1768,29 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 6
+    },
+    {
+      "id": "community-metro-map",
+      "name": "Metro line map",
+      "description": "A journey as a metro line: every row is a station, with its name and what happens there. Works best with four to six stops.",
+      "cat": "Process",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden\">\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" fill=\"none\" stroke-width=\".7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".32\" aria-hidden=\"true\">\n    <path d=\"M-2 13 H46 L70 37 V47\" stroke=\"#0ea5e9\"></path>\n    <path d=\"M30 47 V37 L44 23 L56 9 H82\" stroke=\"#22c55e\"></path>\n    <path d=\"M-2 33 H8 L18 23 V-2\" stroke=\"#f59e0b\"></path>\n  </svg>\n  <div class=\"absolute left-14 top-11 flex items-center gap-6\">\n    <div class=\"flex size-16 items-center justify-center rounded-full bg-accent text-4xl font-black text-white\">M</div>\n    <div>\n      {{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}\n      <h2 class=\"font-head bg-bg pr-4 text-5xl font-bold tracking-tight\">{{title}}</h2>\n    </div>\n  </div>\n  <div class=\"absolute inset-x-0 top-1/2 h-5 -translate-y-1/2 bg-accent\"></div>\n  <div class=\"absolute inset-x-10 inset-y-0 flex\">\n    {{#items}}\n    <div class=\"group relative flex-1\">\n      <div class=\"absolute left-1/2 top-1/2 size-11 -translate-x-1/2 -translate-y-1/2 rounded-full border-[.6rem] border-fg bg-bg\"></div>\n      <div class=\"absolute left-1/2 w-[calc(100%+1rem)] -translate-x-1/2 px-2 text-center group-odd:bottom-[calc(50%+2.4rem)] group-even:top-[calc(50%+2.4rem)]\">\n        <div class=\"mx-auto w-fit bg-bg px-2 text-2xl font-bold leading-tight\">{{title}}</div>\n        <div class=\"mx-auto mt-1 w-fit bg-bg px-2 text-lg leading-snug text-muted\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n  {{#body}}<p class=\"absolute bottom-10 left-14 max-w-[60rem] bg-bg pr-3 text-xl text-muted\">{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "metro-map",
+        "name": "Metro line map",
+        "category": "Process",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A journey as a metro line: every row is a station, with its name and what happens there. Works best with four to six stops."
+      }
     },
     {
       "id": "community-migration-waves",
@@ -1456,6 +1864,30 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 6
+    },
+    {
+      "id": "community-museum-wall",
+      "name": "Museum piece",
+      "description": "One thing on show: your picture (or the painting that comes with it) in a frame under a spotlight, with a small label beside it.",
+      "cat": "Media",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#3b1f24] text-[#f7efe2]\">\n  <div class=\"absolute inset-0 bg-[radial-gradient(ellipse_52%_72%_at_36%_40%,rgba(255,226,170,.34),transparent_72%)]\"></div>\n  <div class=\"absolute inset-x-0 bottom-0 h-[6.2rem] border-t-[.8rem] border-[#2a1418] bg-[linear-gradient(180deg,#6b4428,#3f2614)]\"></div>\n  <div class=\"absolute left-[8rem] top-[4.6rem] h-[29.5rem] w-[41rem] bg-[linear-gradient(135deg,#f3dc8c,#a17a1b_40%,#f3dc8c_62%,#7c5a10)] p-6 shadow-[0_2rem_4rem_rgba(0,0,0,.6)]\">\n    <div class=\"h-full w-full overflow-hidden bg-[#f5ecd7] p-5 shadow-[inset_0_0_1.2rem_rgba(0,0,0,.45)]\">\n      {{#image}}<img src=\"{{image}}\" alt=\"\" class=\"h-full w-full object-cover\">{{/image}}\n      {{^image}}\n      <svg class=\"h-full w-full\" viewBox=\"0 0 68 46\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\">\n        <rect width=\"68\" height=\"46\" fill=\"#1e3a5f\"></rect><circle cx=\"49\" cy=\"15\" r=\"9\" fill=\"#f2b134\"></circle>\n        <path d=\"M0 30 Q17 18 34 29 T68 25 V46 H0Z\" fill=\"#d1495b\"></path><path d=\"M0 37 Q20 28 38 37 T68 34 V46 H0Z\" fill=\"#edae49\"></path>\n        <rect x=\"9\" y=\"7\" width=\"11\" height=\"26\" fill=\"#f5ecd7\"></rect><rect x=\"20\" y=\"13\" width=\"7\" height=\"20\" fill=\"#66a182\"></rect><path d=\"M9 7 L14.5 1 L20 7Z\" fill=\"#d1495b\"></path>\n      </svg>\n      {{/image}}\n    </div>\n  </div>\n  <div class=\"absolute right-[6rem] top-[10rem] w-[20rem] bg-[#faf6ec] p-7 text-[#2b2118] shadow-xl\">\n    {{#kicker}}<div class=\"text-lg italic text-[#7a6a55]\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head mt-1 text-4xl font-bold leading-tight\">{{title}}</h2>\n    {{#body}}<p class=\"mt-3 text-lg leading-relaxed\">{{body}}</p>{{/body}}\n    <div class=\"mt-4 flex flex-col gap-1.5\">{{#items}}<div class=\"flex justify-between gap-4 border-t border-[#ddd0b8] pt-1.5 text-base\"><span class=\"text-[#7a6a55]\">{{title}}</span><span class=\"text-right font-semibold\">{{text}}</span></div>{{/items}}</div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "museum-wall",
+        "name": "Museum piece",
+        "category": "Media",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[title,text]"
+        ],
+        "description": "One thing on show: your picture (or the painting that comes with it) in a frame under a spotlight, with a small label beside it."
+      }
     },
     {
       "id": "community-newspaper-front",
@@ -1559,6 +1991,15 @@
       }
     },
     {
+      "id": "community-one-big-decision",
+      "name": "Architecture decision, in one sitting",
+      "description": "Get a team to decide one technical question: the context, the options side by side, the choice, its price, and when to look again.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
+    },
+    {
       "id": "community-open-roles",
       "name": "Open roles",
       "description": "Hiring slide: roles as cards with team and location. Icon, role, then team and location.",
@@ -1610,6 +2051,52 @@
           "items[icon,title,text]"
         ],
         "description": "A leader on top and their team below. The first row is the leader."
+      }
+    },
+    {
+      "id": "community-passport-stamps",
+      "name": "Passport stamps",
+      "description": "What you reached so far, as stamps in a travel passport. Up to six rows: a place or milestone, and the date.",
+      "cat": "Events",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center justify-center bg-[#7f1d2d] p-9\">\n  <div class=\"relative flex h-full w-full overflow-hidden rounded-3xl bg-[#fbf3df] text-[#3b2f22] shadow-2xl\">\n    <div class=\"absolute inset-0 opacity-40 bg-[repeating-radial-gradient(circle_at_18%_110%,transparent_0_1.4rem,#d9c69a_1.4rem_1.5rem),repeating-radial-gradient(circle_at_95%_-10%,transparent_0_1.8rem,#e6b8a8_1.8rem_1.9rem)]\"></div>\n    <div class=\"relative flex w-[27rem] shrink-0 flex-col justify-between border-r-2 border-dashed border-[#c8b48a] p-11 shadow-[inset_-2.5rem_0_3rem_-2rem_rgba(80,55,20,.25)]\">\n      <div>\n        {{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}\n        <h2 class=\"font-head mt-3 text-[3.6rem] font-bold leading-[1.02] tracking-tight\">{{title}}</h2>\n        {{#body}}<p class=\"mt-6 text-xl leading-relaxed text-[#6b5a43]\">{{body}}</p>{{/body}}\n      </div>\n      <div class=\"font-mono text-base tracking-[.18em] text-[#8a7655]\">P&lt;TEAM&lt;&lt;ON&lt;THE&lt;ROAD&lt;&lt;&lt;</div>\n    </div>\n    <div class=\"relative grid flex-1 auto-rows-fr grid-cols-3 place-items-center gap-2 p-7\">\n      {{#items}}\n      <div class=\"flex size-[13rem] flex-col items-center justify-center gap-1 rounded-full border-[.35rem] border-double border-[#1d4ed8] p-5 text-center text-[#1d4ed8] opacity-90 mix-blend-multiply odd:-rotate-12 even:rotate-6\n        [&:nth-child(2)]:h-[10rem] [&:nth-child(2)]:w-[14rem] [&:nth-child(2)]:rounded-xl [&:nth-child(2)]:border-[#b91c1c] [&:nth-child(2)]:text-[#b91c1c]\n        [&:nth-child(3)]:border-[#15803d] [&:nth-child(3)]:text-[#15803d]\n        [&:nth-child(4)]:h-[10rem] [&:nth-child(4)]:w-[14rem] [&:nth-child(4)]:rounded-xl [&:nth-child(4)]:border-[#7e22ce] [&:nth-child(4)]:text-[#7e22ce]\n        [&:nth-child(5)]:border-[#c2410c] [&:nth-child(5)]:text-[#c2410c]\n        [&:nth-child(6)]:h-[10rem] [&:nth-child(6)]:w-[14rem] [&:nth-child(6)]:rounded-xl [&:nth-child(6)]:border-[#0f766e] [&:nth-child(6)]:text-[#0f766e]\">\n        <i class=\"ph {{icon}} text-3xl\"></i>\n        <div class=\"text-xl font-bold uppercase leading-tight tracking-wide\">{{title}}</div>\n        <div class=\"font-mono text-base\">{{text}}</div>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "passport-stamps",
+        "name": "Passport stamps",
+        "category": "Events",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "What you reached so far, as stamps in a travel passport. Up to six rows: a place or milestone, and the date."
+      }
+    },
+    {
+      "id": "community-pattern-dissected",
+      "name": "Pattern taken apart",
+      "description": "A regular expression, a URL, a cron line or a command, cut into coloured pieces with what each piece means. Rows are the piece and its meaning. Up to six.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col justify-center gap-12 p-12\">\n  <div>\n    {{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2>\n  </div>\n  <div class=\"flex items-stretch\">\n    {{#items}}\n    <div class=\"group flex min-w-0 flex-auto flex-col text-[#fda4af] [&:nth-child(2)]:text-[#fcd34d] [&:nth-child(3)]:text-[#86efac] [&:nth-child(4)]:text-[#7dd3fc] [&:nth-child(5)]:text-[#c4b5fd] [&:nth-child(6)]:text-[#fdba74]\">\n      <div class=\"whitespace-nowrap bg-[#0c0d10] px-4 py-8 text-center font-mono text-[2.5rem] font-semibold group-first:rounded-l-2xl group-last:rounded-r-2xl\">{{title}}</div>\n      <div class=\"mx-auto h-9 w-[3px] bg-current\"></div>\n      <div class=\"mx-1.5 flex-1 rounded-xl border-t-[.4rem] border-current bg-panel px-4 py-4 text-center\"><span class=\"text-xl leading-snug text-fg\">{{text}}</span></div>\n    </div>\n    {{/items}}\n  </div>\n  {{#body}}<p class=\"text-2xl text-muted\">{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "pattern-dissected",
+        "name": "Pattern taken apart",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A regular expression, a URL, a cron line or a command, cut into coloured pieces with what each piece means. Rows are the piece and its meaning. Up to six."
       }
     },
     {
@@ -1927,6 +2414,53 @@
       }
     },
     {
+      "id": "community-repo-front-page",
+      "name": "Repository front page",
+      "description": "Introduce a project the way developers first meet it: the folder tree on one side, what it is on the other. Rows are an icon, a path and what lives there.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center gap-14 p-12\">\n  <div class=\"flex w-[30rem] shrink-0 flex-col gap-6\">\n    {{#kicker}}<div class=\"font-mono text-xl text-muted\"><i class=\"ph ph-git-branch mr-2 text-accent\"></i>{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-[3.9rem] font-bold leading-none tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-2xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n    {{#code}}<pre class=\"whitespace-pre-wrap break-words rounded-xl bg-[#0b0f17] px-6 py-5 font-mono text-xl leading-relaxed text-[#e2e8f0]\">{{code}}</pre>{{/code}}\n  </div>\n  <div class=\"min-w-0 flex-1 overflow-hidden rounded-2xl border-2 border-rule\">\n    <div class=\"flex items-center gap-3 bg-panel px-7 py-4 text-xl font-semibold\"><i class=\"ph ph-tree-structure text-accent\"></i>What lives where</div>\n    {{#items}}\n    <div class=\"flex items-center gap-5 border-t border-rule px-7 py-4\">\n      <i class=\"ph {{icon}} text-3xl text-accent\"></i>\n      <span class=\"w-[12rem] shrink-0 font-mono text-xl font-semibold\">{{title}}</span><span class=\"text-lg leading-snug text-muted\">{{text}}</span>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "repo-front-page",
+        "name": "Repository front page",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "code",
+          "items[icon,title,text]"
+        ],
+        "description": "Introduce a project the way developers first meet it: the folder tree on one side, what it is on the other. Rows are an icon, a path and what lives there."
+      }
+    },
+    {
+      "id": "community-request-journey",
+      "name": "A request, hop by hop",
+      "description": "What happens between a click and an answer: every row is a hop, with an icon, its name, and what it does. Four to six hops.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col justify-between p-12\">\n  <div>\n    {{#kicker}}<div class=\"font-mono text-xl text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head mt-2 text-5xl font-bold tracking-tight\">{{title}}</h2>\n  </div>\n  <div class=\"relative\">\n    <div class=\"absolute left-0 right-0 top-[2.9rem] h-[.3rem] bg-[repeating-linear-gradient(90deg,var(--accent)_0_.8rem,transparent_.8rem_1.4rem)]\"></div>\n    <div class=\"relative flex gap-5 [counter-reset:h]\">\n      {{#items}}\n      <div class=\"flex-1 [counter-increment:h]\">\n        <div class=\"mx-auto flex size-24 items-center justify-center rounded-full border-4 border-accent bg-bg text-[2.6rem] text-accent\"><i class=\"ph {{icon}}\"></i></div>\n        <div class=\"mt-6 rounded-2xl bg-panel p-5 text-center\"><div class=\"text-2xl font-bold leading-tight before:mr-2 before:text-accent before:content-[counter(h)]\">{{title}}</div><div class=\"mt-2 text-lg leading-snug text-muted\">{{text}}</div></div>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n  {{#body}}<p class=\"max-w-[58rem] text-2xl leading-snug text-muted\">{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "request-journey",
+        "name": "A request, hop by hop",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "What happens between a click and an answer: every row is a hop, with an icon, its name, and what it does. Four to six hops."
+      }
+    },
+    {
       "id": "community-results-before-after",
       "name": "Before and after results",
       "description": "Case-study results: metric, before and after. Write the second cell as before → after.",
@@ -1950,6 +2484,28 @@
       }
     },
     {
+      "id": "community-retro-desktop",
+      "name": "Nineties desktop",
+      "description": "A look back, or an “it is time to update” slide, as windows on an old computer. Up to four windows, each a name and what it says.",
+      "cat": "Technology",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative flex h-full flex-col overflow-hidden bg-[#0f8080] text-[#111]\">\n  <div class=\"relative flex-1\">\n    <div class=\"absolute left-10 top-9 max-w-[44rem] text-white\">\n      {{#kicker}}<div class=\"text-2xl\">{{kicker}}</div>{{/kicker}}\n      <h2 class=\"font-head mt-1 text-[2.6rem] leading-tight\">{{title}}</h2>\n    </div>\n    <div>\n      {{#items}}\n      <div class=\"absolute w-[29rem] border-[.25rem] border-b-[#404040] border-l-white border-r-[#404040] border-t-white bg-[#c3c7cb] p-1 shadow-[.4rem_.4rem_0_rgba(0,0,0,.35)]\n        [&:nth-child(1)]:left-[3rem] [&:nth-child(1)]:top-[14rem]\n        [&:nth-child(2)]:left-[19rem] [&:nth-child(2)]:top-[25.5rem]\n        [&:nth-child(3)]:left-[47rem] [&:nth-child(3)]:top-[6rem]\n        [&:nth-child(4)]:left-[49.5rem] [&:nth-child(4)]:top-[23rem]\">\n        <div class=\"flex items-center gap-3 bg-[linear-gradient(90deg,#1e3a8a,#3b82f6)] px-3 py-1.5 text-xl text-white\">\n          <span class=\"flex-1 truncate\">{{title}}</span>\n          <span class=\"flex size-7 items-center justify-center border-2 border-b-[#404040] border-l-white border-r-[#404040] border-t-white bg-[#c3c7cb] text-lg text-[#111]\"><i class=\"ph ph-x\"></i></span>\n        </div>\n        <div class=\"flex items-center gap-5 px-5 py-5\"><i class=\"ph {{icon}} text-5xl\"></i><div class=\"text-2xl leading-snug\">{{text}}</div></div>\n        <div class=\"mb-3 ml-auto mr-4 w-28 border-[.2rem] border-b-[#404040] border-l-white border-r-[#404040] border-t-white py-0.5 text-center text-lg\">OK</div>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n  <div class=\"flex h-14 items-center gap-3 border-t-4 border-white bg-[#c3c7cb] px-3 text-xl\">\n    <div class=\"flex items-center gap-2 border-[.2rem] border-b-[#404040] border-l-white border-r-[#404040] border-t-white px-4 py-1 font-bold\"><i class=\"ph ph-squares-four\"></i> Start</div>\n    <div class=\"flex-1\"></div>\n    <div class=\"border-[.2rem] border-b-white border-l-[#808080] border-r-white border-t-[#808080] px-4 py-1\">4:59 PM</div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "retro-desktop",
+        "name": "Nineties desktop",
+        "category": "Technology",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "A look back, or an “it is time to update” slide, as windows on an old computer. Up to four windows, each a name and what it says."
+      }
+    },
+    {
       "id": "community-risk-register",
       "name": "Risk register",
       "description": "Risks with their mitigations. Icon shows severity (warning-octagon, warning, info), risk in the second cell, mitigation in the third.",
@@ -1970,6 +2526,15 @@
         ],
         "description": "Risks with their mitigations. Icon shows severity (warning-octagon, warning, info), risk in the second cell, mitigation in the third."
       }
+    },
+    {
+      "id": "community-roadmap-as-a-journey",
+      "name": "Roadmap as a journey",
+      "description": "A year plan people remember: departures, the line with its stops, the climb, and the stamps you already have.",
+      "cat": "Plan",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 6
     },
     {
       "id": "community-roadmap-rail",
@@ -2186,6 +2751,29 @@
       }
     },
     {
+      "id": "community-status-code",
+      "name": "Big status code",
+      "description": "One status or exit code, very big, with what it means and what to do. The title is the code. Good to open a talk about errors.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative flex h-full flex-col justify-between overflow-hidden bg-accent p-12 text-[#160a0c]\">\n  <h2 class=\"font-head absolute -left-3 top-1 text-[27rem] font-black leading-[.95] tracking-[-.07em]\">{{title}}</h2>\n  <div class=\"relative ml-auto w-[24rem] text-right\">{{#kicker}}<div class=\"text-4xl font-bold leading-tight\">{{kicker}}</div>{{/kicker}}</div>\n  <div class=\"relative flex items-end gap-10\">\n    {{#body}}<p class=\"w-[27rem] shrink-0 text-2xl font-medium leading-snug\">{{body}}</p>{{/body}}\n    <div class=\"flex flex-1 gap-4\">{{#items}}<div class=\"flex-1 rounded-xl bg-[#160a0c] p-5 text-white\"><div class=\"text-xl font-bold leading-snug\">{{title}}</div><div class=\"mt-1 text-lg leading-snug text-white/75\">{{text}}</div></div>{{/items}}</div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "status-code",
+        "name": "Big status code",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "One status or exit code, very big, with what it means and what to do. The title is the code. Good to open a talk about errors."
+      }
+    },
+    {
       "id": "community-strangler-fig-migration",
       "name": "Strangler fig migration",
       "description": "Replace a legacy system piece by piece behind a proxy, without a big-bang rewrite.",
@@ -2193,6 +2781,28 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 6
+    },
+    {
+      "id": "community-summit-trail",
+      "name": "Climb to the summit",
+      "description": "A big goal as a mountain climb: the first row is base camp, the last one the summit. Exactly five rows.",
+      "cat": "Strategy",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[linear-gradient(180deg,#bfdbfe,#fef3c7_80%)] text-[#0f172a]\">\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n    <circle cx=\"14\" cy=\"27\" r=\"5\" fill=\"#fff7ed\"></circle>\n    <path d=\"M0 33 L12 24 L22 31 L34 21 L48 33 L80 26 V45 H0Z\" fill=\"#a5b4fc\" opacity=\".7\"></path>\n    <path d=\"M6 45 L30 29 L40 23 L51 14 L61 6.5 L68 15 L74 20 L80 27 V45Z\" fill=\"#334155\"></path>\n    <path d=\"M61 6.5 L54.4 11.4 L57.5 12.4 L59.5 11.3 L62 13.6 L64 12 L66.2 12.9Z\" fill=\"#f8fafc\"></path>\n    <path d=\"M0 45 L16 39 L36 42 L58 38 L80 42 V45Z\" fill=\"#14532d\"></path>\n    <path d=\"M12 40 L25 36.5 L22 33 L38 30 L35.5 26 L50 21.5 L48 17 L57 13 L61 6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\".45\" stroke-dasharray=\"1.1 .8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n  </svg>\n  <div class=\"absolute left-12 top-10 w-[36rem]\">\n    {{#kicker}}<div class=\"text-xl font-semibold text-[#9a3412]\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head mt-1 text-5xl font-bold leading-[1.05] tracking-tight\">{{title}}</h2>\n  </div>\n  <div>\n    {{#items}}\n    <div class=\"absolute w-[19rem]\n      [&:nth-child(1)]:left-[12rem] [&:nth-child(1)]:top-[40rem]\n      [&:nth-child(2)]:left-[22rem] [&:nth-child(2)]:top-[33rem]\n      [&:nth-child(3)]:left-[35.5rem] [&:nth-child(3)]:top-[26rem]\n      [&:nth-child(4)]:left-[48rem] [&:nth-child(4)]:top-[17rem]\n      [&:nth-child(5)]:left-[61rem] [&:nth-child(5)]:top-[6.5rem]\">\n      <div class=\"absolute -left-3 -top-3 size-6 rounded-full border-4 border-white bg-accent shadow-lg\"></div>\n      <div class=\"ml-6 -mt-6 w-fit max-w-[17rem] rounded-xl bg-white px-4 py-2.5 shadow-xl\">\n        <div class=\"text-xl font-bold leading-tight\">{{title}}</div>\n        <div class=\"text-base leading-snug text-[#475569]\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "summit-trail",
+        "name": "Climb to the summit",
+        "category": "Strategy",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[title,text]"
+        ],
+        "description": "A big goal as a mountain climb: the first row is base camp, the last one the summit. Exactly five rows."
+      }
     },
     {
       "id": "community-swot-grid",
@@ -2342,6 +2952,29 @@
       "slides": 6
     },
     {
+      "id": "community-test-runner",
+      "name": "Test run result",
+      "description": "A test run as it looks when it finishes. Use the icons check, x and minus for passed, failed and skipped. The text is the time or the reason.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full gap-12 p-12\">\n  <div class=\"flex w-[24rem] shrink-0 flex-col justify-center gap-6\">\n    <h2 class=\"font-head text-[3.4rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-2xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex min-w-0 flex-1 flex-col self-center overflow-hidden rounded-2xl bg-[#0c0d10] font-mono text-[#e4e4e7] shadow-2xl\">\n    <div class=\"flex items-center gap-3 border-b border-white/10 px-7 py-4 text-xl text-[#a1a1aa]\"><span class=\"text-[#4ade80]\">$</span>{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}npm test{{/kicker}}</div>\n    <div class=\"flex flex-col py-3\">\n      {{#items}}\n      <div class=\"flex items-center gap-5 px-7 py-3 text-[1.35rem] has-[.ph-x]:bg-[#7f1d1d]/50 has-[.ph-minus]:opacity-60\">\n        <i class=\"ph {{icon}} flex size-8 shrink-0 items-center justify-center rounded-md bg-[#166534] text-xl text-[#bbf7d0] [&.ph-x]:bg-[#dc2626] [&.ph-x]:text-white [&.ph-minus]:bg-[#3f3f46] [&.ph-minus]:text-[#d4d4d8]\"></i>\n        <span class=\"min-w-0 flex-1 leading-snug\">{{title}}</span><span class=\"text-lg text-[#a1a1aa]\">{{text}}</span>\n      </div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "test-runner",
+        "name": "Test run result",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A test run as it looks when it finishes. Use the icons check, x and minus for passed, failed and skipped. The text is the time or the reason."
+      }
+    },
+    {
       "id": "community-testimonial-cards",
       "name": "Testimonial cards",
       "description": "Three customer quotes as cards. Icon for the avatar, the person and role in the second cell, the quote in the third.",
@@ -2373,6 +3006,15 @@
       "slides": 6
     },
     {
+      "id": "community-the-bug-that-hid",
+      "name": "Debugging story",
+      "description": "A talk about one bug: the symptom, the wrong ideas, the moment you saw it, the fix, and what you changed so it stays gone.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
       "id": "community-thesis-defense",
       "name": "Thesis defense",
       "description": "Defend a thesis or present a paper: question, method, results, limits and what it adds.",
@@ -2380,6 +3022,29 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 8
+    },
+    {
+      "id": "community-till-receipt",
+      "name": "Till receipt",
+      "description": "What it costs, or what you get, printed on a paper receipt. Each row is an item and its price; the last one is the total.",
+      "cat": "Business",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-stretch gap-16 px-16\">\n  <div class=\"flex flex-1 flex-col justify-center gap-6\">\n    {{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-6xl font-bold leading-[1.05] tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"max-w-[32rem] text-2xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"relative w-[30rem] shrink-0 self-start\">\n    <div class=\"absolute inset-x-[-1.2rem] top-0 h-5 rounded-b-xl bg-[#27272a]\"></div>\n    <div class=\"relative mt-2 bg-[#fffdf7] px-9 pb-12 pt-8 font-mono text-[#1c1917] shadow-2xl [clip-path:polygon(0_0,100%_0,100%_98%,95%_100%,90%_98%,85%_100%,80%_98%,75%_100%,70%_98%,65%_100%,60%_98%,55%_100%,50%_98%,45%_100%,40%_98%,35%_100%,30%_98%,25%_100%,20%_98%,15%_100%,10%_98%,5%_100%,0_98%)]\">\n      <div class=\"text-center text-3xl font-bold tracking-[.2em]\">RECEIPT</div>\n      <div class=\"mt-1 text-center text-base text-[#78716c]\">thank you for your trust</div>\n      <div class=\"my-5 border-t-2 border-dashed border-[#a8a29e]\"></div>\n      <div class=\"flex flex-col gap-3 text-xl\">\n        {{#items}}\n        <div class=\"flex items-baseline gap-3 last:mt-3 last:border-t-2 last:border-dashed last:border-[#a8a29e] last:pt-5 last:text-3xl last:font-bold\"><span class=\"leading-tight\">{{title}}</span><span class=\"flex-1 border-b-2 border-dotted border-[#d6d3d1]\"></span><span class=\"whitespace-nowrap\">{{text}}</span></div>\n        {{/items}}\n      </div>\n      <div class=\"mt-7 h-16 bg-[repeating-linear-gradient(90deg,#1c1917_0_.18rem,transparent_.18rem_.42rem,#1c1917_.42rem_.5rem,transparent_.5rem_.92rem,#1c1917_.92rem_1.25rem,transparent_1.25rem_1.5rem)]\"></div>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "till-receipt",
+        "name": "Till receipt",
+        "category": "Business",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "What it costs, or what you get, printed on a paper receipt. Each row is an item and its price; the last one is the total."
+      }
     },
     {
       "id": "community-trip-itinerary",
@@ -2501,6 +3166,29 @@
       }
     },
     {
+      "id": "community-vinyl-tracklist",
+      "name": "Record and track list",
+      "description": "An agenda or release as an album: the title on the sleeve, rows as numbered tracks with their length. Up to seven.",
+      "cat": "Agenda",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center gap-14 p-14\">\n  <div class=\"relative h-[31rem] w-[41rem] shrink-0\">\n    <div class=\"absolute right-0 top-1/2 size-[29rem] -translate-y-1/2 rounded-full bg-[#0a0a0a] bg-[repeating-radial-gradient(circle,#161616_0_.12rem,#0a0a0a_.12rem_.34rem)] shadow-2xl\">\n      <div class=\"absolute inset-0 rounded-full bg-[conic-gradient(from_20deg,transparent_0_8%,rgba(255,255,255,.14)_12%,transparent_17%_52%,rgba(255,255,255,.12)_58%,transparent_64%)]\"></div>\n      <div class=\"absolute left-1/2 top-1/2 flex size-[10rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent\"><div class=\"size-4 rounded-full bg-[#0a0a0a]\"></div></div>\n    </div>\n    <div class=\"absolute left-0 top-0 flex size-[31rem] flex-col justify-between overflow-hidden rounded-md bg-accent p-9 text-[#1c1206] shadow-[1rem_0_2.5rem_rgba(0,0,0,.35)]\">\n      <div class=\"absolute -bottom-28 -right-24 size-[24rem] rounded-full border-[3.4rem] border-[#1c1206]/15\"></div>\n      <div class=\"absolute -bottom-10 -right-6 size-[13rem] rounded-full border-[2.4rem] border-[#1c1206]/15\"></div>\n      {{#kicker}}<div class=\"relative text-xl font-semibold\">{{kicker}}</div>{{/kicker}}\n      <h2 class=\"font-head relative text-[4.6rem] font-bold leading-[.98] tracking-tight\">{{title}}</h2>\n    </div>\n  </div>\n  <div class=\"flex min-w-0 flex-1 flex-col [counter-reset:track]\">\n    {{#items}}\n    <div class=\"flex items-baseline gap-5 border-b border-rule py-[.95rem] [counter-increment:track] before:w-7 before:text-xl before:text-accent before:content-[counter(track)]\">\n      <span class=\"min-w-0 flex-1 text-2xl font-semibold leading-tight\">{{title}}</span><span class=\"whitespace-nowrap font-mono text-lg text-muted\">{{text}}</span>\n    </div>\n    {{/items}}\n    {{#body}}<p class=\"mt-6 text-lg text-muted\">{{body}}</p>{{/body}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "vinyl-tracklist",
+        "name": "Record and track list",
+        "category": "Agenda",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "An agenda or release as an album: the title on the sleeve, rows as numbered tracks with their length. Up to seven."
+      }
+    },
+    {
       "id": "community-web-vitals-report",
       "name": "Web Vitals report",
       "description": "Report loading speed, responsiveness and layout stability, with causes and fixes per page.",
@@ -2609,28 +3297,29 @@
         "Technology",
         "Data",
         "Education",
+        "Engineering",
+        "Process",
         "Strategy",
         "Architecture",
         "Backend",
         "Marketing",
         "DevOps",
-        "Process",
         "Client",
         "Code",
-        "Engineering",
         "Title",
         "Design",
         "Closing",
+        "Agenda",
         "Text",
         "People",
         "Events",
+        "Research",
         "Pitch",
         "Testing",
         "Features",
         "Media",
         "Nonprofit",
         "Plan",
-        "Agenda",
         "Business",
         "Quote",
         "Personal",
@@ -2638,10 +3327,9 @@
         "Structure",
         "Security",
         "Database",
-        "Research",
         "Comparison"
       ],
-      "templates": 159,
+      "templates": 195,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",

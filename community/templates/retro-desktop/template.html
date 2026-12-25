@@ -1,0 +1,29 @@
+<div class="relative flex h-full flex-col overflow-hidden bg-[#0f8080] text-[#111]">
+  <div class="relative flex-1">
+    <div class="absolute left-10 top-9 max-w-[44rem] text-white">
+      {{#kicker}}<div class="text-2xl">{{kicker}}</div>{{/kicker}}
+      <h2 class="font-head mt-1 text-[2.6rem] leading-tight">{{title}}</h2>
+    </div>
+    <div>
+      {{#items}}
+      <div class="absolute w-[29rem] border-[.25rem] border-b-[#404040] border-l-white border-r-[#404040] border-t-white bg-[#c3c7cb] p-1 shadow-[.4rem_.4rem_0_rgba(0,0,0,.35)]
+        [&:nth-child(1)]:left-[3rem] [&:nth-child(1)]:top-[14rem]
+        [&:nth-child(2)]:left-[19rem] [&:nth-child(2)]:top-[25.5rem]
+        [&:nth-child(3)]:left-[47rem] [&:nth-child(3)]:top-[6rem]
+        [&:nth-child(4)]:left-[49.5rem] [&:nth-child(4)]:top-[23rem]">
+        <div class="flex items-center gap-3 bg-[linear-gradient(90deg,#1e3a8a,#3b82f6)] px-3 py-1.5 text-xl text-white">
+          <span class="flex-1 truncate">{{title}}</span>
+          <span class="flex size-7 items-center justify-center border-2 border-b-[#404040] border-l-white border-r-[#404040] border-t-white bg-[#c3c7cb] text-lg text-[#111]"><i class="ph ph-x"></i></span>
+        </div>
+        <div class="flex items-center gap-5 px-5 py-5"><i class="ph {{icon}} text-5xl"></i><div class="text-2xl leading-snug">{{text}}</div></div>
+        <div class="mb-3 ml-auto mr-4 w-28 border-[.2rem] border-b-[#404040] border-l-white border-r-[#404040] border-t-white py-0.5 text-center text-lg">OK</div>
+      </div>
+      {{/items}}
+    </div>
+  </div>
+  <div class="flex h-14 items-center gap-3 border-t-4 border-white bg-[#c3c7cb] px-3 text-xl">
+    <div class="flex items-center gap-2 border-[.2rem] border-b-[#404040] border-l-white border-r-[#404040] border-t-white px-4 py-1 font-bold"><i class="ph ph-squares-four"></i> Start</div>
+    <div class="flex-1"></div>
+    <div class="border-[.2rem] border-b-white border-l-[#808080] border-r-white border-t-[#808080] px-4 py-1">4:59 PM</div>
+  </div>
+</div>
