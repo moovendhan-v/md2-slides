@@ -145,7 +145,7 @@ GitHub Actions --> Vercel: deploy
 - The Markdown and any imported files are compressed into the URL fragment (`/v#…`). Browsers never send the fragment to the server, so nothing is uploaded, stored or logged.
 - **Password:** optional. The deck is encrypted in the browser (AES-GCM with a PBKDF2-derived key) and decrypted in the viewer's browser.
 - **Expiry:** 1 hour to 30 days, or never. The viewer enforces it. Add a password if the content must stay private after expiry.
-- **Viewer options:** show speaker notes, allow `.md` download, open straight into present mode.
+- **Viewer options:** show speaker notes (switched off, they are not in the link at all), allow `.md` download, open straight into present mode.
 - **The `/v` viewer** is a static page:
   - Read-only slides and the full presenter: transitions, reveals, code steps, overview, pen, laser, timer.
   - `?slide=N` deep links.

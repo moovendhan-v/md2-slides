@@ -45,11 +45,11 @@ export function ShareDialog() {
   const [qr, setQr] = useState(false);
   const link = useShareLink(settings, password, open);
   const toggles: [keyof ShareSettings, string, string][] = [
-    ["notes", "Show speaker notes", "Viewers can read notes and open a speaker view"],
+    ["notes", "Show speaker notes", "Viewers can read notes and open a speaker view. Off: they are not in the link"],
     ["download", "Allow .md download", "Viewers can download the Markdown"],
     ["present", "Open in present mode", "The link starts full-screen on slide 1"],
   ];
-  const kb = link ? (link.bytes / 1024).toFixed(1) : "…";
+  const kb = link && (link.bytes / 1024).toFixed(1);
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close()}>
@@ -77,13 +77,13 @@ export function ShareDialog() {
             <Icon name="qr-code" />
           </Button>
         </div>
-        <p className={cn("text-xs", link?.health === "ok" ? "text-zinc-500" : link?.health === "long" ? "text-amber-400" : "text-red-400")}>
-          {kb} KB ·{" "}
+        <p className={cn("text-xs", !link || link.health === "ok" ? "text-zinc-500" : link?.health === "long" ? "text-amber-400" : "text-red-400")}>
+          {link ? `${kb} KB · ` : "Building link…"}
           {link?.health === "too-long"
             ? "too long for a link. Use Export → HTML presentation and send the file instead."
             : link?.health === "long"
               ? "long link: fine in browsers and email, but some chat apps may cut it off."
-              : "safe to paste anywhere."}
+              : link && "safe to paste anywhere."}
         </p>
         {qr && link && link.health !== "too-long" && (
           <div className="flex justify-center">
