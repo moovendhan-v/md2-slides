@@ -15,6 +15,10 @@ interface PresentState {
   zoom: (typeof ZOOMS)[number];
   strip: boolean;
   overview: boolean;
+  /** Only the slide on this screen, for a projector while the notes are elsewhere. */
+  slideOnly: boolean;
+  /** Where a phone points, in percent of the slide. */
+  pointer: { x: number; y: number } | null;
   /** Increments to ask the ink canvas to clear. */
   inkClear: number;
   start: (index: number, overview?: boolean) => void;
@@ -37,9 +41,11 @@ export const usePresent = create<PresentState>((set) => ({
   zoom: "fit",
   strip: true,
   overview: false,
+  slideOnly: false,
+  pointer: null,
   inkClear: 0,
   start: (index, overview = false) => set({ active: true, index, click: 0, startedAt: Date.now(), overview }),
-  stop: () => set({ active: false, pen: false, laser: false, black: false, overview: false }),
+  stop: () => set({ active: false, pen: false, laser: false, black: false, overview: false, slideOnly: false, pointer: null }),
   goTo: (index, click = 0) => set((s) => ({ index, click, inkClear: s.inkClear + 1 })),
   set: (patch) => set(patch),
   cycleZoom: () => set((s) => ({ zoom: ZOOMS[(ZOOMS.indexOf(s.zoom) + 1) % ZOOMS.length] })),

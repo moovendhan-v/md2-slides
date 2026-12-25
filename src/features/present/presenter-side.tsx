@@ -60,7 +60,7 @@ export function PresenterSide({ index, notes: showNotes = true }: { index: numbe
           <div className="h-full transition-all" style={{ width: `${timer.pct}%`, background: timer.color }} />
         </div>
       )}
-      <p className="text-[11px] leading-relaxed text-zinc-600">← → navigate / reveal · D pen · C clear · L laser · B blackout · F fullscreen · Z zoom · T strip · O overview · Esc exit</p>
+      <p className="text-[11px] leading-relaxed text-zinc-600">← → navigate / reveal · D pen · C clear · L laser · B blackout · F fullscreen · S slide only · Z zoom · T strip · O overview · Esc exit</p>
     </aside>
   );
 }

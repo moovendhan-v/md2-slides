@@ -6,6 +6,7 @@ import { defineConfig } from "@playwright/test";
  */
 const APP = 3100;
 const REACT = 3101;
+const RELAY = 3102;
 
 export default defineConfig({
   testDir: "e2e",
@@ -37,7 +38,10 @@ export default defineConfig({
   webServer: [
     { command: `npx next start -p ${APP}`, url: `http://localhost:${APP}/app`, reuseExistingServer: !process.env.CI, timeout: 60_000 },
     { command: `node e2e/react-host/serve.mjs ${REACT}`, url: `http://localhost:${REACT}`, reuseExistingServer: !process.env.CI, timeout: 60_000 },
+    // The phone remote's relay, in Cloudflare's own runtime. `next start` doesn't have it; e2e/remote.spec.ts joins the two.
+    { command: `npx wrangler dev -c worker/relay-only.jsonc --port ${RELAY}`, url: `http://localhost:${RELAY}`, reuseExistingServer: !process.env.CI, timeout: 60_000, env: { WRANGLER_SEND_METRICS: "false" } },
   ],
 });
 
 export const REACT_URL = `http://localhost:${REACT}`;
+export const RELAY_HOST = `localhost:${RELAY}`;

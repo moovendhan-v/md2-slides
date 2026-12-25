@@ -28,7 +28,7 @@ export function presenterStep(dir: 1 | -1, slides: Slides, options: Options) {
 }
 
 /**
- * Presenter shortcuts (arrows / space, O D C L B F T Z, Esc) while presenting.
+ * Presenter shortcuts (arrows / space, O D C L B F S T Z, Esc) while presenting.
  * Used by the editor and by the read-only share viewer / HTML export.
  */
 export function usePresenterKeys() {
@@ -37,7 +37,7 @@ export function usePresenterKeys() {
     const onKey = (e: KeyboardEvent) => {
       const p = usePresent.getState();
       if (!p.active || useUi.getState().modal || isTyping(e.target) || e.metaKey || e.ctrlKey) return;
-      if (e.key === "Escape") return p.overview ? p.set({ overview: false }) : p.stop();
+      if (e.key === "Escape") return p.overview ? p.set({ overview: false }) : p.slideOnly ? p.set({ slideOnly: false }) : p.stop();
       const step = (dir: 1 | -1) => presenterStep(dir, deck.slides, options);
       if (["ArrowRight", " ", "PageDown"].includes(e.key)) {
         e.preventDefault();
@@ -54,6 +54,7 @@ export function usePresenterKeys() {
         l: () => p.set({ laser: !p.laser, pen: false }),
         b: () => p.set({ black: !p.black }),
         f: toggleFullscreen,
+        s: () => p.set({ slideOnly: !p.slideOnly }),
         t: () => p.set({ strip: !p.strip }),
         z: () => p.cycleZoom(),
       };

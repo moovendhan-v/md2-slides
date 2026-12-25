@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BootScreen } from "@/components/shell/boot-screen";
+import { PhoneRemote } from "@/features/remote/phone-remote";
 import { ShareGate } from "@/player/share-gate";
 
 /** `/v#<payload>`: the deck comes from the URL fragment, which never reaches the server. */
@@ -14,5 +15,5 @@ export function ShareViewer() {
     return () => window.removeEventListener("hashchange", read);
   }, []);
   if (encoded == null) return <BootScreen label="Opening shared deck…" />;
-  return <ShareGate key={encoded} encoded={encoded} />;
+  return <ShareGate key={encoded} encoded={encoded} phone={PhoneRemote} />;
 }

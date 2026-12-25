@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { decodeShare, needsPassword, ShareDecodeError } from "@/domain/share/codec";
 import { isExpired, type SharePayload } from "@/domain/share/payload";
 import { EngineProvider } from "@/engine/provider";
+import type { PresenterMode } from "@/features/present/presenter";
 import { Player } from "./player";
 
 type State = { kind: "loading" } | { kind: "password"; error?: string } | { kind: "error"; message: string } | { kind: "ready"; payload: SharePayload };
@@ -30,7 +31,7 @@ function Message({ icon, title, children }: { icon: string; title: string; child
  * expiry and mounts the read-only player. Used by `/v` (payload from the URL
  * fragment) and by exported HTML files (payload embedded in the page).
  */
-export function ShareGate({ encoded }: { encoded: string }) {
+export function ShareGate({ encoded, phone }: { encoded: string; phone?: PresenterMode["phone"] }) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [pw, setPw] = useState("");
 
@@ -89,7 +90,7 @@ export function ShareGate({ encoded }: { encoded: string }) {
   return (
     <TooltipProvider delayDuration={300}>
       <EngineProvider fallback={<BootScreen label="Loading slide engine…" />}>
-        <Player payload={state.payload} speaker={speaker} />
+        <Player payload={state.payload} speaker={speaker} phone={phone} />
       </EngineProvider>
     </TooltipProvider>
   );

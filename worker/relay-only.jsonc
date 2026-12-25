@@ -1,0 +1,7 @@
+{
+  // Never deployed: `npx wrangler dev -c worker/relay-only.jsonc`, started by playwright.config.ts.
+  "name": "md2-slides-relay-test",
+  "main": "relay-only.js",
+  "compatibility_date": "2026-09-25",
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RemoteRoom"] }]
+}
