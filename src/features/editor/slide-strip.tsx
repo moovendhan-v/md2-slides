@@ -7,6 +7,8 @@ import { slideNumber } from "@/domain/deck/paginate";
 import { useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
 import { SlideView } from "@/components/slide/slide-view";
+import { CommentCount } from "@/features/comments/comment-pins";
+import { useOpenCounts } from "@/features/comments/use-threads";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { useSlideUnits } from "@/hooks/use-slide-units";
 import { calm, useGlide } from "@/lib/motion";
@@ -47,6 +49,7 @@ export function SlideStrip() {
   const { deck, look, current, options } = useDeck();
   const actions = useDeckActions();
   const units = useSlideUnits();
+  const comments = useOpenCounts();
   const openModal = useUi((s) => s.openModal);
   const lk = useMemo(() => thumbLook(look), [look]);
   const row = useRef<HTMLElement>(null);
@@ -107,8 +110,9 @@ export function SlideStrip() {
                       aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight"
                       className="group flex w-32 shrink-0 cursor-[inherit] flex-col items-center gap-1.5 rounded-lg outline-none"
                     >
-                      <div className={cn("pointer-events-none w-full rounded-lg ring-offset-2 ring-offset-background transition-shadow duration-200 group-focus-visible:ring-2 group-focus-visible:ring-ring", now ? "ring-2 ring-blue-500" : "ring-1 ring-border group-hover:ring-muted-foreground/60")}>
+                      <div className={cn("pointer-events-none relative w-full rounded-lg ring-offset-2 ring-offset-background transition-shadow duration-200 group-focus-visible:ring-2 group-focus-visible:ring-ring", now ? "ring-2 ring-blue-500" : "ring-1 ring-border group-hover:ring-muted-foreground/60")}>
                         <SlideView slide={sl} index={i} total={deck.slides.length} look={lk} />
+                        <CommentCount n={comments.get(i)} />
                       </div>
                       <span className={cn("text-[11px] leading-none tabular-nums transition-colors", now ? "text-blue-400" : "text-muted-foreground")}>{slideNumber(i)}</span>
                     </button>

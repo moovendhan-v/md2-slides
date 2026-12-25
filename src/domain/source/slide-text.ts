@@ -1,3 +1,4 @@
+import { isCommentSegment } from "./comments";
 import { parseOutline } from "./outline";
 
 /** Speaker notes: everything from `Note:` to the end of the slide. */
@@ -36,6 +37,8 @@ export function insertBlock(src: string, line: number, md: string, after?: numbe
   const L = src.split("\n");
   const seg = after === undefined ? undefined : s.segments.find((x) => s.line + x.start <= after && after <= s.line + x.end);
   const before = s.segments.filter((x) => x.kind !== "notes");
+  // Comments at the end are about the slide: above a block, they would be about that.
+  while (isCommentSegment(before.at(-1))) before.pop();
   const prev = seg && seg.kind !== "notes" ? seg : before[before.length - 1];
   const at = prev ? s.line + prev.end + 1 : s.line + (s.segments[0]?.start ?? 0);
   const block = md.trim().split("\n");

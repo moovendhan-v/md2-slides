@@ -31,6 +31,7 @@ Powered by a high-performance **Rust / Wasm engine**, md2slides gives you live t
 * 🪄 **Suggestions while typing**: A few loose letters are enough (`tmln` → timeline, `API -> postg` → PostgreSQL). Type `/` or `:::` to instantly insert animated blocks, CSV tables, cards, flow diagrams, or counters with live snippet tab stops.
 * 🎨 **IntelliSense for `style=` & `template=`**: Full autocompletion with inline documentation for all block styles (`glass`, `typewriter`, `pipeline`, `neon`, `gradient`).
 * 🎬 **Built-In Tailwind Animation Blocks (`:::anim`)**: Typewriter, shimmer, gradient text, float, bounce, pulse, stagger, and custom Tailwind CSS classes.
+* 💬 **Comments for your team**: Leave a note on a slide or one of its blocks, answer it and mark it as done. Saved in the `.md`, never shown on the slides.
 * 📊 **CSV to Interactive Tables & Charts (`:::csv`)**: Embed raw CSV, or read it from a file of your folder (`file=../data/sales.csv`), as tables, bar, column or line charts that follow the file.
 * 🔢 **Live Metric Counters & Math (`:::counter`, `:::math`)**: Animated KPI counters and LaTeX equations via KaTeX.
 * 🛠️ **Architecture & Flow Diagrams (`:::flow`)**: Step pipelines, tech stacks, cycles, and pyramids with Phosphor icons.

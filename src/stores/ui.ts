@@ -11,6 +11,8 @@ interface UiState {
   /** Outside the editor: what the user last chose. A deck always starts with the icons only. */
   sidebarWide: boolean;
   customOpen: boolean;
+  /** Comments of the team, in the place of the design panel. */
+  commentsOpen: boolean;
   customTab: CustomTab;
   /** Narrow screens show one pane at a time. */
   pane: "editor" | "preview";
@@ -37,6 +39,7 @@ export const useUi = create<UiState>((set) => ({
   sidebarOpen: true,
   sidebarWide: true,
   customOpen: true,
+  commentsOpen: false,
   customTab: "style",
   pane: "editor",
   sourceOn: true,
@@ -48,7 +51,8 @@ export const useUi = create<UiState>((set) => ({
   printing: false,
   setView: (view, repoView) => set((s) => ({ view, repoView: repoView === undefined ? s.repoView : repoView, sidebarOpen: s.width > 760 && view !== "editor" && s.sidebarWide })),
   toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen, ...(s.view !== "editor" && s.width > 760 ? { sidebarWide: !s.sidebarOpen } : {}) })),
-  set: (patch) => set(patch),
+  // One panel beside the slides at a time.
+  set: (patch) => set({ ...patch, ...(patch.customOpen ? { commentsOpen: false } : patch.commentsOpen ? { customOpen: false } : {}) }),
   openModal: (modal) => set({ modal }),
   closeModal: () => set({ modal: null }),
 }));

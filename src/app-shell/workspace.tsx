@@ -33,6 +33,7 @@ import { TemplatesView } from "@/features/templates/templates-view";
 import { useGlobalKeys } from "@/hooks/use-global-keys";
 import { useMeQuery, useReposQuery } from "@/hooks/use-queries";
 import { isSignedOut } from "@/services/git/github-provider";
+import { useComments } from "@/stores/comments";
 import { usePresent } from "@/stores/present";
 import { useUi, type View } from "@/stores/ui";
 import { DeckProvider } from "./deck-context";
@@ -54,7 +55,9 @@ function Shell() {
   useGlobalKeys();
   useRepoHostRegistration();
   useSavedDiagram();
-  useDraftSaving(useMeQuery().data?.user?.login ?? "");
+  const login = useMeQuery().data?.user?.login ?? "";
+  useDraftSaving(login);
+  useEffect(() => useComments.setState({ author: login || null }), [login]);
   const view = useUi((s) => s.view);
   const presenting = usePresent((s) => s.active);
   const printing = useUi((s) => s.printing);

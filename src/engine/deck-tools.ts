@@ -1,4 +1,5 @@
 import { collectData } from "@/domain/deck/csv";
+import { stripComments } from "@/domain/source/comments";
 import { encodeShare } from "@/domain/share/codec";
 import type { SlideEngine } from "./engine";
 
@@ -26,6 +27,6 @@ export function validateDeck(ctx: { engine: SlideEngine }, markdown: string): Va
 export async function previewLink(ctx: { appUrl: string }, markdown: string, path = "deck.md", read?: (path: string) => string | undefined): Promise<string> {
   const name = path.split("/").pop()!.replace(/\.md$/, "") || "deck";
   const files = read ? collectData(markdown, path, read) : {};
-  const encoded = await encodeShare({ v: 1, md: markdown, ...(Object.keys(files).length ? { files } : {}), path, name, created: Date.now(), opts: { notes: true, download: true, present: false } });
+  const encoded = await encodeShare({ v: 1, md: stripComments(markdown), ...(Object.keys(files).length ? { files } : {}), path, name, created: Date.now(), opts: { notes: true, download: true, present: false } });
   return `${ctx.appUrl.replace(/\/+$/, "")}/v#${encoded}`;
 }

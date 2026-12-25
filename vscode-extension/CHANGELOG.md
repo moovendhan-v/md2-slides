@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.14 — 2026-12-25
+
+- Comments for your team: click something on a slide and press Comment, or press Ctrl/⌘+Alt+M. Answer, resolve and reopen them in the panel. They are saved in the `.md` as lines that no slide shows, and share links and exports leave them out.
+
 ## 0.3.13 — 2026-12-25
 
 - Charts and tables from a `.csv` file of your folder: `:::csv style=line file=../data/sales.csv`. They follow the file while you edit it. Click one and press Data to choose the file, columns and rows.

@@ -9,6 +9,7 @@ import { SlideView } from "@/components/slide/slide-view";
 import { Icon } from "@/components/common/icon";
 import { AppToaster } from "@/components/shell/app-toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { stripComments } from "@/domain/source/comments";
 import { encodeShare } from "@/domain/share/codec";
 import { EngineProvider } from "@/engine/provider";
 import { EditorView } from "@/features/editor/editor-view";
@@ -159,7 +160,7 @@ function fileName(title: string, ext: string) {
 }
 
 async function buildShareLink(md: string, name: string, base: string) {
-  const encoded = await encodeShare({ v: 1, md, path: fileName(name, "md"), name, created: Date.now(), opts: { notes: true, download: true, present: false } });
+  const encoded = await encodeShare({ v: 1, md: stripComments(md), path: fileName(name, "md"), name, created: Date.now(), opts: { notes: true, download: true, present: false } });
   return `${base.replace(/\/+$/, "")}/v#${encoded}`;
 }
 

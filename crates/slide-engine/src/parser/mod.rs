@@ -108,11 +108,14 @@ pub fn parse(src: &str, resolver: &dyn Resolver) -> Deck {
             cx.slides.push(Slide::new(i + 1));
             in_notes = false;
         } else if in_notes {
-            let s = cx.cur();
-            if !s.notes.is_empty() {
-                s.notes.push('\n');
+            // What a team writes to each other is not for the speaker.
+            if !text::html_comment(l).is_some_and(text::is_team_comment) {
+                let s = cx.cur();
+                if !s.notes.is_empty() {
+                    s.notes.push('\n');
+                }
+                s.notes.push_str(raw);
             }
-            s.notes.push_str(raw);
         } else if let Some(first) = note_start(l) {
             in_notes = true;
             cx.cur().notes = first.trim_start().to_string();

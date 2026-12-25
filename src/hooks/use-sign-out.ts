@@ -13,7 +13,7 @@ export function useSignOutNow() {
   const qc = useQueryClient();
   return useCallback(async () => {
     await auth.signOut().catch(() => undefined);
-    useWorkspace.setState({ repos: [], files: {}, orig: {}, paths: {}, activeKey: "", expanded: {} });
+    useWorkspace.setState({ repos: [], files: {}, orig: {}, bases: {}, paths: {}, activeKey: "", expanded: {} });
     qc.removeQueries({ predicate: (q) => q.queryKey[0] !== "templates" });
     await qc.invalidateQueries({ queryKey: queryKeys.me });
   }, [auth, qc]);

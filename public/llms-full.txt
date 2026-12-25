@@ -253,6 +253,17 @@ Month,Revenue,Costs
 - `last=12` / `first=10`: only that many rows. Without them, the first 12 rows of a table or bar chart, the first 24 columns, or the last 400 points of a line are shown.
 - Commas, semicolons and tabs are understood, and numbers such as `$1,200.50`, `1.200,50 €` or `12%`. Write spaces in the path as `%20`.
 
+### Comments of a team
+One line each, never shown on a slide and left out of share links and exports. Directly above a block they are about that block, elsewhere about the slide.
+
+```
+<!-- @ana 2026-12-25T10:30Z: Is this number right? -->
+<!-- re @ben 2026-12-25T11:02Z: Yes, from finance -->
+- 42% | Growth
+```
+
+`re` answers the comment above it, `<!-- done @ana: … -->` is a comment that was resolved. The date can be left out. Keep a comment on one line (`<br>` for a new line), and keep comments you did not write when you edit a deck.
+
 ### Counter — animated counting numbers
 Rows: `value | Label | Sublabel`. Value supports prefix (`$`, `€`) and suffix (`%`, `ms`, `K`, `M`).
 

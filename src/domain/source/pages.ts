@@ -1,5 +1,6 @@
 import type { Block, Deck, Slide } from "@/engine/types";
 import { listStart } from "@/domain/deck/queries";
+import { commentsAbove } from "./comments";
 import { setDirective } from "./directives";
 import { segmentSlide } from "./outline";
 import { moveSlideAt } from "./outline-edit";
@@ -42,7 +43,7 @@ const shiftLines = (head: string, by: number) =>
 
 function cutAt(L: string[], b: Block | undefined): Cut | null {
   if (!b) return null;
-  const whole = { at: b.line, close: [], open: [] };
+  const whole = { at: commentsAbove(L, b.line), close: [], open: [] };
   const row = b.codeOffset ?? b.rowOffset ?? 0;
   if (!b.source || !row) return whole;
   // Code taken from another file is one line here.

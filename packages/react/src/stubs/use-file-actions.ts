@@ -1,5 +1,6 @@
 // Package version of src/hooks/use-file-actions.ts: the deck is the host's document, so there
 // are no repository files to open. Templates, community submission and download stay; PDF is print.
+import { stripComments } from "@/domain/source/comments";
 import { useMemo } from "react";
 import { toast } from "sonner";
 import type { TemplateRecord } from "@/engine/types";
@@ -31,13 +32,13 @@ export function useFileActions() {
         const m = active.deck.meta;
         const look: TemplateRecord["look"] = {};
         LOOK_KEYS.forEach((k) => m[k] != null && (look[k === "theme" ? "palette" : k] = k === "glass" ? m[k] === "true" : m[k]));
-        const t: TemplateRecord = { id: `mine-${Date.now()}`, name: m.title || "My deck", cat: "Engineering", author: "You", md: stripFrontMatter(active.src), stars: 0, community: true, look };
+        const t: TemplateRecord = { id: `mine-${Date.now()}`, name: m.title || "My deck", cat: "Engineering", author: "You", md: stripFrontMatter(stripComments(active.src)), stars: 0, community: true, look };
         await saveTemplate.mutateAsync(t);
         toast("Saved to your templates in this browser");
       },
       submitToCommunity: () => {
         if (!active.src.trim()) return toast.error("The deck is empty");
-        useContribute.getState().open({ name: active.deck.meta.title || "My deck", md: active.src });
+        useContribute.getState().open({ name: active.deck.meta.title || "My deck", md: stripComments(active.src) });
       },
       download: () => {
         const blob = new Blob([active.src], { type: "text/markdown" });

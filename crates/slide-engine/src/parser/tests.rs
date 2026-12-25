@@ -32,6 +32,15 @@ fn undefined_variable_is_error() {
 }
 
 #[test]
+fn team_comments_are_not_shown() {
+    let d = p("# T\n<!-- @ana 2026-12-25T10:30Z: bg: red; is this right? -->\n- a\nNote: say\n<!-- @ana: x -->\n<!-- done @ana: x -->\n<!-- re @ben: y -->\n<!-- mine -->\nmore");
+    assert_eq!(d.slides[0].notes, "say\n<!-- mine -->\nmore");
+    assert_eq!(d.slides[0].groups[0].len(), 1);
+    assert!(d.slides[0].dir.is_empty());
+    assert!(d.problems.is_empty());
+}
+
+#[test]
 fn slides_blocks_and_notes() {
     let d = p("# One\n:::cards style=grid cols=3\n- rocket | Fast | Very\n:::\nNote: say hi\nmore\n---\n# Two\n- a\n- b\n|||\n> [!TIP] ok");
     assert_eq!(d.slides.len(), 2);

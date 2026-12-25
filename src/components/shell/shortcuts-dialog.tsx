@@ -10,6 +10,7 @@ const GROUPS: { title: string; keys: [string, string[]][] }[] = [
     keys: [
       ["Search files and commands", ["⌘", "K"]],
       ["Commit changes", ["⌘", "S"]],
+      ["Comment on the slide", ["⌘", "Alt", "M"]],
       ["Insert a block (on an empty line)", ["/"]],
       ["Move the page in focus", ["Alt", "← →"]],
       ["Show this list", ["?"]],

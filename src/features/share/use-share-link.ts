@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useDeck } from "@/app-shell/deck-context";
 import { assetCandidates } from "@/domain/deck/assets";
+import { stripComments } from "@/domain/source/comments";
 import { dataUses } from "@/domain/deck/csv";
 import { resolveRelative } from "@/domain/deck/queries";
 import { encodeShare, linkHealth } from "@/domain/share/codec";
@@ -40,7 +41,8 @@ async function loadDeckData(deck: { src: string; path: string; repo: string }) {
 }
 
 /** Build the payload for the active deck, with the files and images it uses. */
-export async function buildPayload(deck: { src: string; path: string; repo: string }, s: ShareSettings, now = Date.now()): Promise<SharePayload> {
+export async function buildPayload(open: { src: string; path: string; repo: string }, s: ShareSettings, now = Date.now()): Promise<SharePayload> {
+  const deck = { ...open, src: stripComments(open.src) };
   await Promise.all([loadDeckImages(deck), loadDeckData(deck)]);
   const files = useWorkspace.getState().files;
   const imports = collectImports(
@@ -48,6 +50,7 @@ export async function buildPayload(deck: { src: string; path: string; repo: stri
     (ref, kind) => (kind === "src" ? resolveRelative(deck.path, ref) : ref.replace(/^\.?\//, "")),
     (p) => files[fileKey(deck.repo, p)],
   );
+  for (const p of Object.keys(imports)) if (/\.md$/i.test(p)) imports[p] = stripComments(imports[p]);
   Object.assign(imports, collectDataFiles(deck.src, deck.path, imports, (p) => files[fileKey(deck.repo, p)]));
   const assets = collectAssets(
     deck.src,

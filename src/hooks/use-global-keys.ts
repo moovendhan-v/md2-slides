@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import { useDeck } from "@/app-shell/deck-context";
 import { usePushChanges } from "@/features/commit/use-push-changes";
+import { startComment } from "@/features/comments/use-threads";
+import { useComments } from "@/stores/comments";
 import { useEditor } from "@/stores/editor";
 import { useHistory } from "@/stores/history";
 import { pref, useSession } from "@/stores/session";
@@ -10,7 +12,7 @@ import { usePresent } from "@/stores/present";
 import { useUi } from "@/stores/ui";
 import { isTyping, usePresenterKeys } from "./use-presenter-keys";
 
-/** App-wide shortcuts: ⌘K palette, ⌘S commit, ⌘↵ present, ? shortcuts, Esc — plus the presenter keys. */
+/** App-wide shortcuts: ⌘K palette, ⌘S commit, ⌘↵ present, ⌘⌥M comment, ? shortcuts, Esc — plus the presenter keys. */
 export function useGlobalKeys() {
   const { deck, current } = useDeck();
   const { push } = usePushChanges();
@@ -34,6 +36,11 @@ export function useGlobalKeys() {
         e.preventDefault();
         const h = useHistory.getState();
         return k === "y" || e.shiftKey ? h.redo() : h.undo();
+      }
+      // `code`: with Alt, a Mac types another letter.
+      if (mod && e.altKey && e.code === "KeyM" && useComments.getState().author !== null && !ui.modal && !usePresent.getState().active && deck.slides[current]) {
+        e.preventDefault();
+        return startComment({ slide: deck.slides[current].startLine });
       }
       if (mod && e.key === "Enter") {
         e.preventDefault();

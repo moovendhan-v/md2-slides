@@ -6,6 +6,8 @@
 export interface EmbedSettings {
   /** Initial pane: rendered slides or the draggable component view. */
   view: "preview" | "blocks";
+  /** Name for comments. */
+  author?: string;
 }
 
 /** Extension → webview. */

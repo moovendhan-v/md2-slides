@@ -10,10 +10,12 @@ import { SizeMenu } from "@/components/common/size-menu";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { SlideStage } from "@/components/slide/slide-stage";
 import { SlideView } from "@/components/slide/slide-view";
+import { startComment, useThreads } from "@/features/comments/use-threads";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { useSlideUnits } from "@/hooks/use-slide-units";
 import { calm, morph, useGlide } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { useComments } from "@/stores/comments";
 import { useEditor } from "@/stores/editor";
 import { useHistory } from "@/stores/history";
 import { useUi } from "@/stores/ui";
@@ -148,6 +150,7 @@ function SlideMenu({ i }: { i: number }) {
   const actions = useDeckActions();
   const { editSource } = useStudioHost();
   const sl = useDeck().deck.slides[i];
+  const comments = useComments((s) => s.author !== null);
   const all = (sl?.parts ?? 1) > 1 ? ` (all ${sl!.parts} parts)` : "";
   if (!sl) return null;
   return (
@@ -156,6 +159,11 @@ function SlideMenu({ i }: { i: number }) {
         <Icon name="dots-three" className="text-lg" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
+        {comments && (
+          <DropdownMenuItem onClick={() => startComment({ slide: sl.startLine })}>
+            <Icon name="chat-circle-text" /> Comment on this slide
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem onClick={() => editSource(slideFocusLine(sl))}>
           <Icon name="code" /> Show in Markdown
         </DropdownMenuItem>
@@ -215,6 +223,20 @@ function AddTools() {
   );
 }
 
+/** Opens what the team said about the slides, with how much of it is open. */
+function CommentsButton() {
+  const on = useUi((s) => s.commentsOpen);
+  const offered = useComments((s) => s.author !== null);
+  const n = useThreads().filter((t) => !t.done).length;
+  if (!offered) return null;
+  return (
+    <button type="button" aria-pressed={on} aria-label={`Comments${n ? ` (${n} open)` : ""}`} title="Comments of your team on the slides" onClick={() => useUi.getState().set({ commentsOpen: !on })} className={cn("flex h-8 shrink-0 items-center gap-1 rounded-md px-2 text-[13px] text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", on && "bg-accent text-foreground", !n && "hidden @[26rem]/ph:flex")}>
+      <Icon name="chat-circle-text" className="text-base" />
+      {n > 0 && <span className="tabular-nums">{n}</span>}
+    </button>
+  );
+}
+
 function PreviewHeader({ alone }: { alone: boolean }) {
   const { deck, current } = useDeck();
   const actions = useDeckActions();
@@ -246,6 +268,7 @@ function PreviewHeader({ alone }: { alone: boolean }) {
         </button>
       </div>
       <div className="flex min-w-0 items-center justify-self-end">
+        <CommentsButton />
         {pagesOn && <SizeMenu label="Slide size" value={slideZoom} sizes={ZOOMS} names={{ 100: "Fit" }} onChange={(v) => set({ slideZoom: v })} className="hidden h-8 items-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring @[26rem]/ph:flex" />}
         <button type="button" aria-label={full ? "Leave full screen" : "Full screen"} title={full ? "Leave full screen (Esc)" : "Full screen"} onClick={() => void toggleFullscreen().catch(() => toast("This page can't go full screen here"))} className={cn(TOOL, "hidden @[26rem]/ph:grid")}>
           <Icon name={full ? "corners-in" : "corners-out"} />

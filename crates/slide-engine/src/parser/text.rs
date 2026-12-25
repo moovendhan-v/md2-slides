@@ -112,6 +112,12 @@ pub fn html_comment(l: &str) -> Option<&str> {
     Some(inner.trim())
 }
 
+/// `@ana …: text`, or the same after `re` (an answer) or `done` (resolved).
+pub fn is_team_comment(s: &str) -> bool {
+    let rest = ["re ", "done "].iter().find_map(|p| s.strip_prefix(p)).unwrap_or(s);
+    rest.trim_start().starts_with('@') && rest.contains(':')
+}
+
 /// True when `s` starts with `\w+\s*:`.
 pub fn starts_with_pair(s: &str) -> bool {
     let w = word_prefix(s);

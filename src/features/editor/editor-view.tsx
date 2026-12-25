@@ -1,5 +1,7 @@
 "use client";
 
+import { CommentPins } from "@/features/comments/comment-pins";
+import { CommentsPanel } from "@/features/comments/comments-panel";
 import { CustomizePanel } from "@/features/customize/customize-panel";
 import { EmptyState } from "@/components/common/empty-state";
 import { Button } from "@/components/ui/button";
@@ -31,7 +33,7 @@ import { useFullscreen } from "./use-fullscreen";
 /** Markdown | live preview | customizer, with the pages underneath. */
 export function EditorView() {
   const narrow = useIsNarrow();
-  const { pane, sourceOn, previewOn, pagesOn, customOpen } = useUi();
+  const { pane, sourceOn, previewOn, pagesOn, customOpen, commentsOpen } = useUi();
   const full = useFullscreen();
   const { editMode, ownActions } = useStudioHost();
   const showEditor = editMode === "markdown" && (narrow ? pane === "editor" : sourceOn);
@@ -76,12 +78,14 @@ export function EditorView() {
             <PreviewPane grow={split ? 100 - splitPct : undefined} />
           ))}
         {customOpen && <CustomizePanel overlay={narrow} />}
+        {commentsOpen && <CommentsPanel overlay={narrow} />}
       </div>
       {/* Phones: only below the slide, the text needs the room. */}
       <Pages on={pagesOn && !canvas && showPreview} />
       {!full && <StatusBar />}
       <InsertMenu />
       <BlockPicker />
+      <CommentPins />
       <InlineTools />
     </ImageDrop>
   );

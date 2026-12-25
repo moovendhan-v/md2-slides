@@ -1,5 +1,6 @@
 "use client";
 
+import { stripComments } from "@/domain/source/comments";
 import { useMemo } from "react";
 import { toast } from "sonner";
 import { buildPdf } from "@/features/export/pdf-exporter";
@@ -70,7 +71,7 @@ export function useFileActions() {
         const m = active.deck.meta;
         const look: TemplateRecord["look"] = {};
         LOOK_KEYS.forEach((k) => m[k] != null && (look[k === "theme" ? "palette" : k] = k === "glass" ? m[k] === "true" : m[k]));
-        const t: TemplateRecord = { id: `mine-${Date.now()}`, name: m.title || active.path.split("/").pop() || "My deck", cat: "Engineering", author: "You", md: stripFrontMatter(active.src), stars: 0, community: true, look };
+        const t: TemplateRecord = { id: `mine-${Date.now()}`, name: m.title || active.path.split("/").pop() || "My deck", cat: "Engineering", author: "You", md: stripFrontMatter(stripComments(active.src)), stars: 0, community: true, look };
         await saveTemplate.mutateAsync(t);
         ui().set({ view: "templates", modal: null });
         toast("Saved to your templates");
@@ -78,10 +79,10 @@ export function useFileActions() {
       /** Open "Submit to community" for the open deck. */
       submitToCommunity: () => {
         if (!active.src.trim()) return toast.error("Open a deck first");
-        useContribute.getState().open({ name: active.deck.meta.title || active.path.split("/").pop()?.replace(/\.md$/i, "") || "My deck", md: active.src });
+        useContribute.getState().open({ name: active.deck.meta.title || active.path.split("/").pop()?.replace(/\.md$/i, "") || "My deck", md: stripComments(active.src) });
       },
       download: () => {
-        const blob = new Blob([active.src], { type: "text/markdown" });
+        const blob = new Blob([stripComments(active.src)], { type: "text/markdown" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = active.path.split("/").pop() || "deck.md";
