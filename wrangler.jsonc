@@ -5,7 +5,7 @@
   "compatibility_date": "2026-09-25",
   "vars": {
     "WORKERS_AI_MODEL": "@cf/meta/llama-3.1-8b-instruct-fast",
-    "GITHUB_CLIENT_ID": "Ov23liQEB2Fta67p6SvU"
+    "GITHUB_CLIENT_ID": "Ov23liVjwTpG91HoF5aC"
   },
   "compatibility_flags": [
     "nodejs_compat"
