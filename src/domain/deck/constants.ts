@@ -112,6 +112,7 @@ export const SYNTAX: [string, string][] = [
   [":::anim style=typewriter", "Animation block — typewriter | shimmer | stagger | gradient | float | pulse | wave | flip | bounce"],
   [":::math", "Math block — LaTeX equations rendered via KaTeX client-side"],
   [":::csv style=table", "CSV block — raw tabular data as tables, bar, column, or line charts"],
+  [":::csv style=line file=../data/sales.csv last=12", "Chart or table from a .csv file in the repository"],
   [":::counter style=flip", "Counter block — live animated metric counters (up | flip)"],
   ["fontScale / titleScale / bodyScale / codeScale", "Front-matter typography scale multipliers, e.g. fontScale: 1.1"],
   ["${var}", "Front-matter variable"],

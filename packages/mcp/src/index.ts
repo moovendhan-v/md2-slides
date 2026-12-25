@@ -11,7 +11,7 @@ import spec from "../../../public/llms-full.txt";
 import { utcpConfig } from "../../../src/domain/utcp/manual";
 import { loadNodeEngine } from "../../../src/engine/node";
 import { BRAND } from "../../../src/lib/brand";
-import { previewLink, readDeck, validateDeck, writeDeck, type Context } from "./handlers";
+import { previewLink, readData, readDeck, validateDeck, writeDeck, type Context } from "./handlers";
 
 import { startLocalSlideServer } from "./local-server";
 import { initUtcp } from "./utcp";
@@ -151,7 +151,7 @@ server.registerTool(
       await workspaceReady;
       const md = markdown ?? (path ? readDeck(ctx, path) : undefined);
       if (!md) throw new Error("Pass markdown or a workspace path");
-      return json({ url: await previewLink(ctx, md, path) });
+      return json({ url: await previewLink(ctx, md, path, (p) => readData(ctx, p)) });
     } catch (e) {
       return fail(e);
     }

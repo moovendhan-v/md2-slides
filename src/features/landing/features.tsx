@@ -6,7 +6,7 @@ const FEATURES: [string, string, string][] = [
   ["squares-four", "Components view", "Every slide as cards you can drag. Moves rewrite the Markdown, so the file stays the source of truth."],
   ["microsoft-powerpoint-logo", "Bring your PowerPoint", "Drop in a .pptx and get a deck you can edit: titles, lists, tables, charts, pictures and notes."],
   ["tree-structure", "Architecture as text", "Write what talks to what. You get a diagram with real logos, boxes and arrows, still editable in PowerPoint."],
-  ["flow-arrow", "Tables, charts, code", "Paste cells from Excel or Google Sheets as a table or chart. Mermaid diagrams, and code that steps line by line."],
+  ["flow-arrow", "Tables, charts, code", "Paste cells from Excel or Google Sheets, or show a .csv file of your repo as a chart that follows it. Mermaid diagrams, and code that steps line by line."],
   ["share-network", "Share without a server", "The deck travels inside the link, optionally password-encrypted. Nothing is uploaded."],
   ["file-html", "Export anywhere", "One offline HTML presentation with the full presenter, PDF, or plain Markdown."],
   ["paint-brush", "Your brand, set once", "Logo, colours and fonts live in the repo, and every new deck starts with them."],

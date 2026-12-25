@@ -2,35 +2,11 @@
 
 import { useMemo } from "react";
 import type { Block } from "@/engine/types";
+import { dataRef, parseCsv, valueOf } from "@/domain/deck/csv";
 import type { Look } from "@/domain/deck/look";
 import { hexA } from "@/domain/deck/look";
 import { useBlockEnv } from "../render-context";
 import { surface } from "./styles";
-
-/** Parse CSV rows. Handles quoted fields with embedded commas. */
-function parseCsv(raw: string): string[][] {
-  return raw
-    .split("\n")
-    .filter((l) => l.trim())
-    .map((line) => {
-      const row: string[] = [];
-      let field = "";
-      let inQuote = false;
-      for (let i = 0; i < line.length; i++) {
-        const c = line[i];
-        if (c === '"') {
-          inQuote = !inQuote;
-        } else if (c === "," && !inQuote) {
-          row.push(field.trim());
-          field = "";
-        } else {
-          field += c;
-        }
-      }
-      row.push(field.trim());
-      return row;
-    });
-}
 
 function CsvTable({ rows, head, look }: { rows: string[][]; head: string[]; look: Look }) {
   const thStyle: React.CSSProperties = {
@@ -78,7 +54,7 @@ function CsvBars({ rows, head, look }: { rows: string[][]; head: string[]; look:
   const labelCol = 0;
   const valCols = head.slice(1).map((_, i) => i + 1);
   const palette = paletteOf(look);
-  const allNums = rows.flatMap((r) => valCols.map((c) => parseFloat(r[c] ?? "0") || 0));
+  const allNums = rows.flatMap((r) => valCols.map((c) => valueOf(r[c])));
   const maxVal = Math.max(0, ...allNums) || 1;
 
   return (
@@ -100,7 +76,7 @@ function CsvBars({ rows, head, look }: { rows: string[][]; head: string[]; look:
           </span>
           <div style={{ display: "flex", flexDirection: "column", gap: ".5cqw" }}>
             {valCols.map((c, k) => {
-              const val = parseFloat(row[c] ?? "0") || 0;
+              const val = valueOf(row[c]);
               const pct = (Math.max(0, val / maxVal) * 100).toFixed(1) + "%";
               return (
                 <div key={k} style={{ display: "flex", alignItems: "center", gap: "1cqw" }}>
@@ -132,7 +108,7 @@ const paletteOf = (look: Look) => [look.accent, hexA(look.accent, 0.6), hexA(loo
 function CsvColumns({ rows, head, look }: { rows: string[][]; head: string[]; look: Look }) {
   const valCols = head.slice(1).map((_, i) => i + 1);
   const palette = paletteOf(look);
-  const allNums = rows.flatMap((r) => valCols.map((c) => parseFloat(r[c] ?? "0") || 0));
+  const allNums = rows.flatMap((r) => valCols.map((c) => valueOf(r[c])));
   const maxVal = Math.max(0, ...allNums) || 1;
 
   return (
@@ -152,7 +128,7 @@ function CsvColumns({ rows, head, look }: { rows: string[][]; head: string[]; lo
           <div key={ri} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: ".4cqw", height: "100%", justifyContent: "flex-end" }}>
             <div style={{ display: "flex", alignItems: "flex-end", gap: ".3cqw", width: "100%", flex: 1, minHeight: 0 }}>
               {valCols.map((c, k) => {
-                const val = parseFloat(row[c] ?? "0") || 0;
+                const val = valueOf(row[c]);
                 const pct = (Math.max(0, val / maxVal) * 100).toFixed(1) + "%";
                 return (
                   <div
@@ -178,18 +154,23 @@ function CsvColumns({ rows, head, look }: { rows: string[][]; head: string[]; lo
   );
 }
 
+/** At most eight labels below a line, the first and the last among them. */
+const few = (rows: string[][]) => (rows.length <= 8 ? rows : Array.from({ length: 6 }, (_, i) => rows[Math.round((i * (rows.length - 1)) / 5)]));
+
 function CsvLine({ rows, head, look }: { rows: string[][]; head: string[]; look: Look }) {
   const valCols = head.slice(1).map((_, i) => i + 1);
   const palette = paletteOf(look);
-  const allNums = rows.flatMap((r) => valCols.map((c) => parseFloat(r[c] ?? "0") || 0));
+  const allNums = rows.flatMap((r) => valCols.map((c) => valueOf(r[c])));
   const maxVal = Math.max(0, ...allNums) || 1;
   const minVal = Math.min(0, ...allNums);
   const range = maxVal - minVal || 1;
   const n = rows.length;
 
   const pts = (colIdx: number) =>
-    rows.map((r, i) => {
-      const val = parseFloat(r[colIdx] ?? "0") || 0;
+    rows.flatMap((r, i) => {
+      // No value is not zero.
+      if (!r[colIdx]) return [];
+      const val = valueOf(r[colIdx]);
       const x = n > 1 ? (i / (n - 1)) * 100 : 50;
       const y = 38 - ((val - minVal) / range) * 34;
       return `${x.toFixed(1)},${y.toFixed(1)}`;
@@ -213,7 +194,7 @@ function CsvLine({ rows, head, look }: { rows: string[][]; head: string[]; look:
         ))}
       </svg>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: "1.1cqw", color: look.muted }}>
-        {rows.map((r, i) => <span key={i}>{r[0]}</span>)}
+        {few(rows).map((r, i) => <span key={i}>{r[0]}</span>)}
       </div>
     </div>
   );
@@ -226,15 +207,16 @@ export function CsvBlock({ block }: { block: Block }) {
   const style = block.args?.style ?? "table";
 
   const { head, rows } = useMemo(() => {
-    const parsed = parseCsv(raw);
+    const parsed = parseCsv(raw, ",");
     if (parsed.length === 0) return { head: [], rows: [] };
     return { head: parsed[0], rows: parsed.slice(1) };
   }, [raw]);
 
   if (rows.length === 0) {
+    const name = (block.data?.ref ?? dataRef(block.args))?.split("/").pop();
     return (
-      <div style={{ color: look.muted, fontSize: "1.4cqw", padding: "2cqw", textAlign: "center" }}>
-        No CSV data
+      <div style={surface(look.card, { padding: "4cqw 2cqw", borderRadius: look.r, color: look.muted, fontSize: "1.4cqw", textAlign: "center" })}>
+        {!name ? "No CSV data" : block.data?.state === "missing" ? `Can’t find ${name}` : block.data?.state === "ready" ? `${name} has no rows` : block.data ? `Loading ${name}…` : name}
       </div>
     );
   }

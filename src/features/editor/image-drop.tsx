@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
 import { useAddImages, type ImageTarget } from "@/hooks/use-add-images";
+import { useAddData } from "@/hooks/use-add-data";
+import { dataFilesIn } from "@/lib/data-file";
 import { imagesIn } from "@/lib/image-file";
 import { useEditor } from "@/stores/editor";
 import { isPresentation, startImport } from "@/stores/import";
@@ -35,12 +37,13 @@ function hoverAt(el: Element, y: number, root: HTMLElement, current: number): Ho
   return { target: { slide: current }, box: shown.getBoundingClientRect() };
 }
 
-/** Paste or drop images, or paste cells of a spreadsheet, anywhere in the studio: onto a slide, or into the Markdown. */
+/** Paste or drop images and .csv files, or paste cells of a spreadsheet, anywhere in the studio: onto a slide, or into the Markdown. */
 export function ImageDrop({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<Hover | null>(null);
   const { current, deck } = useDeck();
   const add = useAddImages();
+  const addData = useAddData();
   const pasteTable = usePasteTable();
   const hasSlides = deck.slides.length > 0;
 
@@ -57,12 +60,15 @@ export function ImageDrop({ children }: { children: ReactNode }) {
       if (!nowhere && !root.current.contains(el)) return;
       // Before the images: Excel adds a picture of the cells.
       if (pasteTable(e, el)) return;
-      if (!files.length) return;
+      const data = dataFilesIn(e.clipboardData);
+      if (!files.length && !data.length) return;
       if (!source && el.closest("input, textarea, [contenteditable=true]")) return;
       // Spreadsheets and word processors add a picture of copied text; in the Markdown the text is wanted.
-      if (source && e.clipboardData?.getData("text/plain").trim()) return;
+      if (!data.length && source && e.clipboardData?.getData("text/plain").trim()) return;
       e.preventDefault();
-      void add(files, source || !hasSlides ? { line: useEditor.getState().curLine } : { slide: current });
+      const target = source || !hasSlides ? { line: useEditor.getState().curLine } : { slide: current };
+      if (data.length) void addData(data, target);
+      else void add(files, target);
     };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("paste", onPaste);
@@ -70,7 +76,7 @@ export function ImageDrop({ children }: { children: ReactNode }) {
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("paste", onPaste);
     };
-  }, [add, pasteTable, current, hasSlides]);
+  }, [add, addData, pasteTable, current, hasSlides]);
 
   const at = (e: React.DragEvent) => hoverAt(e.target as Element, e.clientY, root.current!, current);
   const carriesFiles = (e: React.DragEvent) => e.dataTransfer.types.includes("Files");
@@ -92,11 +98,13 @@ export function ImageDrop({ children }: { children: ReactNode }) {
         const { target } = at(e);
         setHover(null);
         const files = imagesIn(e.dataTransfer);
+        const data = dataFilesIn(e.dataTransfer);
+        if (data.length) void addData(data, target);
         if (files.length) void add(files, target);
-        else {
+        else if (!data.length) {
           const deck = useRepoHost.getState().host && [...e.dataTransfer.files].find(isPresentation);
           if (deck) startImport(deck);
-          else toast.error("Only images can be dropped here");
+          else toast.error("Only images and .csv files can be dropped here");
         }
       }}
     >

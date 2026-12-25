@@ -25,6 +25,7 @@ import { findChosen, rowCount, type Target } from "./chosen";
 import { CardHandle, ColumnHandles, ImageHandle } from "./handles";
 import { format } from "./inline-text";
 import { SourceBox } from "./source-box";
+import { DataTools } from "./data-tools";
 import { choose, isRich } from "./typing";
 import { findPlaces, usePlace } from "./use-place";
 
@@ -247,6 +248,7 @@ function BlockTools({ at, source }: { at: Target; source: boolean }) {
   return (
     <>
       {table ? <TableTools at={at} /> : rows && at.row !== undefined && at.row >= 0 && b.type !== "chart" ? <CardTools at={at} /> : rows && b.type !== "chart" ? <Tool icon="plus" text={`Add ${NAMES[b.type] ?? "row"}`} label={`Add a ${NAMES[b.type] ?? "row"}`} onClick={() => a.addRow(b, rowCount(b) - 1)} /> : null}
+      {b.data && <DataTools block={b} className={BTN} />}
       {direct && <Tool icon="pencil-simple" text="Edit" label="Edit the content" on={source} onClick={toggle} />}
       {b.type === "image" && <Tool icon="image" text="Image" label="Choose, crop and frame the image" onClick={() => useEditor.getState().set({ pick: whole })} />}
       {(table || rows || direct) && <Line />}

@@ -237,6 +237,7 @@ export function suggest(lines: string[], line: number, col: number, options: Opt
     const type = m[1].toLowerCase();
     const options: Entry[] = [
       { label: "style=", insert: `style=\${1|${BLOCK_VARIANTS[type].join(",")}|}`, kind: "key", detail: BLOCK_VARIANTS[type].slice(0, 4).join(", ") },
+      ...(type === "csv" ? [{ label: "file=", insert: "file=${1:../data/sales.csv}", kind: "key" as const, detail: "Read the rows from a file" }, { label: "last=", insert: "last=${1:12}", kind: "key" as const, detail: "Only the last rows" }, { label: "first=", insert: "first=${1:10}", kind: "key" as const, detail: "Only the first rows" }] : []),
       ...(/^(cards|stats)$/.test(type) ? [{ label: "cols=", insert: "cols=${1|2,3,4|}", kind: "key" as const, detail: "How many beside each other" }] : []),
       ...(/^(anim|animation|motion)$/.test(type) ? [{ label: "template=", insert: `template=\${1|${ANIM_TEMPLATES.join(",")}|}`, kind: "key" as const, detail: "Ready-made look" }, { label: "speed=", insert: "speed=${1|slow,normal,fast|}", kind: "key" as const, detail: "How fast it moves" }] : []),
     ];

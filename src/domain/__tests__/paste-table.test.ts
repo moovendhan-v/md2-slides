@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadNodeEngine } from "@/engine/node";
-import { fillTable, gridChart, gridMarkdown, limit, pasteGrid, readTsv, square, tidy, toNumber, tsvGrid } from "@/domain/source/paste-table";
+import { toNumber } from "@/domain/deck/csv";
+import { fillTable, gridChart, gridMarkdown, limit, pasteGrid, readTsv, square, tidy, tsvGrid } from "@/domain/source/paste-table";
 
 const engine = loadNodeEngine(() => readFileSync(join(process.cwd(), "public/wasm/slide_engine_bg.wasm")));
 const blocks = (src: string) => engine.parse(src).slides.flatMap((s) => s.groups.flat());

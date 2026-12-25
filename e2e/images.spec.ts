@@ -47,7 +47,7 @@ test("other files are turned down without leaving the page", async ({ page, gith
   void github;
   await openDeck(page, "decks/plan.md");
   expect(await give(page, "[data-slide-drop] [data-slide-frame]", "drop", "report.pdf")).toBe(true);
-  await expect(page.getByText("Only images can be dropped here")).toBeVisible();
+  await expect(page.getByText("Only images and .csv files can be dropped here")).toBeVisible();
 });
 
 test("a picture stays inside its slide, also after more edits", async ({ page, github }) => {

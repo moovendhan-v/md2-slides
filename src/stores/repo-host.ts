@@ -11,4 +11,8 @@ export interface RepoHost {
   readText: (key: string) => Promise<string | null>;
 }
 
-export const useRepoHost = create<{ host: RepoHost | null }>(() => ({ host: null }));
+/** Loads a file with data into the workspace, from the first of the paths that has it. Tells whether there was one; never rejects. */
+export type LoadData = (repo: string, candidates: string[]) => Promise<boolean>;
+
+/** `loadData` is apart from the rest: VS Code reads data from its folder, but has no repository to store in. */
+export const useRepoHost = create<{ host: RepoHost | null; loadData: LoadData | null }>(() => ({ host: null, loadData: null }));

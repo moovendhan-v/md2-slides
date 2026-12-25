@@ -31,7 +31,7 @@ Powered by a high-performance **Rust / Wasm engine**, md2slides gives you live t
 * 🪄 **Suggestions while typing**: A few loose letters are enough (`tmln` → timeline, `API -> postg` → PostgreSQL). Type `/` or `:::` to instantly insert animated blocks, CSV tables, cards, flow diagrams, or counters with live snippet tab stops.
 * 🎨 **IntelliSense for `style=` & `template=`**: Full autocompletion with inline documentation for all block styles (`glass`, `typewriter`, `pipeline`, `neon`, `gradient`).
 * 🎬 **Built-In Tailwind Animation Blocks (`:::anim`)**: Typewriter, shimmer, gradient text, float, bounce, pulse, stagger, and custom Tailwind CSS classes.
-* 📊 **CSV to Interactive Tables & Charts (`:::csv`)**: Embed raw CSV and render them as modern data tables, bar charts, or column charts.
+* 📊 **CSV to Interactive Tables & Charts (`:::csv`)**: Embed raw CSV, or read it from a file of your folder (`file=../data/sales.csv`), as tables, bar, column or line charts that follow the file.
 * 🔢 **Live Metric Counters & Math (`:::counter`, `:::math`)**: Animated KPI counters and LaTeX equations via KaTeX.
 * 🛠️ **Architecture & Flow Diagrams (`:::flow`)**: Step pipelines, tech stacks, cycles, and pyramids with Phosphor icons.
 * 🎭 **Presenter Mode**: Fullscreen slides with speaker notes, slide timer, laser pointer, live pen drawing, and slide overview grid.
@@ -131,7 +131,7 @@ note: Thanks for checking out my work. Let's connect!
 | Block | Syntax & Example | Supported Styles |
 | :--- | :--- | :--- |
 | **Animation** | `:::anim style=typewriter speed=fast`<br>`Your animated text here`<br>`:::` | `typewriter`, `shimmer`, `glow`, `stagger`, `gradient`, `float`, `pulse`, `wave`, `flip`, `bounce` |
-| **CSV & Charts** | `:::csv style=column`<br>`Quarter,Revenue,Costs`<br>`Q1,1.2,0.8`<br>`:::` | `table`, `column`, `bar`, `line` |
+| **CSV & Charts** | `:::csv style=column`<br>`Quarter,Revenue,Costs`<br>`Q1,1.2,0.8`<br>`:::`<br>or `:::csv style=line file=../data/sales.csv last=12` | `table`, `column`, `bar`, `line` |
 | **Feature Cards** | `:::cards style=glass cols=3`<br>`- rocket \| Fast \| 10x performance`<br>`:::` | `grid`, `glass`, `outline`, `numbered`, `iconLeft`, `accent`, `quote`, `quoteLines` |
 | **Flow & Pipeline** | `:::flow style=pipeline`<br>`- rocket \| Step 1 \| Initial setup`<br>`:::` | `pipeline`, `steps`, `stack`, `hub`, `cycle`, `funnel`, `pyramid` |
 | **Counters** | `:::counter style=up`<br>`99.98% \| Uptime \| Global SLA`<br>`:::` | `up`, `flip` |

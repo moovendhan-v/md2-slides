@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { BLOCK_SNIPPETS } from "@/data";
+import { fillData } from "@/domain/deck/csv";
 import { thumbLook } from "@/domain/deck/look";
 import { searchSnippets } from "@/domain/deck/snippet-search";
 import { useDeck } from "@/app-shell/deck-context";
@@ -39,7 +40,7 @@ export function InsertMenu() {
   }, [matches, query]);
   const order = groups.flatMap((g) => g.items.map((it) => it.i));
   const snip = BLOCK_SNIPPETS[snipHover] ?? BLOCK_SNIPPETS[0];
-  const preview = useMemo(() => engine.parse(`# ${snip.label}\n${snip.md}`).slides[0], [engine, snip]);
+  const preview = useMemo(() => fillData(engine.parse(`# ${snip.label}\n${snip.md}`), "", () => "Quarter,Revenue,Costs\nQ1,12,8\nQ2,18,9\nQ3,24,11\nQ4,31,13").slides[0], [engine, snip]);
   if (!insertOpen) return null;
   const close = () => {
     setQuery("");

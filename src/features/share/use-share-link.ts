@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { useDeck } from "@/app-shell/deck-context";
 import { assetCandidates } from "@/domain/deck/assets";
+import { dataUses } from "@/domain/deck/csv";
 import { resolveRelative } from "@/domain/deck/queries";
 import { encodeShare, linkHealth } from "@/domain/share/codec";
-import { collectAssets, collectImports, expiresAt, relativeImages, type SharePayload } from "@/domain/share/payload";
+import { collectAssets, collectDataFiles, collectImports, expiresAt, relativeImages, type SharePayload } from "@/domain/share/payload";
 import type { ShareSettings } from "@/stores/session";
 import { useRepoHost } from "@/stores/repo-host";
 import { fileKey, useWorkspace } from "@/stores/workspace";
@@ -32,15 +33,22 @@ export async function loadDeckImages(deck: { src: string; path: string; repo: st
   );
 }
 
+/** Load the files its charts are made from. */
+async function loadDeckData(deck: { src: string; path: string; repo: string }) {
+  const load = useRepoHost.getState().loadData;
+  if (load) await Promise.all(dataUses(deck.src, deck.path).map((u) => load(deck.repo, u.candidates)));
+}
+
 /** Build the payload for the active deck, with the files and images it uses. */
 export async function buildPayload(deck: { src: string; path: string; repo: string }, s: ShareSettings, now = Date.now()): Promise<SharePayload> {
-  await loadDeckImages(deck);
+  await Promise.all([loadDeckImages(deck), loadDeckData(deck)]);
   const files = useWorkspace.getState().files;
   const imports = collectImports(
     deck.src,
     (ref, kind) => (kind === "src" ? resolveRelative(deck.path, ref) : ref.replace(/^\.?\//, "")),
     (p) => files[fileKey(deck.repo, p)],
   );
+  Object.assign(imports, collectDataFiles(deck.src, deck.path, imports, (p) => files[fileKey(deck.repo, p)]));
   const assets = collectAssets(
     deck.src,
     deck.path,

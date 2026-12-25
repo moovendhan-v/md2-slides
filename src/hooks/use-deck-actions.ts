@@ -13,7 +13,7 @@ import { authored, canSeparate, movePage, separatePages } from "@/domain/source/
 import { transformBlock } from "@/domain/source/transform";
 import { paginate } from "@/domain/deck/paginate";
 import { useEngine } from "@/engine/provider";
-import { readFrom, useDeck } from "@/app-shell/deck-context";
+import { parseWithFiles, useDeck } from "@/app-shell/deck-context";
 import { useEditor } from "@/stores/editor";
 import { usePresent } from "@/stores/present";
 import { useUi } from "@/stores/ui";
@@ -57,7 +57,7 @@ export function useDeckActions() {
     /** Display index (parts included) → authored slide index. */
     const srcIndex = (i: number) => active.deck.slides[i]?.sourceIndex ?? i;
     /** Lay a changed text out as pages, to see whether they still fit. */
-    const show = (text: string) => paginate(engine.parse(text, readFrom(active.repo)), active.options);
+    const show = (text: string) => paginate(parseWithFiles(engine, text, active.repo, active.path), active.options);
     const focus = (line: number) => setTimeout(() => editor().jumpTo(line), 30);
 
     return {
