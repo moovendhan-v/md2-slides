@@ -11,7 +11,7 @@ A deck is one `.md` file. Slides are separated by `---`. The md2slides tools che
 
 1. Work out what the deck is for, who will see it and how long it should be. If the user didn't say, assume 6 to 8 slides and tell them so; don't stop to ask.
 2. If the deck is about this project, read the files it is about first. Use only numbers and facts you found there or the user gave you. Where one is missing, write a clear placeholder such as `[revenue]` and list the placeholders at the end.
-3. Call `get_syntax` once. Call `list_blocks` or `list_templates` only when you want an example to start from.
+3. Call `get_syntax` once. Then call `search_library` with the topic: it lists the decks, layouts and blocks that fit. Read the one or two you want with `get_example`, and write your own content into them.
 4. Write the deck and save it with `create_deck`, in the folder where the project keeps its decks, or `decks/` if there is none.
 5. If problems are reported, fix them with `update_deck` until there are none.
 6. Call `preview_link` with the path unless the last result already had a link. Tell the user the file's path, the link, and anything they need to fill in.

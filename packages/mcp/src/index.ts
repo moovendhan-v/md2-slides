@@ -8,7 +8,10 @@ import snippets from "../../../src/data/snippets.json";
 import templates from "../../../src/data/templates.json";
 import community from "../../../src/data/community.generated.json";
 import spec from "../../../public/llms-full.txt";
-import { utcpConfig } from "../../../src/domain/utcp/manual";
+import codeTemplates from "../../../src/data/code-templates.json";
+import { createLibrary, example, libraryItems, LIBRARY_KINDS } from "../../../src/domain/search/library";
+import { syntaxFor } from "../../../src/domain/search/syntax";
+import { EXAMPLE_ABOUT, SEARCH_ABOUT, SEARCH_KIND, SEARCH_QUERY, TOPICS_ABOUT, utcpConfig } from "../../../src/domain/utcp/manual";
 import { loadNodeEngine } from "../../../src/engine/node";
 import { BRAND } from "../../../src/lib/brand";
 import { previewLink, readData, readDeck, validateDeck, writeDeck, type Context } from "./handlers";
@@ -77,13 +80,31 @@ const server = new McpServer(
   { name: "md2slides", version: VERSION },
   {
     instructions:
-      "md2slides turns Markdown files into slide decks. Before writing a deck, call get_syntax once. Write decks with create_deck (it validates with the md2slides engine and writes the .md into the user's workspace); fix any reported problems with update_deck. Share the returned preview link with the user.",
+      "md2slides turns Markdown files into slide decks. Before writing a deck, call get_syntax once, and search_library to find a deck, layout or block that fits the topic (get_example returns its Markdown). Write decks with create_deck (it validates with the md2slides engine and writes the .md into the user's workspace); fix any reported problems with update_deck. Share the returned preview link with the user.",
   },
 );
 
-server.registerTool("get_syntax", { title: "md2slides syntax", description: "The full md2slides Markdown specification (blocks, layouts, themes, diagrams, presenter features). Read before writing a deck." }, async () => ({
-  content: [{ type: "text", text: spec }],
+server.registerTool("get_syntax", { title: "md2slides syntax", description: "The full md2slides Markdown specification (blocks, layouts, themes, diagrams, presenter features). Read before writing a deck. With topics you get only those parts, which saves context.", inputSchema: { topics: z.string().optional().describe(TOPICS_ABOUT) } }, async ({ topics }) => ({
+  content: [{ type: "text", text: syntaxFor(spec, topics) }],
 }));
+
+const library = createLibrary(libraryItems({ templates: [...templates, ...community.templates], layouts: codeTemplates, blocks: snippets }));
+
+server.registerTool(
+  "search_library",
+  {
+    title: "Search decks, layouts and blocks",
+    description: SEARCH_ABOUT,
+    inputSchema: { query: z.string().describe(SEARCH_QUERY), kind: z.enum(LIBRARY_KINDS as [string, ...string[]]).optional().describe(SEARCH_KIND), limit: z.number().int().min(1).max(20).optional().describe("Default 5") },
+    annotations: { readOnlyHint: true },
+  },
+  async ({ query, kind, limit }) => json(library.search(query, { kind: kind as (typeof LIBRARY_KINDS)[number] | undefined, limit })),
+);
+
+server.registerTool("get_example", { title: "Get an example", description: EXAMPLE_ABOUT, inputSchema: { id: z.string().describe("An id from search_library") }, annotations: { readOnlyHint: true } }, async ({ id }) => {
+  const found = example(library, id);
+  return found ? json(found) : fail(new Error("There is no example with this id. Use search_library to find one."));
+});
 
 server.registerTool(
   "list_blocks",
@@ -94,11 +115,19 @@ server.registerTool(
   },
 );
 
-server.registerTool("list_templates", { title: "List templates", description: "Built-in and community deck templates (with author credit), including their Markdown." }, async () =>
-  json([
-    ...templates.map((t) => ({ id: t.id, name: t.name, category: t.cat, author: t.author, markdown: t.md })),
-    ...community.templates.map((t) => ({ id: t.id, name: t.name, category: t.cat, author: t.author, github: `https://github.com/${t.authorGithub}`, description: t.description, markdown: t.md })),
-  ]),
+server.registerTool(
+  "list_templates",
+  { title: "List templates", description: "Browse built-in and community templates by category, without their Markdown. To find one for a topic, use search_library.", inputSchema: { category: z.string().optional().describe("e.g. Developer or Business"), page: z.number().int().min(1).optional().describe("30 per page") } },
+  async ({ category, page = 1 }) => {
+    const all = [...templates.map((t) => ({ ...t, authorGithub: undefined })), ...community.templates].filter((t) => !category || t.cat.toLowerCase() === category.toLowerCase());
+    return json({
+      total: all.length,
+      page,
+      pages: Math.ceil(all.length / 30),
+      categories: [...new Set([...templates, ...community.templates].map((t) => t.cat))].sort(),
+      items: all.slice((page - 1) * 30, page * 30).map((t) => ({ id: t.id.replace(/^community-/, ""), name: t.name, category: t.cat, author: t.author, ...(t.authorGithub ? { github: `https://github.com/${t.authorGithub}` } : {}) })),
+    });
+  },
 );
 
 server.registerTool(

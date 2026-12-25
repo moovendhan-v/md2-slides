@@ -1,12 +1,10 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse } from "next/server";
 import { resolveAi, type AiClient } from "@/server/ai";
 import { AiRequestError, type ChatPrompt } from "@/server/ai/types";
 import { notify } from "@/server/notify";
 import { extractDeck } from "@/services/ai/extract-deck";
 import { clientIp, rateLimit } from "@/server/rate-limit";
+import { loadSpec } from "@/server/spec";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -22,23 +20,6 @@ interface Body {
 
 /** Output that does not parse into slides is retried once; other failures are returned as-is. */
 const ATTEMPTS = 2;
-
-let spec: string | null = null;
-/**
- * The syntax spec the model follows. On Cloudflare Workers there is no filesystem, so it comes
- * from the static-assets binding; on Node (dev, tests) it is read from disk.
- */
-async function loadSpec(origin: string) {
-  if (spec) return spec;
-  try {
-    const assets = (getCloudflareContext().env as { ASSETS?: { fetch: typeof fetch } }).ASSETS;
-    const res = await assets?.fetch(new URL("/llms-full.txt", origin));
-    if (res?.ok) return (spec = await res.text());
-  } catch {
-    // Not running on Workers.
-  }
-  return (spec = await fs.readFile(path.join(process.cwd(), "public", "llms-full.txt"), "utf8"));
-}
 
 /**
  * Cheap check that the model returned a deck: at least one slide title.
