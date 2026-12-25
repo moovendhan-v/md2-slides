@@ -1,4 +1,5 @@
 import type { Deck } from "@/engine/types";
+import { commentsAbove, withoutComments } from "./comments";
 
 /** Slide-level source edits. All functions are pure: (src, …) → new src. */
 
@@ -11,7 +12,7 @@ export function slideRange(src: string, deck: Deck, i: number) {
 
 export function duplicateSlide(src: string, deck: Deck, i: number): string {
   const { L, start, end } = slideRange(src, deck, i);
-  L.splice(end + 1, 0, "---", ...L.slice(start, end + 1));
+  L.splice(end + 1, 0, "---", ...withoutComments(L.slice(start, end + 1)));
   return L.join("\n");
 }
 
@@ -53,7 +54,10 @@ export function splitAtHeadings(src: string, deck: Deck, i: number): string {
   }
   const level = Math.min(...found.map((h) => h.level));
   const at = found.filter((h) => h.level === level).reverse();
-  for (const { line } of at) L.splice(line, 0, ...(L[line - 1].trim() ? [""] : []), "---", "");
+  for (const h of at) {
+    const line = Math.max(start, commentsAbove(L, h.line));
+    L.splice(line, 0, ...(L[line - 1]?.trim() ? [""] : []), "---", "");
+  }
   return at.length ? L.join("\n") : src;
 }
 

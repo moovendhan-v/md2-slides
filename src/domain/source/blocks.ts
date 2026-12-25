@@ -1,4 +1,5 @@
 import type { Block } from "@/engine/types";
+import { commentsAbove } from "./comments";
 import { segmentSlide, slideLines } from "./outline";
 
 /** Source rewrites for a single block, addressed by its start line. */
@@ -21,7 +22,9 @@ export function blockRange(src: string, b: Block): BlockRange {
 export function removeBlock(src: string, b: Block): string {
   const { start, end } = blockRange(src, b);
   const L = src.split("\n");
-  L.splice(start, end - start + 1);
+  // With the comments about it, or they would be about the next one.
+  const first = commentsAbove(L, start);
+  L.splice(first, end - first + 1);
   return L.join("\n");
 }
 

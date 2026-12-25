@@ -3,6 +3,7 @@ import { existsSync, readFileSync, watchFile, unwatchFile } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 import { exec } from "node:child_process";
+import { stripComments } from "../../../src/domain/source/comments";
 import { encodeShare } from "../../../src/domain/share/codec";
 import type { Context } from "./handlers";
 import { validateDeck } from "./handlers";
@@ -41,7 +42,7 @@ export async function startLocalSlideServer(ctx: Context, filePath: string, opts
     const name = filePath.split("/").pop()!.replace(/\.md$/, "") || "deck";
     const encoded = await encodeShare({
       v: 1,
-      md,
+      md: stripComments(md),
       path: filePath,
       name,
       created: Date.now(),

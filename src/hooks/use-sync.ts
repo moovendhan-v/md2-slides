@@ -71,7 +71,7 @@ export function useSync() {
       if (showToast && t) {
         if (result === "conflict")
           toast.warning("Synced. Your edits were kept, but this deck also changed on GitHub. Check the diff before you commit.", { id: t, duration: 10_000 });
-        else toast.success(result === "kept" ? "Synced. Your uncommitted edits were kept." : "Synced with GitHub", { id: t });
+        else toast.success(result === "merged" ? "Synced. Changes from GitHub were added to yours." : result === "kept" ? "Synced. Your uncommitted edits were kept." : "Synced with GitHub", { id: t });
       }
     } catch (err) {
       if (showToast && t) {

@@ -1,3 +1,5 @@
+import { execFile } from "node:child_process";
+import { userInfo } from "node:os";
 import * as vscode from "vscode";
 import type { EmbedSettings, HostMessage, WebviewMessage } from "../../src/embed/vscode/protocol";
 import { webviewHtml } from "./html";
@@ -8,6 +10,13 @@ export interface BindOptions {
 }
 
 const settings = (): EmbedSettings => ({ view: vscode.workspace.getConfiguration("slidewise").get("defaultView", "preview") });
+
+/** Who comments: the name on their Git commits, or on this computer. */
+const author = (folder: vscode.Uri | undefined) =>
+  new Promise<string>((done) => {
+    const cwd = folder?.scheme === "file" && vscode.workspace.isTrusted ? folder.fsPath : undefined;
+    execFile("git", ["config", "user.name"], { cwd, timeout: 2000 }, (_, out) => done(out?.trim() || userInfo().username));
+  }).catch(() => "me");
 
 /** Replace the whole document with `text` (no-op when unchanged). */
 async function applyText(document: vscode.TextDocument, text: string) {
@@ -98,10 +107,12 @@ export function bindWebview(webview: vscode.Webview, document: vscode.TextDocume
     watcher.onDidDelete(listed),
     webview.onDidReceiveMessage((m: WebviewMessage) => {
       if (m.type === "ready") {
-        send({ type: "init", text: document.getText(), fileName: vscode.workspace.asRelativePath(document.uri), settings: settings() });
-        send({ type: "cursor", line: cursor.line });
-        void listData();
-        for (const msg of opts.afterInit ?? []) send(msg);
+        void author(root).then((name) => {
+          send({ type: "init", text: document.getText(), fileName: vscode.workspace.asRelativePath(document.uri), settings: { ...settings(), author: name } });
+          send({ type: "cursor", line: cursor.line });
+          void listData();
+          for (const msg of opts.afterInit ?? []) send(msg);
+        });
       } else if (m.type === "edit") pending = pending.then(() => applyText(document, m.text));
       else if (m.type === "reveal") void reveal(document, m.line);
       else if (m.type === "readData") readData(m.path);

@@ -63,6 +63,7 @@ exports.run = async function run() {
   const last = (p) => sent.filter((m) => m.type === "data" && m.path === p).at(-1);
   say({ type: "ready" });
   await until(() => sent.some((m) => m.type === "dataFiles" && m.paths.includes("data/sales.csv")), "the list of .csv files");
+  assert.ok(sent.find((m) => m.type === "init").settings.author, "comments have a name");
   say({ type: "readData", path: "data/sales.csv" });
   await until(() => last("data/sales.csv")?.text?.startsWith("Month,Revenue"), "the contents of a .csv file");
   for (const p of ["data/none.csv", "demo.md", "../package.json", "../outside.csv"]) {

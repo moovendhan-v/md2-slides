@@ -5,6 +5,8 @@ import { DeckProvider, useDeck } from "@/app-shell/deck-context";
 import { Providers } from "@/app-shell/providers";
 import { BootScreen } from "@/components/shell/boot-screen";
 import { Icon } from "@/components/common/icon";
+import { CommentPins } from "@/features/comments/comment-pins";
+import { CommentsPanel } from "@/features/comments/comments-panel";
 import { CustomizePanel } from "@/features/customize/customize-panel";
 import { BlockPicker } from "@/features/editor/block-picker";
 import { BlocksView } from "@/features/editor/blocks/blocks-view";
@@ -51,6 +53,7 @@ function EmbedShell({ settings }: { settings: EmbedSettings }) {
   const narrow = useIsNarrow();
   const [view, setView] = useState(settings.view);
   const customOpen = useUi((s) => s.customOpen);
+  const commentsOpen = useUi((s) => s.commentsOpen);
   const presenting = usePresent((s) => s.active);
 
   useEffect(() => {
@@ -96,9 +99,11 @@ function EmbedShell({ settings }: { settings: EmbedSettings }) {
         )}
         {(view === "preview" || !narrow) && <PreviewPane />}
         {customOpen && <CustomizePanel overlay={narrow} />}
+        {commentsOpen && <CommentsPanel overlay={narrow} />}
       </div>
       <InsertMenu />
       <BlockPicker />
+      <CommentPins />
       <NewSlideDialog />
       {presenting && <Presenter onCheck={actions.toggleCheck} />}
     </div>

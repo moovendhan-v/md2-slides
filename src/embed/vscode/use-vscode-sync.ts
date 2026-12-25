@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useEditor } from "@/stores/editor";
+import { useComments } from "@/stores/comments";
 import { useRepoHost } from "@/stores/repo-host";
 import { fileKey, useWorkspace } from "@/stores/workspace";
 import { onHost, post } from "./bridge";
@@ -44,6 +45,7 @@ export function useVscodeSync(): EmbedSettings | null {
         key = fileKey("vscode", m.fileName);
         synced = m.text;
         useWorkspace.setState({ files: { [key]: m.text }, orig: { [key]: m.text }, paths: { vscode: [m.fileName] }, activeKey: key });
+        useComments.setState({ author: m.settings.author ?? null });
         setSettings(m.settings);
       } else if (m.type === "update" && key) {
         clearTimeout(timer);

@@ -7,6 +7,7 @@ import { ACCENTS, VARIANTS } from "@/domain/deck/constants";
 import { isQuote, quoteCells, rowCells, rowOptions } from "@/domain/deck/rows";
 import { hasRows } from "@/domain/source/rows";
 import { headSpot, titleSpot, writeSpot } from "@/domain/source/spots";
+import { startComment } from "@/features/comments/use-threads";
 import { useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
 import { IconPicker } from "@/components/common/icon-picker";
@@ -17,6 +18,7 @@ import { useDeckActions } from "@/hooks/use-deck-actions";
 import { isTyping } from "@/hooks/use-presenter-keys";
 import { portalRoot } from "@/lib/portal";
 import { cn } from "@/lib/utils";
+import { useComments } from "@/stores/comments";
 import { useEditor } from "@/stores/editor";
 import { useInline } from "@/stores/inline";
 import { useUi } from "@/stores/ui";
@@ -31,6 +33,9 @@ import { findPlaces, usePlace } from "./use-place";
 
 const BTN = "flex h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-1.5 text-[13px] whitespace-nowrap text-foreground/85 outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 data-[state=open]:bg-accent";
 const NAMES: Partial<Record<string, string>> = { cards: "card", stats: "number", list: "point", flow: "step", timeline: "date", gallery: "image", table: "row" };
+
+/** Blocks in a sentence, where their own name doesn't do. */
+const NOUNS: Partial<Record<string, string>> = { para: "text", csv: "chart", stats: "numbers" };
 
 function Tool({ icon, label, onClick, disabled, danger, on, text }: { icon: string; label: string; onClick: () => void; disabled?: boolean; danger?: boolean; on?: boolean; text?: string }) {
   return (
@@ -142,6 +147,7 @@ function TextTools({ at, part }: { at: Target; part: "title" | "kicker" | "body"
       )}
       <Tool icon={icon} label={`${tip} (this slide)`} onClick={() => setDirective("align", next, index)} />
       <Line />
+      <CommentTool at={at} />
       <Tool
         icon="trash" label="Delete this text" danger
         onClick={() => {
@@ -235,6 +241,15 @@ function TableTools({ at }: { at: Target }) {
 /** Blocks whose texts can't be clicked open on the slide. */
 const asText = (b: Block) => !hasRows(b) && !["heading", "para", "callout", "quote", "image"].includes(b.type) || b.type === "chart" || !!b.mermaid || !!b.arch;
 
+/** Say something about what is chosen: the block, or for a title the slide. */
+function CommentTool({ at }: { at: Target }) {
+  const { src } = useDeck();
+  if (!useComments((s) => s.author !== null) || at.slide.imported) return null;
+  const b = at.block && (at.block.source ?? at.block);
+  const slide = at.slide.startLine;
+  return <Tool icon="chat-circle-text" label="Comment" onClick={() => startComment(b ? { slide, target: b.line, raw: src.split("\n")[b.line], what: NOUNS[b.type] ?? b.type } : { slide })} />;
+}
+
 function BlockTools({ at, source }: { at: Target; source: boolean }) {
   const a = useBlockActions();
   const { editSource } = useStudioHost();
@@ -253,6 +268,7 @@ function BlockTools({ at, source }: { at: Target; source: boolean }) {
       {b.type === "image" && <Tool icon="image" text="Image" label="Choose, crop and frame the image" onClick={() => useEditor.getState().set({ pick: whole })} />}
       {(table || rows || direct) && <Line />}
       {styled && b.type !== "image" && <Tool icon="palette" text="Style" label="Other looks, and turning it into something else" onClick={() => useEditor.getState().set({ pick: whole })} />}
+      <CommentTool at={at} />
       <Menu icon="dots-three" label="More for this block">
         {rows && b.type !== "chart" && !table && <Item icon="plus" onClick={() => a.addRow(b, rowCount(b) - 1)}>Add {NAMES[b.type] ?? "row"} at the end</Item>}
         {b.type === "cards" && ["1", "2", "3", "4"].includes(whole.args?.cols ?? "") && <Item icon="columns" onClick={() => a.setCols(b, null)}>Columns by itself</Item>}

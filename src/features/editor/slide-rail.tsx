@@ -6,6 +6,8 @@ import { slideLabel } from "@/domain/deck/queries";
 import { useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
 import { SlideView } from "@/components/slide/slide-view";
+import { CommentCount } from "@/features/comments/comment-pins";
+import { useOpenCounts } from "@/features/comments/use-threads";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { useSlideUnits } from "@/hooks/use-slide-units";
 import { calm, useGlide } from "@/lib/motion";
@@ -20,6 +22,7 @@ export function SlideRail() {
   const { deck, look, current, options } = useDeck();
   const actions = useDeckActions();
   const units = useSlideUnits();
+  const comments = useOpenCounts();
   const openModal = useUi((s) => s.openModal);
   const pick = useEditor((s) => s.transitionPick);
   const lk = useMemo(() => thumbLook(look), [look]);
@@ -102,8 +105,9 @@ export function SlideRail() {
                       aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
                       className="group min-w-0 flex-1 cursor-[inherit] rounded-lg outline-none"
                     >
-                      <div className={cn("pointer-events-none rounded-lg ring-offset-2 ring-offset-background transition-shadow duration-200 group-focus-visible:ring-2 group-focus-visible:ring-ring", now ? "ring-2 ring-blue-500" : "ring-1 ring-border group-hover:ring-muted-foreground/60", held && "shadow-xl shadow-black/50")}>
+                      <div className={cn("pointer-events-none relative rounded-lg ring-offset-2 ring-offset-background transition-shadow duration-200 group-focus-visible:ring-2 group-focus-visible:ring-ring", now ? "ring-2 ring-blue-500" : "ring-1 ring-border group-hover:ring-muted-foreground/60", held && "shadow-xl shadow-black/50")}>
                         <SlideView slide={sl} index={i} total={deck.slides.length} look={lk} />
+                        <CommentCount n={comments.get(i)} />
                       </div>
                     </button>
                   </div>

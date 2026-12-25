@@ -1,7 +1,7 @@
 import { Icon } from "@/components/common/icon";
 
 const FEATURES: [string, string, string][] = [
-  ["git-branch", "GitHub is the database", "Open your repos, edit decks and push real commits or pull requests. No lock-in."],
+  ["git-branch", "GitHub is the database", "Open your repos, edit decks and push real commits or pull requests. Comment on slides with your team."],
   ["eye", "Live preview", "A Rust + WebAssembly engine re-renders every keystroke, with auto-split pages when a slide overflows."],
   ["squares-four", "Components view", "Every slide as cards you can drag. Moves rewrite the Markdown, so the file stays the source of truth."],
   ["microsoft-powerpoint-logo", "Bring your PowerPoint", "Drop in a .pptx and get a deck you can edit: titles, lists, tables, charts, pictures and notes."],

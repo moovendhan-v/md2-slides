@@ -116,6 +116,7 @@ export const SYNTAX: [string, string][] = [
   [":::counter style=flip", "Counter block — live animated metric counters (up | flip)"],
   ["fontScale / titleScale / bodyScale / codeScale", "Front-matter typography scale multipliers, e.g. fontScale: 1.1"],
   ["${var}", "Front-matter variable"],
+  ["<!-- @ana: Is this right? -->", "Comment for your team: about the block below it, or the slide. Never shown, nor in share links and exports"],
 
   ["Note:", "Speaker notes (rest of slide)"],
 ];

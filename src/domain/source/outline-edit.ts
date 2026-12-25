@@ -1,3 +1,4 @@
+import { isCommentSegment } from "./comments";
 import { parseOutline, segmentSlide, serializeOutline, type Outline, type OutlineSlide, type Segment } from "./outline";
 
 /**
@@ -48,10 +49,17 @@ export function moveSlideAt(src: string, from: number, to: number): { src: strin
   return { src: next, line: slide ? slide.line + Math.max(0, slide.lines.findIndex((l) => l.trim())) : from };
 }
 
-/** Keep speaker notes last: they swallow everything below them. */
+/** The first of the comments about component `i`, which stand above it. */
+function withComments(segs: Segment[], i: number) {
+  let k = i;
+  if (!isCommentSegment(segs[i])) while (isCommentSegment(segs[k - 1])) k--;
+  return k;
+}
+
+/** Keep speaker notes last: they swallow everything below them. And comments with what they are about. */
 function insertIndex(segs: Segment[], at: number) {
   const notes = segs.findIndex((s) => s.kind === "notes");
-  return notes < 0 ? Math.min(at, segs.length) : Math.min(at, notes);
+  return withComments(segs, notes < 0 ? Math.min(at, segs.length) : Math.min(at, notes));
 }
 
 /**
@@ -64,11 +72,13 @@ export function moveSegment(src: string, from: number, seg: number, to: number, 
     const a = o.slides[from]?.segments;
     const b = o.slides[to]?.segments;
     if (!a?.[seg] || !b) return false;
-    if (from === to && (at === seg || at === seg + 1)) return false;
-    const [moved] = a.splice(seg, 1);
-    const idx = from === to && at > seg ? at - 1 : at;
+    const first = withComments(a, seg);
+    if (from === to && at >= first && at <= seg + 1) return false;
+    const moved = a.splice(first, seg - first + 1);
+    const idx = from === to && at > seg ? at - moved.length : at;
     const segs = from === to ? a : b;
-    segs.splice(moved.kind === "notes" ? segs.length : insertIndex(segs, idx), 0, moved);
+    const notes = moved.at(-1)!.kind === "notes";
+    segs.splice(notes ? segs.length : insertIndex(segs, idx), 0, ...moved);
     o.slides[from] = build(a, leads(o, from));
     if (from !== to) o.slides[to] = build(b, leads(o, to));
   });
@@ -81,7 +91,10 @@ export function setSegmentText(src: string, i: number, seg: number, text: string
     if (!segs?.[seg]) return false;
     const body = text.replace(/^\n+|\n+$/g, "");
     if (body) segs.splice(seg, 1, ...segmentSlide(body.split("\n")));
-    else segs.splice(seg, 1);
+    else {
+      const first = withComments(segs, seg);
+      segs.splice(first, seg - first + 1);
+    }
     o.slides[i] = build(segs, leads(o, i));
   });
 }
