@@ -32,3 +32,16 @@ test("a diagram of md2arch goes onto a slide, and links back", async ({ page, gi
   await page.getByRole("button", { name: "Open the diagram in md2arch, in a new tab" }).click();
   await expect(page.locator("body")).toHaveAttribute("data-opened", "https://md2arch.cybertechmind.com/?repo=acme%2Fdecks&file=docs%2Farchitecture%2Fshop.md&branch=main&picture=shop.checkout.svg");
 });
+
+test("a link starts a new deck in a repository, with a diagram on it", async ({ page, github }) => {
+  github.files["docs/architecture/shop.md"] = "# Shop\n";
+  github.files["docs/architecture/shop.checkout.svg"] = DIAGRAM;
+  await page.addInitScript(() => localStorage.setItem("md2slides-prefs", JSON.stringify({ state: { selectedRepos: {} }, version: 1 })));
+  await page.goto("/app?repo=acme/decks&diagram=docs/architecture/shop.checkout.svg");
+  await expect(page.getByLabel("Deck Markdown")).toHaveValue(/title: Checkout\n---\n# Checkout\n\n!\[Checkout\]\(\.\.\/docs\/architecture\/shop\.checkout\.svg\)\{ar=4:3 w=\d+\}/);
+  await expect(page.locator("[data-slide-drop] [data-slide-frame] img").first()).toBeVisible();
+  await expect(page).toHaveURL(/\/app$/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.goto("/app?repo=acme/decks");
+  await expect(page.getByLabel("Deck Markdown")).toHaveValue(/# Untitled deck/);
+});

@@ -1,3 +1,5 @@
+import { relativeRef } from "./assets";
+
 /**
  * Diagrams of md2arch, the sister app. It keeps a workspace in one Markdown file (or an older `.arch`
  * file) with a picture of each page beside it: `shop.md` → `shop.checkout.svg`. A slide shows the
@@ -24,6 +26,9 @@ export const diagramsIn = (paths: readonly string[]): Diagram[] =>
     const words = PICTURE.exec(picture)![2].replace(/-/g, " ");
     return [{ picture, workspace, name: words[0].toUpperCase() + words.slice(1) }];
   });
+
+/** The picture as a deck names it. */
+export const diagramRef = (deckPath: string, d: Pick<Diagram, "picture">) => encodeURI(relativeRef(deckPath, d.picture)).replace(/[()]/g, (c) => (c === "(" ? "%28" : "%29"));
 
 /** md2arch beside this site: `arch.<suite>` under Md2Magic, on its own address otherwise. */
 export const archOrigin = (here: { protocol: string; host: string }) => (/^slides\./.test(here.host) ? `${here.protocol}//${here.host.replace(/^slides\./, "arch.")}` : "https://md2arch.cybertechmind.com");

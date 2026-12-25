@@ -8,8 +8,7 @@ import { useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { relativeRef } from "@/domain/deck/assets";
-import { archOrigin, diagramsIn, type Diagram } from "@/domain/deck/md2arch";
+import { archOrigin, diagramRef, diagramsIn, type Diagram } from "@/domain/deck/md2arch";
 import { addImageToSlide, imageSize } from "@/domain/source/directives";
 import { frontMatterEnd } from "@/domain/source/frontmatter";
 import { useBlockActions } from "@/hooks/use-block-actions";
@@ -55,7 +54,7 @@ function Diagrams({ onClose }: { onClose: () => void }) {
 
   const insert = (d: Diagram, { width, height }: { width: number; height: number }) => {
     const { curLine, insertInto, set } = useEditor.getState();
-    const image = { ref: encodeURI(relativeRef(path, d.picture)).replace(/[()]/g, (c) => (c === "(" ? "%28" : "%29")), size: imageSize(width, height), alt: d.name };
+    const image = { ref: diagramRef(path, d), size: imageSize(width, height), alt: d.name };
     const md = `![${image.alt}](${image.ref})${image.size}`;
     onClose();
     if (insertInto) {

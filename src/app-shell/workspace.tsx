@@ -35,7 +35,7 @@ import { useGlobalKeys } from "@/hooks/use-global-keys";
 import { useFileLink } from "@/hooks/use-file-link";
 import { useMeQuery, useReposQuery } from "@/hooks/use-queries";
 import { isSignedOut } from "@/services/git/github-provider";
-import { readFileLink } from "@/domain/file-link";
+import { readFileLink, readNewLink } from "@/domain/file-link";
 import { useComments } from "@/stores/comments";
 import { usePresent } from "@/stores/present";
 import { useUi, type View } from "@/stores/ui";
@@ -99,7 +99,7 @@ export function Workspace() {
     if (!repos.data) return;
     const ui = useUi.getState();
     // First visit: ask which repositories to use instead of loading everything. A link to a file chooses its own.
-    if (!selected.hasChosen && repos.data.length && !readFileLink(location.search)) ui.openModal("repos");
+    if (!selected.hasChosen && repos.data.length && !readFileLink(location.search) && !readNewLink(location.search)) ui.openModal("repos");
     else if (!ui.repoView || !selected.ids.includes(ui.repoView)) ui.set({ repoView: selected.ids[0] ?? null });
   }, [repos.data, selected.hasChosen, selected.ids]);
   if (repos.isPending) return <BootScreen label="Loading your GitHub repositories…" />;

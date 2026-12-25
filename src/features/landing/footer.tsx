@@ -9,6 +9,7 @@ export function LandingFooter() {
         <div className="flex flex-col gap-2">
           <Logo size={24} wordmark />
           <p className="text-xs text-zinc-500">{BRAND.tagline}</p>
+          <p className="text-xs text-zinc-500">Built by <a href={BRAND.author.url} className="text-zinc-300 underline underline-offset-2 hover:text-zinc-100">{BRAND.author.name}</a></p>
         </div>
         <div className="flex-1" />
         <div className="flex flex-wrap gap-5 text-[13px] text-zinc-400">
