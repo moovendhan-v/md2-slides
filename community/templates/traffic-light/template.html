@@ -1,0 +1,9 @@
+<div class="flex h-full items-center gap-14 px-14 py-9">
+  <div class="flex h-full w-[15.5rem] shrink-0 flex-col items-center justify-between rounded-[3rem] bg-[#09090b] p-6 ring-8 ring-[#3f3f46]"><span class="size-[11rem] rounded-full bg-[#ef4444] shadow-[0_0_3.5rem_#ef4444]"></span><span class="size-[11rem] rounded-full bg-[#facc15] shadow-[0_0_3.5rem_#facc15]"></span><span class="size-[11rem] rounded-full bg-[#22c55e] shadow-[0_0_3.5rem_#22c55e]"></span></div>
+  <div class="flex h-full min-w-0 flex-1 flex-col">
+    <div>{{#kicker}}<div class="text-xl font-semibold text-muted">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-[2.7rem] font-bold leading-tight tracking-tight">{{title}}</h2></div>
+    <div class="mt-5 flex min-h-0 flex-1 flex-col-reverse gap-4">
+      {{#items}}<div class="flex flex-1 flex-col justify-center rounded-2xl border-l-[.8rem] border-[#22c55e] bg-panel px-8 [&:nth-child(2)]:border-[#facc15] [&:nth-child(3)]:border-[#ef4444]"><div class="text-[1.9rem] font-bold leading-tight">{{title}}</div><div class="mt-1 text-xl leading-snug text-muted">{{text}}</div></div>{{/items}}
+    </div>
+  </div>
+</div>

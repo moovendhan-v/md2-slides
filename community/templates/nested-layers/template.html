@@ -1,0 +1,10 @@
+<div class="flex h-full items-center gap-12 p-11">
+  <div class="flex w-[23rem] shrink-0 flex-col gap-6">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head text-[3.3rem] font-bold leading-[1.06] tracking-tight">{{title}}</h2>{{#body}}<p class="text-2xl leading-relaxed text-muted">{{body}}</p>{{/body}}</div>
+  <div class="relative h-full flex-1">
+    {{#items}}
+    <div class="absolute rounded-[1.8rem] border-[.2rem] border-accent bg-accent/15 px-7 py-5 [&:nth-child(1)]:inset-0 [&:nth-child(2)]:bottom-6 [&:nth-child(2)]:left-9 [&:nth-child(2)]:right-6 [&:nth-child(2)]:top-[7rem] [&:nth-child(3)]:bottom-12 [&:nth-child(3)]:left-[4.5rem] [&:nth-child(3)]:right-12 [&:nth-child(3)]:top-[14rem] [&:nth-child(4)]:bottom-[4.5rem] [&:nth-child(4)]:left-[6.75rem] [&:nth-child(4)]:right-[4.5rem] [&:nth-child(4)]:top-[21rem] [&:nth-child(4)]:flex [&:nth-child(4)]:flex-col [&:nth-child(4)]:justify-center [&:nth-child(4)]:bg-accent [&:nth-child(4)]:text-bg">
+      <div class="text-[1.7rem] font-bold leading-tight">{{title}}</div><div class="mt-1 text-xl leading-snug opacity-80">{{text}}</div>
+    </div>
+    {{/items}}
+  </div>
+</div>

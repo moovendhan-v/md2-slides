@@ -1,0 +1,15 @@
+{
+  "name": "Text is not bytes",
+  "description": "Letters, code points and bytes, with an emoji that counts as five. For everyone who has seen Ã© on a page.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#f9a8d4",
+    "headingFont": "Rubik",
+    "nums": false
+  }
+}

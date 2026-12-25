@@ -1,0 +1,10 @@
+<div class="flex h-full items-center justify-center bg-[#0f766e] p-12">
+  <div class="relative flex h-full w-full -rotate-1 bg-[#fdf6e3] p-10 text-[#3b2f22] shadow-2xl">
+    <div class="flex min-w-0 flex-1 flex-col pr-10"><h2 class="font-head text-[3.1rem] font-bold leading-tight tracking-tight">{{title}}</h2>{{#body}}<p class="font-head mt-6 text-[1.9rem] italic leading-[1.55]">{{body}}</p>{{/body}}{{#kicker}}<div class="mt-auto text-xl text-[#7c6a50]">{{kicker}}</div>{{/kicker}}</div>
+    <div class="relative flex w-[29rem] shrink-0 flex-col border-l-[3px] border-[#c9b68e] pl-10">
+      <div class="ml-auto flex h-[12rem] w-[10rem] rotate-2 items-stretch border-[.45rem] border-dotted border-[#fdf6e3] bg-accent p-2 outline outline-2 outline-[#d9c9a3]">{{#image}}<img src="{{image}}" alt="" class="h-full w-full object-cover">{{/image}}{{^image}}<svg viewBox="0 0 30 38" class="h-full w-full" aria-hidden="true"><rect width="30" height="38" fill="#fecdd3"></rect><circle cx="21" cy="10" r="5" fill="#fbbf24"></circle><path d="M0 30 L9 17 L15 25 L20 19 L30 31 V38 H0Z" fill="#9f1239"></path></svg>{{/image}}</div>
+      <svg class="absolute right-[7.5rem] top-6 h-[9rem] w-[17rem]" viewBox="0 0 68 36" fill="none" stroke="#3b2f22" stroke-width=".7" opacity=".55" aria-hidden="true"><circle cx="20" cy="18" r="15"></circle><circle cx="20" cy="18" r="10"></circle><path d="M36 9 Q43 5 50 9 T66 9 M36 16 Q43 12 50 16 T66 16 M36 23 Q43 19 50 23 T66 23"></path></svg>
+      <div class="mt-auto flex flex-col gap-3">{{#items}}<div class="border-b-2 border-[#c9b68e] pb-2"><span class="mr-3 text-lg text-[#7c6a50]">{{title}}</span><span class="font-head text-[1.7rem] italic">{{text}}</span></div>{{/items}}</div>
+    </div>
+  </div>
+</div>

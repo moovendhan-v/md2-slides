@@ -1,0 +1,16 @@
+{
+  "name": "Time zones for developers",
+  "description": "A meeting that moves, a night with 23 hours, and four rules for storing time that save you from most of the trouble.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#4f46e5",
+    "headingFont": "Lexend",
+    "nums": false
+  }
+}

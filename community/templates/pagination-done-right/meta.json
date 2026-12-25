@@ -1,0 +1,15 @@
+{
+  "name": "Page by page: pagination",
+  "description": "Page numbers or “after this one”? Why page 5,000 is slow, why rows appear twice, and an API that avoids both.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#2dd4bf",
+    "headingFont": "Public Sans",
+    "nums": false
+  }
+}

@@ -242,6 +242,29 @@
       "slides": 6
     },
     {
+      "id": "community-bingo-card",
+      "name": "Bingo card",
+      "description": "A game for a long meeting or a talk: sixteen squares to cross off. Rows are the squares; those with the icon check are already crossed.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center gap-12 bg-accent px-12 py-9 text-white\">\n  <div class=\"flex w-[22rem] shrink-0 flex-col gap-6\">{{#kicker}}<div class=\"text-2xl font-medium\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head text-[4.6rem] font-black leading-[.95] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"text-2xl leading-snug\">{{body}}</p>{{/body}}</div>\n  <div class=\"grid h-full flex-1 auto-rows-fr grid-cols-4 gap-2.5 rounded-3xl bg-[#1f1235] p-4\">\n    {{#items}}<div class=\"relative flex items-center justify-center rounded-xl bg-white p-3 text-center text-[1.3rem] font-semibold leading-tight text-[#1f1235] has-[.ph-check]:bg-[#fbcfe8]\"><i class=\"ph {{icon}} absolute hidden size-[6.2rem] items-center justify-center rounded-full border-[.6rem] border-accent opacity-60 [&.ph-check]:flex [&.ph-check]:before:hidden\"></i><span class=\"relative\">{{title}}</span></div>{{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "bingo-card",
+        "name": "Bingo card",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A game for a long meeting or a talk: sixteen squares to cross off. Rows are the squares; those with the icon check are already crossed."
+      }
+    },
+    {
       "id": "community-blame-view",
       "name": "Who wrote this line?",
       "description": "Code next to who wrote each line and why, like the blame view of an editor. Rows are the reason and the line of code. Up to eight.",
@@ -610,6 +633,15 @@
       "slides": 7
     },
     {
+      "id": "community-closures-by-example",
+      "name": "Closures by example",
+      "description": "What a function remembers, shown with a counter, a famous puzzle, and two uses you already know without the name.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
       "id": "community-cloud-cost-breakdown",
       "name": "Cloud cost breakdown",
       "description": "Monthly spend as one stacked bar with a legend. Service in the first cell, its share in percent in the second.",
@@ -806,6 +838,29 @@
       }
     },
     {
+      "id": "community-commit-graph",
+      "name": "Commit graph with a side branch",
+      "description": "A branch leaves main and comes back, drawn as big dots and lines. Exactly six rows, oldest first: two on main, two on the branch, the merge, and what came after.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden\">\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" fill=\"none\" stroke-width=\".7\" stroke-linecap=\"round\" aria-hidden=\"true\">\n    <path d=\"M-2 31 H82\" stroke=\"var(--accent)\"></path><path d=\"M19 31 C24 31 23 18.5 29 18.5 H46 C52 18.5 51 31 57 31\" stroke=\"#f472b6\"></path>\n  </svg>\n  <div class=\"absolute left-12 top-10 max-w-[62rem]\">{{#kicker}}<div class=\"font-mono text-xl text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2></div>\n  <div>\n    {{#items}}\n    <div class=\"group absolute w-0 [&:nth-child(1)]:left-[6rem] [&:nth-child(1)]:top-[31rem] [&:nth-child(2)]:left-[19rem] [&:nth-child(2)]:top-[31rem] [&:nth-child(3)]:left-[31rem] [&:nth-child(3)]:top-[18.5rem] [&:nth-child(4)]:left-[45rem] [&:nth-child(4)]:top-[18.5rem] [&:nth-child(5)]:left-[57rem] [&:nth-child(5)]:top-[31rem] [&:nth-child(6)]:left-[71rem] [&:nth-child(6)]:top-[31rem]\">\n      <div class=\"absolute -left-5 -top-5 size-10 rounded-full border-[.55rem] border-accent bg-bg group-[:nth-child(3)]:border-[#f472b6] group-[:nth-child(4)]:border-[#f472b6] group-[:nth-child(5)]:bg-accent\"></div>\n      <div class=\"absolute -left-[5.8rem] top-9 w-[11.6rem] text-center\"><div class=\"text-xl font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-base leading-snug text-muted\">{{text}}</div></div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "commit-graph",
+        "name": "Commit graph with a side branch",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A branch leaves main and comes back, drawn as big dots and lines. Exactly six rows, oldest first: two on main, two on the branch, the merge, and what came after."
+      }
+    },
+    {
       "id": "community-commit-log",
       "name": "Commit log",
       "description": "Changes as a git log with a branch line. Put the short hash in the first cell and the message in the second.",
@@ -850,6 +905,47 @@
         ],
         "description": "A big closing line with contact details as icon rows."
       }
+    },
+    {
+      "id": "community-conveyor-belt",
+      "name": "Conveyor belt",
+      "description": "Boxes on a belt that pass one station after another. Four or five rows: an icon, the station, and what it does to the box.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#e7e5e4] text-[#1c1917]\">\n  <div class=\"absolute left-12 right-12 top-10\">{{#kicker}}<div class=\"text-xl font-semibold text-[#b45309]\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2></div>\n  <div class=\"absolute inset-x-0 bottom-[7.5rem] h-14 bg-[#1c1917] bg-[repeating-linear-gradient(115deg,#1c1917_0_2rem,#44403c_2rem_2.4rem)]\"></div>\n  <svg class=\"absolute inset-x-0 bottom-[4.4rem] h-[3.4rem] w-full\" viewBox=\"0 0 160 6.8\" aria-hidden=\"true\"><g fill=\"#78716c\" stroke=\"#1c1917\" stroke-width=\".8\"><circle cx=\"8\" cy=\"3.4\" r=\"2.8\"></circle><circle cx=\"26\" cy=\"3.4\" r=\"2.8\"></circle><circle cx=\"44\" cy=\"3.4\" r=\"2.8\"></circle><circle cx=\"62\" cy=\"3.4\" r=\"2.8\"></circle><circle cx=\"80\" cy=\"3.4\" r=\"2.8\"></circle><circle cx=\"98\" cy=\"3.4\" r=\"2.8\"></circle><circle cx=\"116\" cy=\"3.4\" r=\"2.8\"></circle><circle cx=\"134\" cy=\"3.4\" r=\"2.8\"></circle><circle cx=\"152\" cy=\"3.4\" r=\"2.8\"></circle></g></svg>\n  <div class=\"absolute inset-x-12 bottom-[11rem] top-[12rem] flex gap-6\">\n    {{#items}}\n    <div class=\"group flex flex-1 flex-col\">\n      <div class=\"flex-1 rounded-2xl bg-white p-5 shadow\"><div class=\"text-[1.5rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-2 text-lg leading-snug text-[#57534e]\">{{text}}</div></div>\n      <div class=\"mx-auto h-10 w-3 bg-[#78716c]\"></div>\n      <div class=\"relative mx-auto flex size-[8rem] items-center justify-center bg-[#d6a15c] text-6xl shadow-[inset_0_-1rem_0_rgba(120,70,20,.25)] group-last:bg-accent\"><span class=\"absolute inset-x-0 top-5 h-3 bg-[#f3d5a5]/70\"></span><i class=\"ph {{icon}} relative mt-5\"></i></div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "conveyor-belt",
+        "name": "Conveyor belt",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Boxes on a belt that pass one station after another. Four or five rows: an icon, the station, and what it does to the box."
+      }
+    },
+    {
+      "id": "community-cors-explained",
+      "name": "CORS, finally explained",
+      "description": "What the red error in the console protects, who sets the rule, why it works in the terminal, and how to fix it on the right side.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-css-grid-or-flex",
+      "name": "CSS: grid or flexbox?",
+      "description": "One question decides it. With small examples to try, the two lines worth knowing by heart, and the mistakes everybody makes once.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
     },
     {
       "id": "community-customer-journey",
@@ -1702,6 +1798,29 @@
       }
     },
     {
+      "id": "community-jigsaw-four",
+      "name": "Four jigsaw pieces",
+      "description": "Four parts that only make sense together, as a finished puzzle. Exactly four rows: an icon, the part, and what it brings.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center gap-14 p-10\">\n  <div class=\"flex flex-1 flex-col gap-6\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head text-[3.5rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"text-2xl leading-relaxed text-muted\">{{body}}</p>{{/body}}</div>\n  <div class=\"relative h-[37rem] w-[46rem] shrink-0\">\n    <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 92 74\" stroke=\"var(--bg)\" stroke-width=\".9\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <path d=\"M1 1 H46 V14 C46 14 54 11 54 18.5 C54 26 46 23 46 23 V37 H28 C28 37 31 45 23.5 45 C16 45 19 37 19 37 H1Z\" fill=\"#2563eb\"></path>\n      <path d=\"M46 1 H91 V37 H73 C73 37 76 29 68.5 29 C61 29 64 37 64 37 H46 V23 C46 23 54 26 54 18.5 C54 11 46 14 46 14Z\" fill=\"#db2777\"></path>\n      <path d=\"M1 37 H19 C19 37 16 45 23.5 45 C31 45 28 37 28 37 H46 V51 C46 51 38 48 38 55.5 C38 63 46 60 46 60 V73 H1Z\" fill=\"#d97706\"></path>\n      <path d=\"M46 37 H64 C64 37 61 29 68.5 29 C76 29 73 37 73 37 H91 V73 H46 V60 C46 60 38 63 38 55.5 C38 48 46 51 46 51Z\" fill=\"#059669\"></path>\n    </svg>\n    {{#items}}<div class=\"absolute w-[17rem] text-white [&:nth-child(2)]:left-[2.4rem] [&:nth-child(2)]:top-[2.2rem] [&:nth-child(3)]:left-[28.2rem] [&:nth-child(3)]:top-[2.2rem] [&:nth-child(4)]:left-[2.4rem] [&:nth-child(4)]:top-[23.6rem] [&:nth-child(5)]:left-[25.8rem] [&:nth-child(5)]:top-[23.6rem]\"><i class=\"ph {{icon}} text-5xl\"></i><div class=\"mt-2 text-[1.7rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-lg leading-snug\">{{text}}</div></div>{{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "jigsaw-four",
+        "name": "Four jigsaw pieces",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Four parts that only make sense together, as a finished puzzle. Exactly four rows: an icon, the part, and what it brings."
+      }
+    },
+    {
       "id": "community-keyboard-shortcuts",
       "name": "Keyboard shortcuts",
       "description": "Shortcuts as key caps. Keys in the first cell (separate with +), action in the second.",
@@ -1867,6 +1986,15 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 6
+    },
+    {
+      "id": "community-logs-metrics-traces",
+      "name": "Logs, metrics, traces",
+      "description": "Three ways to see what a system does, which question each one answers, and one slow evening solved with all three.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
     },
     {
       "id": "community-make-it-fast",
@@ -2044,6 +2172,15 @@
       "slides": 6
     },
     {
+      "id": "community-money-in-code",
+      "name": "Handling money in code",
+      "description": "Why 0.1 + 0.2 is not 0.3, how to store an amount, how to split a bill fairly, and what to test before anyone pays.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
       "id": "community-monorepo-proposal",
       "name": "Monorepo proposal",
       "description": "Argue for (or against) one repository: today's pain, what changes, costs and a trial.",
@@ -2074,6 +2211,29 @@
           "items[title,text]"
         ],
         "description": "One thing on show: your picture (or the painting that comes with it) in a frame under a spotlight, with a small label beside it."
+      }
+    },
+    {
+      "id": "community-nested-layers",
+      "name": "Boxes inside boxes",
+      "description": "Four layers, one inside the other: scopes, networks, containers or levels of trust. Four rows, from the outside in.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center gap-12 p-11\">\n  <div class=\"flex w-[23rem] shrink-0 flex-col gap-6\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head text-[3.3rem] font-bold leading-[1.06] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"text-2xl leading-relaxed text-muted\">{{body}}</p>{{/body}}</div>\n  <div class=\"relative h-full flex-1\">\n    {{#items}}\n    <div class=\"absolute rounded-[1.8rem] border-[.2rem] border-accent bg-accent/15 px-7 py-5 [&:nth-child(1)]:inset-0 [&:nth-child(2)]:bottom-6 [&:nth-child(2)]:left-9 [&:nth-child(2)]:right-6 [&:nth-child(2)]:top-[7rem] [&:nth-child(3)]:bottom-12 [&:nth-child(3)]:left-[4.5rem] [&:nth-child(3)]:right-12 [&:nth-child(3)]:top-[14rem] [&:nth-child(4)]:bottom-[4.5rem] [&:nth-child(4)]:left-[6.75rem] [&:nth-child(4)]:right-[4.5rem] [&:nth-child(4)]:top-[21rem] [&:nth-child(4)]:flex [&:nth-child(4)]:flex-col [&:nth-child(4)]:justify-center [&:nth-child(4)]:bg-accent [&:nth-child(4)]:text-bg\">\n      <div class=\"text-[1.7rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-xl leading-snug opacity-80\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "nested-layers",
+        "name": "Boxes inside boxes",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Four layers, one inside the other: scopes, networks, containers or levels of trust. Four rows, from the outside in."
       }
     },
     {
@@ -2241,6 +2401,15 @@
       }
     },
     {
+      "id": "community-pagination-done-right",
+      "name": "Page by page: pagination",
+      "description": "Page numbers or “after this one”? Why page 5,000 is slow, why rows appear twice, and an API that avoids both.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
       "id": "community-passport-stamps",
       "name": "Passport stamps",
       "description": "What you reached so far, as stamps in a travel passport. Up to six rows: a place or milestone, and the date.",
@@ -2308,6 +2477,53 @@
           "items[icon,title,text]"
         ],
         "description": "An app screenshot in a phone frame with features on both sides. Put the screenshot in image. Four rows work best."
+      }
+    },
+    {
+      "id": "community-pointer-map",
+      "name": "Names and what they point to",
+      "description": "Variables on the left, the things in memory on the right, and arrows between. Four rows: a name and its value. The second and third names point to the same thing.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"relative h-full overflow-hidden\">\n  <div class=\"absolute left-12 top-10\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2></div>\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\".3\" aria-hidden=\"true\">\n    <path d=\"M24 15 H41 M24 22 C33 22 33 25.5 41 25.5 M24 29 C33 29 33 25.5 41 25.5 M24 36 H41\"></path>\n    <g fill=\"var(--accent)\" stroke=\"none\"><path d=\"M43 15 L40.6 14 V16Z\"></path><path d=\"M43 25.5 L40.6 24.5 V26.5Z\"></path><path d=\"M43 36 L40.6 35 V37Z\"></path><circle cx=\"24\" cy=\"15\" r=\".6\"></circle><circle cx=\"24\" cy=\"22\" r=\".6\"></circle><circle cx=\"24\" cy=\"29\" r=\".6\"></circle><circle cx=\"24\" cy=\"36\" r=\".6\"></circle></g>\n  </svg>\n  <div class=\"font-mono\">\n    {{#items}}\n    <div class=\"absolute inset-x-0 h-0 [&:nth-child(1)]:top-[15rem] [&:nth-child(2)]:top-[22rem] [&:nth-child(3)]:top-[29rem] [&:nth-child(4)]:top-[36rem]\">\n      <div class=\"absolute left-12 flex h-20 w-[19.5rem] -translate-y-1/2 items-center rounded-xl border-2 border-fg px-6 text-2xl font-bold\">{{title}}</div>\n      <div class=\"group/v absolute left-[44rem] flex min-h-20 w-[32rem] -translate-y-1/2 items-center rounded-xl bg-panel px-7 py-4 text-2xl [div:nth-child(2)>&]:top-[3.5rem] [div:nth-child(3)>&]:hidden\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n  {{#body}}<p class=\"absolute bottom-7 left-12 right-12 text-xl text-muted\">{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "pointer-map",
+        "name": "Names and what they point to",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Variables on the left, the things in memory on the right, and arrows between. Four rows: a name and its value. The second and third names point to the same thing."
+      }
+    },
+    {
+      "id": "community-postcard",
+      "name": "Postcard",
+      "description": "A message from somewhere: from production, from a customer, from the future. The body is the text; two or three rows are the address.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center justify-center bg-[#0f766e] p-12\">\n  <div class=\"relative flex h-full w-full -rotate-1 bg-[#fdf6e3] p-10 text-[#3b2f22] shadow-2xl\">\n    <div class=\"flex min-w-0 flex-1 flex-col pr-10\"><h2 class=\"font-head text-[3.1rem] font-bold leading-tight tracking-tight\">{{title}}</h2>{{#body}}<p class=\"font-head mt-6 text-[1.9rem] italic leading-[1.55]\">{{body}}</p>{{/body}}{{#kicker}}<div class=\"mt-auto text-xl text-[#7c6a50]\">{{kicker}}</div>{{/kicker}}</div>\n    <div class=\"relative flex w-[29rem] shrink-0 flex-col border-l-[3px] border-[#c9b68e] pl-10\">\n      <div class=\"ml-auto flex h-[12rem] w-[10rem] rotate-2 items-stretch border-[.45rem] border-dotted border-[#fdf6e3] bg-accent p-2 outline outline-2 outline-[#d9c9a3]\">{{#image}}<img src=\"{{image}}\" alt=\"\" class=\"h-full w-full object-cover\">{{/image}}{{^image}}<svg viewBox=\"0 0 30 38\" class=\"h-full w-full\" aria-hidden=\"true\"><rect width=\"30\" height=\"38\" fill=\"#fecdd3\"></rect><circle cx=\"21\" cy=\"10\" r=\"5\" fill=\"#fbbf24\"></circle><path d=\"M0 30 L9 17 L15 25 L20 19 L30 31 V38 H0Z\" fill=\"#9f1239\"></path></svg>{{/image}}</div>\n      <svg class=\"absolute right-[7.5rem] top-6 h-[9rem] w-[17rem]\" viewBox=\"0 0 68 36\" fill=\"none\" stroke=\"#3b2f22\" stroke-width=\".7\" opacity=\".55\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"18\" r=\"15\"></circle><circle cx=\"20\" cy=\"18\" r=\"10\"></circle><path d=\"M36 9 Q43 5 50 9 T66 9 M36 16 Q43 12 50 16 T66 16 M36 23 Q43 19 50 23 T66 23\"></path></svg>\n      <div class=\"mt-auto flex flex-col gap-3\">{{#items}}<div class=\"border-b-2 border-[#c9b68e] pb-2\"><span class=\"mr-3 text-lg text-[#7c6a50]\">{{title}}</span><span class=\"font-head text-[1.7rem] italic\">{{text}}</span></div>{{/items}}</div>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "postcard",
+        "name": "Postcard",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "image",
+          "items[title,text]"
+        ],
+        "description": "A message from somewhere: from production, from a customer, from the future. The body is the text; two or three rows are the address."
       }
     },
     {
@@ -3234,6 +3450,28 @@
       }
     },
     {
+      "id": "community-terminal-panes",
+      "name": "Terminal in four panes",
+      "description": "Four terminals next to each other, as developers really work. Four rows: the name of the pane and what stands in it. The third cell of a row is a second line.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col bg-[#0b0d0e] font-mono text-[#d6dee0]\">\n  <div class=\"flex items-center gap-5 px-10 pb-5 pt-8\"><h2 class=\"font-head flex-1 text-[2.7rem] font-bold tracking-tight\">{{title}}</h2></div>\n  <div class=\"grid min-h-0 flex-1 grid-cols-[1.25fr_1fr] grid-rows-[1.15fr_1fr] border-t-2 border-[#30383b]\">\n    {{#items}}\n    <div class=\"flex flex-col gap-4 border-[#30383b] px-10 py-7 odd:border-r-2 [&:nth-child(-n+2)]:border-b-2 [&:nth-child(1)]:border-accent\">\n      <div class=\"flex items-center gap-3 text-lg text-[#7d8b8f]\"><i class=\"ph {{icon}} text-[2.4rem] text-accent\"></i></div>\n      <div class=\"text-[2rem] leading-snug\"><span class=\"mr-3 text-accent\">$</span>{{title}}</div>\n      <div class=\"text-2xl leading-relaxed text-[#93a4a9]\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n  <div class=\"flex bg-accent px-10 py-1.5 text-lg font-bold text-[#06210f]\"><span class=\"flex-1\">[{{#kicker}}{{kicker}}{{/kicker}}]  0:edit*  1:logs  2:git</span><span>10:42</span></div>\n</div>\n",
+      "config": {
+        "id": "terminal-panes",
+        "name": "Terminal in four panes",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[icon,title,text]"
+        ],
+        "description": "Four terminals next to each other, as developers really work. Four rows: the name of the pane and what stands in it. The third cell of a row is a second line."
+      }
+    },
+    {
       "id": "community-terraform-intro",
       "name": "Infrastructure as code intro",
       "description": "Introduce Terraform to a team that still clicks in the cloud console: plan, apply, state and modules.",
@@ -3306,6 +3544,15 @@
       "slides": 6
     },
     {
+      "id": "community-text-is-not-bytes",
+      "name": "Text is not bytes",
+      "description": "Letters, code points and bytes, with an emoji that counts as five. For everyone who has seen Ã© on a page.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
       "id": "community-the-bug-that-hid",
       "name": "Debugging story",
       "description": "A talk about one bug: the symptom, the wrong ideas, the moment you saw it, the fix, and what you changed so it stays gone.",
@@ -3344,6 +3591,38 @@
           "items[title,text]"
         ],
         "description": "What it costs, or what you get, printed on a paper receipt. Each row is an item and its price; the last one is the total."
+      }
+    },
+    {
+      "id": "community-time-zones-for-developers",
+      "name": "Time zones for developers",
+      "description": "A meeting that moves, a night with 23 hours, and four rules for storing time that save you from most of the trouble.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-traffic-light",
+      "name": "Traffic light",
+      "description": "Go, careful, stop: three rules anybody can remember, next to a big traffic light. Exactly three rows, green first.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-center gap-14 px-14 py-9\">\n  <div class=\"flex h-full w-[15.5rem] shrink-0 flex-col items-center justify-between rounded-[3rem] bg-[#09090b] p-6 ring-8 ring-[#3f3f46]\"><span class=\"size-[11rem] rounded-full bg-[#ef4444] shadow-[0_0_3.5rem_#ef4444]\"></span><span class=\"size-[11rem] rounded-full bg-[#facc15] shadow-[0_0_3.5rem_#facc15]\"></span><span class=\"size-[11rem] rounded-full bg-[#22c55e] shadow-[0_0_3.5rem_#22c55e]\"></span></div>\n  <div class=\"flex h-full min-w-0 flex-1 flex-col\">\n    <div>{{#kicker}}<div class=\"text-xl font-semibold text-muted\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[2.7rem] font-bold leading-tight tracking-tight\">{{title}}</h2></div>\n    <div class=\"mt-5 flex min-h-0 flex-1 flex-col-reverse gap-4\">\n      {{#items}}<div class=\"flex flex-1 flex-col justify-center rounded-2xl border-l-[.8rem] border-[#22c55e] bg-panel px-8 [&:nth-child(2)]:border-[#facc15] [&:nth-child(3)]:border-[#ef4444]\"><div class=\"text-[1.9rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-xl leading-snug text-muted\">{{text}}</div></div>{{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "traffic-light",
+        "name": "Traffic light",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Go, careful, stop: three rules anybody can remember, next to a big traffic light. Exactly three rows, green first."
       }
     },
     {
@@ -3396,6 +3675,29 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 7
+    },
+    {
+      "id": "community-vending-machine",
+      "name": "Vending machine",
+      "description": "What people can order from you: commands, services or an API, as a machine with buttons. Nine rows at most: an icon, the name, and the code or price.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full items-stretch gap-14 bg-[#fef3c7] px-14 text-[#1c1917]\">\n  <div class=\"flex w-[24rem] shrink-0 flex-col justify-center gap-6\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head text-[3.6rem] font-bold leading-[1.03] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"text-2xl leading-relaxed text-[#57534e]\">{{body}}</p>{{/body}}</div>\n  <div class=\"mt-9 flex flex-1 gap-6 rounded-t-[2rem] bg-accent p-7 shadow-2xl\">\n    <div class=\"grid flex-1 grid-cols-3 gap-x-4 gap-y-0 rounded-xl bg-[#1c1917] p-4\">\n      {{#items}}\n      <div class=\"flex flex-col items-center justify-end border-b-[.7rem] border-[#57534e] pt-3 text-white\"><i class=\"ph {{icon}} flex size-[5.2rem] items-center justify-center rounded-xl bg-[#fbbf24] text-5xl text-[#1c1917] [div:nth-child(3n+2)>&]:bg-[#34d399] [div:nth-child(3n)>&]:bg-[#60a5fa]\"></i><div class=\"mt-2 text-center text-lg font-semibold leading-tight\">{{title}}</div><div class=\"mb-1.5 font-mono text-base text-[#fcd34d]\">{{text}}</div></div>\n      {{/items}}\n    </div>\n    <div class=\"flex w-[8rem] shrink-0 flex-col gap-5\">\n      <div class=\"rounded-lg bg-[#052e16] py-3 text-center font-mono text-xl text-[#4ade80]\">READY</div>\n      <div class=\"grid grid-cols-3 gap-2\"><span class=\"h-7 rounded bg-white/85\"></span><span class=\"h-7 rounded bg-white/85\"></span><span class=\"h-7 rounded bg-white/85\"></span><span class=\"h-7 rounded bg-white/85\"></span><span class=\"h-7 rounded bg-white/85\"></span><span class=\"h-7 rounded bg-white/85\"></span><span class=\"h-7 rounded bg-white/85\"></span><span class=\"h-7 rounded bg-white/85\"></span><span class=\"h-7 rounded bg-white/85\"></span></div>\n      <div class=\"mx-auto h-16 w-3 rounded-full bg-[#1c1917]\"></div>\n      <div class=\"mt-auto h-24 rounded-lg bg-[#1c1917] shadow-[inset_0_1rem_0_#450a0a]\"></div>\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "vending-machine",
+        "name": "Vending machine",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "What people can order from you: commands, services or an API, as a machine with buttons. Nine rows at most: an icon, the name, and the code or price."
+      }
     },
     {
       "id": "community-venn-overlap",
@@ -3505,6 +3807,29 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 6
+    },
+    {
+      "id": "community-week-forecast",
+      "name": "Weather forecast for a release",
+      "description": "The next days as a weather report: what will be calm, and where it may storm. Three to five rows: a weather icon, the day, and what to expect.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 1,
+      "html": "<div class=\"flex h-full flex-col justify-between bg-[linear-gradient(165deg,#0369a1,#38bdf8_70%,#bae6fd)] p-12 text-white\">\n  <div class=\"flex items-start justify-between gap-10\"><div>{{#kicker}}<div class=\"text-2xl font-medium\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[4.2rem] font-bold leading-none tracking-tight\">{{title}}</h2>{{#body}}<p class=\"mt-5 max-w-[42rem] text-2xl leading-snug\">{{body}}</p>{{/body}}</div>\n  <svg class=\"h-[12rem] w-[17rem] shrink-0\" viewBox=\"0 0 34 24\" aria-hidden=\"true\"><circle cx=\"22\" cy=\"9\" r=\"7.5\" fill=\"#fde047\"></circle><path d=\"M7 22 A5 5 0 0 1 7.6 12 A7 7 0 0 1 20.6 11.4 A5.4 5.4 0 0 1 25 22Z\" fill=\"#fff\"></path></svg></div>\n  <div class=\"flex gap-4\">\n    {{#items}}\n    <div class=\"flex flex-1 flex-col gap-3 rounded-3xl bg-[#082f49]/55 p-7 has-[.ph-cloud-lightning]:bg-[#1e1b4b]\"><i class=\"ph {{icon}} text-[4rem] [&.ph-sun]:text-[#fde047] [&.ph-cloud-lightning]:text-[#fde047]\"></i><div class=\"mt-3 text-[1.7rem] font-bold leading-tight\">{{title}}</div><div class=\"text-xl leading-snug text-[#e0f2fe]\">{{text}}</div></div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "week-forecast",
+        "name": "Weather forecast for a release",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "The next days as a weather report: what will be calm, and where it may storm. Three to five rows: a weather icon, the day, and what to expect."
+      }
     },
     {
       "id": "community-week-planner",
@@ -3629,7 +3954,7 @@
         "Database",
         "Comparison"
       ],
-      "templates": 213,
+      "templates": 232,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",

@@ -1,0 +1,15 @@
+{
+  "name": "Closures by example",
+  "description": "What a function remembers, shown with a counter, a famous puzzle, and two uses you already know without the name.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#fbbf24",
+    "headingFont": "Fraunces",
+    "nums": false
+  }
+}

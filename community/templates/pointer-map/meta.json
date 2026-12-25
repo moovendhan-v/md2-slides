@@ -1,0 +1,22 @@
+{
+  "name": "Names and what they point to",
+  "description": "Variables on the left, the things in memory on the right, and arrows between. Four rows: a name and its value. The second and third names point to the same thing.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#c2410c",
+    "font": "grotesk",
+    "nums": false
+  }
+}

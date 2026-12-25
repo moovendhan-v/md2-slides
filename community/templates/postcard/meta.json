@@ -1,0 +1,23 @@
+{
+  "name": "Postcard",
+  "description": "A message from somewhere: from production, from a customer, from the future. The body is the text; two or three rows are the address.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "image",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#be123c",
+    "font": "editorial",
+    "nums": false
+  }
+}

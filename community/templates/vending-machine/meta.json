@@ -1,0 +1,22 @@
+{
+  "name": "Vending machine",
+  "description": "What people can order from you: commands, services or an API, as a machine with buttons. Nine rows at most: an icon, the name, and the code or price.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#dc2626",
+    "font": "grotesk",
+    "nums": false
+  }
+}

@@ -1,0 +1,13 @@
+<div class="flex h-full flex-col bg-[#0b0d0e] font-mono text-[#d6dee0]">
+  <div class="flex items-center gap-5 px-10 pb-5 pt-8"><h2 class="font-head flex-1 text-[2.7rem] font-bold tracking-tight">{{title}}</h2></div>
+  <div class="grid min-h-0 flex-1 grid-cols-[1.25fr_1fr] grid-rows-[1.15fr_1fr] border-t-2 border-[#30383b]">
+    {{#items}}
+    <div class="flex flex-col gap-4 border-[#30383b] px-10 py-7 odd:border-r-2 [&:nth-child(-n+2)]:border-b-2 [&:nth-child(1)]:border-accent">
+      <div class="flex items-center gap-3 text-lg text-[#7d8b8f]"><i class="ph {{icon}} text-[2.4rem] text-accent"></i></div>
+      <div class="text-[2rem] leading-snug"><span class="mr-3 text-accent">$</span>{{title}}</div>
+      <div class="text-2xl leading-relaxed text-[#93a4a9]">{{text}}</div>
+    </div>
+    {{/items}}
+  </div>
+  <div class="flex bg-accent px-10 py-1.5 text-lg font-bold text-[#06210f]"><span class="flex-1">[{{#kicker}}{{kicker}}{{/kicker}}]  0:edit*  1:logs  2:git</span><span>10:42</span></div>
+</div>

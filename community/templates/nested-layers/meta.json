@@ -1,0 +1,21 @@
+{
+  "name": "Boxes inside boxes",
+  "description": "Four layers, one inside the other: scopes, networks, containers or levels of trust. Four rows, from the outside in.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "night",
+    "accent": "#818cf8",
+    "font": "grotesk",
+    "nums": false
+  }
+}

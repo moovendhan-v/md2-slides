@@ -1,0 +1,16 @@
+<div class="relative h-full overflow-hidden">
+  <div class="absolute left-12 top-10">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-5xl font-bold tracking-tight">{{title}}</h2></div>
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" fill="none" stroke="var(--accent)" stroke-width=".3" aria-hidden="true">
+    <path d="M24 15 H41 M24 22 C33 22 33 25.5 41 25.5 M24 29 C33 29 33 25.5 41 25.5 M24 36 H41"></path>
+    <g fill="var(--accent)" stroke="none"><path d="M43 15 L40.6 14 V16Z"></path><path d="M43 25.5 L40.6 24.5 V26.5Z"></path><path d="M43 36 L40.6 35 V37Z"></path><circle cx="24" cy="15" r=".6"></circle><circle cx="24" cy="22" r=".6"></circle><circle cx="24" cy="29" r=".6"></circle><circle cx="24" cy="36" r=".6"></circle></g>
+  </svg>
+  <div class="font-mono">
+    {{#items}}
+    <div class="absolute inset-x-0 h-0 [&:nth-child(1)]:top-[15rem] [&:nth-child(2)]:top-[22rem] [&:nth-child(3)]:top-[29rem] [&:nth-child(4)]:top-[36rem]">
+      <div class="absolute left-12 flex h-20 w-[19.5rem] -translate-y-1/2 items-center rounded-xl border-2 border-fg px-6 text-2xl font-bold">{{title}}</div>
+      <div class="group/v absolute left-[44rem] flex min-h-20 w-[32rem] -translate-y-1/2 items-center rounded-xl bg-panel px-7 py-4 text-2xl [div:nth-child(2)>&]:top-[3.5rem] [div:nth-child(3)>&]:hidden">{{text}}</div>
+    </div>
+    {{/items}}
+  </div>
+  {{#body}}<p class="absolute bottom-7 left-12 right-12 text-xl text-muted">{{body}}</p>{{/body}}
+</div>
