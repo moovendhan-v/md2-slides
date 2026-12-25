@@ -5,6 +5,7 @@ import { highlightDeck } from "@/domain/deck/highlight";
 import { continueList } from "@/domain/source/typing";
 import { typeInto, useSuggestions } from "@/components/editor/use-suggestions";
 import { useSession } from "@/stores/session";
+import { pasteCells } from "./paste-table";
 
 interface Props {
   value: string;
@@ -80,6 +81,7 @@ export function CodeArea({ value, label, onChange, onLine, onFocus, onBlur, onSl
         onSelect={(e) => onLine?.(lineAt(e.currentTarget))}
         onClick={suggestions.close}
         onKeyDown={onKeyDown}
+        onPaste={pasteCells}
         style={flow}
         className="absolute inset-0 resize-none overflow-hidden bg-transparent text-transparent caret-foreground outline-none"
       />

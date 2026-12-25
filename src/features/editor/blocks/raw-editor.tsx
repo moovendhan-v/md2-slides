@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { pasteCells } from "../paste-table";
 
 /**
  * Auto-growing raw Markdown box. Commits on blur or ⌘/Ctrl+Enter, cancels on
@@ -38,6 +39,7 @@ export function RawEditor({ value, onCommit, onCancel, autoFocus = true, placeho
       aria-label="Raw Markdown"
       onChange={(e) => setText(e.target.value)}
       onFocus={() => (done.current = false)}
+      onPaste={pasteCells}
       onBlur={() => finish(true)}
       onKeyDown={(e) => {
         e.stopPropagation();

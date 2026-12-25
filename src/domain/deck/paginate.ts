@@ -126,6 +126,14 @@ function giveRoom(sl: Slide, o: DeckOptions, f: Frame): Slide {
   return { ...sl, groups };
 }
 
+/** Where a page that starts with a part of a block begins, so that each page of a long table or code has its own line. */
+const firstLine = (b: Block) => {
+  const row = b.codeOffset ?? b.rowOffset ?? 0;
+  if (!row || b.imported) return b.line;
+  // Below the head and its rule, or the opening fence.
+  return b.line + row + (b.type === "table" ? 2 : b.type === "code" ? 1 : 0);
+};
+
 export function paginate(deck: Deck, o: DeckOptions): Deck {
   const f = contentFrame(o);
   const total = deck.slides.length;
@@ -142,7 +150,7 @@ export function paginate(deck: Deck, o: DeckOptions): Deck {
       body: k ? "" : sl.body,
       notes: k ? "" : sl.notes,
       groups: [blocks],
-      anchorLine: k ? blocks[0]?.line : undefined,
+      anchorLine: k && blocks[0] ? firstLine(blocks[0]) : undefined,
     }, o, f));
   });
   return { ...deck, slides };

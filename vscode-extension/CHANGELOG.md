@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.12 — 2026-12-25
+
+- Paste cells from Excel or Google Sheets onto a slide: they become a table, or a chart with one click. Into a table that is there, they fill it in from the cell you clicked.
+- Every page of a long table or code block can be gone to; before, a click on one in the middle went to the last.
+
 ## 0.3.10 — 2026-12-25
 
 - Lists in lists: indent an item to put it below the one before, up to four levels.

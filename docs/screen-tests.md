@@ -2,7 +2,7 @@
 
 They open the built app and the React package in a real browser, use them, and compare what they see with the pictures in `e2e/screens`. If something moved, vanished or changed colour, they fail, and no package is published.
 
-Covered: the list of decks, the editor (also on a phone), the design panel, brand kit, draft recovery, committing, presenting, a phone as the remote (against the real relay), slides in a share link, and the React package in both themes. They also check that no button is cut off at five window widths and that no page has an error.
+Covered: the list of decks, pasting cells of a spreadsheet, the editor (also on a phone), the design panel, brand kit, draft recovery, committing, presenting, a phone as the remote (against the real relay), slides in a share link, and the React package in both themes. They also check that no button is cut off at five window widths and that no page has an error.
 
 GitHub is a stand-in (`e2e/support.ts`) and nothing loads from the internet, so results don't depend on either.
 

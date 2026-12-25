@@ -9,6 +9,7 @@ import { imagesIn } from "@/lib/image-file";
 import { useEditor } from "@/stores/editor";
 import { isPresentation, startImport } from "@/stores/import";
 import { useRepoHost } from "@/stores/repo-host";
+import { usePasteTable } from "./paste-table";
 
 const isSource = (el: Element | null) => !!el?.closest("[data-m2s-source]");
 
@@ -34,12 +35,13 @@ function hoverAt(el: Element, y: number, root: HTMLElement, current: number): Ho
   return { target: { slide: current }, box: shown.getBoundingClientRect() };
 }
 
-/** Paste or drop images anywhere in the studio: onto a slide, or into the Markdown. */
+/** Paste or drop images, or paste cells of a spreadsheet, anywhere in the studio: onto a slide, or into the Markdown. */
 export function ImageDrop({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<Hover | null>(null);
   const { current, deck } = useDeck();
   const add = useAddImages();
+  const pasteTable = usePasteTable();
   const hasSlides = deck.slides.length > 0;
 
   useEffect(() => {
@@ -48,11 +50,14 @@ export function ImageDrop({ children }: { children: ReactNode }) {
     const onPaste = (e: ClipboardEvent) => {
       const el = e.target as Element | null;
       const files = imagesIn(e.clipboardData);
-      if (!files.length || !root.current || !el) return;
+      if (e.defaultPrevented || !root.current || !el) return;
       const source = isSource(el);
       // Pasting with nothing focused reaches the page's body. In someone else's page, only take it after a click in the studio.
       const nowhere = el === document.body && (!!useRepoHost.getState().host || clickedInside) && !document.querySelector("[role=dialog]");
       if (!nowhere && !root.current.contains(el)) return;
+      // Before the images: Excel adds a picture of the cells.
+      if (pasteTable(e, el)) return;
+      if (!files.length) return;
       if (!source && el.closest("input, textarea, [contenteditable=true]")) return;
       // Spreadsheets and word processors add a picture of copied text; in the Markdown the text is wanted.
       if (source && e.clipboardData?.getData("text/plain").trim()) return;
@@ -65,7 +70,7 @@ export function ImageDrop({ children }: { children: ReactNode }) {
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("paste", onPaste);
     };
-  }, [add, current, hasSlides]);
+  }, [add, pasteTable, current, hasSlides]);
 
   const at = (e: React.DragEvent) => hoverAt(e.target as Element, e.clientY, root.current!, current);
   const carriesFiles = (e: React.DragEvent) => e.dataTransfer.types.includes("Files");

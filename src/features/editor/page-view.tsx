@@ -214,6 +214,7 @@ export function PageView({ preview }: { preview: boolean }) {
               const r = e.currentTarget.getBoundingClientRect();
               insertAt(undefined, { x: r.left, y: r.bottom + 4 });
             }}
+            data-takes-table
             value={text}
             onChange={(e) => common.onChange(e.target.value)}
             onFocus={common.onFocus}
