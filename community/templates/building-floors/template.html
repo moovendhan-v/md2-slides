@@ -1,0 +1,10 @@
+<div class="flex h-full gap-12 bg-[linear-gradient(#bae6fd,#e0f2fe_70%,#a8a29e_70%)] px-12 text-[#0f172a]">
+  <div class="flex w-[23rem] shrink-0 flex-col gap-5 pt-14">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head text-[3.4rem] font-bold leading-[1.05] tracking-tight">{{title}}</h2>{{#body}}<p class="text-xl leading-relaxed">{{body}}</p>{{/body}}</div>
+  <div class="flex min-w-0 flex-1 flex-col pb-9 pt-7"><svg class="h-[4.6rem] w-full shrink-0" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 L50 0 L100 10Z" fill="#b45309"></path></svg>
+    <div class="flex min-h-0 flex-1 flex-col border-x-[.9rem] border-b-[.9rem] border-[#78350f]">
+      {{#items}}
+      <div class="flex flex-1 items-center gap-7 border-t-[.7rem] border-[#78350f] bg-[#fef3c7] px-8 last:bg-[#44403c] last:text-white"><i class="ph {{icon}} flex size-[4.6rem] shrink-0 items-center justify-center rounded-lg bg-accent text-4xl text-white"></i><div class="min-w-0 flex-1"><div class="text-[1.7rem] font-bold leading-tight">{{title}}</div><div class="text-xl leading-snug opacity-75">{{text}}</div></div><div class="flex gap-3 [div:last-child>&]:hidden"><span class="h-[3.6rem] w-10 border-4 border-[#78350f] bg-[#7dd3fc]"></span><span class="h-[3.6rem] w-10 border-4 border-[#78350f] bg-[#fde047]"></span></div></div>
+      {{/items}}
+    </div>
+  </div>
+</div>

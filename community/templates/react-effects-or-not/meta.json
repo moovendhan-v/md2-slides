@@ -1,0 +1,15 @@
+{
+  "name": "Do you need that effect?",
+  "description": "React effects, and the four times you don't need one. With the code before and after, and one good reason to use it.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#38bdf8",
+    "headingFont": "Outfit",
+    "nums": false
+  }
+}

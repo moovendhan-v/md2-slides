@@ -1,0 +1,21 @@
+{
+  "name": "Lighthouse at night",
+  "description": "A lighthouse throws its light on your one message, with the rocks around it. Two to four rows are the rocks to avoid.",
+  "category": "Creative",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "night",
+    "accent": "#fde047",
+    "font": "grotesk",
+    "nums": false
+  }
+}

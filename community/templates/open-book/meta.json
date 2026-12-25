@@ -1,0 +1,22 @@
+{
+  "name": "Open book",
+  "description": "Two pages of an old book: a story on the left, and numbered notes on the right. For lessons, history and long talks.",
+  "category": "Creative",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#9f1239",
+    "font": "editorial",
+    "nums": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Panel with switches",
+  "description": "Big switches on a metal panel, on or off: for feature flags, settings or team rules. Up to six rows; the icon check means on, any other icon means off.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[icon,title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "accent": "#22c55e",
+    "font": "grotesk",
+    "nums": false
+  }
+}

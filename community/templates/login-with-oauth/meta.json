@@ -1,0 +1,15 @@
+{
+  "name": "“Sign in with…”, step by step",
+  "description": "What happens between the click and the moment you are signed in. OAuth with a hotel key card, the code exchange, and what to check.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "night",
+    "accent": "#34d399",
+    "headingFont": "Plus Jakarta Sans",
+    "nums": false
+  }
+}

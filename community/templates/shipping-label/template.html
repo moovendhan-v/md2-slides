@@ -1,0 +1,8 @@
+<div class="flex h-full items-center justify-center bg-[#c89f6a] p-10 text-black">
+  <div class="absolute inset-y-0 left-[36rem] w-[8rem] bg-[#e3c592]"></div>
+  <div class="relative flex h-full w-[62rem] rotate-1 flex-col border-[3px] border-black bg-white shadow-2xl">
+    <div class="flex items-stretch border-b-[3px] border-black"><div class="flex w-[11rem] shrink-0 items-center justify-center border-r-[3px] border-black bg-accent text-[6rem] text-white"><i class="ph ph-package"></i></div><div class="flex-1 px-8 py-6">{{#kicker}}<div class="text-xl font-semibold uppercase tracking-wider">{{kicker}}</div>{{/kicker}}<h2 class="font-head text-[4rem] font-black leading-none tracking-tight">{{title}}</h2></div></div>
+    <div class="grid min-h-0 flex-1 auto-rows-fr grid-cols-3">{{#items}}<div class="border-b-2 border-r-2 border-black px-6 py-4 [&:nth-child(3n)]:border-r-0"><div class="text-base font-semibold uppercase tracking-wider text-[#52525b]">{{title}}</div><div class="mt-1 text-[1.55rem] font-bold leading-tight">{{text}}</div></div>{{/items}}</div>
+    <div class="flex items-center gap-8 px-8 py-5"><div class="h-[6rem] flex-1 bg-[repeating-linear-gradient(90deg,#000_0_.3rem,#fff_.3rem_.55rem,#000_.55rem_.7rem,#fff_.7rem_1.2rem,#000_1.2rem_1.7rem,#fff_1.7rem_1.95rem)]"></div>{{#body}}<div class="w-[18rem] text-xl font-semibold leading-snug">{{body}}</div>{{/body}}</div>
+  </div>
+</div>

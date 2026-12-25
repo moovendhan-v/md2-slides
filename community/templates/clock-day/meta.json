@@ -1,0 +1,21 @@
+{
+  "name": "A day around the clock",
+  "description": "A big clock with four parts of the day next to it: for on-call, a routine or a release day. Exactly four rows, each with a time.",
+  "category": "Agenda",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "slate",
+    "accent": "#38bdf8",
+    "font": "grotesk",
+    "nums": false
+  }
+}

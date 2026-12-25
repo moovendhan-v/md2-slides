@@ -1,0 +1,22 @@
+{
+  "name": "Shipping label",
+  "description": "A parcel label for a release: from, to, weight, and a barcode. The title is the big line; up to six rows are the fields.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#ea580c",
+    "font": "grotesk",
+    "nums": false
+  }
+}

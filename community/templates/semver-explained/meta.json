@@ -1,0 +1,16 @@
+{
+  "name": "What a version number promises",
+  "description": "Major, minor, patch: who may change what, what ^ and ~ mean in your package file, and why a small update broke the build.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#7c3aed",
+    "headingFont": "Sora",
+    "nums": false
+  }
+}

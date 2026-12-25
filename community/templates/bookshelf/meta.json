@@ -1,0 +1,22 @@
+{
+  "name": "Bookshelf",
+  "description": "Book spines on a shelf, with the titles written up the side: a reading list, chapters or modules. Five to eight rows: the title and the author.",
+  "category": "Creative",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#b45309",
+    "font": "editorial",
+    "nums": false
+  }
+}

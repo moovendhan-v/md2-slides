@@ -283,6 +283,40 @@
       }
     },
     {
+      "id": "community-balance-scale",
+      "name": "Balance scale",
+      "description": "A scale with two sides that shows which one weighs more: the right side always wins. Two to six rows, alternating left and right.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:balance-scale -->\n^ Rewrite, or repair?\n# We repair it\n:::cards\n- It would be beautiful | for about a year\n- It works today | 4,000 people use it\n- New tools | that we would like to learn\n- It knows the odd cases | eleven years of them\n- No old code | and no old tests\n- One part each month | we can stop any time\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "mode": "light",
+        "accent": "#0f766e",
+        "font": "editorial",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full overflow-hidden\">\n  <div class=\"absolute inset-x-12 top-9 text-center\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[3.1rem] font-bold leading-tight tracking-tight\">{{title}}</h2></div>\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"var(--fg)\" stroke-width=\".22\"><path d=\"M17 13.6 L6.5 21.8 M17 13.6 L27.5 21.8 M63 17.8 L52.5 26 M63 17.8 L73.5 26\"></path></g><path d=\"M39.2 12 H40.8 V41 H39.2Z\" fill=\"var(--fg)\"></path><path d=\"M33 43 C33 40.6 36 40.4 40 40.4 C44 40.4 47 40.6 47 43Z\" fill=\"var(--fg)\"></path><path d=\"M17 13.6 L63 17.8\" stroke=\"var(--accent)\" stroke-width=\"1\" stroke-linecap=\"round\"></path><circle cx=\"40\" cy=\"15.7\" r=\"1.7\" fill=\"var(--accent)\"></circle></svg>\n  <div>\n    {{#items}}\n    <div class=\"absolute w-[22rem] bg-panel px-5 py-3 text-center odd:left-[6rem] even:right-[6rem] even:bg-accent even:text-bg [&:nth-child(1)]:top-[21.8rem] [&:nth-child(1)]:rounded-t-xl [&:nth-child(1)]:border-t-4 [&:nth-child(1)]:border-fg [&:nth-child(2)]:top-[26rem] [&:nth-child(2)]:rounded-t-xl [&:nth-child(2)]:border-t-4 [&:nth-child(2)]:border-fg [&:nth-child(3)]:top-[27.4rem] [&:nth-child(4)]:top-[31.6rem] [&:nth-child(5)]:top-[33rem] [&:nth-child(6)]:top-[37.2rem]\"><div class=\"h-[4.6rem] overflow-hidden\"><div class=\"text-[1.45rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-0.5 text-lg leading-snug opacity-80\">{{text}}</div></div></div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "balance-scale",
+        "name": "Balance scale",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A scale with two sides that shows which one weighs more: the right side always wins. Two to six rows, alternating left and right."
+      }
+    },
+    {
       "id": "community-benchmark-columns",
       "name": "Benchmark columns",
       "description": "A column chart for benchmarks. Label in the first cell, a 0 to 100 score in the second. The first column is highlighted.",
@@ -611,6 +645,40 @@
       }
     },
     {
+      "id": "community-bookshelf",
+      "name": "Bookshelf",
+      "description": "Book spines on a shelf, with the titles written up the side: a reading list, chapters or modules. Five to eight rows: the title and the author.",
+      "cat": "Creative",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:bookshelf -->\n^ Our team library\n# Books we would write\nNone of them exists. All of them are needed.\n:::cards\n- The Lost Config | by whoever set it up\n- Yes, But on Friday? | a tragedy\n- Tests I Never Wrote | in three volumes\n- 404 | very short\n- Naming Things | unfinished\n- The Old Module | nobody opens it\n- It Was the DNS | a detective story\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "mode": "light",
+        "accent": "#b45309",
+        "font": "editorial",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full flex-col bg-[#f5ead6] text-[#3b2a1a]\">\n  <div class=\"flex items-end justify-between gap-12 px-12 pt-10\"><div>{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[3.4rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2></div>{{#body}}<p class=\"max-w-[25rem] text-xl leading-relaxed text-[#6b5540]\">{{body}}</p>{{/body}}</div>\n  <div class=\"mt-7 flex min-h-0 flex-1 items-end gap-1.5 px-14\">\n    {{#items}}\n    <div class=\"group flex h-[96%] min-w-0 flex-1 flex-col items-center rounded-t-md bg-[#7f1d1d] py-6 text-[#fef3c7] shadow-[inset_.7rem_0_0_rgba(255,255,255,.12),inset_-.5rem_0_0_rgba(0,0,0,.2)] [&:nth-child(2)]:h-[84%] [&:nth-child(2)]:bg-[#164e63] [&:nth-child(3)]:h-[92%] [&:nth-child(3)]:bg-[#d97706] [&:nth-child(3)]:text-[#1c1917] [&:nth-child(4)]:h-[78%] [&:nth-child(4)]:bg-[#365314] [&:nth-child(5)]:h-full [&:nth-child(5)]:bg-[#1e3a8a] [&:nth-child(6)]:h-[88%] [&:nth-child(6)]:bg-[#fde68a] [&:nth-child(6)]:text-[#1c1917] [&:nth-child(7)]:h-[94%] [&:nth-child(7)]:bg-[#581c87] [&:nth-child(8)]:h-[82%] [&:nth-child(8)]:bg-[#9a3412]\"><span class=\"h-1 w-3/5 bg-current opacity-60\"></span><div class=\"flex min-h-0 flex-1 items-start py-5\"><div class=\"max-h-full [writing-mode:vertical-rl]\"><div class=\"font-head text-[2.2rem] font-bold leading-tight\">{{title}}</div><div class=\"text-xl opacity-85\">{{text}}</div></div></div><span class=\"h-1 w-3/5 bg-current opacity-60\"></span></div>\n    {{/items}}\n  </div>\n  <div class=\"h-7 bg-[#92400e]\"></div><div class=\"h-9 bg-[#78350f]\"></div>\n</div>\n",
+      "config": {
+        "id": "bookshelf",
+        "name": "Bookshelf",
+        "category": "Creative",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Book spines on a shelf, with the titles written up the side: a reading list, chapters or modules. Five to eight rows: the title and the author."
+      }
+    },
+    {
       "id": "community-boot-sequence",
       "name": "Boot sequence",
       "description": "A start in the style of a computer that boots: each row is a line with its state. Icons: check for OK, x for failed, clock for waiting. Up to eight.",
@@ -656,6 +724,40 @@
       "look": {
         "theme": "stone",
         "accent": "#0d9488"
+      }
+    },
+    {
+      "id": "community-building-floors",
+      "name": "Building with floors",
+      "description": "Your system as a house cut open: people at the top, pipes in the cellar. Four or five rows from the roof down.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:building-floors -->\n^ A tour of the house\n# Who lives where?\nVisitors ring at the top. Nobody shows them the cellar, and that is where it leaks.\n:::cards\n- browser | Third floor: the website | bright, and painted again every year\n- plugs-connected | Second floor: the API | everybody walks through here\n- gear | First floor: background jobs | works at night, very quiet\n- envelope | Ground floor: the queue | the post for the whole house\n- database | Cellar: the database | please don't lose the key\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "mode": "light",
+        "accent": "#0f766e",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full gap-12 bg-[linear-gradient(#bae6fd,#e0f2fe_70%,#a8a29e_70%)] px-12 text-[#0f172a]\">\n  <div class=\"flex w-[23rem] shrink-0 flex-col gap-5 pt-14\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head text-[3.4rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"text-xl leading-relaxed\">{{body}}</p>{{/body}}</div>\n  <div class=\"flex min-w-0 flex-1 flex-col pb-9 pt-7\"><svg class=\"h-[4.6rem] w-full shrink-0\" viewBox=\"0 0 100 10\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0 10 L50 0 L100 10Z\" fill=\"#b45309\"></path></svg>\n    <div class=\"flex min-h-0 flex-1 flex-col border-x-[.9rem] border-b-[.9rem] border-[#78350f]\">\n      {{#items}}\n      <div class=\"flex flex-1 items-center gap-7 border-t-[.7rem] border-[#78350f] bg-[#fef3c7] px-8 last:bg-[#44403c] last:text-white\"><i class=\"ph {{icon}} flex size-[4.6rem] shrink-0 items-center justify-center rounded-lg bg-accent text-4xl text-white\"></i><div class=\"min-w-0 flex-1\"><div class=\"text-[1.7rem] font-bold leading-tight\">{{title}}</div><div class=\"text-xl leading-snug opacity-75\">{{text}}</div></div><div class=\"flex gap-3 [div:last-child>&]:hidden\"><span class=\"h-[3.6rem] w-10 border-4 border-[#78350f] bg-[#7dd3fc]\"></span><span class=\"h-[3.6rem] w-10 border-4 border-[#78350f] bg-[#fde047]\"></span></div></div>\n      {{/items}}\n    </div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "building-floors",
+        "name": "Building with floors",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Your system as a house cut open: people at the top, pipes in the cellar. Four or five rows from the roof down."
       }
     },
     {
@@ -1072,6 +1174,39 @@
         "theme": "stone",
         "accent": "#10b981",
         "font": "grotesk"
+      }
+    },
+    {
+      "id": "community-clock-day",
+      "name": "A day around the clock",
+      "description": "A big clock with four parts of the day next to it: for on-call, a routine or a release day. Exactly four rows, each with a time.",
+      "cat": "Agenda",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:clock-day -->\n^ Follow the sun, times in UTC\n# Somebody is always awake\nThree offices share the first half of the day. After noon, Toronto and Vancouver take the phone.\n:::cards\n- 0 to 3 | Tokyo, with the first coffee\n- 3 to 6 | Tokyo hands over to Chennai\n- 6 to 9 | Chennai, then Berlin joins\n- 9 to 12 | Berlin. Lunch is sacred\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#38bdf8",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full items-center gap-14 p-11\">\n  <svg class=\"h-[37rem] w-[37rem] shrink-0\" viewBox=\"-20 -20 40 40\" aria-hidden=\"true\">\n    <circle r=\"19.4\" fill=\"var(--panel)\"></circle>\n    <g fill=\"none\" stroke-width=\"2.6\"><path d=\"M0 -17.4 A17.4 17.4 0 0 1 17.4 0\" stroke=\"#38bdf8\"></path><path d=\"M17.4 0 A17.4 17.4 0 0 1 0 17.4\" stroke=\"#facc15\"></path><path d=\"M0 17.4 A17.4 17.4 0 0 1 -17.4 0\" stroke=\"#fb923c\"></path><path d=\"M-17.4 0 A17.4 17.4 0 0 1 0 -17.4\" stroke=\"#818cf8\"></path></g>\n    <g stroke=\"var(--fg)\" stroke-width=\".5\" stroke-linecap=\"round\"><path d=\"M0 -14.6 V-12.6 M0 14.6 V12.6 M14.6 0 H12.6 M-14.6 0 H-12.6\"></path><path stroke-opacity=\".45\" d=\"M7.3 -12.64 L6.6 -11.43 M12.64 -7.3 L11.43 -6.6 M12.64 7.3 L11.43 6.6 M7.3 12.64 L6.6 11.43 M-7.3 12.64 L-6.6 11.43 M-12.64 7.3 L-11.43 6.6 M-12.64 -7.3 L-11.43 -6.6 M-7.3 -12.64 L-6.6 -11.43\"></path></g>\n    <path d=\"M0 0 L-5.2 -5.2\" stroke=\"var(--fg)\" stroke-width=\"1.1\" stroke-linecap=\"round\"></path><path d=\"M0 0 L5.6 -9.7\" stroke=\"var(--fg)\" stroke-width=\".7\" stroke-linecap=\"round\"></path><circle r=\"1\" fill=\"var(--accent)\"></circle>\n  </svg>\n  <div class=\"min-w-0 flex-1\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[3.2rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"mt-4 text-xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n    <div class=\"mt-7 flex flex-col gap-4\">{{#items}}<div class=\"border-l-[.55rem] border-[#38bdf8] pl-5 [&:nth-child(2)]:border-[#facc15] [&:nth-child(3)]:border-[#fb923c] [&:nth-child(4)]:border-[#818cf8]\"><div class=\"text-2xl font-bold leading-tight\">{{title}}</div><div class=\"mt-0.5 text-xl leading-snug text-muted\">{{text}}</div></div>{{/items}}</div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "clock-day",
+        "name": "A day around the clock",
+        "category": "Agenda",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A big clock with four parts of the day next to it: for on-call, a routine or a release day. Exactly four rows, each with a time."
       }
     },
     {
@@ -1825,6 +1960,40 @@
       }
     },
     {
+      "id": "community-domino-chain",
+      "name": "Falling dominoes",
+      "description": "One small thing falls, and the rest follows: for incidents, dependencies or habits. Four or five rows, the first one starts it.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:domino-chain -->\n^ Incident 77\n# One full disk\nNobody did anything wrong. Every piece did what it was told.\n:::cards\n- 02:10, a log fills up | 40 GB of “hello”\n- The database stops | it can't write any more\n- The API waits | 30 seconds, for each request\n- The queue grows | to 2 million\n- You wake up | and so does your boss\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#dc2626",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#f4f4f5] text-[#18181b]\">\n  <div class=\"absolute left-12 right-12 top-10 flex items-end justify-between gap-10\"><div>{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2></div>{{#body}}<p class=\"max-w-[24rem] text-xl leading-snug text-[#52525b]\">{{body}}</p>{{/body}}</div>\n  <div class=\"absolute inset-x-0 bottom-0 h-[13.5rem] bg-[#e4e4e7]\"></div>\n  <div class=\"absolute inset-x-12 bottom-8 top-[13rem] flex gap-4\">\n    {{#items}}\n    <div class=\"group flex flex-1 flex-col\">\n      <div class=\"relative flex-1\"><svg class=\"absolute bottom-0 left-1/2 h-[15.5rem] w-[7.4rem] origin-bottom-right group-[:nth-child(1)]:-translate-x-[95%] group-[:nth-child(1)]:rotate-[38deg] group-[:nth-child(2)]:-translate-x-[70%] group-[:nth-child(2)]:rotate-[24deg] group-[:nth-child(3)]:-translate-x-[58%] group-[:nth-child(3)]:rotate-[12deg] group-[:nth-child(4)]:-translate-x-1/2 group-[:nth-child(4)]:rotate-[4deg] group-[:nth-child(n+5)]:-translate-x-1/2\" viewBox=\"0 0 20 42\" aria-hidden=\"true\"><rect width=\"20\" height=\"42\" rx=\"2.6\" fill=\"#18181b\"></rect><path d=\"M3 21 H17\" stroke=\"#71717a\" stroke-width=\".7\"></path><g fill=\"#fff\"><circle cx=\"6\" cy=\"6\" r=\"1.8\"></circle><circle cx=\"14\" cy=\"15\" r=\"1.8\"></circle><circle cx=\"10\" cy=\"10.5\" r=\"1.8\"></circle><circle cx=\"6\" cy=\"27\" r=\"1.8\"></circle><circle cx=\"14\" cy=\"36\" r=\"1.8\"></circle><circle cx=\"14\" cy=\"27\" r=\"1.8\"></circle><circle cx=\"6\" cy=\"36\" r=\"1.8\"></circle></g></svg></div>\n      <div class=\"h-[10.5rem] pt-5 text-center\"><div class=\"text-[1.45rem] font-bold leading-tight group-first:text-accent\">{{title}}</div><div class=\"mt-1 text-lg leading-snug text-[#52525b]\">{{text}}</div></div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "domino-chain",
+        "name": "Falling dominoes",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "One small thing falls, and the rest follows: for incidents, dependencies or habits. Four or five rows, the first one starts it."
+      }
+    },
+    {
       "id": "community-dora-metrics",
       "name": "DORA metrics review",
       "description": "A quarterly look at the four delivery metrics: how often you deploy, how long changes take, how often they fail and how fast you recover.",
@@ -2399,6 +2568,23 @@
           "items[title,text]"
         ],
         "description": "A title slide like a cinema poster: tagline on top, the big title, and the people as the credits (their job, then their name)."
+      }
+    },
+    {
+      "id": "community-first-time-on-call",
+      "name": "Your first time on call",
+      "description": "What to do when the phone rings at three: the first five minutes, what you may do, whom you may wake, and how to hand over.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7 -->\n^ It is Thursday, 03:12\n# The phone rings\nYou are not alone, and you don't have to be a hero\n\n---\n^ The first five minutes\n# In this order\n\n:::flow style=steps\n- hand-tap | Answer | “I have seen it”\n- eye | Look | is it real? Who feels it?\n- chat-circle | Say so | one line in the channel\n- arrow-u-up-left | Go back | what changed last?\n- phone | Call | if you are stuck\n:::\n\n---\n^ The most important rule\n# First stop the pain, then find out why\n\nGo back to the last version. Turn the feature off. Start it again.\n\n> [!TIP] It isn't cheating. You can look for the reason tomorrow, with coffee and daylight.\n\n---\n<!-- layout: custom:switch-panel -->\n^ You may do this without asking\n# Your buttons\nIf you are not sure, ask. Nobody will be angry.\n:::cards\n- check | Roll back | always, for any service\n- check | Turn a feature off | there is a list\n- check | Add servers | up to double\n- check | Wake somebody up | really\n- x | Change data by hand | only with a second person\n- x | Fix it properly | not at three in the morning\n:::\n\n---\n^ What to write\n# One line every 20 minutes\n\n:::terminal #incident\n03:15  I'm looking at it. People can't pay.\n03:22  Started with the 02:50 release. Rolling back.\n03:31  Back to normal. I'll watch it for 20 minutes.\n03:52  All good. Going back to bed.\n:::\n\n---\n^ Take care of yourself\n# After a bad night\n\n:::list style=check\n- Come in later. That is the rule, not a favour\n- Write three lines while you still remember\n- Ask for the alarm that woke you for nothing to go\n- Swap your week if life gets in the way\n:::\n\n---\n^ Handing over\n# Fifteen minutes, every Monday\n\n:::cards style=iconLeft cols=2\n- bell | What rang? | And was it worth it\n- eye | What is wobbling? | Keep an eye on it\n- wrench | What did we fix? | And what is still open\n- phone | Does the phone work? | Send a test, now\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#fb7185",
+        "headingFont": "Inter Tight",
+        "nums": false
       }
     },
     {
@@ -3098,6 +3284,39 @@
       }
     },
     {
+      "id": "community-lighthouse-beam",
+      "name": "Lighthouse at night",
+      "description": "A lighthouse throws its light on your one message, with the rocks around it. Two to four rows are the rocks to avoid.",
+      "cat": "Creative",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:lighthouse-beam -->\n^ For the next six months\n# Fewer steps to the first slide\nWhen we are not sure, we ask: does it get people there faster?\n:::cards\n- More settings | nobody asked for them\n- A big rewrite | it eats the whole year\n- Being like others | they have other users\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#fde047",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[linear-gradient(#0b1026,#1e2a5a_75%,#0c1a3a_75%)] text-white\">\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" aria-hidden=\"true\">\n    <path d=\"M13 11.6 L80 -1 V29Z\" fill=\"var(--accent)\" fill-opacity=\".2\"></path><g fill=\"#fff\" fill-opacity=\".7\"><circle cx=\"4\" cy=\"5\" r=\".15\"></circle><circle cx=\"22\" cy=\"3\" r=\".12\"></circle><circle cx=\"7\" cy=\"16\" r=\".12\"></circle><circle cx=\"30\" cy=\"31\" r=\".12\"></circle></g>\n    <path d=\"M0 45 V38 Q5 34.4 11 34.8 Q18 34.6 22 39 L25 45Z\" fill=\"#111827\"></path><path d=\"M9.4 14 H16.6 L18.2 36 H7.8Z\" fill=\"#f8fafc\"></path><path d=\"M9.05 18.6 H16.95 L17.3 23.2 H8.7Z M8.4 27.6 H17.6 L17.95 32.2 H8.05Z\" fill=\"#dc2626\"></path><path d=\"M8.4 13 H17.6 V14.4 H8.4Z\" fill=\"#334155\"></path><rect x=\"10.4\" y=\"9.4\" width=\"5.2\" height=\"3.6\" fill=\"var(--accent)\"></rect><path d=\"M9.4 9.4 L13 6 L16.6 9.4Z\" fill=\"#dc2626\"></path>\n    <g fill=\"none\" stroke=\"#60a5fa\" stroke-opacity=\".5\" stroke-width=\".25\"><path d=\"M28 36.6 Q30 35.6 32 36.6 T36 36.6 M58 35.6 Q60 34.6 62 35.6 T66 35.6 M70 43.6 Q72 42.6 74 43.6 T78 43.6\"></path></g>\n  </svg>\n  <div class=\"absolute left-[27rem] right-12 top-[7rem]\">{{#kicker}}<div class=\"text-2xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-2 text-[4rem] font-bold leading-[1.03] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"mt-5 max-w-[42rem] text-2xl leading-relaxed text-[#dbeafe]\">{{body}}</p>{{/body}}</div>\n  <div class=\"absolute bottom-9 left-[27rem] right-12 flex gap-5\">{{#items}}<div class=\"flex-1 rounded-t-[2.4rem] bg-[#111827] px-6 pb-5 pt-6 text-center ring-1 ring-white/10\"><div class=\"text-[1.45rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-lg leading-snug text-[#94a3b8]\">{{text}}</div></div>{{/items}}</div>\n</div>\n",
+      "config": {
+        "id": "lighthouse-beam",
+        "name": "Lighthouse at night",
+        "category": "Creative",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A lighthouse throws its light on your one message, with the rocks around it. Two to four rows are the rocks to avoid."
+      }
+    },
+    {
       "id": "community-linux-permissions",
       "name": "Who may do what: Linux permissions",
       "description": "rwxr-xr-x, read out loud. What 755 means, why the script won't start, and why 777 is never the answer.",
@@ -3224,6 +3443,23 @@
         "theme": "zinc",
         "accent": "#65a30d",
         "font": "plex"
+      }
+    },
+    {
+      "id": "community-login-with-oauth",
+      "name": "“Sign in with…”, step by step",
+      "description": "What happens between the click and the moment you are signed in. OAuth with a hotel key card, the code exchange, and what to check.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7 -->\n^ One click, two trips\n# “Sign in with…”\nAnd why the app never sees your password\n\n---\n^ The idea\n# You get a key card, not the house key\n\n:::cards style=accent cols=3\n- identification-card | At the desk | You show who you are. Only there\n- key | A key card | Opens your room, until Sunday\n- prohibit | Not the safe | And they can switch it off\n:::\n\nThe app gets the card. Your password stays at the desk.\n\n---\n^ Who is who\n# Four roles, four plain names\n\n| In the documents | In plain words |\n|---|---|\n| Resource owner | You |\n| Client | The app you want to use |\n| Authorization server | The desk that knows you |\n| Resource server | The door that reads the card |\n\n---\n^ The dance\n# Two trips, not one\n\n:::flow style=steps\n- cursor-click | You click | the app sends you to the desk\n- password | You sign in | there, not in the app\n- ticket | A short code | comes back in the address\n- arrows-left-right | App and desk | swap code for token\n- check-circle | Done | the app may read your name\n:::\n\n---\n^ Why the extra step?\n# Addresses are not private\n\nThey end up in the history and in log files. So only a code travels there. It works once, and only for a minute.\n\n```http exchange.http {3-4}\nPOST /token\n\ngrant_type=authorization_code&code=SplxlO…\n&code_verifier=dBjftJeZ4CVP…\n```\n\n---\n^ What to check\n# Four small things that matter\n\n:::list style=check\n- `state`: is this the answer to my question?\n- PKCE: only the app that asked can use the code\n- The return address is compared letter by letter\n- Tokens stay on the server, not in browser storage\n:::\n\n---\n<!-- layout: custom:traffic-light -->\n^ In the review\n# How much may the app do?\n:::cards\n- Read your name and mail | Enough to sign you in.\n- Read your files | Only when you open that feature, and say why.\n- “Everything, forever” | Would you give a hotel the key to your house?\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#34d399",
+        "headingFont": "Plus Jakarta Sans",
+        "nums": false
       }
     },
     {
@@ -3602,6 +3838,24 @@
       }
     },
     {
+      "id": "community-naming-things",
+      "name": "Naming things",
+      "description": "The hard problem, made a little easier: seven small rules, with names before and after, and a game to play with your team.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 8 -->\n^ let data2 = temp;\n# Naming things\nIt is hard. Let's make it a little easier\n\n---\n^ A test\n# What does this do?\n\n```js mystery.js\nfunction process(data, flag) {\n  const res = [];\n  for (const d of data)\n    if (d.t > flag) res.push(d);\n  return res;\n}\n```\n\n---\n^ The same code\n# And now?\n\n```js clear.js\nfunction ordersAfter(orders, date) {\n  const later = [];\n  for (const order of orders)\n    if (order.time > date) later.push(order);\n  return later;\n}\n```\n\n> [!SUCCESS] Nothing changed for the computer. Everything changed for you.\n\n---\n<!-- layout: custom:split-diff -->\n^ small rules\n# From tired names to good ones\nSay it out loud. If you have to explain it, look for another.\n:::cards\n- list | openInvoices\n- timeout = 30 | timeoutSeconds = 30\n- isNotDisabled | isEnabled\n- handleStuff() | sendReminder()\n- usrMgrSvc | userService\n:::\n\n---\n^ How long?\n# As long as its life\n\n:::cards style=outline cols=3\n- arrow-right | One line | `i` is fine\n- brackets-curly | One function | One or two words\n- globe | The whole project | As many as it needs\n:::\n\n---\n^ Speak like the business\n# One thing, one word\n\nIf support says “parcel”, sales says “shipment” and the code says “package”, then every meeting starts with a translation.\n\n:::list style=dot\n- Ask the people who do the work\n- Write the word down, with one sentence\n- Rename the code. Your editor can do it\n:::\n\n---\n^ A game for Friday\n# Guess the function\n\n:::list style=number\n- Everyone picks one function from our code\n- Read out only its name\n- The others say what it does\n- Wrong? Then find a better name together\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "mode": "light",
+        "accent": "#be185d",
+        "headingFont": "Fraunces",
+        "nums": false
+      }
+    },
+    {
       "id": "community-nested-layers",
       "name": "Boxes inside boxes",
       "description": "Four layers, one inside the other: scopes, networks, containers or levels of trust. Four rows, from the outside in.",
@@ -3809,6 +4063,40 @@
       }
     },
     {
+      "id": "community-open-book",
+      "name": "Open book",
+      "description": "Two pages of an old book: a story on the left, and numbered notes on the right. For lessons, history and long talks.",
+      "cat": "Creative",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:open-book -->\n^ Chapter four\n# The night of the empty table\nOnce there was a command without a WHERE. It was short, it was fast, and it touched every customer we had. This is what we learned before the sun came up.\n:::cards\n- Read it out loud | “Delete from customers.” Which ones?\n- Start with SELECT | Look at the rows first, then change the word\n- Open a transaction | So that there is a way back\n- Try the backup in June | Not in the night when you need it\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "mode": "light",
+        "accent": "#9f1239",
+        "font": "editorial",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full items-center justify-center bg-[#44302a] p-9 text-[#3b2a20]\">\n  <div class=\"relative flex h-full w-full rounded-xl bg-[#6b2d1f] p-4 shadow-2xl\">\n    <div class=\"flex flex-1 flex-col rounded-l-lg bg-[linear-gradient(90deg,#fbf3e0_80%,#e2d2b0)] px-12 py-10\">{{#kicker}}<div class=\"text-center text-lg uppercase tracking-[.2em] text-[#8a7358]\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-5 text-[3.3rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"font-head mt-6 text-[1.7rem] leading-[1.5] first-letter:float-left first-letter:mr-3 first-letter:text-[5.4rem] first-letter:font-bold first-letter:leading-[.8] first-letter:text-accent\">{{body}}</p>{{/body}}<div class=\"mt-auto text-center text-lg text-[#8a7358]\">12</div></div>\n    <div class=\"flex flex-1 flex-col rounded-r-lg bg-[linear-gradient(270deg,#fbf3e0_80%,#e2d2b0)] px-12 py-10 [counter-reset:c]\"><div class=\"flex flex-1 flex-col justify-center gap-6\">{{#items}}<div class=\"flex gap-5 [counter-increment:c]\"><span class=\"font-head w-10 shrink-0 text-right text-[2rem] italic leading-none text-accent before:content-[counter(c)'.']\"></span><div><div class=\"font-head text-[1.7rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-xl leading-snug text-[#6b5644]\">{{text}}</div></div></div>{{/items}}</div><div class=\"text-center text-lg text-[#8a7358]\">13</div></div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "open-book",
+        "name": "Open book",
+        "category": "Creative",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Two pages of an old book: a story on the left, and numbered notes on the right. For lessons, history and long talks."
+      }
+    },
+    {
       "id": "community-open-roles",
       "name": "Open roles",
       "description": "Hiring slide: roles as cards with team and location. Icon, role, then team and location.",
@@ -3898,6 +4186,24 @@
         "theme": "zinc",
         "accent": "#2dd4bf",
         "headingFont": "Public Sans",
+        "nums": false
+      }
+    },
+    {
+      "id": "community-pair-programming-guide",
+      "name": "Pair programming, a friendly guide",
+      "description": "Two people, one task: the two roles, four ways to do it, what to say, and when it is better to work alone.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7; bg: linear-gradient(135deg,#e11d48,#7c3aed); color: #ffffff; accent: #ffe4e6 -->\n^ For your first time, and your fiftieth\n# Two people, one task\nIt isn't half the speed. It is the review, while you write\n\n---\n^ Two roles\n# One drives, one reads the map\n\n:::cards style=accent cols=2\n- keyboard | The driver | Types, and thinks about this line\n- compass | The navigator | Looks ahead: where are we going, what did we forget?\n:::\n\nChange after 25 minutes, or after each small step.\n\n---\n^ Four ways\n# Pick what fits today\n\n| Way | Good when |\n|---|---|\n| Driver and navigator | You both know a little |\n| Ping-pong: you test, I code | The rules are clear |\n| Strong style: only I say what you type | Someone is new |\n| Three or more, one screen | It is important, and hard |\n\n---\n^ What to say\n# Small words make it easy\n\n:::cards style=glass cols=2\n- chat-circle | “What are we trying to do?” | Before the first line\n- hand | “Give me a second” | Thinking is allowed\n- question | “Can I try something?” | Instead of taking the keyboard\n- coffee | “I need a break” | Always okay\n:::\n\n---\n<!-- layout: custom:balance-scale -->\n^ Alone or together?\n# It depends on the task\n:::cards\n- Rename a button | alone is fine\n- Code nobody knows | two see more\n- Read and learn | at your own speed\n- A tricky bug | say it out loud\n- A long routine job | with music\n- Someone's first week | the best welcome\n:::\n\n---\n^ How it goes wrong\n# And how to notice\n\n:::list style=dot\n- One person types for two hours. Set a timer\n- The other reads mail. Take a break together\n- “No, not like that.” Ask why first\n- Eight hours of it. Four are plenty\n:::\n\n---\n^ Try it this week\n# One hour, one small task\n\n:::timeline style=h\n- 5 min | Say what you want to reach\n- 25 min | You drive\n- 25 min | I drive\n- 5 min | Talk: what was good, what was odd\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "mode": "light",
+        "accent": "#e11d48",
+        "headingFont": "Quicksand",
         "nums": false
       }
     },
@@ -4419,6 +4725,23 @@
       }
     },
     {
+      "id": "community-react-effects-or-not",
+      "name": "Do you need that effect?",
+      "description": "React effects, and the four times you don't need one. With the code before and after, and one good reason to use it.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 6.5 -->\n^ useEffect, and when to leave it\n# Do you need that effect?\nMost of the time: no\n\n---\n^ What it is for\n# To keep something outside in step\n\n:::cards style=iconLeft cols=2\n- plugs-connected | A connection | Open it, and close it again\n- map-trifold | A map or a chart | A library that doesn't know React\n- browser | The browser | The title, or a key press\n- x-circle | Not for | Working out a value from other values\n:::\n\n---\n<!-- cols: 50 50 -->\n^ One\n# You can work it out\n\n```jsx before.jsx\nconst [full, setFull] =\n  useState(\"\");\nuseEffect(() => {\n  setFull(first + \" \" + last);\n}, [first, last]);\n```\n\n|||\n\n```jsx after.jsx\nconst full =\n  first + \" \" + last;\n```\n\n---\n^ Two\n# Somebody clicked\n\n```jsx buy.jsx {2-3}\nfunction buy() {\n  addToCart(product);\n  showMessage(\"It is in your cart\");\n}\n```\n\n> [!TIP] If a click caused it, do it in the click. An effect only knows that something changed, not why.\n\n---\n^ Three\n# Start again for another person\n\n```jsx profile.jsx {1}\n<Profile key={userId} userId={userId} />\n```\n\nA new key means a new component. All of its state starts from zero, with no effect to clear it.\n\n---\n^ A good one\n# When you do need it, clean up\n\n```jsx chat.jsx {4}\nuseEffect(() => {\n  const chat = connect(roomId);\n  chat.open();\n  return () => chat.close();\n}, [roomId]);\n```\n\n---\n^ Before you write one\n# Three questions\n\n:::list style=number\n- Can I work it out while I draw?\n- Did a person do something? Then it belongs there\n- What do I have to undo when this goes away?\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#38bdf8",
+        "headingFont": "Outfit",
+        "nums": false
+      }
+    },
+    {
       "id": "community-react-rendering-tuning",
       "name": "React rendering tuning",
       "description": "Find and fix slow React screens: measure, find needless renders and fix the cause.",
@@ -4756,6 +5079,40 @@
       }
     },
     {
+      "id": "community-robot-parts",
+      "name": "Robot and its parts",
+      "description": "A friendly robot with four lines to its parts: brain, eyes, hands, memory. For AI agents and automation. Exactly four rows: left top, left bottom, right top, right bottom.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:robot-parts -->\n^ An agent, without the magic\n# It is a loop with hands\n:::cards\n- Eyes | It reads the ticket, the code and the test results\n- Hands | Four tools. It can't do anything else\n- Brain | A model that picks the next small step\n- Memory | A short list of what it has tried\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "mode": "light",
+        "accent": "#7c3aed",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full overflow-hidden\">\n  <div class=\"absolute inset-x-12 top-9 text-center\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[2.9rem] font-bold leading-tight tracking-tight\">{{title}}</h2></div>\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" aria-hidden=\"true\">\n    <g fill=\"none\" stroke=\"var(--accent)\" stroke-width=\".25\" stroke-dasharray=\".7 .5\"><path d=\"M25 17 H36.8 M25 34 H30.4 M55 17 H44 M55 34 H43\"></path></g>\n    <path d=\"M40 9.8 V12.4\" stroke=\"#475569\" stroke-width=\".7\"></path><circle cx=\"40\" cy=\"9.4\" r=\"1.1\" fill=\"#f43f5e\"></circle>\n    <rect x=\"31.5\" y=\"12.4\" width=\"17\" height=\"11.6\" rx=\"3\" fill=\"#cbd5e1\"></rect><rect x=\"33.4\" y=\"14.4\" width=\"13.2\" height=\"7.6\" rx=\"2\" fill=\"#1e293b\"></rect><circle cx=\"37\" cy=\"17.4\" r=\"1.25\" fill=\"#22d3ee\"></circle><circle cx=\"43\" cy=\"17.4\" r=\"1.25\" fill=\"#22d3ee\"></circle><path d=\"M37.4 20 Q40 21.6 42.6 20\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\".45\" stroke-linecap=\"round\"></path>\n    <rect x=\"38\" y=\"24\" width=\"4\" height=\"1.8\" fill=\"#64748b\"></rect><rect x=\"32.5\" y=\"25.8\" width=\"15\" height=\"12\" rx=\"2.4\" fill=\"var(--accent)\"></rect><rect x=\"35.8\" y=\"29.2\" width=\"8.4\" height=\"5.4\" rx=\"1\" fill=\"#fff\" fill-opacity=\".9\"></rect><g stroke=\"var(--accent)\" stroke-width=\".5\"><path d=\"M37 30.8 H43 M37 32 H41.6 M37 33.2 H42.4\"></path></g>\n    <g fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M31.6 28 L29.4 33.4 M48.4 28 L50.6 33.4\"></path><path d=\"M36.6 38.8 V41.4 M43.4 38.8 V41.4\"></path></g><g fill=\"#475569\"><path d=\"M34 41.4 H38 V43.4 H34Z M42 41.4 H46 V43.4 H42Z\"></path></g>\n  </svg>\n  <div>{{#items}}<div class=\"absolute w-[19rem] [&:nth-child(1)]:left-10 [&:nth-child(1)]:top-[14.2rem] [&:nth-child(1)]:text-right [&:nth-child(2)]:left-10 [&:nth-child(2)]:top-[31.2rem] [&:nth-child(2)]:text-right [&:nth-child(3)]:right-10 [&:nth-child(3)]:top-[14.2rem] [&:nth-child(4)]:right-10 [&:nth-child(4)]:top-[31.2rem]\"><div class=\"text-[1.8rem] font-bold leading-tight text-accent\">{{title}}</div><div class=\"mt-1 text-xl leading-snug text-muted\">{{text}}</div></div>{{/items}}</div>\n</div>\n",
+      "config": {
+        "id": "robot-parts",
+        "name": "Robot and its parts",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A friendly robot with four lines to its parts: brain, eyes, hands, memory. For AI agents and automation. Exactly four rows: left top, left bottom, right top, right bottom."
+      }
+    },
+    {
       "id": "community-rubber-duck",
       "name": "Rubber duck",
       "description": "Explain it to the duck: a big rubber duck that asks up to four questions. For debugging, reviews and thinking out loud.",
@@ -4880,6 +5237,24 @@
       }
     },
     {
+      "id": "community-semver-explained",
+      "name": "What a version number promises",
+      "description": "Major, minor, patch: who may change what, what ^ and ~ mean in your package file, and why a small update broke the build.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 9 -->\n^ Three numbers and a promise\n# 4.12.3\nWhat does it tell you before you install it?\n\n---\n<!-- layout: custom:pattern-dissected -->\n^ Read it from the left\n# Which number moved?\nWhen one goes up, all numbers to its right start at zero again.\n:::cards\n- 4. | Major: your code may break\n- 12. | Minor: something new, nothing lost\n- 3 | Patch: only a fix\n:::\n\n---\n^ Quiz\n# What would you raise?\n\n| We changed | It is |\n|---|---|\n| A typo in an error text | Patch |\n| A new, optional setting | Minor |\n| The default is now “on” | Major |\n| Node 18 no longer works | Major |\n| It is twice as fast | Patch |\n\n---\n^ In your package file\n# What may the next install bring?\n\n:::stats style=boxed\n- ^4.12.3 | this or newer, below 5.0.0\n- ~4.12.3 | this or newer, below 4.13.0\n- 4.12.3 | only this one\n:::\n\n> [!NOTE] Below 1.0.0 the rules are stricter: ^0.4.2 stays below 0.5.0.\n\n---\n^ It broke anyway\n# “But it was only a patch”\n\nSomebody, somewhere, depends on everything you do. Even on the bug.\n\n:::flow style=pipeline\n- bug | You fix a bug | 4.12.4\n- users | They had built on it | for two years\n- warning | It breaks | and both are right\n:::\n\n---\n^ So that it doesn't surprise you\n# Three habits\n\n:::cards style=numbered cols=3\n- lock | Commit the lock file | Everybody gets the same\n- robot | Small updates, often | One at a time, with tests\n- file-text | Read the changelog | At least for the first number\n:::\n\n---\n^ If you publish\n# Be kind with the first number\n\n:::list style=check\n- Say it one version early: “this will go away”\n- Show the old line and the new line\n- Break several things at once, not one each month\n- Never change a version that is already out\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#7c3aed",
+        "headingFont": "Sora",
+        "nums": false
+      }
+    },
+    {
       "id": "community-server-rack",
       "name": "Server rack",
       "description": "Your services or machines as units in a rack, with a light for each. Icons: check is healthy, warning needs a look, x is down. Up to seven.",
@@ -4989,6 +5364,40 @@
       }
     },
     {
+      "id": "community-shipping-label",
+      "name": "Shipping label",
+      "description": "A parcel label for a release: from, to, weight, and a barcode. The title is the big line; up to six rows are the fields.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:shipping-label -->\n^ Handle with care\n# v4.0.0\nDo not drop. Contains one breaking change.\n:::cards\n- From | Team Cart, third floor\n- To | everybody, slowly\n- Weight | 214 KB, 38 less than before\n- Inside | new checkout, 61 fixes\n- Ships on | Tuesday, 10:00\n- Return within | 5 minutes, one click\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#ea580c",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full items-center justify-center bg-[#c89f6a] p-10 text-black\">\n  <div class=\"absolute inset-y-0 left-[36rem] w-[8rem] bg-[#e3c592]\"></div>\n  <div class=\"relative flex h-full w-[62rem] rotate-1 flex-col border-[3px] border-black bg-white shadow-2xl\">\n    <div class=\"flex items-stretch border-b-[3px] border-black\"><div class=\"flex w-[11rem] shrink-0 items-center justify-center border-r-[3px] border-black bg-accent text-[6rem] text-white\"><i class=\"ph ph-package\"></i></div><div class=\"flex-1 px-8 py-6\">{{#kicker}}<div class=\"text-xl font-semibold uppercase tracking-wider\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head text-[4rem] font-black leading-none tracking-tight\">{{title}}</h2></div></div>\n    <div class=\"grid min-h-0 flex-1 auto-rows-fr grid-cols-3\">{{#items}}<div class=\"border-b-2 border-r-2 border-black px-6 py-4 [&:nth-child(3n)]:border-r-0\"><div class=\"text-base font-semibold uppercase tracking-wider text-[#52525b]\">{{title}}</div><div class=\"mt-1 text-[1.55rem] font-bold leading-tight\">{{text}}</div></div>{{/items}}</div>\n    <div class=\"flex items-center gap-8 px-8 py-5\"><div class=\"h-[6rem] flex-1 bg-[repeating-linear-gradient(90deg,#000_0_.3rem,#fff_.3rem_.55rem,#000_.55rem_.7rem,#fff_.7rem_1.2rem,#000_1.2rem_1.7rem,#fff_1.7rem_1.95rem)]\"></div>{{#body}}<div class=\"w-[18rem] text-xl font-semibold leading-snug\">{{body}}</div>{{/body}}</div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "shipping-label",
+        "name": "Shipping label",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A parcel label for a release: from, to, weight, and a barcode. The title is the big line; up to six rows are the fields."
+      }
+    },
+    {
       "id": "community-slo-error-budget",
       "name": "SLOs and error budgets",
       "description": "Introduce service level objectives: what to measure, how much failure is allowed and what happens when the budget is gone.",
@@ -5002,6 +5411,39 @@
         "theme": "zinc",
         "accent": "#34d399",
         "bg": "grid"
+      }
+    },
+    {
+      "id": "community-solar-orbits",
+      "name": "Planets around a sun",
+      "description": "One thing in the middle and up to five around it, near or far: core and plugins, a product and its users. First row closest to the sun.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:solar-orbits -->\n^ Our little system\n# The core is small, on purpose\nThe further out, the easier to replace.\n:::cards\n- Rules | what an order is. No library in here\n- Storage | one folder knows the database\n- API | turns requests into orders\n- Web shop | changes every week\n- Partners | we can't even see them from here\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#fbbf24",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full overflow-hidden\">\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" fill=\"none\" aria-hidden=\"true\">\n    <g stroke=\"var(--fg)\" stroke-opacity=\".16\" stroke-width=\".14\"><circle cx=\"30\" cy=\"54\" r=\"17\"></circle><circle cx=\"30\" cy=\"54\" r=\"24.5\"></circle><circle cx=\"30\" cy=\"54\" r=\"32\"></circle><circle cx=\"30\" cy=\"54\" r=\"40\"></circle><circle cx=\"30\" cy=\"54\" r=\"48.5\"></circle></g>\n    <circle cx=\"30\" cy=\"54\" r=\"14\" fill=\"var(--accent)\" fill-opacity=\".18\"></circle><circle cx=\"30\" cy=\"54\" r=\"11.5\" fill=\"var(--accent)\"></circle>\n    <g fill=\"var(--fg)\" fill-opacity=\".5\"><circle cx=\"5\" cy=\"17\" r=\".12\"></circle><circle cx=\"72\" cy=\"6\" r=\".14\"></circle><circle cx=\"50\" cy=\"4\" r=\".1\"></circle><circle cx=\"76\" cy=\"24\" r=\".1\"></circle><circle cx=\"8\" cy=\"40\" r=\".12\"></circle><circle cx=\"64\" cy=\"14\" r=\".1\"></circle></g>\n    <circle cx=\"33.5\" cy=\"37.4\" r=\"1.4\" fill=\"#f87171\"></circle><circle cx=\"43.5\" cy=\"33.6\" r=\"1.7\" fill=\"#60a5fa\"></circle><circle cx=\"52\" cy=\"30.7\" r=\"1.2\" fill=\"#a78bfa\"></circle><circle cx=\"62.5\" cy=\"30.7\" r=\"2.2\" fill=\"#34d399\"></circle><circle cx=\"38\" cy=\"6.2\" r=\"1.7\" fill=\"#f472b6\"></circle>\n  </svg>\n  <div class=\"absolute left-12 top-10 w-[27rem]\">{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[3.3rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"mt-4 text-xl leading-relaxed text-muted\">{{body}}</p>{{/body}}</div>\n  <div class=\"absolute right-8 top-7 flex w-[27rem] flex-col gap-3 rounded-2xl bg-panel p-5\">\n    {{#items}}<div class=\"group flex gap-4\"><span class=\"mt-2 size-4 shrink-0 rounded-full bg-[#f87171] group-[:nth-child(2)]:bg-[#60a5fa] group-[:nth-child(3)]:bg-[#a78bfa] group-[:nth-child(4)]:bg-[#34d399] group-[:nth-child(5)]:bg-[#f472b6]\"></span><div><div class=\"text-[1.45rem] font-bold leading-tight\">{{title}}</div><div class=\"text-lg leading-snug text-muted\">{{text}}</div></div></div>{{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "solar-orbits",
+        "name": "Planets around a sun",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "One thing in the middle and up to five around it, near or far: core and plugins, a product and its users. First row closest to the sun."
       }
     },
     {
@@ -5150,6 +5592,24 @@
         "mode": "light",
         "accent": "#0369a1",
         "headingFont": "Outfit",
+        "nums": false
+      }
+    },
+    {
+      "id": "community-ssh-keys-explained",
+      "name": "SSH keys, explained",
+      "description": "A lock you give away and a key you keep. How to make one, where it goes, and what to do when the laptop is gone.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7 -->\n^ Permission denied (publickey)\n# A lock and a key\nYou can give the lock to everybody\n\n---\n^ The idea\n# Two files that belong together\n\n:::cards style=accent cols=2\n- lock-open | id_ed25519.pub | The lock. Hang it on every server you like\n- key | id_ed25519 | The key. It never leaves this computer\n:::\n\n> [!WARNING] If someone asks for the file without “.pub”, the answer is no.\n\n---\n^ Make one\n# Ten seconds\n\n:::terminal bash\n$ ssh-keygen -t ed25519 -C \"work laptop\"\nEnter passphrase: ********\nYour public key has been saved in id_ed25519.pub\n$ ssh-copy-id ana@server.example\nNumber of key(s) added: 1\n:::\n\n---\n^ How it signs you in\n# The key is never sent\n\n:::flow style=pipeline\n- hard-drives | Server | “sign this number”\n- key | You | sign it with the key\n- lock-open | Server | checks it with the lock\n:::\n\nSo nobody on the way can copy it.\n\n---\n^ Make it comfortable\n# Short names instead of long lines\n\n```text ~/.ssh/config {1-4}\nHost shop\n  HostName server.example\n  User ana\n  IdentityFile ~/.ssh/id_ed25519\n```\n\nNow `ssh shop` is enough.\n\n---\n^ Good habits\n# One key for each computer\n\n:::list style=check\n- With a passphrase. Your system can remember it\n- Never in a repository, a chat or a mail\n- `chmod 600`, or SSH won't use it\n- Look once a year at which locks still hang around\n:::\n\n---\n<!-- layout: custom:rubber-duck -->\n^ The laptop is gone\n# Stay calm, and do this\n:::cards\n- Take the lock off everywhere | Servers, and your Git website\n- Make a new key | On the new computer. Don't copy the old one\n- Tell somebody | Today, not after the weekend\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "mode": "light",
+        "accent": "#059669",
+        "headingFont": "Work Sans",
         "nums": false
       }
     },
@@ -5329,6 +5789,39 @@
           "items[title,text]"
         ],
         "description": "A big goal as a mountain climb: the first row is base camp, the last one the summit. Exactly five rows."
+      }
+    },
+    {
+      "id": "community-switch-panel",
+      "name": "Panel with switches",
+      "description": "Big switches on a metal panel, on or off: for feature flags, settings or team rules. Up to six rows; the icon check means on, any other icon means off.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:switch-panel -->\n^ Release 9\n# What is on today?\nEverything is already in production. We only turn it on.\n:::cards\n- check | New search | for everybody, since Monday\n- check | Dark mode | for everybody\n- check | Fast checkout | for one in ten\n- x | Voice notes | waiting for the lawyers\n- x | Old search | off. We delete it in May\n- x | Coffee machine API | a dream\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#22c55e",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full flex-col gap-7 bg-[linear-gradient(160deg,#3f3f46,#27272a)] p-11 text-white\">\n  <div class=\"flex items-end justify-between gap-10\"><div>{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2></div>{{#body}}<p class=\"max-w-[27rem] text-xl leading-snug text-[#d4d4d8]\">{{body}}</p>{{/body}}</div>\n  <div class=\"grid min-h-0 flex-1 auto-rows-fr grid-cols-3 gap-5\">\n    {{#items}}\n    <div class=\"group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#18181b] p-5 text-center shadow-[inset_0_2px_0_rgba(255,255,255,.08)]\">\n      <div class=\"relative h-[4.4rem] w-[9rem] rounded-full bg-[#52525b] group-has-[.ph-check]:bg-accent\"><i class=\"ph {{icon}} absolute left-[.4rem] top-[.4rem] flex size-[3.6rem] items-center justify-center rounded-full bg-white text-3xl text-[#52525b] shadow-lg [&.ph-check]:left-[5rem] [&.ph-check]:text-[#15803d]\"></i></div>\n      <div class=\"mt-4 text-[1.6rem] font-bold leading-tight\">{{title}}</div><div class=\"mt-1 text-lg leading-snug text-[#a1a1aa]\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "switch-panel",
+        "name": "Panel with switches",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Big switches on a metal panel, on or off: for feature flags, settings or team rules. Up to six rows; the icon check means on, any other icon means off."
       }
     },
     {
@@ -5730,6 +6223,23 @@
         "theme": "slate",
         "accent": "#f59e0b",
         "font": "grotesk",
+        "nums": false
+      }
+    },
+    {
+      "id": "community-the-n-plus-one-problem",
+      "name": "The N+1 problem",
+      "description": "A page with 101 queries, how to see it, and how to get down to two. With an example in SQL and one with an ORM.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7 -->\n^ Why is this list so slow?\n# 101 trips to the shop\nOne for the list, and one for each thing on it\n\n---\n^ It looks innocent\n# Can you see it?\n\n```js posts.js {4}\nconst posts = await db.post.findMany({ take: 100 });\n\nfor (const post of posts) {\n  post.author = await db.user.find(post.authorId);\n}\n```\n\n> [!WARNING] The loop asks 100 times. On your computer that is quick, because there are three posts.\n\n---\n^ What the database sees\n# The same question, again and again\n\n:::terminal query log\nSELECT * FROM posts LIMIT 100\nSELECT * FROM users WHERE id = 7\nSELECT * FROM users WHERE id = 12\nSELECT * FROM users WHERE id = 7\nSELECT * FROM users WHERE id = 31\n... 96 more\n:::\n\n---\n^ It adds up\n# It is the way, not the work\n\n:::chart style=bar\n- 101 queries | 210\n- 2 queries | 6\n- 1 join | 4\n:::\n\nMilliseconds, if each trip to the database takes two. An example, so measure your own.\n\n---\n^ The fix\n# Ask once for all of them\n\n```sql two-queries.sql {3}\nSELECT * FROM posts LIMIT 100;\n\nSELECT * FROM users WHERE id IN (7, 12, 31);\n```\n\n```js with-orm.js\ndb.post.findMany({ take: 100, include: { author: true } });\n```\n\n---\n^ Where it hides\n# Look in these four places\n\n:::cards style=iconLeft cols=2\n- repeat | A loop with await | The classic\n- code | A template | {{ post.author.name }}\n- graph | A GraphQL resolver | Use a loader that collects the ids\n- list-dashes | A list endpoint | Which calls a detail function\n:::\n\n---\n^ Never again\n# Let a test count\n\n```js posts.test.js {3}\ntest(\"the list needs two queries\", async () => {\n  const queries = await countQueries(() => getPosts());\n  expect(queries).toBeLessThanOrEqual(2);\n});\n```\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#fb923c",
+        "headingFont": "Manrope",
         "nums": false
       }
     },
@@ -6258,6 +6768,23 @@
       }
     },
     {
+      "id": "community-xss-explained",
+      "name": "XSS: when a comment runs code",
+      "description": "How a text field turns into a program, the three ways it happens, and the four habits that stop it. For everyone who builds pages.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7 -->\n^ Cross-site scripting\n# When a comment runs code\nAnd how to make sure that it stays a comment\n\n---\n^ The mistake\n# Text is put into the page as HTML\n\n```js comments.js {2}\nfor (const c of comments) {\n  list.innerHTML += \"<li>\" + c.text + \"</li>\";\n}\n```\n\n> [!DANGER] The browser can't tell your code from a visitor's. If the text brings code along, it can run for everyone who reads it.\n\n---\n^ What it can do\n# Everything you can do there\n\n:::cards style=outline cols=3\n- user | Act as you | Send, buy, delete\n- eye | Read along | What is on the page, and what you type\n- paint-brush | Change the page | A false login form\n:::\n\n---\n^ Three ways in\n# Where does the text come from?\n\n| Kind | The text comes from |\n|---|---|\n| Stored | The database: a comment, a name, a file name |\n| Reflected | The address: “You searched for …” |\n| In the browser | Your own script, which reads the address |\n\n---\n^ The fix\n# Say that it is text\n\n```js safe.js {3}\nfor (const c of comments) {\n  const li = document.createElement(\"li\");\n  li.textContent = c.text;\n  list.append(li);\n}\n```\n\n> [!SUCCESS] React, Vue and Svelte do this for you, until you ask them not to.\n\n---\n^ Search for these\n# The doors that stay open\n\n:::list style=dot\n- `innerHTML` and `insertAdjacentHTML`\n- `dangerouslySetInnerHTML` and `v-html`\n- Links whose address comes from a user\n- Markdown that lets HTML through. Clean it first\n:::\n\n---\n^ A second wall\n# If one gets through anyway\n\n:::cards style=numbered cols=3\n- shield | A strict CSP | Only scripts you named may run\n- cookie | HttpOnly cookies | A script can't read the session\n- broom | A known cleaner | Never your own regex\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#f43f5e",
+        "headingFont": "Space Grotesk",
+        "nums": false
+      }
+    },
+    {
       "id": "community-zero-downtime-schema",
       "name": "Zero-downtime schema change",
       "description": "Change a live database without an outage using expand, migrate and contract, with the SQL for each step.",
@@ -6289,18 +6816,18 @@
         "Education",
         "Engineering",
         "Process",
+        "Creative",
         "Strategy",
         "Architecture",
         "Backend",
         "Marketing",
-        "Creative",
         "DevOps",
         "Client",
+        "Agenda",
         "Code",
         "Title",
         "Design",
         "Closing",
-        "Agenda",
         "Text",
         "People",
         "Events",
@@ -6320,7 +6847,7 @@
         "Database",
         "Comparison"
       ],
-      "templates": 252,
+      "templates": 272,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",

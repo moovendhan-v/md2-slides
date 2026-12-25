@@ -1,0 +1,11 @@
+<div class="flex h-full items-center gap-14 p-11">
+  <svg class="h-[37rem] w-[37rem] shrink-0" viewBox="-20 -20 40 40" aria-hidden="true">
+    <circle r="19.4" fill="var(--panel)"></circle>
+    <g fill="none" stroke-width="2.6"><path d="M0 -17.4 A17.4 17.4 0 0 1 17.4 0" stroke="#38bdf8"></path><path d="M17.4 0 A17.4 17.4 0 0 1 0 17.4" stroke="#facc15"></path><path d="M0 17.4 A17.4 17.4 0 0 1 -17.4 0" stroke="#fb923c"></path><path d="M-17.4 0 A17.4 17.4 0 0 1 0 -17.4" stroke="#818cf8"></path></g>
+    <g stroke="var(--fg)" stroke-width=".5" stroke-linecap="round"><path d="M0 -14.6 V-12.6 M0 14.6 V12.6 M14.6 0 H12.6 M-14.6 0 H-12.6"></path><path stroke-opacity=".45" d="M7.3 -12.64 L6.6 -11.43 M12.64 -7.3 L11.43 -6.6 M12.64 7.3 L11.43 6.6 M7.3 12.64 L6.6 11.43 M-7.3 12.64 L-6.6 11.43 M-12.64 7.3 L-11.43 6.6 M-12.64 -7.3 L-11.43 -6.6 M-7.3 -12.64 L-6.6 -11.43"></path></g>
+    <path d="M0 0 L-5.2 -5.2" stroke="var(--fg)" stroke-width="1.1" stroke-linecap="round"></path><path d="M0 0 L5.6 -9.7" stroke="var(--fg)" stroke-width=".7" stroke-linecap="round"></path><circle r="1" fill="var(--accent)"></circle>
+  </svg>
+  <div class="min-w-0 flex-1">{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-[3.2rem] font-bold leading-[1.05] tracking-tight">{{title}}</h2>{{#body}}<p class="mt-4 text-xl leading-relaxed text-muted">{{body}}</p>{{/body}}
+    <div class="mt-7 flex flex-col gap-4">{{#items}}<div class="border-l-[.55rem] border-[#38bdf8] pl-5 [&:nth-child(2)]:border-[#facc15] [&:nth-child(3)]:border-[#fb923c] [&:nth-child(4)]:border-[#818cf8]"><div class="text-2xl font-bold leading-tight">{{title}}</div><div class="mt-0.5 text-xl leading-snug text-muted">{{text}}</div></div>{{/items}}</div>
+  </div>
+</div>
