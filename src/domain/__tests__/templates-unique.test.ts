@@ -6,7 +6,7 @@ const all = readdirSync(DIR, { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map(({ name: id }) => {
     const read = (f: string) => (existsSync(`${DIR}/${id}/${f}`) ? readFileSync(`${DIR}/${id}/${f}`, "utf8") : "");
-    return { id, meta: JSON.parse(read("meta.json")) as { name: string; description: string }, md: read("deck.md"), html: read("template.html") };
+    return { id, meta: JSON.parse(read("meta.json")) as { name: string; description: string; look?: Record<string, unknown> }, md: read("deck.md"), html: read("template.html") };
   });
 
 /** Every run of four words. Two texts that share most of them are the same text with small changes. */
@@ -39,4 +39,8 @@ describe("every template is its own", () => {
   });
   it("is not another layout with small changes", () => expect(alike((t) => t.html, 0.5)).toEqual([]));
   it("is not another deck with small changes", () => expect(alike((t) => t.md, 0.3)).toEqual([]));
+  it("is a deck with a look that no other deck has", () => {
+    const look = ({ look = {} }: (typeof all)[number]["meta"]) => ["theme", "mode", "accent", "font", "headingFont", "bg"].map((k) => look[k] ?? "").join(" ");
+    expect(repeated(all.filter((t) => !t.html).map((t) => look(t.meta)))).toEqual([]);
+  });
 });

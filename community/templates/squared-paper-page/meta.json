@@ -1,0 +1,23 @@
+{
+  "name": "Squared paper page",
+  "description": "A page from a school notebook, with a red margin, a taped code card and notes in blue ink. Cover, notes or code, depending on what you write.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]",
+    "code"
+  ],
+  "look": {
+    "theme": "slate",
+    "mode": "light",
+    "accent": "#2563eb",
+    "font": "editorial",
+    "nums": false
+  }
+}

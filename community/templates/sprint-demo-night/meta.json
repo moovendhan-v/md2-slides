@@ -1,0 +1,15 @@
+{
+  "name": "Sprint demo night",
+  "description": "A sprint demo that is shown and not read out: a trailer, three short films, one that went wrong, and what is on next. It looks like a video player.",
+  "category": "Client",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "accent": "#ef4444",
+    "font": "grotesk",
+    "nums": false
+  }
+}

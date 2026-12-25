@@ -1,0 +1,14 @@
+<div class="group/r flex h-full flex-col justify-center gap-7 bg-[#a3e635] p-11 text-black has-[.it]:justify-start has-[.it]:bg-[#fef9c3]">
+  <div class="border-[.45rem] border-black bg-white p-12 shadow-[1.1rem_1.1rem_0_#000] group-has-[.it]/r:flex group-has-[.it]/r:items-center group-has-[.it]/r:gap-8 group-has-[.it]/r:border-[.3rem] group-has-[.it]/r:px-7 group-has-[.it]/r:py-4 group-has-[.it]/r:shadow-[.6rem_.6rem_0_#000]">
+    {{#kicker}}<div class="inline-block shrink-0 -rotate-2 border-[.25rem] border-black bg-[#f472b6] px-4 py-1 text-xl font-bold">{{kicker}}</div>{{/kicker}}
+    <h2 class="font-head mt-6 text-[6.4rem] font-black leading-[.95] tracking-tight group-has-[.it]/r:mt-0 group-has-[.it]/r:text-[3rem] group-has-[.it]/r:leading-tight">{{title}}</h2>
+    {{#body}}<p class="mt-6 text-[1.8rem] font-semibold leading-snug group-has-[.it]/r:hidden">{{body}}</p>{{/body}}
+  </div>
+  <div class="hidden min-h-0 flex-1 gap-7 group-has-[.it]/r:flex">
+    {{#code}}<pre class="it min-w-0 flex-[1.5] overflow-hidden whitespace-pre-wrap border-[.3rem] border-black bg-black p-7 font-mono text-[1.4rem] leading-[1.6] text-[#fef08a] shadow-[.6rem_.6rem_0_#22d3ee]">{{code}}</pre>{{/code}}
+    <div class="grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-6 pb-2 pr-2 [pre+&]:grid-cols-1">
+      {{#items}}<div class="it flex flex-col justify-center border-[.3rem] border-black bg-[#67e8f9] px-7 py-4 shadow-[.5rem_.5rem_0_#000] [&:nth-child(3n+2)]:bg-[#fdba74] [&:nth-child(3n)]:bg-[#d8b4fe]"><div class="flex items-center gap-4"><i class="ph {{icon}} text-[2.4rem]"></i><div class="text-[2.1rem] font-black leading-tight">{{title}}</div></div><div class="mt-2 text-[1.5rem] font-medium leading-snug">{{text}}</div></div>{{/items}}
+    </div>
+  </div>
+  {{#body}}<p class="hidden text-2xl font-bold leading-snug group-has-[.it]/r:block">{{body}}</p>{{/body}}
+</div>

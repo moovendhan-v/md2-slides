@@ -1,0 +1,11 @@
+<div class="group/r flex h-full flex-col bg-black text-white">
+  <div class="relative flex min-h-0 flex-1 flex-col justify-end overflow-hidden bg-[radial-gradient(circle_at_75%_30%,#7f1d1d,#1c1917_60%)] px-14 pb-9">
+    <i class="ph ph-play absolute right-[12rem] top-1/2 flex size-[13rem] -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-[6rem] group-has-[pre]/r:hidden"></i>
+    {{#code}}<pre class="absolute bottom-9 right-14 top-10 w-[36rem] overflow-hidden whitespace-pre-wrap rounded-2xl bg-black/60 p-7 font-mono text-[1.35rem] leading-[1.6] text-[#fecaca]">{{code}}</pre>{{/code}}
+    <div class="w-[38rem] group-has-[pre]/r:w-[33rem]">{{#kicker}}<div class="mb-4 flex w-fit items-center gap-3 rounded-md bg-accent px-4 py-1.5 text-xl font-bold"><span class="size-3 rounded-full bg-white"></span>{{kicker}}</div>{{/kicker}}<h2 class="font-head text-[4.8rem] font-bold leading-[.98] tracking-tight group-has-[pre]/r:text-[3.4rem]">{{title}}</h2>{{#body}}<p class="mt-4 text-[1.6rem] leading-snug text-[#d6d3d1]">{{body}}</p>{{/body}}</div>
+  </div>
+  <div class="shrink-0 px-14 pb-7 pt-5"><div class="relative h-2 rounded-full bg-white/25"><span class="absolute inset-y-0 left-0 w-[22%] rounded-full bg-accent"></span><span class="absolute left-[22%] top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent"></span></div>
+    <div class="mt-4 flex items-center gap-7 text-3xl text-[#e7e5e4]"><i class="ph ph-pause"></i><i class="ph ph-skip-forward"></i><i class="ph ph-speaker-high"></i><span class="flex-1"></span><i class="ph ph-closed-captioning"></i><i class="ph ph-gear"></i><i class="ph ph-corners-out"></i></div>
+    <div class="mt-5 hidden gap-5 group-has-[.it]/r:flex">{{#items}}<div class="it min-w-0 flex-1 rounded-xl bg-white/10 p-5 first:bg-accent"><div class="text-[1.4rem] font-bold leading-tight">{{title}}</div><div class="mt-1 text-lg leading-snug opacity-80">{{text}}</div></div>{{/items}}</div>
+  </div>
+</div>

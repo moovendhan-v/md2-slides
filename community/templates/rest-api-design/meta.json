@@ -1,0 +1,15 @@
+{
+  "name": "REST API design",
+  "description": "How to name addresses, pick a method and a status code, shape errors and stay friendly for years. A design guide that looks like a browser.",
+  "category": "API",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "slate",
+    "accent": "#7dd3fc",
+    "font": "plex",
+    "nums": false
+  }
+}

@@ -1,0 +1,10 @@
+<div class="group/r relative h-full overflow-hidden bg-[#f5f5f0] text-[#111]">
+  <div class="absolute -right-[13rem] top-[4rem] size-[44rem] rounded-full bg-accent group-has-[.it]/r:-left-[15rem] group-has-[.it]/r:right-auto group-has-[.it]/r:top-[20rem] group-has-[.it]/r:size-[36rem]"></div>
+  <div class="relative grid h-full grid-cols-12 gap-x-6 p-12">
+    <div class="col-span-9 flex flex-col group-has-[.it]/r:col-span-4">{{#kicker}}<div class="border-t-[.3rem] border-black pt-3 text-xl font-bold">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-auto text-[7.4rem] font-bold leading-[.88] tracking-[-.05em] group-has-[.it]/r:mt-6 group-has-[.it]/r:text-[3.5rem] group-has-[.it]/r:leading-[.98]">{{title}}</h2>{{#body}}<p class="mt-7 max-w-[34rem] text-[1.7rem] font-medium leading-snug group-has-[.it]/r:mt-5 group-has-[.it]/r:text-[1.35rem]">{{body}}</p>{{/body}}</div>
+    <div class="hidden min-h-0 flex-col [counter-reset:c] group-has-[.it]/r:col-span-7 group-has-[.it]/r:col-start-6 group-has-[.it]/r:flex">
+      {{#code}}<pre class="it mb-6 overflow-hidden whitespace-pre-wrap border-t-[.3rem] border-black pt-6 font-mono text-[1.42rem] leading-[1.62]">{{code}}</pre>{{/code}}
+      {{#items}}<div class="it flex flex-1 items-start gap-8 border-t border-black pt-4 [counter-increment:c]"><span class="w-[4.6rem] shrink-0 text-[3.2rem] font-bold leading-none tracking-tight text-accent before:content-[counter(c)] [pre~div>&]:hidden"></span><div class="pt-1"><div class="text-[1.8rem] font-bold leading-tight tracking-tight">{{title}}</div><div class="mt-1 text-[1.45rem] leading-snug text-[#44403c]">{{text}}</div></div></div>{{/items}}
+    </div>
+  </div>
+</div>
