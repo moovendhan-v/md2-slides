@@ -1,0 +1,17 @@
+<div class="flex h-full items-center gap-12 p-10">
+  <div class="relative size-[38rem] shrink-0">
+    <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="var(--accent)"><circle cx="50" cy="50" r="49" opacity=".1"></circle><circle cx="50" cy="50" r="37" opacity=".12"></circle><circle cx="50" cy="50" r="25" opacity=".16"></circle><circle cx="50" cy="50" r="13" opacity=".28"></circle></g>
+      <g stroke="var(--accent)" stroke-width=".25" opacity=".6" fill="none"><circle cx="50" cy="50" r="49"></circle><circle cx="50" cy="50" r="37"></circle><circle cx="50" cy="50" r="25"></circle><circle cx="50" cy="50" r="13"></circle><path d="M50 1 V99 M1 50 H99"></path></g>
+      <path d="M50 50 L50 1 A49 49 0 0 1 84.6 15.4Z" fill="var(--accent)" opacity=".25"></path>
+    </svg>
+    <div class="[counter-reset:b]">{{#items}}<div class="absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-fg text-xl font-bold text-bg [counter-increment:b] before:content-[counter(b)] [&:nth-child(1)]:left-[44%] [&:nth-child(1)]:top-[46%] [&:nth-child(2)]:left-[55%] [&:nth-child(2)]:top-[56%] [&:nth-child(3)]:left-[66%] [&:nth-child(3)]:top-[38%] [&:nth-child(4)]:left-[36%] [&:nth-child(4)]:top-[64%] [&:nth-child(5)]:left-[26%] [&:nth-child(5)]:top-[31%] [&:nth-child(6)]:left-[73%] [&:nth-child(6)]:top-[71%] [&:nth-child(7)]:left-[12%] [&:nth-child(7)]:top-[72%] [&:nth-child(7)]:opacity-60 [&:nth-child(8)]:left-[84%] [&:nth-child(8)]:top-[24%] [&:nth-child(8)]:opacity-60"></div>{{/items}}</div>
+  </div>
+  <div class="flex min-w-0 flex-1 flex-col gap-5">
+    <div>{{#kicker}}<div class="text-xl font-semibold text-accent">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-[2.7rem] font-bold leading-tight tracking-tight">{{title}}</h2></div>
+    <div class="flex flex-col [counter-reset:c]">
+      {{#items}}<div class="flex items-baseline gap-4 py-1.5 [counter-increment:c] before:w-6 before:shrink-0 before:font-bold before:text-accent before:content-[counter(c)] odd:border-t odd:border-rule odd:pt-3 even:pb-3"><span class="text-[1.35rem] font-semibold">{{title}}</span><span class="flex-1 text-right text-lg text-muted">{{text}}</span></div>{{/items}}
+    </div>
+    {{#body}}<p class="text-lg text-muted">{{body}}</p>{{/body}}
+  </div>
+</div>

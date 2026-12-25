@@ -1,0 +1,16 @@
+{
+  "name": "How to undo in Git",
+  "description": "Calm help for the moment after a mistake: which undo is safe, by situation, with the commands and one rule about shared branches.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "mode": "light",
+    "accent": "#ea580c",
+    "headingFont": "Bricolage Grotesque",
+    "nums": false
+  }
+}

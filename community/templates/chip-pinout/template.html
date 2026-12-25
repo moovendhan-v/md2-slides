@@ -1,0 +1,15 @@
+<div class="relative h-full overflow-hidden bg-[#0d5c3a] text-white">
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 80 45" fill="none" stroke="#1f8a5b" stroke-width=".35" aria-hidden="true">
+    <path d="M0 6 H12 L17 11 V15 H30 M0 22.5 H30 M0 40 H12 L17 35 V30 H30 M80 6 H68 L63 11 V15 H50 M80 22.5 H50 M80 40 H68 L63 35 V30 H50 M34 0 V10 M40 0 V10 M46 0 V10 M34 45 V35 M40 45 V35 M46 45 V35"></path>
+    <g fill="#d9b44a" stroke="none"><circle cx="17" cy="11" r=".6"></circle><circle cx="17" cy="35" r=".6"></circle><circle cx="63" cy="11" r=".6"></circle><circle cx="63" cy="35" r=".6"></circle></g>
+    <g fill="#d9b44a" stroke="none"><rect x="27" y="14.2" width="3" height="1.6"></rect><rect x="27" y="21.7" width="3" height="1.6"></rect><rect x="27" y="29.2" width="3" height="1.6"></rect><rect x="50" y="14.2" width="3" height="1.6"></rect><rect x="50" y="21.7" width="3" height="1.6"></rect><rect x="50" y="29.2" width="3" height="1.6"></rect><rect x="33.2" y="8" width="1.6" height="2.5"></rect><rect x="39.2" y="8" width="1.6" height="2.5"></rect><rect x="45.2" y="8" width="1.6" height="2.5"></rect><rect x="33.2" y="34.5" width="1.6" height="2.5"></rect><rect x="39.2" y="34.5" width="1.6" height="2.5"></rect><rect x="45.2" y="34.5" width="1.6" height="2.5"></rect></g>
+  </svg>
+  <div class="absolute left-[30rem] top-[10.5rem] flex h-[24rem] w-[20rem] flex-col items-center justify-center gap-4 rounded-xl bg-[#111] p-6 text-center shadow-2xl"><span class="absolute left-4 top-4 size-4 rounded-full bg-[#333]"></span><h2 class="font-head text-[2.7rem] font-bold leading-tight">{{title}}</h2>{{#kicker}}<div class="text-lg text-[#a3a3a3]">{{kicker}}</div>{{/kicker}}</div>
+  <div>
+    {{#items}}
+    <div class="absolute w-[21rem] rounded-lg bg-[#083b25] px-5 py-3 [&:nth-child(-n+3)]:left-[4rem] [&:nth-child(-n+3)]:text-right [&:nth-child(n+4)]:right-[4rem] [&:nth-child(3n+1)]:top-[11.6rem] [&:nth-child(3n+2)]:top-[19.6rem] [&:nth-child(3n)]:top-[27.6rem]">
+      <div class="font-mono text-xl font-bold text-[#fde68a]">{{title}}</div><div class="text-lg leading-snug">{{text}}</div>
+    </div>
+    {{/items}}
+  </div>
+</div>

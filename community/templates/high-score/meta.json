@@ -1,0 +1,22 @@
+{
+  "name": "Arcade high score",
+  "description": "A leaderboard from an arcade machine: numbers worth celebrating. Rows are a name and a score. Up to six, best first.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "night",
+    "accent": "#f0abfc",
+    "headingFont": "Press Start 2P",
+    "bodyFont": "VT323",
+    "nums": false
+  }
+}

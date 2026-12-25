@@ -1,0 +1,15 @@
+{
+  "name": "Test first: a small kata",
+  "description": "Practise writing the test first, with a tiny problem everybody knows: leap years. Red, green, tidy, four times in twenty minutes.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "stone",
+    "accent": "#a3e635",
+    "headingFont": "Space Mono",
+    "nums": false
+  }
+}

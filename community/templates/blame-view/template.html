@@ -1,0 +1,12 @@
+<div class="flex h-full flex-col justify-center gap-8 p-12">
+  <div>{{#kicker}}<div class="font-mono text-xl text-muted">{{kicker}}</div>{{/kicker}}<h2 class="font-head mt-1 text-5xl font-bold tracking-tight">{{title}}</h2></div>
+  <div class="overflow-hidden rounded-2xl border-2 border-rule [counter-reset:l_41]">
+    {{#items}}
+    <div class="group flex items-stretch border-b border-rule text-xl [counter-increment:l] last:border-0">
+      <div class="w-[25rem] shrink-0 border-l-[.6rem] border-accent bg-panel px-5 py-3 leading-snug group-even:border-[#f59e0b] group-[:nth-child(3n)]:border-[#0ea5e9]">{{title}}</div>
+      <div class="flex min-w-0 flex-1 items-center gap-6 px-5 py-3 font-mono before:text-muted before:opacity-60 before:content-[counter(l)]"><span class="whitespace-pre-wrap">{{text}}</span></div>
+    </div>
+    {{/items}}
+  </div>
+  {{#body}}<p class="text-2xl leading-snug text-muted">{{body}}</p>{{/body}}
+</div>

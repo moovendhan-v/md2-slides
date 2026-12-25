@@ -1,0 +1,12 @@
+<div class="flex h-full flex-col gap-7 p-12">
+  <div class="flex items-center gap-5"><i class="ph ph-git-merge text-5xl text-accent"></i><h2 class="font-head text-5xl font-bold tracking-tight">{{title}}</h2></div>
+  <div class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1117] font-mono text-[#e6edf3]">
+    {{#items}}
+    <div class="group flex flex-1 flex-col justify-center gap-3 px-9 odd:bg-[#0f3d2e] even:border-t-4 even:border-dashed even:border-[#0d1117] even:bg-[#12305c]">
+      <div class="text-xl text-[#7ee2b8] group-even:text-[#93c5fd]"><span class="group-even:hidden">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span class="hidden group-even:inline">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span> {{title}}</div>
+      <div class="font-head text-[2.1rem] font-semibold leading-snug">{{text}}</div>
+    </div>
+    {{/items}}
+  </div>
+  {{#body}}<div class="flex items-center gap-6 rounded-2xl bg-accent px-8 py-5 text-[#1c0a02]"><span class="shrink-0 text-xl font-bold">{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}Resolved{{/kicker}}</span><p class="text-2xl font-medium leading-snug">{{body}}</p></div>{{/body}}
+</div>

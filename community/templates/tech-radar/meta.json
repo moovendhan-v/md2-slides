@@ -1,0 +1,21 @@
+{
+  "name": "Technology radar",
+  "description": "What you use, try, watch and stop using, as blips on a radar. Eight rows, from the centre outwards: two for each ring.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "slots": [
+    "kicker",
+    "title",
+    "body",
+    "items[title,text]"
+  ],
+  "look": {
+    "theme": "night",
+    "accent": "#34d399",
+    "font": "grotesk",
+    "nums": false
+  }
+}

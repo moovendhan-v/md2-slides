@@ -314,6 +314,23 @@
       }
     },
     {
+      "id": "community-better-error-messages",
+      "name": "Error messages people can use",
+      "description": "Turn “Something went wrong” into help: the three parts of a good message, before and after, who reads it, and a checklist.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:status-code -->\n^ Something went wrong\n# Oops\nYou have read this many times. Has it ever helped you?\n:::cards\n- For the reader | What now? Is my work gone?\n- For the developer | Which one of the 200 was it?\n:::\n\n---\n^ The recipe\n# Three parts, always in this order\n\n:::cards style=numbered cols=3\n- megaphone | What happened | In the words of the reader\n- question | Why | If you know it, and it helps\n- arrow-right | What to do now | One clear next step\n:::\n\n---\n^ Before and after\n# Same error, other day\n\n| Before | After |\n|---|---|\n| Invalid input | The date is missing a year. Try 14.06.2026 |\n| Error 413 | This picture is 18 MB. Up to 10 MB works |\n| Request failed | You are offline. We saved your text here |\n| Access denied | Only owners can delete. Ask Ana or Tom |\n\n---\n^ In the code\n# Keep both readers in mind\n\n```ts upload.ts {2-6}\nif (file.size > MAX) {\n  throw new UserError({\n    code: \"file-too-large\",\n    message: `This picture is ${mb(file.size)}. Up to ${mb(MAX)} works.`,\n    help: \"Make it smaller, or choose another one.\",\n  });\n}\n```\n\nNote: The code is for you to search. The message is for them to read.\n\n---\n<!-- layout: custom:merge-conflict -->\n^ Do both\n# How much should we tell?\nTell people that it failed and what to do. Put the details in the log, with a number they can send us.\n:::cards\n- security/say-less | “Wrong password for ana@…” tells a stranger that Ana has an account here.\n- support/say-more | “Something went wrong” means one more mail to us, and one more person who gives up.\n:::\n\n---\n^ Before you merge\n# Read it out loud to somebody\n\n:::list style=check\n- No blame: not “you entered a wrong…”\n- No codes without words next to them\n- No “please try again” when it can't work\n- It says whether their work is safe\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#fb7185",
+        "headingFont": "Archivo",
+        "nums": false
+      }
+    },
+    {
       "id": "community-big-number",
       "name": "Big number",
       "description": "One giant headline number with what it means, plus up to three supporting figures.",
@@ -356,6 +373,73 @@
       "look": {
         "theme": "slate",
         "accent": "#d97706"
+      }
+    },
+    {
+      "id": "community-blame-view",
+      "name": "Who wrote this line?",
+      "description": "Code next to who wrote each line and why, like the blame view of an editor. Rows are the reason and the line of code. Up to eight.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:blame-view -->\n^ checkout/shipping.js\n# Every strange line has a story\nBefore you delete one, ask who it was written for.\n:::cards\n- 3 years ago · first version | let days = 2;\n- 2 years ago · islands take longer | if (isIsland(address)) days += 3;\n- 2 years ago · the storm in March | // days += 5;\n- Last year · holidays, second try | days += holidaysBetween(now, days);\n- Last week · nobody remembers why | if (days === 4) days = 5;\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#9333ea",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full flex-col justify-center gap-8 p-12\">\n  <div>{{#kicker}}<div class=\"font-mono text-xl text-muted\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-5xl font-bold tracking-tight\">{{title}}</h2></div>\n  <div class=\"overflow-hidden rounded-2xl border-2 border-rule [counter-reset:l_41]\">\n    {{#items}}\n    <div class=\"group flex items-stretch border-b border-rule text-xl [counter-increment:l] last:border-0\">\n      <div class=\"w-[25rem] shrink-0 border-l-[.6rem] border-accent bg-panel px-5 py-3 leading-snug group-even:border-[#f59e0b] group-[:nth-child(3n)]:border-[#0ea5e9]\">{{title}}</div>\n      <div class=\"flex min-w-0 flex-1 items-center gap-6 px-5 py-3 font-mono before:text-muted before:opacity-60 before:content-[counter(l)]\"><span class=\"whitespace-pre-wrap\">{{text}}</span></div>\n    </div>\n    {{/items}}\n  </div>\n  {{#body}}<p class=\"text-2xl leading-snug text-muted\">{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "blame-view",
+        "name": "Who wrote this line?",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Code next to who wrote each line and why, like the blame view of an editor. Rows are the reason and the line of code. Up to eight."
+      }
+    },
+    {
+      "id": "community-block-tower",
+      "name": "Falling blocks",
+      "description": "Work that piles up, as a block game: six blocks that fit together, and one gap. Rows are the pieces of work. For planning and technical debt.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:block-tower -->\n^ Why everything feels slow\n# We build on top of the gap\nThe red one is next. It fits on the right, if we let it fall now.\n:::cards\n- Old login code | since 2019\n- Two date formats | one per team\n- Copied tests | 40 of them\n- Manual release | every Friday\n- “Temporary” table | now with 9 million rows\n- One fixing week | falls next\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#f43f5e",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full items-center gap-14 bg-[#111827] px-14 py-9 text-white\">\n  <div class=\"flex flex-1 flex-col gap-6\">{{#kicker}}<div class=\"text-xl font-semibold text-[#fda4af]\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head text-[3.5rem] font-bold leading-[1.05] tracking-tight\">{{title}}</h2>{{#body}}<p class=\"text-2xl leading-relaxed text-[#cbd5e1]\">{{body}}</p>{{/body}}</div>\n  <div class=\"relative grid h-[39.6rem] w-[40rem] shrink-0 grid-cols-6 grid-rows-6 gap-1 border-x-8 border-b-8 border-[#475569] bg-[#030712] bg-[linear-gradient(#1f2937_1px,transparent_1px),linear-gradient(90deg,#1f2937_1px,transparent_1px)] bg-[size:16.66%_16.66%] p-1\">\n    {{#items}}\n    <div class=\"flex flex-col justify-center border-[.45rem] border-b-black/30 border-l-white/40 border-r-black/20 border-t-white/50 p-3 text-center text-[#0b1020]\n      [&:nth-child(1)]:col-span-4 [&:nth-child(1)]:col-start-1 [&:nth-child(1)]:row-start-6 [&:nth-child(1)]:bg-[#22d3ee]\n      [&:nth-child(2)]:col-span-2 [&:nth-child(2)]:col-start-1 [&:nth-child(2)]:row-span-2 [&:nth-child(2)]:row-start-4 [&:nth-child(2)]:bg-[#fde047]\n      [&:nth-child(3)]:col-span-2 [&:nth-child(3)]:col-start-3 [&:nth-child(3)]:row-start-5 [&:nth-child(3)]:bg-[#a3e635]\n      [&:nth-child(4)]:col-span-2 [&:nth-child(4)]:col-start-3 [&:nth-child(4)]:row-start-4 [&:nth-child(4)]:bg-[#c084fc]\n      [&:nth-child(5)]:col-span-3 [&:nth-child(5)]:col-start-1 [&:nth-child(5)]:row-start-3 [&:nth-child(5)]:bg-[#fb923c]\n      [&:nth-child(6)]:col-span-2 [&:nth-child(6)]:col-start-5 [&:nth-child(6)]:row-span-2 [&:nth-child(6)]:row-start-1 [&:nth-child(6)]:bg-accent\">\n      <div class=\"text-xl font-bold leading-tight\">{{title}}</div><div class=\"text-base leading-tight\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "block-tower",
+        "name": "Falling blocks",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Work that piles up, as a block game: six blocks that fit together, and one gap. Rows are the pieces of work. For planning and technical debt."
       }
     },
     {
@@ -439,6 +523,39 @@
         "theme": "stone",
         "accent": "#d97706",
         "font": "editorial"
+      }
+    },
+    {
+      "id": "community-boot-sequence",
+      "name": "Boot sequence",
+      "description": "A start in the style of a computer that boots: each row is a line with its state. Icons: check for OK, x for failed, clock for waiting. Up to eight.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:boot-sequence -->\n^ WORKSHOP v2.1 (c) your team\n# Starting Tuesday morning\npress any key to begin\n:::cards\n- check | coffee | mounted at /table\n- check | projector | found on the second try\n- check | wifi | password is on the wall\n- x | cat pictures | blocked until lunch\n- clock | you | waiting for input\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#4ade80",
+        "font": "mono",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#020a04] p-14 font-mono text-[#86efac] [text-shadow:0_0_.9rem_rgba(74,222,128,.55)]\">\n  <div class=\"absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,.4)_0_.16rem,transparent_.16rem_.42rem)]\"></div>\n  <div class=\"absolute inset-0 shadow-[inset_0_0_14rem_#000]\"></div>\n  <div class=\"relative flex h-full flex-col\">\n    {{#kicker}}<div class=\"text-xl opacity-70\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head mt-2 text-[3.4rem] font-bold leading-tight text-[#bbf7d0]\">{{title}}</h2>\n    <div class=\"mt-9 flex flex-col gap-3 text-[1.5rem] leading-snug\">\n      {{#items}}\n      <div class=\"group flex gap-6\"><span class=\"whitespace-nowrap\">[<i class=\"ph {{icon}} mx-2 inline-block translate-y-[.15rem] [&.ph-x]:text-[#f87171] [&.ph-clock]:text-[#fde047]\"></i>]</span><span class=\"font-bold\">{{title}}</span><span class=\"opacity-75 group-has-[.ph-x]:text-[#fca5a5]\">{{text}}</span></div>\n      {{/items}}\n    </div>\n    <div class=\"mt-auto text-[1.5rem]\">&gt; {{#body}}{{body}}{{/body}}<span class=\"ml-2 inline-block h-7 w-4 translate-y-1 bg-[#86efac]\"></span></div>\n  </div>\n</div>\n",
+      "config": {
+        "id": "boot-sequence",
+        "name": "Boot sequence",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "A start in the style of a computer that boots: each row is a line with its state. Icons: check for OK, x for failed, clock for waiting. Up to eight."
       }
     },
     {
@@ -692,6 +809,39 @@
           "items[icon,title,text]"
         ],
         "description": "Steps as connected arrow chevrons, numbered automatically. Best with 3 to 5 steps."
+      }
+    },
+    {
+      "id": "community-chip-pinout",
+      "name": "Chip with pins",
+      "description": "One thing in the middle and what plugs into it, drawn as a chip with its pins. Six rows: three go on the left, three on the right.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:chip-pinout -->\n^ one job, six pins\n# Billing service\n:::cards\n- orders | what was bought\n- customers | who pays, and where\n- clock | the first of the month\n- invoices | a PDF, forever\n- mail | “your invoice is ready”\n- alarms | when the sum is odd\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "mode": "light",
+        "accent": "#15803d",
+        "font": "mono",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#0d5c3a] text-white\">\n  <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 80 45\" fill=\"none\" stroke=\"#1f8a5b\" stroke-width=\".35\" aria-hidden=\"true\">\n    <path d=\"M0 6 H12 L17 11 V15 H30 M0 22.5 H30 M0 40 H12 L17 35 V30 H30 M80 6 H68 L63 11 V15 H50 M80 22.5 H50 M80 40 H68 L63 35 V30 H50 M34 0 V10 M40 0 V10 M46 0 V10 M34 45 V35 M40 45 V35 M46 45 V35\"></path>\n    <g fill=\"#d9b44a\" stroke=\"none\"><circle cx=\"17\" cy=\"11\" r=\".6\"></circle><circle cx=\"17\" cy=\"35\" r=\".6\"></circle><circle cx=\"63\" cy=\"11\" r=\".6\"></circle><circle cx=\"63\" cy=\"35\" r=\".6\"></circle></g>\n    <g fill=\"#d9b44a\" stroke=\"none\"><rect x=\"27\" y=\"14.2\" width=\"3\" height=\"1.6\"></rect><rect x=\"27\" y=\"21.7\" width=\"3\" height=\"1.6\"></rect><rect x=\"27\" y=\"29.2\" width=\"3\" height=\"1.6\"></rect><rect x=\"50\" y=\"14.2\" width=\"3\" height=\"1.6\"></rect><rect x=\"50\" y=\"21.7\" width=\"3\" height=\"1.6\"></rect><rect x=\"50\" y=\"29.2\" width=\"3\" height=\"1.6\"></rect><rect x=\"33.2\" y=\"8\" width=\"1.6\" height=\"2.5\"></rect><rect x=\"39.2\" y=\"8\" width=\"1.6\" height=\"2.5\"></rect><rect x=\"45.2\" y=\"8\" width=\"1.6\" height=\"2.5\"></rect><rect x=\"33.2\" y=\"34.5\" width=\"1.6\" height=\"2.5\"></rect><rect x=\"39.2\" y=\"34.5\" width=\"1.6\" height=\"2.5\"></rect><rect x=\"45.2\" y=\"34.5\" width=\"1.6\" height=\"2.5\"></rect></g>\n  </svg>\n  <div class=\"absolute left-[30rem] top-[10.5rem] flex h-[24rem] w-[20rem] flex-col items-center justify-center gap-4 rounded-xl bg-[#111] p-6 text-center shadow-2xl\"><span class=\"absolute left-4 top-4 size-4 rounded-full bg-[#333]\"></span><h2 class=\"font-head text-[2.7rem] font-bold leading-tight\">{{title}}</h2>{{#kicker}}<div class=\"text-lg text-[#a3a3a3]\">{{kicker}}</div>{{/kicker}}</div>\n  <div>\n    {{#items}}\n    <div class=\"absolute w-[21rem] rounded-lg bg-[#083b25] px-5 py-3 [&:nth-child(-n+3)]:left-[4rem] [&:nth-child(-n+3)]:text-right [&:nth-child(n+4)]:right-[4rem] [&:nth-child(3n+1)]:top-[11.6rem] [&:nth-child(3n+2)]:top-[19.6rem] [&:nth-child(3n)]:top-[27.6rem]\">\n      <div class=\"font-mono text-xl font-bold text-[#fde68a]\">{{title}}</div><div class=\"text-lg leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "chip-pinout",
+        "name": "Chip with pins",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[title,text]"
+        ],
+        "description": "One thing in the middle and what plugs into it, drawn as a chip with its pins. Six rows: three go on the left, three on the right."
       }
     },
     {
@@ -1613,6 +1763,23 @@
       }
     },
     {
+      "id": "community-event-loop-explained",
+      "name": "The event loop, explained",
+      "description": "Why JavaScript prints things in a surprising order: the stack, the two queues, a puzzle for the room, and how to keep a page smooth.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 8 -->\n^ JavaScript, one thing at a time\n# Who goes first?\nA puzzle, one cook, and two waiting lines\n\n---\n^ The puzzle\n# What does this print?\n\n```js puzzle.js\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");\n```\n\nNote: Let people vote before you go on. The answer is A D C B.\n\n---\n<!-- cols: 50 50 -->\n^ The kitchen\n# There is only one cook\n\n### On the stove\nThe code that runs now. Nothing else happens until it is done.\n\n### Waiting\nThings that are ready, but have to wait for the cook.\n\n|||\n\n:::flow style=stack\n- fire | Running now | the call stack\n- star | First in line | promises\n- hourglass | Second in line | timers, clicks, network\n:::\n\n---\n<!-- layout: custom:code-with-notes -->\n^ puzzle.js\n# Now with the lines in mind\n```js\nconsole.log(\"A\");            // (1)\n\nsetTimeout(() =>\n  console.log(\"B\"), 0);      // (4)\n\nPromise.resolve().then(() =>\n  console.log(\"C\"));         // (3)\n\nconsole.log(\"D\");            // (2)\n```\n:::cards\n- A | Runs at once\n- D | Still the same script\n- C | Promises go before timers\n- B | Zero does not mean now\n:::\n\n---\n^ When it hurts\n# One long job, and the page is frozen\n\n```js slow.js {2-4}\nbutton.onclick = () => {\n  for (const row of rows) {   // 200,000 rows\n    draw(row);\n  }\n};\n```\n\n> [!WARNING] No click, no scroll and no typing until the loop is over.\n\n---\n^ The way out\n# Work a little, then let others through\n\n```js smooth.js {4}\nbutton.onclick = async () => {\n  for (let i = 0; i < rows.length; i += 500) {\n    rows.slice(i, i + 500).forEach(draw);\n    await new Promise((next) => setTimeout(next));\n  }\n};\n```\n\n---\n^ Remember\n# Three sentences are enough\n\n:::cards style=numbered cols=3\n- cooking-pot | One cook | One thing runs at a time\n- queue | Two lines | Promises first, then timers\n- hand-waving | Be polite | Give the cook back often\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#fde047",
+        "headingFont": "Space Grotesk",
+        "nums": false
+      }
+    },
+    {
       "id": "community-event-schedule",
       "name": "Event schedule",
       "description": "A conference or workshop agenda. Time in the first cell, session and speaker in the second.",
@@ -2049,6 +2216,24 @@
       }
     },
     {
+      "id": "community-git-undo-guide",
+      "name": "How to undo in Git",
+      "description": "Calm help for the moment after a mistake: which undo is safe, by situation, with the commands and one rule about shared branches.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 8; bg: #ea580c; color: #fff7ed; accent: #ffedd5 -->\n^ Don't panic\n# Undo, in Git\nAlmost nothing is lost. Here is how to get it back\n\n---\n^ First question\n# Has anyone else seen it?\n\n| | Only on my computer | Already shared |\n|---|---|---|\n| What you may do | Change history | Add to history |\n| The command | git reset | git revert |\n| What others notice | Nothing | One more commit |\n\n---\n^ “I changed a file and regret it”\n# Not committed yet\n\n:::terminal zsh\n$ git restore notes.md\n$ git restore --staged notes.md\n:::\n\n> [!WARNING] The first one throws your changes away. The second only takes the file out of the next commit.\n\n---\n^ “I wrote the wrong message”\n# The last commit, on your computer only\n\n:::terminal zsh\n$ git commit --amend -m \"Fix the date in invoices\"\n:::\n\n:::terminal zsh\n$ git reset --soft HEAD~1\n:::\n\nThe second takes the commit apart, and keeps all your changes.\n\n---\n^ “It is on main, and it is broken”\n# Shared already: add the opposite\n\n:::terminal zsh\n$ git revert 4f2a91c\n$ git push\n:::\n\n> [!TIP] Everybody can see what happened, and nobody has to repair their copy.\n\n---\n<!-- layout: custom:boot-sequence -->\n^ git reflog\n# “I deleted my work!”\ngit switch -c rescue 9c1e0d2\n:::cards\n- check | 1b7a3f0 | reset: moving to HEAD~3\n- check | 9c1e0d2 | commit: the work you miss\n- check | 77d0e4b | commit: before lunch\n- clock | keep calm | Git remembers for weeks\n:::\n\n---\n<!-- layout: center -->\n^ The one rule\n# Never rewrite what you have shared\nEverything else can be undone\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "mode": "light",
+        "accent": "#ea580c",
+        "headingFont": "Bricolage Grotesque",
+        "nums": false
+      }
+    },
+    {
       "id": "community-graphql-intro",
       "name": "GraphQL introduction",
       "description": "Explain GraphQL to a REST team: queries, schema, resolvers, the N+1 trap and when not to use it.",
@@ -2106,6 +2291,40 @@
           "image"
         ],
         "description": "Floating frosted-glass modal grid over an illuminated dark backdrop for category selection and tech portals."
+      }
+    },
+    {
+      "id": "community-high-score",
+      "name": "Arcade high score",
+      "description": "A leaderboard from an arcade machine: numbers worth celebrating. Rows are a name and a score. Up to six, best first.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:high-score -->\n^ Hack week, final round\n# High scores\nBeat one of these before Friday and choose the music\n:::cards\n- Lines deleted | 48,210\n- Bugs closed | 312\n- Old tickets answered | 97\n- Tests that no longer flicker | 41\n- Cakes | 6\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#f0abfc",
+        "headingFont": "Press Start 2P",
+        "bodyFont": "VT323",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative flex h-full flex-col items-center justify-between overflow-hidden bg-[#0a0118] px-16 py-11 text-white\">\n  <div class=\"absolute inset-x-0 bottom-0 h-[15rem] bg-[linear-gradient(transparent,rgba(217,70,239,.35)),repeating-linear-gradient(90deg,transparent_0_4.9rem,#a21caf_4.9rem_5rem),repeating-linear-gradient(0deg,#a21caf_0_.1rem,transparent_.1rem_2.5rem)] [mask-image:linear-gradient(transparent,#000)] opacity-60\"></div>\n  <div class=\"relative text-center\">{{#kicker}}<div class=\"text-2xl text-[#67e8f9]\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-4 text-[3.3rem] leading-tight text-[#fde047] [text-shadow:.35rem_.35rem_0_#be185d]\">{{title}}</h2></div>\n  <div class=\"relative flex w-[58rem] flex-col gap-3 font-mono text-[2rem] uppercase [counter-reset:r]\">\n    {{#items}}<div class=\"flex items-baseline gap-8 text-[#f0abfc] [counter-increment:r] before:w-14 before:text-right before:content-[counter(r)'.'] first:text-[2.5rem] first:text-[#fde047] [&:nth-child(2)]:text-[#67e8f9] [&:nth-child(3)]:text-[#86efac]\"><span class=\"min-w-0 flex-1 truncate\">{{title}}</span><span class=\"whitespace-nowrap\">{{text}}</span></div>{{/items}}\n  </div>\n  <div class=\"relative text-2xl text-white/80\">{{#body}}{{body}}{{/body}}{{^body}}Insert coin to continue{{/body}}</div>\n</div>\n",
+      "config": {
+        "id": "high-score",
+        "name": "Arcade high score",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "A leaderboard from an arcade machine: numbers worth celebrating. Rows are a name and a score. Up to six, best first."
       }
     },
     {
@@ -2453,6 +2672,40 @@
       }
     },
     {
+      "id": "community-load-waterfall",
+      "name": "Page load waterfall",
+      "description": "What a page waits for, as staggered bars like the network tab. Six rows, from first to last: the file and its time.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:load-waterfall -->\n^ first visit, slow phone\n# Everything waits for the first file\nAt the red line, a visitor can finally read something.\n:::cards\n- index.html | 220 ms\n- style.css | 180 ms\n- app.js | 310 ms\n- font.woff2 | 130 ms\n- hero.webp | 120 ms\n- chat-box.js | 200 ms\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "mode": "light",
+        "accent": "#2563eb",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full flex-col gap-7 p-12\">\n  <div class=\"flex items-end justify-between gap-10\"><h2 class=\"font-head text-5xl font-bold tracking-tight\">{{title}}</h2>{{#kicker}}<div class=\"shrink-0 font-mono text-xl text-muted\">{{kicker}}</div>{{/kicker}}</div>\n  <div class=\"relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border-2 border-rule\">\n    <div class=\"absolute inset-y-0 left-[18rem] right-0 bg-[repeating-linear-gradient(90deg,transparent_0_calc(20%-1px),var(--rule)_calc(20%-1px)_20%)]\"></div>\n    <div class=\"absolute inset-y-0 left-[calc(18rem+39.5rem)] w-[3px] bg-[#dc2626]\"></div>\n    {{#items}}\n    <div class=\"group relative flex flex-1 items-center border-b border-rule last:border-0 odd:bg-panel/60\">\n      <div class=\"w-[18rem] shrink-0 truncate px-6 font-mono text-xl\">{{title}}</div>\n      <div class=\"relative h-9 flex-1\">\n        <div class=\"absolute inset-y-0 left-0 w-[22%] rounded bg-accent group-[:nth-child(4)]:left-[22%] group-[:nth-child(4)]:w-[18%] group-[:nth-child(4)]:bg-[#7c3aed] group-[:nth-child(5)]:left-[22%] group-[:nth-child(5)]:w-[31%] group-[:nth-child(5)]:bg-[#d97706] group-[:nth-child(6)]:left-[40%] group-[:nth-child(6)]:w-[13%] group-[:nth-child(6)]:bg-[#d97706] group-[:nth-child(7)]:left-[53%] group-[:nth-child(7)]:w-[12%] group-[:nth-child(7)]:bg-[#059669] group-[:nth-child(8)]:left-[68%] group-[:nth-child(8)]:w-[20%] group-[:nth-child(8)]:bg-[#94a3b8]\"></div>\n        <div class=\"absolute left-[24%] top-1/2 -translate-y-1/2 whitespace-nowrap bg-bg/80 px-1.5 font-mono text-lg group-[:nth-child(4)]:left-[42%] group-[:nth-child(5)]:left-[55%] group-[:nth-child(6)]:left-[55%] group-[:nth-child(7)]:left-[67%] group-[:nth-child(8)]:left-[89.5%]\">{{text}}</div>\n      </div>\n    </div>\n    {{/items}}\n  </div>\n  {{#body}}<p class=\"flex items-center gap-3 text-xl text-muted\"><span class=\"h-6 w-[3px] bg-[#dc2626]\"></span>{{body}}</p>{{/body}}\n</div>\n",
+      "config": {
+        "id": "load-waterfall",
+        "name": "Page load waterfall",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "What a page waits for, as staggered bars like the network tab. Six rows, from first to last: the file and its time."
+      }
+    },
+    {
       "id": "community-log-timeline",
       "name": "Log timeline",
       "description": "An incident or deploy as timestamped log lines. Time in the first cell, event in the second.",
@@ -2578,6 +2831,39 @@
           "items[icon,title,text]"
         ],
         "description": "Levels climbing left to right, from where you are to where you want to be. Best with 4 or 5 rows."
+      }
+    },
+    {
+      "id": "community-merge-conflict",
+      "name": "Merge conflict",
+      "description": "Two opinions that both make sense, shown as a merge conflict. Exactly two rows: whose side, and what it says. The body is how you resolve it.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:merge-conflict -->\n^ Accept both\n# Two teams, one right answer each\nShip the small version on Monday, and write down now when we clean it up.\n:::cards\n- support/today | Forty people a day hit this. A rough fix now is worth more than a good one next month.\n- platform/properly | We patched this place three times already. The fourth patch will cost us twice as much.\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#f97316",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full flex-col gap-7 p-12\">\n  <div class=\"flex items-center gap-5\"><i class=\"ph ph-git-merge text-5xl text-accent\"></i><h2 class=\"font-head text-5xl font-bold tracking-tight\">{{title}}</h2></div>\n  <div class=\"flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1117] font-mono text-[#e6edf3]\">\n    {{#items}}\n    <div class=\"group flex flex-1 flex-col justify-center gap-3 px-9 odd:bg-[#0f3d2e] even:border-t-4 even:border-dashed even:border-[#0d1117] even:bg-[#12305c]\">\n      <div class=\"text-xl text-[#7ee2b8] group-even:text-[#93c5fd]\"><span class=\"group-even:hidden\">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span class=\"hidden group-even:inline\">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span> {{title}}</div>\n      <div class=\"font-head text-[2.1rem] font-semibold leading-snug\">{{text}}</div>\n    </div>\n    {{/items}}\n  </div>\n  {{#body}}<div class=\"flex items-center gap-6 rounded-2xl bg-accent px-8 py-5 text-[#1c0a02]\"><span class=\"shrink-0 text-xl font-bold\">{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}Resolved{{/kicker}}</span><p class=\"text-2xl font-medium leading-snug\">{{body}}</p></div>{{/body}}\n</div>\n",
+      "config": {
+        "id": "merge-conflict",
+        "name": "Merge conflict",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "Two opinions that both make sense, shown as a merge conflict. Exactly two rows: whose side, and what it says. The body is how you resolve it."
       }
     },
     {
@@ -3482,6 +3768,41 @@
       }
     },
     {
+      "id": "community-refactor-in-small-steps",
+      "name": "Refactoring in small steps",
+      "description": "One messy function, cleaned up in front of the audience in four safe steps, with the tests green after each of them.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7 -->\n^ No big rewrite\n# Clean up without breaking it\nFour steps. The tests stay green all the way\n\n---\n^ Before\n# It works. Nobody dares to touch it\n\n```js price.js magic\nfunction price(o) {\n  let p = 0;\n  for (let i = 0; i < o.l.length; i++) {\n    p += o.l[i].p * o.l[i].q;\n  }\n  if (o.c && o.c.v && p > 50) p = p * 0.9;\n  if (p < 30) p += 4.9;\n  return p;\n}\n```\n\n---\n^ Step 0\n# First, write down what it does today\n\n:::terminal npm test price\nok  two mugs cost 20, plus shipping\nok  over 30, shipping is free\nok  members save 10% over 50\nok  an empty order costs 4.90   (is that right?)\n:::\n\n> [!TIP] You are not testing what it should do. You are testing what it does.\n\n---\n^ Step 1\n# Give things their names\n\n```js price.js magic\nfunction price(order) {\n  let sum = 0;\n  for (const line of order.lines) {\n    sum += line.price * line.quantity;\n  }\n  if (order.customer?.isMember && sum > 50) sum = sum * 0.9;\n  if (sum < 30) sum += 4.9;\n  return sum;\n}\n```\n\n---\n^ Step 2\n# Let every rule speak for itself\n\n```js price.js magic\nconst goods = (order) =>\n  order.lines.reduce((sum, line) => sum + line.price * line.quantity, 0);\n\nconst discount = (order, sum) =>\n  order.customer?.isMember && sum > 50 ? sum * 0.1 : 0;\n\nconst shipping = (sum) => (sum < 30 ? 4.9 : 0);\n```\n\n---\n^ Step 3\n# Now the story fits in three lines\n\n```js price.js {3-5} magic\nfunction price(order) {\n  const sum = goods(order);\n  const reduced = sum - discount(order, sum);\n  return reduced + shipping(reduced);\n}\n```\n\n---\n^ What we did not do\n# No new features on the way\n\n:::list style=check\n- Every step was its own commit\n- The tests ran after each one\n- The odd empty order is a separate ticket\n- Anybody could have stopped us at any time, with working code\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#7c3aed",
+        "headingFont": "Manrope",
+        "nums": false
+      }
+    },
+    {
+      "id": "community-regex-without-fear",
+      "name": "Regular expressions without fear",
+      "description": "Seven signs are enough for most searches. Learn them with a file of names and dates, and know when to stop.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7 -->\n^ Seven signs, ten minutes\n# /don't panic/\nMost patterns you need are shorter than this sentence\n\n---\n<!-- cols: 50 50 -->\n^ The seven signs\n# This is all we use today\n\n| Sign | Means |\n|---|---|\n| . | any one character |\n| \\d | a digit |\n| \\w | a letter or a digit |\n| [ab] | a or b |\n\n|||\n\n| Sign | Means |\n|---|---|\n| + | one or more of it |\n| ? | maybe there |\n| ^ and $ | the start and the end |\n\n---\n<!-- layout: custom:pattern-dissected -->\n^ Find every date\n# Read it from left to right\nIt finds 2026-06-14. It also finds 2026-99-99: a pattern knows shapes, not calendars.\n:::cards\n- \\d{4} | Four digits\n- - | A dash\n- \\d{2} | Two digits\n- - | Another dash\n- \\d{2} | Two more\n:::\n\n---\n^ Your turn\n# Turn the names around\n\n```js names.js {2}\nconst line = \"Lovelace, Ada\";\nline.replace(/^(\\w+), (\\w+)$/, \"$2 $1\");\n// \"Ada Lovelace\"\n```\n\n> [!TIP] Brackets remember. `$1` is what the first pair found.\n\n---\n^ The greedy one\n# It takes as much as it can\n\n```js greedy.js {2|3}\nconst html = \"<b>one</b> and <b>two</b>\";\nhtml.match(/<b>.+<\\/b>/)[0];   // \"<b>one</b> and <b>two</b>\"\nhtml.match(/<b>.+?<\\/b>/)[0];  // \"<b>one</b>\"\n```\n\n---\n^ Know when to stop\n# Some things are not for patterns\n\n:::cards style=accent cols=3\n- code | HTML | Use a real parser\n- at | Mail addresses | Look for an @, then send a mail\n- calendar | “Is it a real date?” | Ask a date library\n:::\n\n---\n<!-- layout: custom:rubber-duck -->\n^ Before you save it\n# Explain it to the duck\n:::cards\n- What should it find? | Write three examples next to it\n- What must it not find? | Write three of those, too\n- Can you read it tomorrow? | If not, give it a name and a comment\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "accent": "#fb923c",
+        "headingFont": "IBM Plex Mono",
+        "nums": false
+      }
+    },
+    {
       "id": "community-release-notes",
       "name": "Release notes",
       "description": "A version's changes with type badges. Badge text in the second cell (Added, Fixed…), change in the third.",
@@ -3720,6 +4041,39 @@
       }
     },
     {
+      "id": "community-rubber-duck",
+      "name": "Rubber duck",
+      "description": "Explain it to the duck: a big rubber duck that asks up to four questions. For debugging, reviews and thinking out loud.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:rubber-duck -->\n^ Before you ask a person\n# Tell it to the duck\n:::cards\n- What did you expect? | One sentence, no “it doesn't work”\n- And what happened? | Read the message out loud. All of it\n- When did it last work? | What has changed since then?\n- Which part are you sure about? | Did you look, or do you just believe it?\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "mode": "light",
+        "accent": "#0284c7",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"relative h-full overflow-hidden bg-[#bae6fd] text-[#0c2a3d]\">\n  <svg class=\"absolute bottom-0 left-0 h-[33rem] w-[42rem]\" viewBox=\"0 0 84 66\" aria-hidden=\"true\">\n    <path d=\"M12 38 Q4 30 6 24 Q14 30 24 30 Q34 30 38 26 Q31 20 32 12 Q34 1 46 1 Q59 1 60 13 Q60 21 54 26 Q66 32 65 44 Q63 60 40 60 Q17 60 12 38Z\" fill=\"#fde047\"></path>\n    <path d=\"M20 40 Q26 53 42 49 Q50 46 49 38 Q36 43 20 40Z\" fill=\"#facc15\"></path>\n    <path d=\"M58 12 Q68 9 71 13 Q70 18 59 18Z\" fill=\"#f97316\"></path><circle cx=\"50\" cy=\"10\" r=\"2.3\" fill=\"#0c2a3d\"></circle><circle cx=\"50.8\" cy=\"9.2\" r=\".7\" fill=\"#fff\"></circle>\n    </svg>\n  <svg class=\"absolute inset-x-0 bottom-[5.1rem] h-6 w-full\" viewBox=\"0 0 160 5\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0 3 Q10 -2 20 3 T40 3 T60 3 T80 3 T100 3 T120 3 T140 3 T160 3 V5 H0Z\" fill=\"#0ea5e9\"></path></svg>\n  <div class=\"absolute inset-x-0 bottom-0 h-[5.2rem] bg-[#0ea5e9]\"></div>\n  <div class=\"absolute left-12 top-10 w-[33rem]\">{{#kicker}}<div class=\"text-xl font-semibold text-[#0369a1]\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[2.7rem] font-bold leading-[1.08] tracking-tight\">{{title}}</h2></div>\n  <div class=\"absolute bottom-[7.5rem] right-12 top-10 flex w-[33rem] flex-col justify-center gap-5\">\n    {{#items}}<div class=\"relative rounded-[1.8rem] bg-white px-7 py-5 shadow-lg before:absolute before:-left-3 before:top-8 before:size-7 before:rotate-45 before:bg-white\"><div class=\"relative text-2xl font-bold leading-snug\">{{title}}</div><div class=\"relative mt-1 text-lg leading-snug text-[#3f6278]\">{{text}}</div></div>{{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "rubber-duck",
+        "name": "Rubber duck",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "items[title,text]"
+        ],
+        "description": "Explain it to the duck: a big rubber duck that asks up to four questions. For debugging, reviews and thinking out loud."
+      }
+    },
+    {
       "id": "community-rust-for-js-developers",
       "name": "Rust for JavaScript developers",
       "description": "A first Rust talk for JavaScript people: ownership, no null, errors as values and where it pays off.",
@@ -3811,6 +4165,39 @@
       }
     },
     {
+      "id": "community-server-rack",
+      "name": "Server rack",
+      "description": "Your services or machines as units in a rack, with a light for each. Icons: check is healthy, warning needs a look, x is down. Up to seven.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:server-rack -->\n^ Monday, 08:55\n# Seven services, one tired disk\nNothing is on fire. One of them will be on Thursday.\n:::cards\n- check | web | 38 requests a second\n- check | api | half asleep\n- check | search | rebuilt last night\n- warning | database | disk at 86%, growing\n- check | cache | 9 of 10 found here\n- x | old-reports | nobody has asked for it since May\n- check | mail | queue is empty\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#22c55e",
+        "font": "mono",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full items-center gap-16 px-14 py-9\">\n  <div class=\"flex flex-1 flex-col gap-6\">\n    {{#kicker}}<div class=\"font-mono text-xl text-accent\">{{kicker}}</div>{{/kicker}}\n    <h2 class=\"font-head text-[3.5rem] font-bold leading-[1.06] tracking-tight\">{{title}}</h2>\n    {{#body}}<p class=\"text-2xl leading-relaxed text-muted\">{{body}}</p>{{/body}}\n  </div>\n  <div class=\"flex h-full w-[43rem] shrink-0 flex-col gap-2.5 rounded-xl border-x-[1.4rem] border-y-[.9rem] border-[#27272a] bg-[#09090b] p-3 shadow-2xl\">\n    {{#items}}\n    <div class=\"group flex min-h-0 flex-1 items-center gap-5 rounded border border-[#3f3f46] bg-[linear-gradient(180deg,#3f3f46,#27272a)] px-5 text-white\">\n      <div class=\"grid shrink-0 grid-cols-6 gap-1.5\"><span class=\"h-7 w-2 rounded-sm bg-[#09090b]\"></span><span class=\"h-7 w-2 rounded-sm bg-[#09090b]\"></span><span class=\"h-7 w-2 rounded-sm bg-[#09090b]\"></span><span class=\"h-7 w-2 rounded-sm bg-[#09090b]\"></span><span class=\"h-7 w-2 rounded-sm bg-[#09090b]\"></span><span class=\"h-7 w-2 rounded-sm bg-[#09090b]\"></span></div>\n      <div class=\"min-w-0 flex-1\"><div class=\"truncate font-mono text-[1.35rem] font-bold leading-tight\">{{title}}</div><div class=\"truncate text-lg text-[#d4d4d8]\">{{text}}</div></div>\n      <i class=\"ph {{icon}} flex size-9 items-center justify-center rounded-full bg-[#22c55e] text-xl font-bold text-[#052e16] shadow-[0_0_1.2rem_#22c55e] [&.ph-warning]:bg-[#facc15] [&.ph-warning]:shadow-[0_0_1.2rem_#facc15] [&.ph-x]:bg-[#ef4444] [&.ph-x]:text-white [&.ph-x]:shadow-[0_0_1.2rem_#ef4444]\"></i>\n    </div>\n    {{/items}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "server-rack",
+        "name": "Server rack",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[icon,title,text]"
+        ],
+        "description": "Your services or machines as units in a rack, with a light for each. Icons: check is healthy, warning needs a look, x is down. Up to seven."
+      }
+    },
+    {
       "id": "community-service-flow",
       "name": "Service flow",
       "description": "A request travelling through services, left to right, with the step under each hop.",
@@ -3867,6 +4254,23 @@
           "items[icon,title,text]"
         ],
         "description": "A status page: each service with a status icon, its uptime and a 30-day bar strip."
+      }
+    },
+    {
+      "id": "community-sessions-or-tokens",
+      "name": "Sessions or tokens?",
+      "description": "How a website remembers that you signed in: cookies with a session, or a signed token, what each is good at, and where not to keep them.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7 -->\n^ Signing in, explained\n# “Hello, it's me again”\nHow a server knows you after the first time\n\n---\n^ The problem\n# Every request arrives as a stranger\n\n:::flow style=pipeline\n- user | You sign in | name and password\n- check-circle | Server checks | yes, it is you\n- question | Next click | …who are you?\n:::\n\n---\n<!-- cols: 50 50 -->\n^ Two answers\n# A cloakroom ticket, or a passport\n\n### Session\nYou get a number. The coat stays with them. To check it, they look it up.\n\n> [!NOTE] Lose trust in someone? Take the coat off the hook.\n\n|||\n\n### Signed token\nYou carry everything yourself, with a stamp. Nobody has to look it up.\n\n> [!NOTE] Lose trust in someone? The stamp is good until it ends.\n\n---\n^ Side by side\n# Which one, when?\n\n| | Session | Signed token |\n|---|---|---|\n| Sign out everywhere, now | Easy | Hard |\n| Many separate services | One shared list | Each checks alone |\n| Size of each request | Tiny | Bigger |\n| Good first choice for a website | Yes | Rarely needed |\n\n---\n<!-- layout: custom:pattern-dissected -->\n^ Set-Cookie\n# The cookie that keeps it safe\nFour small words do most of the work.\n:::cards\n- id=8f3…; | The ticket number\n- HttpOnly; | Scripts can't read it\n- Secure; | Only over HTTPS\n- SameSite=Lax | Not sent from other sites' forms\n:::\n\n---\n^ Please don't\n# Three places a token should not be\n\n:::cards style=accent cols=3\n- browser | Local storage | Any script on the page can read it\n- link | In the address | It ends up in logs and history\n- git-branch | In the code | It stays in Git, even when deleted\n:::\n\n---\n<!-- layout: center -->\n^ In short\n# Start with a session in a cookie\nChange it on the day you can say why\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "accent": "#2dd4bf",
+        "headingFont": "Sora",
+        "nums": false
       }
     },
     {
@@ -3946,6 +4350,24 @@
         "theme": "zinc",
         "accent": "#f97316",
         "font": "mono"
+      }
+    },
+    {
+      "id": "community-sql-joins-by-example",
+      "name": "SQL joins by example",
+      "description": "Joins explained with two tiny tables and one question at a time. The room can work out every answer by hand.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 8 -->\n^ With only two small tables\n# Joins, by hand\nIf you can match socks, you can join tables\n\n---\n<!-- cols: 50 50 -->\n^ Our whole database\n# People, and their pets\n\n### people\n| id | name |\n|---|---|\n| 1 | Ana |\n| 2 | Tom |\n| 3 | Mia |\n\n|||\n\n### pets\n| owner | pet |\n|---|---|\n| 1 | Cat |\n| 1 | Fish |\n| 2 | Dog |\n| 9 | Bird |\n\n---\n<!-- cols: 60 40 -->\n^ Question 1\n# Who owns which pet?\n\n```sql inner.sql\nSELECT name, pet\nFROM people\nJOIN pets ON pets.owner = people.id;\n```\n\n|||\n\n| name | pet |\n|---|---|\n| Ana | Cat |\n| Ana | Fish |\n| Tom | Dog |\n\nNote: Ask where Mia and the bird are. Both have no partner, so both are missing.\n\n---\n<!-- cols: 60 40 -->\n^ Question 2\n# Everybody, with or without a pet?\n\n```sql left.sql {3}\nSELECT name, pet\nFROM people\nLEFT JOIN pets ON pets.owner = people.id;\n```\n\n|||\n\n| name | pet |\n|---|---|\n| Ana | Cat |\n| Ana | Fish |\n| Tom | Dog |\n| Mia | – |\n\n---\n^ Question 3\n# Who has no pet at all?\n\n```sql none.sql {4}\nSELECT name\nFROM people\nLEFT JOIN pets ON pets.owner = people.id\nWHERE pets.owner IS NULL;\n```\n\n> [!SUCCESS] Only Mia. This one is worth remembering.\n\n---\n^ The classic mistake\n# Why is Ana in there twice?\n\n:::cards style=iconLeft cols=1\n- cat | One row for each match | Ana has two pets, so she comes twice\n- calculator | Careful with sums | Add up her rent here, and she pays it twice\n- check | Count first, then join | Or count people with DISTINCT\n:::\n\n---\n^ Take this home\n# Say it as a sentence\n\n:::list style=check\n- JOIN: “only where both exist”\n- LEFT JOIN: “all of the first, and what fits”\n- LEFT JOIN … IS NULL: “those without”\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "slate",
+        "mode": "light",
+        "accent": "#0369a1",
+        "headingFont": "Outfit",
+        "nums": false
       }
     },
     {
@@ -4194,6 +4616,39 @@
       }
     },
     {
+      "id": "community-tech-radar",
+      "name": "Technology radar",
+      "description": "What you use, try, watch and stop using, as blips on a radar. Eight rows, from the centre outwards: two for each ring.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: custom:tech-radar -->\n^ This half-year\n# What we build with\nThe closer to the middle, the less you need to ask.\n:::cards\n- TypeScript | use it\n- PostgreSQL | use it\n- Playwright | try it in one project\n- Feature switches | try it in one project\n- WebAssembly | read about it\n- Local AI models | read about it\n- Hand-made CSS files | stop adding\n- The old job runner | stop adding\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "night",
+        "accent": "#34d399",
+        "font": "grotesk",
+        "nums": false
+      },
+      "single": true,
+      "code": true,
+      "html": "<div class=\"flex h-full items-center gap-12 p-10\">\n  <div class=\"relative size-[38rem] shrink-0\">\n    <svg class=\"absolute inset-0 h-full w-full\" viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n      <g fill=\"var(--accent)\"><circle cx=\"50\" cy=\"50\" r=\"49\" opacity=\".1\"></circle><circle cx=\"50\" cy=\"50\" r=\"37\" opacity=\".12\"></circle><circle cx=\"50\" cy=\"50\" r=\"25\" opacity=\".16\"></circle><circle cx=\"50\" cy=\"50\" r=\"13\" opacity=\".28\"></circle></g>\n      <g stroke=\"var(--accent)\" stroke-width=\".25\" opacity=\".6\" fill=\"none\"><circle cx=\"50\" cy=\"50\" r=\"49\"></circle><circle cx=\"50\" cy=\"50\" r=\"37\"></circle><circle cx=\"50\" cy=\"50\" r=\"25\"></circle><circle cx=\"50\" cy=\"50\" r=\"13\"></circle><path d=\"M50 1 V99 M1 50 H99\"></path></g>\n      <path d=\"M50 50 L50 1 A49 49 0 0 1 84.6 15.4Z\" fill=\"var(--accent)\" opacity=\".25\"></path>\n    </svg>\n    <div class=\"[counter-reset:b]\">{{#items}}<div class=\"absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-fg text-xl font-bold text-bg [counter-increment:b] before:content-[counter(b)] [&:nth-child(1)]:left-[44%] [&:nth-child(1)]:top-[46%] [&:nth-child(2)]:left-[55%] [&:nth-child(2)]:top-[56%] [&:nth-child(3)]:left-[66%] [&:nth-child(3)]:top-[38%] [&:nth-child(4)]:left-[36%] [&:nth-child(4)]:top-[64%] [&:nth-child(5)]:left-[26%] [&:nth-child(5)]:top-[31%] [&:nth-child(6)]:left-[73%] [&:nth-child(6)]:top-[71%] [&:nth-child(7)]:left-[12%] [&:nth-child(7)]:top-[72%] [&:nth-child(7)]:opacity-60 [&:nth-child(8)]:left-[84%] [&:nth-child(8)]:top-[24%] [&:nth-child(8)]:opacity-60\"></div>{{/items}}</div>\n  </div>\n  <div class=\"flex min-w-0 flex-1 flex-col gap-5\">\n    <div>{{#kicker}}<div class=\"text-xl font-semibold text-accent\">{{kicker}}</div>{{/kicker}}<h2 class=\"font-head mt-1 text-[2.7rem] font-bold leading-tight tracking-tight\">{{title}}</h2></div>\n    <div class=\"flex flex-col [counter-reset:c]\">\n      {{#items}}<div class=\"flex items-baseline gap-4 py-1.5 [counter-increment:c] before:w-6 before:shrink-0 before:font-bold before:text-accent before:content-[counter(c)] odd:border-t odd:border-rule odd:pt-3 even:pb-3\"><span class=\"text-[1.35rem] font-semibold\">{{title}}</span><span class=\"flex-1 text-right text-lg text-muted\">{{text}}</span></div>{{/items}}\n    </div>\n    {{#body}}<p class=\"text-lg text-muted\">{{body}}</p>{{/body}}\n  </div>\n</div>\n",
+      "config": {
+        "id": "tech-radar",
+        "name": "Technology radar",
+        "category": "Developer",
+        "author": "moovendhan-v",
+        "slots": [
+          "kicker",
+          "title",
+          "body",
+          "items[title,text]"
+        ],
+        "description": "What you use, try, watch and stop using, as blips on a radar. Eight rows, from the centre outwards: two for each ring."
+      }
+    },
+    {
       "id": "community-tech-stack-grid",
       "name": "Tech stack grid",
       "description": "Your stack as a grid of tiles. Icon, tool name and version or role per row.",
@@ -4283,6 +4738,23 @@
       "look": {
         "theme": "stone",
         "accent": "#7c3aed"
+      }
+    },
+    {
+      "id": "community-test-first-kata",
+      "name": "Test first: a small kata",
+      "description": "Practise writing the test first, with a tiny problem everybody knows: leap years. Red, green, tidy, four times in twenty minutes.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "<!-- layout: center; titleSize: 7 -->\n^ Twenty minutes, in pairs\n# Red, green, tidy\nWe write a leap year function. The test always comes first\n\n---\n^ The rhythm\n# Round and round\n\n:::flow style=cycle\n- x-circle | Red | a test that fails\n- check-circle | Green | the simplest code\n- broom | Tidy | make it nice\n:::\n\n---\n^ Round 1\n# The simplest thing that can work\n\n```ts leap.test.ts\ntest(\"2023 is an ordinary year\", () => {\n  expect(isLeap(2023)).toBe(false);\n});\n```\n\n```ts leap.ts\nexport const isLeap = (year: number) => false;\n```\n\nNote: People laugh here. That is good: it is allowed to be this simple.\n\n---\n^ Round 2\n# The next test forces us to think\n\n```ts leap.test.ts\ntest(\"2024 is a leap year\", () => {\n  expect(isLeap(2024)).toBe(true);\n});\n```\n\n```ts leap.ts\nexport const isLeap = (year: number) => year % 4 === 0;\n```\n\n---\n^ Rounds 3 and 4\n# The two rules people forget\n\n```ts leap.test.ts\ntest(\"1900 was not\", () => expect(isLeap(1900)).toBe(false));\ntest(\"2000 was\", () => expect(isLeap(2000)).toBe(true));\n```\n\n```ts leap.ts\nexport const isLeap = (year: number) =>\n  (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\n```\n\n---\n<!-- layout: custom:test-runner -->\n^ npm test leap\n# Four tests tell the whole story\nNobody has to read the rule to understand it.\n:::cards\n- check | 2023 is an ordinary year | round 1\n- check | 2024 is a leap year | round 2\n- check | 1900 was not | round 3\n- check | 2000 was | round 4\n:::\n\n---\n^ Talk about it\n# How did that feel?\n\n:::cards style=outline cols=3\n- smiley | What was easier? | Knowing when you are done\n- smiley-meh | What was odd? | Writing code that is wrong on purpose\n- arrow-right | Where next? | The next bug: test first, then fix\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "stone",
+        "accent": "#a3e635",
+        "headingFont": "Space Mono",
+        "nums": false
       }
     },
     {
@@ -4812,7 +5284,7 @@
         "Database",
         "Comparison"
       ],
-      "templates": 195,
+      "templates": 213,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",
