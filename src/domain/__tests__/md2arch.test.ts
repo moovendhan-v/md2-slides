@@ -1,13 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { assetCandidates } from "../deck/assets";
 import { archOrigin, archUrl, diagramsIn, workspaceOf } from "../deck/md2arch";
-import { readFileLink, withoutFileLink } from "../file-link";
+import { readFileLink, readNewLink, withoutFileLink } from "../file-link";
 
 describe("links to a deck", () => {
   it("names a Markdown file of a repository, and nothing else", () => {
     expect(readFileLink("?repo=ada/notes&file=decks/a%20b.md")).toEqual({ repo: "ada/notes", path: "decks/a b.md" });
     for (const bad of ["", "?repo=ada&file=a.md", "?repo=ada/notes", "?repo=ada/notes&file=../a.md", "?repo=ada/notes&file=/a.md", "?repo=ada/notes&file=a.svg"]) expect(readFileLink(bad), bad).toBeNull();
     expect(withoutFileLink("https://x.dev/app?repo=a/b&file=c.md&z=1#k")).toBe("/app?z=1#k");
+  });
+});
+
+describe("links to something new", () => {
+  it("name a repository, and maybe a diagram", () => {
+    expect(readNewLink("?repo=ada/notes")).toEqual({ repo: "ada/notes" });
+    expect(readNewLink("?repo=ada/notes&diagram=docs/a.x.svg")).toEqual({ repo: "ada/notes", diagram: "docs/a.x.svg" });
+    for (const other of ["", "?repo=ada", "?repo=ada/notes&file=a.md", "?repo=ada/notes&diagram=a.md"]) expect(readNewLink(other), other).toBeNull();
+    expect(withoutFileLink("https://x.dev/app?repo=a/b&diagram=c.svg")).toBe("/app");
   });
 });
 

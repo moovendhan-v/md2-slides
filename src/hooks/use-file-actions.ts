@@ -5,7 +5,11 @@ import { useMemo } from "react";
 import { toast } from "sonner";
 import { buildPdf } from "@/features/export/pdf-exporter";
 import { saveBlob } from "@/features/export/save-blob";
+import type { Repo } from "@/services/git/types";
 import type { TemplateRecord } from "@/engine/types";
+import { diagramRef, diagramsIn } from "@/domain/deck/md2arch";
+import { imageSize } from "@/domain/source/directives";
+import { useRepoHost } from "@/stores/repo-host";
 import { diagramDeck } from "@/domain/source/diagram-deck";
 import { applyKit } from "@/domain/brand/kit";
 import { readBrandKit } from "@/features/brand/use-brand-kit";
@@ -14,12 +18,23 @@ import { useDeck } from "@/app-shell/deck-context";
 import { useEditor } from "@/stores/editor";
 import { useContribute } from "@/stores/contribute";
 import { useUi } from "@/stores/ui";
-import { selectChanged, splitKey, useWorkspace } from "@/stores/workspace";
+import { fileKey, selectChanged, splitKey, useWorkspace } from "@/stores/workspace";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServices } from "@/app-shell/services";
-import { ensureFile, useSaveTemplate } from "./use-queries";
+import { ensureFile, queryKeys, useSaveTemplate } from "./use-queries";
 
 const LOOK_KEYS = ["theme", "mode", "accent", "bg", "glass", "font", "radius", "density"];
+
+const BLANK = { id: "untitled", name: "Untitled deck", look: {}, md: "^ Kicker\n# Untitled deck\nStart typing. Type / on an empty line to insert a block." };
+
+/** The size of a picture, or zeros when it can't be shown. */
+const measure = (src: string | undefined) =>
+  new Promise<{ width: number; height: number }>((done) => {
+    const img = new Image();
+    img.onload = () => done({ width: img.naturalWidth, height: img.naturalHeight });
+    img.onerror = () => done({ width: 0, height: 0 });
+    img.src = src ?? "data:,";
+  });
 
 /** File-level actions: open, create from template, save as template, export. */
 export function useFileActions() {
@@ -49,10 +64,10 @@ export function useFileActions() {
       ui().set({ view: "editor", pane: "editor", modal: null, sidebarOpen: false });
     };
 
-    const createFromTemplate = async (t: Pick<TemplateRecord, "id" | "name" | "md" | "look">) => {
+    const createFromTemplate = async (t: Pick<TemplateRecord, "id" | "name" | "md" | "look">, into?: string) => {
       const look = Object.fromEntries(Object.entries(t.look ?? {}).map(([k, v]) => [k === "palette" ? "theme" : k, v]));
       const content = `${buildFrontMatter({ title: t.name, ...look })}\n${t.md}\n`;
-      const repo = targetRepo();
+      const repo = into ?? targetRepo();
       if (!repo) return toast.error("Connect a repository first");
       // A kit that can't be read must not stop the deck from being created.
       const kit = await readBrandKit(repo).catch(() => null);
@@ -66,7 +81,21 @@ export function useFileActions() {
       createFromTemplate,
       /** A diagram from the playground, as a new deck. */
       createFromDiagram: (name: string, code: string) => createFromTemplate(diagramDeck(name, code)),
-      newDeck: () => createFromTemplate({ id: "untitled", name: "Untitled deck", look: {}, md: "^ Kicker\n# Untitled deck\nStart typing. Type / on an empty line to insert a block." }),
+      newDeck: () => createFromTemplate(BLANK),
+      /** A new deck in a repository, which may start with a picture from it. */
+      newDeckIn: async (repo: Repo, picture?: string) => {
+        // So that the new file doesn't take the name of one that is there.
+        const { paths } = await qc.fetchQuery({ queryKey: queryKeys.tree(repo.id, repo.branch), queryFn: () => git.listPaths(repo.id, repo.branch) });
+        useWorkspace.getState().setPaths(repo.id, paths);
+        if (!picture) return createFromTemplate(BLANK, repo.id);
+        const diagram = diagramsIn(paths).find((d) => d.picture === picture);
+        if (!diagram) throw new Error(`${picture} is not in ${repo.id}`);
+        const key = fileKey(repo.id, picture);
+        await useRepoHost.getState().host?.loadImage(key);
+        const { width, height } = await measure(useWorkspace.getState().files[key]);
+        const id = diagram.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "diagram";
+        return createFromTemplate({ id, name: diagram.name, look: {}, md: `# ${diagram.name}\n\n![${diagram.name}](${diagramRef("decks/new.md", diagram)})${imageSize(width, height)}` }, repo.id);
+      },
       saveAsTemplate: async () => {
         const m = active.deck.meta;
         const look: TemplateRecord["look"] = {};
