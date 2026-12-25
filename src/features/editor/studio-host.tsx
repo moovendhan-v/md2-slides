@@ -1,11 +1,10 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext } from "react";
 import { Icon } from "@/components/common/icon";
 import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
 import { useUi } from "@/stores/ui";
-import { useWorkspace } from "@/stores/workspace";
 
 /** Edit the Markdown beside the slides, or edit on the slides themselves. */
 export type EditMode = "markdown" | "slides";
@@ -68,63 +67,6 @@ export function EditModeSwitch() {
           <span className={editMode === m.id ? undefined : "hidden @[40rem]/tb:inline"}>{m.label}</span>
         </button>
       ))}
-    </div>
-  );
-}
-
-/** Replace lines `start..end` of the open deck. */
-function replaceLines(start: number, end: number, text: string) {
-  useWorkspace.getState().updateSource((src) => {
-    const lines = src.split("\n");
-    lines.splice(start, end - start + 1, ...text.split("\n"));
-    return lines.join("\n");
-  });
-}
-
-/**
- * In "On slides" mode a click on a slide title opens this: the title's line, edited in place.
- * (In Markdown mode the same click moves the Markdown caret to the title instead.)
- */
-export function TitleEditor() {
-  const { editMode } = useStudioHost();
-  const jump = useEditor((s) => s.jump);
-  const [target, setTarget] = useState<{ line: number; text: string } | null>(null);
-  useEffect(() => {
-    if (editMode !== "slides" || !jump || useEditor.getState().pick) return;
-    const ws = useWorkspace.getState();
-    const text = (ws.files[ws.activeKey] ?? "").split("\n")[jump.line] ?? "";
-    // Only headings and kickers; blocks open the block dialog.
-    if (/^\s*(#{1,6}\s|\^\s)/.test(text)) setTarget({ line: jump.line, text });
-  }, [jump, editMode]);
-  if (!target) return null;
-  const prefix = target.text.match(/^\s*(#{1,6}|\^)\s+/)?.[0] ?? "";
-  const label = prefix.trim() === "^" ? "Kicker" : "Title";
-  return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50" onMouseDown={(e) => e.target === e.currentTarget && setTarget(null)}>
-      <form
-        role="dialog"
-        aria-label={`Edit ${label.toLowerCase()}`}
-        className="flex w-[min(92vw,520px)] flex-col gap-3 rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-2xl"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setTarget(null);
-        }}
-      >
-        <span className="text-[13px] font-medium">{label}</span>
-        <input
-          autoFocus
-          defaultValue={target.text.slice(prefix.length)}
-          aria-label={label}
-          onChange={(e) => replaceLines(target.line, target.line, prefix + e.target.value)}
-          onKeyDown={(e) => e.key === "Escape" && setTarget(null)}
-          className="h-9 rounded-md border border-border bg-card px-2.5 text-sm text-foreground outline-none focus:border-blue-500"
-        />
-        <div className="flex justify-end">
-          <button type="submit" className="h-8 rounded-md bg-primary px-3 text-[13px] font-semibold text-primary-foreground hover:opacity-90">
-            Done
-          </button>
-        </div>
-      </form>
     </div>
   );
 }

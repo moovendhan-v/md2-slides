@@ -50,7 +50,7 @@ export interface Outline {
 const LIST = /^([-*+]|\d+[.)])\s/;
 
 /** Kind of the block starting at trimmed line `l`, or null for a paragraph line. */
-function kindOf(l: string): SegmentKind | null {
+export function segmentKind(l: string): SegmentKind | null {
   if (l.startsWith("```") || l.startsWith("<<<")) return "code";
   if (/^:::\w/.test(l)) return "fence";
   if (l === "|||") return "columns";
@@ -101,9 +101,9 @@ function segmentEnd(L: string[], i: number, kind: SegmentKind | null): number {
       return run((l) => l.startsWith(">") && !l.startsWith("> [!"));
     case "list":
       // Items and their indented continuation lines.
-      return run((l) => kindOf(l) === "list" || kindOf(l) === null);
+      return run((l) => segmentKind(l) === "list" || segmentKind(l) === null);
     case null:
-      return run((l) => kindOf(l) === null);
+      return run((l) => segmentKind(l) === null);
     default:
       return i;
   }
@@ -122,12 +122,19 @@ export function segmentSlide(L: string[]): Segment[] {
   for (let i = 0; i < L.length; i++) {
     const l = L[i].trim();
     if (!l) continue;
-    const kind = kindOf(l);
+    const kind = segmentKind(l);
     const end = segmentEnd(L, i, kind);
     out.push({ kind: kind ?? "para", label: labelOf(kind ?? "para", l), start: i, end, lines: L.slice(i, end + 1) });
     i = end;
   }
   return out;
+}
+
+/** Lines of a slide from `line` on: up to the next `---` that isn't part of a code block. */
+export function slideLines(L: string[], line: number): string[] {
+  let end = line;
+  for (let code = false; end < L.length && (code || L[end].trim() !== "---"); end++) if (L[end].trim().startsWith("```")) code = !code;
+  return L.slice(line, end);
 }
 
 /** Split `src` into front matter and slides (delimiters excluded). */

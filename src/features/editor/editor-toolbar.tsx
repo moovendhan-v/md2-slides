@@ -10,9 +10,12 @@ import { useDeckActions } from "@/hooks/use-deck-actions";
 import { cn } from "@/lib/utils";
 import { useAi } from "@/stores/ai";
 import { EditModeSwitch, useStudioHost } from "./studio-host";
-import { useEditor } from "@/stores/editor";
+import { useEditor, type SourceView } from "@/stores/editor";
+import { ViewMenu } from "./view-menu";
+import { applyView, setSourceView, useView } from "./views";
 import { pref, useSession } from "@/stores/session";
 import { useIsNarrow, useUi } from "@/stores/ui";
+import { useInline } from "@/stores/inline";
 import { usePages } from "./use-pages";
 import { StyleCatalogModal } from "./style-catalog-modal";
 
@@ -53,14 +56,27 @@ export function PaneSwitch() {
   const narrow = useIsNarrow();
   const inHeader = useStudioHost().ownActions;
   const { sourceOn, previewOn, pane, set } = useUi();
+  const view = useView();
   const mode = narrow ? pane : !sourceOn ? "preview" : previewOn ? "split" : "editor";
   return (
+    <div className="flex shrink-0 items-center">
     <div className="flex shrink-0 rounded-lg p-0.5 ring-1 ring-border ring-inset" role="group" aria-label="Layout">
-      <ViewToggle inHeader={inHeader} icon="text-align-left" label="Write" on={mode === "editor"} onClick={() => set({ sourceOn: true, previewOn: false, pane: "editor" })} />
-      {!narrow && <ViewToggle inHeader={inHeader} icon="columns" label="Split" on={mode === "split"} onClick={() => set({ sourceOn: true, previewOn: true })} />}
-      <ViewToggle inHeader={inHeader} icon="presentation" label="Slides" on={mode === "preview"} onClick={() => set({ sourceOn: false, previewOn: true, pane: "preview" })} />
+      <ViewToggle inHeader={inHeader} icon="text-align-left" label="Write" on={mode === "editor"} onClick={() => (narrow ? set({ sourceOn: true, pane: "editor" }) : applyView(view.write))} />
+      {!narrow && <ViewToggle inHeader={inHeader} icon="columns" label="Split" on={mode === "split"} onClick={() => applyView("split")} />}
+      <ViewToggle inHeader={inHeader} icon="presentation" label="Slides" on={mode === "preview"} onClick={() => (narrow ? set({ previewOn: true, pane: "preview" }) : applyView(view.slides))} />
+    </div>
+      {!narrow && <ViewMenu />}
     </div>
   );
+}
+
+/** Text is inserted at the caret; everywhere else a new block goes after the one chosen, or at the end of the slide. */
+export function insertPlace() {
+  const { sourceView, curLine } = useEditor.getState();
+  const { sourceOn, pane, width } = useUi.getState();
+  if (sourceView === "raw" && (width < 1000 ? pane === "editor" : sourceOn)) return null;
+  const chosen = useInline.getState().chosen;
+  return { line: curLine, after: chosen && !chosen.part ? chosen.line : undefined };
 }
 
 const Divider = () => <span className="mx-1.5 h-5 w-px shrink-0 bg-border" />;
@@ -87,7 +103,7 @@ function EditTools({ compact }: { compact?: boolean }) {
         active={insertOpen}
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
-          setEditor({ insertOpen: !insertOpen, syntaxOpen: false, insertAt: { x: r.left, y: r.bottom + 6 } });
+          setEditor({ insertOpen: !insertOpen, syntaxOpen: false, insertAt: { x: r.left, y: r.bottom + 6 }, insertInto: insertPlace() });
         }}
       >
         <Icon name="caret-down" className="text-[10px] text-muted-foreground" />
@@ -131,28 +147,29 @@ function EditTools({ compact }: { compact?: boolean }) {
 }
 
 const SOURCE_VIEWS = [
-  { id: "raw", label: "Markdown", icon: "code" },
-  { id: "blocks", label: "Components", icon: "squares-four" },
+  { id: "page", label: "Page", icon: "article", hint: "Slide by slide" },
+  { id: "raw", label: "Markdown", icon: "code", hint: "Text" },
+  { id: "blocks", label: "Components", icon: "squares-four", hint: "Drag and drop" },
 ] as const;
 
 /** Top of the Markdown pane: edit it as text or as draggable blocks, and (in the app) add to it. */
 export function SourceHeader() {
-  const { sourceView, set } = useEditor();
+  const { sourceView } = useEditor();
   const { ownActions } = useStudioHost();
   const now = SOURCE_VIEWS.find((v) => v.id === sourceView)!;
   return (
     <div role={ownActions ? "toolbar" : undefined} aria-label={ownActions ? "Editor" : undefined} className="@container/tb flex h-12 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border px-2">
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label={`Edit as ${now.label}`} title="Edit as text, or as components you can drag" className="flex h-8 shrink-0 items-center gap-2 rounded-md px-2.5 text-[13px] font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
+        <DropdownMenuTrigger aria-label={`Edit as ${now.label}`} title="As a page, as text, or as components you can drag" className="flex h-8 shrink-0 items-center gap-2 rounded-md px-2.5 text-[13px] font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
           <Icon name={now.icon} className="text-muted-foreground" /> {now.label}
           <Icon name="caret-down" className="text-[10px] text-muted-foreground" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-64">
-          <DropdownMenuRadioGroup value={sourceView} onValueChange={(v) => set({ sourceView: v as "raw" | "blocks", insertOpen: false })}>
+          <DropdownMenuRadioGroup value={sourceView} onValueChange={(v) => setSourceView(v as SourceView)}>
             {SOURCE_VIEWS.map((v) => (
               <DropdownMenuRadioItem key={v.id} value={v.id}>
                 <Icon name={v.icon} /> {v.label}
-                <span className="ml-auto text-xs text-muted-foreground">{v.id === "raw" ? "Text" : "Drag and drop"}</span>
+                <span className="ml-auto text-xs text-muted-foreground">{v.hint}</span>
               </DropdownMenuRadioItem>
             ))}
           </DropdownMenuRadioGroup>

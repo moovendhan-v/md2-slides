@@ -3,21 +3,21 @@
 import { createContext, useContext } from "react";
 import type { Block } from "@/engine/types";
 import type { Look } from "@/domain/deck/look";
+import type { SpotEditor } from "./editable";
 
 /** Interaction + presentation options shared by every block of one slide. */
 export interface SlideRenderOptions {
-  /** Editor mode: blocks are clickable and titles jump to source. */
+  /** Editor mode: blocks can be chosen, and their texts typed over. */
   edit?: boolean;
-  onPick?: (b: Block) => void;
+  /** A click on a block (with the row of it that was hit) or on the slide's own title, kicker or text. */
+  onChoose?: (at: Chosen, slide: number) => void;
+  /** Shows the texts of the slide so that they can be edited in place. */
+  Text?: SpotEditor;
   /** Checklist boxes can be ticked. */
   onCheck?: (b: Block, row: number) => void;
   /** Links can be followed. */
   links?: boolean;
-  onJump?: (line: number) => void;
-  /** Tooltip on clickable titles (what a click does). */
-  titleHint?: string;
   onMedia?: (slideIndex: number) => void;
-  selectedLine?: number;
   /** Play entrance animations; change `seed` to replay. */
   animate?: boolean;
   seed?: number;
@@ -29,6 +29,15 @@ export interface SlideRenderOptions {
   prevCode?: Set<string>;
   /** Override custom HTML layouts (template studio live preview). */
   layouts?: Record<string, { html: string }>;
+}
+
+/** What is chosen on a slide: a block, one row of it (-1: a table's head) and column, or a text above the blocks. */
+export interface Chosen {
+  /** Line of the block, or of the slide for its title, kicker and text. */
+  line: number;
+  part?: "title" | "kicker" | "body";
+  row?: number;
+  col?: number;
 }
 
 export interface BlockEnv {

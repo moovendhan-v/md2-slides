@@ -1,8 +1,7 @@
 import type { Block } from "@/engine/types";
+import { segmentSlide, slideLines } from "./outline";
 
 /** Source rewrites for a single block, addressed by its start line. */
-
-const FENCED = ["cards", "stats", "flow", "timeline", "terminal", "list", "chart", "gallery"];
 
 export interface BlockRange {
   start: number;
@@ -10,19 +9,13 @@ export interface BlockRange {
   text: string;
 }
 
+/** The lines a block is written on, whatever kind it is. A quote's include who said it. */
 export function blockRange(src: string, b: Block): BlockRange {
   const L = src.split("\n");
-  let end = b.line;
-  if (b.type === "code") {
-    end++;
-    while (end < L.length && !L[end].trim().startsWith("```")) end++;
-  } else if (!b.bare && FENCED.includes(b.type)) {
-    end++;
-    while (end < L.length - 1 && L[end].trim() !== ":::") end++;
-  } else if (b.bare) end = b.line + (b.rows?.length ?? 1) - 1;
-  else if (b.type === "table") end = b.line + (b.tableRows?.length ?? 0) + 1;
-  end = Math.min(end, L.length - 1);
-  return { start: b.line, end, text: L.slice(b.line, end + 1).join("\n") };
+  const start = Math.min(b.line, L.length - 1);
+  let end = start + (segmentSlide(slideLines(L, start))[0]?.end ?? 0);
+  if (b.type === "quote" && b.by && /^\s*[—–-]{1,2}\s/.test(L[end + 1] ?? "")) end++;
+  return { start, end, text: L.slice(start, end + 1).join("\n") };
 }
 
 export function removeBlock(src: string, b: Block): string {
@@ -73,7 +66,7 @@ export function setVariant(src: string, b: Block, v: string): string {
     L[b.line] = L[b.line].replace(/\s*nochrome/, "");
     if (v === "bare") L[b.line] = L[b.line].replace(/(\s*\{[\d,\s|-]+\})?$/, " nochrome$1");
   } else if (b.bare) {
-    L.splice(b.line + (b.rows?.length ?? 0), 0, ":::");
+    L.splice(blockRange(src, b).end + 1, 0, ":::");
     L.splice(b.line, 0, `:::list style=${v}`);
   } else if (/style=\w+/.test(L[b.line])) L[b.line] = L[b.line].replace(/style=\w+/, `style=${v}`);
   else L[b.line] += ` style=${v}`;

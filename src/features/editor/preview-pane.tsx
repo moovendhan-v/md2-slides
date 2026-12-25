@@ -15,7 +15,9 @@ import { useSlideUnits } from "@/hooks/use-slide-units";
 import { calm, morph, useGlide } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
+import { useHistory } from "@/stores/history";
 import { useUi } from "@/stores/ui";
+import { insertPlace } from "./editor-toolbar";
 import { slideDrop } from "./image-drop";
 import { useEditRenderOpts } from "./use-edit-render-opts";
 import { toggleFullscreen, useFullscreen } from "./use-fullscreen";
@@ -176,20 +178,62 @@ function SlideMenu({ i }: { i: number }) {
 }
 
 /** Which slide, how large, and what to do with it. */
-function PreviewHeader() {
+function History() {
+  const { past, future, undo, redo } = useHistory();
+  return (
+    <>
+      <button type="button" aria-label="Undo" title="Undo (⌘Z)" disabled={!past.length} onClick={undo} className={TOOL}>
+        <Icon name="arrow-u-up-left" />
+      </button>
+      <button type="button" aria-label="Redo" title="Redo (⇧⌘Z)" disabled={!future.length} onClick={redo} className={cn(TOOL, "hidden @[26rem]/ph:grid")}>
+        <Icon name="arrow-u-up-right" />
+      </button>
+    </>
+  );
+}
+
+/** Without the Markdown beside it, slides and blocks are added from here. */
+function AddTools() {
+  const openModal = useUi((s) => s.openModal);
+  const label = "hidden @[46rem]/ph:inline";
+  const cls = "flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-[13px] text-foreground/85 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring";
+  return (
+    <>
+      <button type="button" aria-label="Slide" title="Add a slide after this one" onClick={() => openModal("newSlide")} className={cls}>
+        <Icon name="plus" /> <span className={label}>Slide</span>
+      </button>
+      <button
+        type="button" data-keep-chosen aria-label="Insert" title="Insert cards, a table, a chart …" className={cls}
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          useEditor.getState().set({ insertOpen: true, insertAt: { x: r.left, y: r.bottom + 6 }, insertInto: insertPlace() });
+        }}
+      >
+        <Icon name="plus-square" /> <span className={label}>Insert</span>
+      </button>
+    </>
+  );
+}
+
+function PreviewHeader({ alone }: { alone: boolean }) {
   const { deck, current } = useDeck();
   const actions = useDeckActions();
   const { pagesOn, slideZoom, customOpen, set } = useUi();
   const full = useFullscreen();
+  const { ownActions, sourceElsewhere } = useStudioHost();
   const n = deck.slides.length;
   const i = Math.min(current, n - 1);
   const go = (k: number) => deck.slides[k] && actions.jumpToSlide(k);
   return (
     <div role="toolbar" aria-label="Slides" className="@container/ph grid h-12 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-border px-2">
+      <div className="flex min-w-0 items-center">
+      {alone && ownActions && <AddTools />}
       <button type="button" aria-pressed={customOpen} aria-label="Design" title="Design: theme, fonts, backgrounds and motion" onClick={() => set({ customOpen: !customOpen })} className={cn("flex h-8 items-center gap-1.5 justify-self-start rounded-md px-2 text-[13px] text-muted-foreground hover:bg-accent hover:text-foreground", customOpen && "bg-accent text-foreground")}>
         <Icon name="paint-brush" className="text-base" />
         <span className="hidden @[34rem]/ph:inline">Design</span>
       </button>
+      {!sourceElsewhere && <History />}
+      </div>
       <div className="flex items-center gap-1 text-[13px]">
         <button type="button" onClick={() => go(i - 1)} disabled={i <= 0} aria-label="Previous slide" title="Previous slide" className={cn(TOOL, "ring-1 ring-border ring-inset")}>
           <Icon name="caret-left" />
@@ -224,8 +268,8 @@ export function PreviewPane({ grow }: { grow?: number }) {
   }, [one]);
   return (
     <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col bg-muted/40", !grow && "border-l border-border")} style={grow ? { flexGrow: grow } : undefined}>
-      <PreviewHeader />
-      <div ref={pane} className="min-h-0 flex-1 overflow-auto px-5 py-4 [container-type:size]">{one ? <FocusSlide /> : <AllSlides />}</div>
+      <PreviewHeader alone={!grow} />
+      <div ref={pane} data-preview-pane className="min-h-0 flex-1 overflow-auto px-5 py-4 [container-type:size]">{one ? <FocusSlide /> : <AllSlides />}</div>
     </div>
   );
 }

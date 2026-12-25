@@ -12,7 +12,7 @@ const EDGE = 56;
 interface Drag<T> {
   from: number;
   to: number;
-  width: number;
+  size: number;
   /** Let go: it lands, then the slide is moved in the text. */
   landing: boolean;
   version: T;
@@ -24,11 +24,16 @@ interface Config<T> {
   version: T;
   /** False when nothing was moved. */
   onMove: (from: number, to: number) => boolean;
+  /** Arranged from top to bottom instead of from left to right. */
+  vertical?: boolean;
 }
 
-/** Drag the children marked `data-unit` of a row sideways to arrange them. The others make room. */
-export function useStripDrag<T>({ scroller, version, onMove }: Config<T>) {
+/** Drag the children marked `data-unit` of a row (or column) to arrange them. The others make room. */
+export function useStripDrag<T>({ scroller, version, onMove, vertical = false }: Config<T>) {
   const [state, setState] = useState<Drag<T> | null>(null);
+  const shiftBy = (px: number) => (vertical ? `translateY(${px}px)` : `translateX(${px}px)`);
+  const pointOn = (e: { clientX: number; clientY: number }) => (vertical ? e.clientY : e.clientX);
+  const SCROLL = vertical ? "scrollTop" : "scrollLeft";
   const drag = state && state.version === version ? state : null;
   const held = useRef<HTMLElement | null>(null);
   const stop = useRef<(() => void) | null>(null);
@@ -58,8 +63,9 @@ export function useStripDrag<T>({ scroller, version, onMove }: Config<T>) {
     if (!row || e.button !== 0 || !e.isPrimary || stop.current || held.current) return;
     const el = e.currentTarget;
     const touch = e.pointerType !== "mouse";
-    const start = { x: e.clientX, y: e.clientY, scroll: row.scrollLeft };
-    let x = e.clientX;
+    const start = { x: e.clientX, y: e.clientY, scroll: row[SCROLL] };
+    const begun = pointOn(e);
+    let x = begun;
     let to = from;
     let on = false;
     let frame = 0;
@@ -69,8 +75,8 @@ export function useStripDrag<T>({ scroller, version, onMove }: Config<T>) {
     const place = () => {
       // Never past the ends: that would make the row longer, and scrolling along would not stop.
       const last = boxes[boxes.length - 1];
-      const dx = Math.max(boxes[0].left - boxes[from].left, Math.min(last.left + last.width - boxes[from].left - boxes[from].width, x - start.x + row.scrollLeft - start.scroll));
-      el.style.transform = `translateX(${dx}px)`;
+      const dx = Math.max(boxes[0].left - boxes[from].left, Math.min(last.left + last.width - boxes[from].left - boxes[from].width, x - begun + row[SCROLL] - start.scroll));
+      el.style.transform = shiftBy(dx);
       const left = boxes[from].left + dx;
       const right = left + boxes[from].width;
       const mid = (b: { left: number; width: number }) => b.left + b.width / 2;
@@ -82,9 +88,9 @@ export function useStripDrag<T>({ scroller, version, onMove }: Config<T>) {
     };
     const along = () => {
       const box = row.getBoundingClientRect();
-      const speed = Math.min(0, x - box.left - EDGE) || Math.max(0, x - box.right + EDGE);
+      const speed = Math.min(0, x - (vertical ? box.top : box.left) - EDGE) || Math.max(0, x - (vertical ? box.bottom : box.right) + EDGE);
       if (speed) {
-        row.scrollLeft += Math.max(-20, Math.min(20, speed / 3));
+        row[SCROLL] += Math.max(-20, Math.min(20, speed / 3));
         place();
       }
       frame = requestAnimationFrame(along);
@@ -92,9 +98,9 @@ export function useStripDrag<T>({ scroller, version, onMove }: Config<T>) {
     const begin = () => {
       on = dragged.current = true;
       held.current = el;
-      boxes = [...row.querySelectorAll<HTMLElement>("[data-unit]")].map((b) => ({ left: b.offsetLeft, width: b.offsetWidth }));
+      boxes = [...row.querySelectorAll<HTMLElement>("[data-unit]")].map((b) => ({ left: vertical ? b.offsetTop : b.offsetLeft, width: vertical ? b.offsetHeight : b.offsetWidth }));
       el.style.transition = "none";
-      setState({ from, to: from, width: boxes[from].width, landing: false, version: latest.current.version });
+      setState({ from, to: from, size: boxes[from].width, landing: false, version: latest.current.version });
       place();
       frame = requestAnimationFrame(along);
     };
@@ -102,9 +108,9 @@ export function useStripDrag<T>({ scroller, version, onMove }: Config<T>) {
 
     const move = (ev: PointerEvent) => {
       if (ev.pointerId !== e.pointerId) return;
-      x = ev.clientX;
+      x = pointOn(ev);
       if (on) return place();
-      if (Math.hypot(x - start.x, ev.clientY - start.y) < SLOP) return;
+      if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < SLOP) return;
       if (touch) end();
       else begin();
     };
@@ -124,7 +130,7 @@ export function useStripDrag<T>({ scroller, version, onMove }: Config<T>) {
       const between = at > from ? boxes.slice(from + 1, at + 1) : boxes.slice(at, from);
       const shift = between.reduce((sum, b) => sum + b.width, 0) * (at > from ? 1 : -1);
       el.style.transition = calm() ? "none" : `transform ${MOVE_MS}ms ${EASE}`;
-      el.style.transform = `translateX(${shift}px)`;
+      el.style.transform = shiftBy(shift);
       setState((s) => s && { ...s, to: at, landing: true });
       const done = () => {
         if (at === from) return setState(null);
@@ -155,9 +161,9 @@ export function useStripDrag<T>({ scroller, version, onMove }: Config<T>) {
     drag,
     /** For child `i`: handlers, and how far it steps aside. */
     unit: (i: number) => {
-      const aside = !drag || i === drag.from ? 0 : i > drag.from && i <= drag.to ? -drag.width : i < drag.from && i >= drag.to ? drag.width : 0;
+      const aside = !drag || i === drag.from ? 0 : i > drag.from && i <= drag.to ? -drag.size : i < drag.from && i >= drag.to ? drag.size : 0;
       // The one held is moved by hand; React must not touch its transform.
-      const style: CSSProperties = drag && i !== drag.from ? { transform: `translateX(${aside}px)`, transition: calm() ? "none" : `transform ${MOVE_MS}ms ${EASE}` } : {};
+      const style: CSSProperties = drag && i !== drag.from ? { transform: shiftBy(aside), transition: calm() ? "none" : `transform ${MOVE_MS}ms ${EASE}` } : {};
       return {
         "data-unit": "",
         style,

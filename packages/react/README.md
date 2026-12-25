@@ -28,7 +28,7 @@ export function DeckEditor({ markdown, save }: { markdown: string; save: (md: st
 |---|---|
 | `value`, `onChange` | The deck's Markdown. Your app owns it, and edits come back through `onChange`. |
 | `readOnly` | Shows the slides and Present. No editing. |
-| `editMode`, `defaultEditMode`, `onEditModeChange` | `"markdown"` puts the source beside live slides. `"slides"` edits on the slides: click a block to restyle it, or a title to rename it. "Edit in Markdown" goes back to the source. |
+| `editMode`, `defaultEditMode`, `onEditModeChange` | `"markdown"` puts the source beside live slides. `"slides"` edits on the slides: click any text to type over it, or a block to colour, size, move or restyle it. "Edit in Markdown" goes back to the source. |
 | `theme` | `"inherit"` (default) follows a `.dark` class on your page and uses your shadcn tokens (`--background`, `--primary`…) when you define them. Also `"light"`, `"dark"` or `"system"`. |
 | `onShare`, `shareBaseUrl` | Share gets an md2slides player link. The deck travels in the link's `#` fragment, so nothing is uploaded. By default the link is copied to the clipboard. |
 | `exportFormats`, `onExport` | Export offers PDF (print), Markdown, and "More on md2slides" (offline HTML presenter, PowerPoint). Return `true` from `onExport` to handle a format yourself. |

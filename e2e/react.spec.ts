@@ -16,8 +16,13 @@ test("React package, light, editing on the slides", async ({ page }) => {
   await expect(page.locator("[data-slide-frame]").first()).toContainText("Slides in your app");
   await settled(page);
   await expect(page).toHaveScreenshot("slides-light.png");
-  // Blocks are restyled here, but their text is edited in the Markdown.
-  await page.locator("[data-slide-frame]").first().getByText("Loads with the page").click({ force: true });
+  // A text is typed over right there; Style opens the other looks of its block.
+  await page.locator("[data-slide-frame]").first().getByText("Loads with the page").click();
+  await page.keyboard.press("ControlOrMeta+End");
+  await page.keyboard.type(", fast");
+  await page.keyboard.press("Tab");
+  await expect(page.locator("[data-slide-frame]").first()).toContainText("Loads with the page, fast");
+  await page.getByRole("toolbar", { name: "Edit on the slide" }).getByRole("button", { name: /^Other looks/ }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await expect(dialog.locator("textarea")).toHaveCount(0);

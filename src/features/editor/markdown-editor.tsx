@@ -8,6 +8,7 @@ import { useDeck } from "@/app-shell/deck-context";
 import { useEditor } from "@/stores/editor";
 import { pref, useSession } from "@/stores/session";
 import { useActiveSource, useWorkspace } from "@/stores/workspace";
+import { calm } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { caretPoint } from "@/components/editor/caret-point";
 import { typeInto, useSuggestions } from "@/components/editor/use-suggestions";
@@ -24,7 +25,7 @@ export function MarkdownEditor() {
   const src = useActiveSource();
   const setSource = useWorkspace((s) => s.setSource);
   const { deck } = useDeck();
-  const { curLine, jump, set } = useEditor();
+  const { curLine, jump, shown, set } = useEditor();
   const wrap = useSession((s) => pref(s.prefs, "wrapLines", true));
   const size = useSession((s) => s.textPct) / 100;
   const LINE = Math.round(20 * size);
@@ -52,6 +53,14 @@ export function MarkdownEditor() {
     // The size of a line only matters for the jump itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [jump]);
+
+  // Something was chosen on the slide: show where it is written.
+  useEffect(() => {
+    const el = ta.current;
+    const row = shown && rows.current[shown.line]?.parentElement;
+    if (!el || !row || document.activeElement === el) return;
+    if (row.offsetTop < el.scrollTop + 20 || row.offsetTop + row.offsetHeight > el.scrollTop + el.clientHeight - 20) el.scrollTo({ top: Math.max(0, row.offsetTop - el.clientHeight / 3), behavior: calm() ? "auto" : "smooth" });
+  }, [shown]);
 
   const syncCaret = (el: HTMLTextAreaElement) => {
     const ln = el.value.slice(0, el.selectionStart).split("\n").length - 1;
@@ -83,7 +92,7 @@ export function MarkdownEditor() {
         const ln = el.value.slice(0, el.selectionStart).split("\n").length - 1;
         const row = rows.current[ln];
         const at = row ? caretPoint(row, 0, LINE) : { x: el.getBoundingClientRect().left, y: el.getBoundingClientRect().top + LINE };
-        set({ insertOpen: true, syntaxOpen: false, insertAt: { x: at.x, y: at.y + 6 } });
+        set({ insertOpen: true, insertInto: null, syntaxOpen: false, insertAt: { x: at.x, y: at.y + 6 } });
       }
     }
   };

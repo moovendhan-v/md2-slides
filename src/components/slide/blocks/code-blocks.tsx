@@ -6,7 +6,11 @@ import type { Look } from "@/domain/deck/look";
 import { highlightCode } from "@/domain/deck/highlight";
 import { plain } from "@/domain/deck/rich";
 import { Icon } from "@/components/common/icon";
+import { columnWidths, rowOptions, splitOptions } from "@/domain/deck/rows";
+import { cellSpot, rowIndex } from "@/domain/source/spots";
+import { PlainEditable } from "../editable";
 import { useBlockEnv } from "../render-context";
+import { onColor } from "./styles";
 
 /** Window chrome shared by terminal and code blocks. */
 function Frame({ look, header, children }: { look: Look; header: ReactNode | null; children: ReactNode }) {
@@ -101,7 +105,8 @@ export function CodeBlock({ block }: { block: Block }) {
 export function TableBlock({ block }: { block: Block }) {
   const { look } = useBlockEnv();
   const head = block.head ?? [];
-  const cols = `repeat(${head.length},minmax(0,1fr))`;
+  const widths = columnWidths(head);
+  const cols = widths.every((w) => w === 1) ? `repeat(${head.length},minmax(0,1fr))` : widths.map((w) => `minmax(0,${w}fr)`).join(" ");
   return (
     <div
       data-export="table"
@@ -110,22 +115,28 @@ export function TableBlock({ block }: { block: Block }) {
         boxShadow: look.card.ring, background: look.card.bg, backdropFilter: look.card.blur,
       }}
     >
-      <div style={{ display: "grid", gridTemplateColumns: cols, background: `${look.ink}.03)` }}>
+      <div data-row={-1} style={{ display: "grid", gridTemplateColumns: cols, background: `${look.ink}.03)` }}>
         {head.map((h, i) => (
-          <div key={i} style={{ padding: "1.1cqw 1.6cqw", color: look.muted, fontWeight: 600, fontSize: "1.25cqw", letterSpacing: ".08em", textTransform: "uppercase" }}>
-            {h}
+          <div key={i} data-col={i} style={{ padding: "1.1cqw 1.6cqw", color: look.muted, fontWeight: 600, fontSize: "1.25cqw", letterSpacing: ".08em", textTransform: "uppercase" }}>
+            <PlainEditable at={cellSpot(block, -1, i)} text={splitOptions(h).text} look={look} hint="Name" />
           </div>
         ))}
       </div>
-      {(block.tableRows ?? []).map((r, k) => (
-        <div key={k} style={{ display: "grid", gridTemplateColumns: cols, background: k % 2 ? `${look.ink}.02)` : "transparent", boxShadow: `inset 0 1px 0 ${look.rule}` }}>
-          {r.map((t, j) => (
-            <div key={j} style={{ padding: "1.2cqw 1.6cqw", fontWeight: /\*\*/.test(t) || j === 0 ? 600 : 400 }}>
-              {plain(t)}
-            </div>
-          ))}
-        </div>
-      ))}
+      {(block.tableRows ?? []).map((r, k) => {
+        const { fill, look: on } = onColor(look, rowOptions(r[r.length - 1] ?? ""));
+        return (
+          <div key={k} data-row={rowIndex(block, k)} style={{ display: "grid", gridTemplateColumns: cols, background: fill ?? (k % 2 ? `${look.ink}.02)` : "transparent"), color: fill && on.fg, boxShadow: `inset 0 1px 0 ${look.rule}` }}>
+            {r.map((c, j) => {
+              const t = splitOptions(c).text;
+              return (
+                <div key={j} data-col={j} style={{ padding: "1.2cqw 1.6cqw", minWidth: 0, fontWeight: /\*\*/.test(t) || j === 0 ? 600 : 400 }}>
+                  <PlainEditable at={cellSpot(block, k, j)} text={t} plain={plain(t)} look={on} hint="…" />
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
     </div>
   );
 }

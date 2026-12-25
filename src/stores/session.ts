@@ -1,7 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { ExpiryKey } from "@/domain/share/payload";
+import type { SourceView } from "./editor";
 import { migrateLocalStorageKey } from "@/lib/storage";
+
+export type ViewId = "document" | "split" | "canvas" | "strip" | "all" | "markdown" | "components";
 
 /** Share-link options (the password is never persisted). */
 export interface ShareSettings {
@@ -28,6 +31,14 @@ interface SessionState {
   splitPct: number;
   /** Text size in the Markdown pane, in percent. */
   textPct: number;
+  /** How the editor was last arranged, and how each part of it is shown. Unset: the defaults of the place it runs in. */
+  view: ViewId | undefined;
+  writeView: SourceView | undefined;
+  splitView: SourceView | undefined;
+  slidesView: "canvas" | "strip" | undefined;
+  /** The Markdown and notes under the slide, on the canvas. */
+  drawer: boolean;
+  drawerHeight: number;
   share: ShareSettings;
   commitMessage: string;
   set: (patch: Partial<Omit<SessionState, "set" | "togglePref" | "setShare" | "selectRepos">>) => void;
@@ -47,6 +58,12 @@ export const useSession = create<SessionState>()(
       selectedRepos: {},
       splitPct: DEFAULT_SPLIT,
       textPct: 100,
+      view: undefined,
+      writeView: undefined,
+      splitView: undefined,
+      slidesView: undefined,
+      drawer: true,
+      drawerHeight: 220,
       share: DEFAULT_SHARE,
       commitMessage: "Update slides",
       set: (patch) => set(patch),
@@ -57,7 +74,7 @@ export const useSession = create<SessionState>()(
     {
       name: "md2slides-prefs",
       version: 1,
-      partialize: (s) => ({ prefs: s.prefs, share: s.share, selectedRepos: s.selectedRepos, splitPct: s.splitPct, textPct: s.textPct }),
+      partialize: (s) => ({ prefs: s.prefs, share: s.share, selectedRepos: s.selectedRepos, splitPct: s.splitPct, textPct: s.textPct, view: s.view, writeView: s.writeView, splitView: s.splitView, slidesView: s.slidesView, drawer: s.drawer, drawerHeight: s.drawerHeight }),
       // v0 stored settings for the old mock share dialog.
       migrate: (state, version) => ({ ...(state as object), ...(version < 1 ? { share: DEFAULT_SHARE } : {}) }) as SessionState,
     },

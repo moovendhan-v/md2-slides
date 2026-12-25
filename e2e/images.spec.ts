@@ -38,7 +38,7 @@ test("an image dropped on a slide lands there, and can be undone", async ({ page
   await expect(page.getByText("Add to slide 1")).toBeVisible();
   await give(page, "[data-slide-drop] [data-slide-frame]", "drop", "Team Photo.png");
   await expect(source).toHaveValue(/!\[\]\(\.\.\/assets\/team-photo\.png\)/);
-  await page.getByRole("button", { name: "Undo" }).click();
+  await page.locator("[data-sonner-toast]").getByRole("button", { name: "Undo" }).click();
   await expect(source).toHaveValue(before);
   await expect(page.getByRole("button", { name: "Commit", exact: true })).toBeVisible();
 });

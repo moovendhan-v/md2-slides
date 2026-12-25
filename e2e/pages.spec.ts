@@ -36,7 +36,7 @@ test("drag a page to another place, and take it back", async ({ page }) => {
   await expect(thumb(page, "One")).toHaveAttribute("data-mark", "");
   // Nothing stays shifted.
   expect(await pages(page).locator("[data-unit]").evaluateAll((els) => els.map((e) => getComputedStyle(e).transform).filter((t) => t !== "none"))).toEqual([]);
-  await page.getByRole("button", { name: "Undo" }).click();
+  await page.locator("[data-sonner-toast]").getByRole("button", { name: "Undo" }).click();
   await expect.poll(() => order(page)).toBe("One Two Three Four");
 });
 
