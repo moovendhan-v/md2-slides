@@ -9,6 +9,7 @@ import { Icon } from "@/components/common/icon";
 import { SlideView } from "@/components/slide/slide-view";
 import { Button } from "@/components/ui/button";
 import { useEngine } from "@/engine/provider";
+import { useBlockActions } from "@/hooks/use-block-actions";
 import { useDeckActions } from "@/hooks/use-deck-actions";
 import { cn } from "@/lib/utils";
 import { useEditor } from "@/stores/editor";
@@ -21,6 +22,7 @@ export function InsertMenu() {
   const { insertOpen, insertAt, snipHover, set } = useEditor();
   const width = useUi((s) => s.width);
   const actions = useDeckActions();
+  const blocks = useBlockActions();
   const [query, setQuery] = useState("");
   const matches = useMemo(() => searchSnippets(BLOCK_SNIPPETS, query), [query]);
   const groups = useMemo(() => {
@@ -41,11 +43,14 @@ export function InsertMenu() {
   if (!insertOpen) return null;
   const close = () => {
     setQuery("");
-    set({ insertOpen: false });
+    set({ insertOpen: false, insertInto: null });
   };
   const insert = (i: number) => {
     setQuery("");
-    actions.insertAtCursor(BLOCK_SNIPPETS[i].md);
+    const { insertInto } = useEditor.getState();
+    if (!insertInto) return actions.insertAtCursor(BLOCK_SNIPPETS[i].md);
+    set({ insertOpen: false, insertInto: null });
+    blocks.insert(insertInto.line, BLOCK_SNIPPETS[i].md, insertInto.after);
   };
   const onSearchKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
     const at = order.indexOf(snipHover);

@@ -50,7 +50,8 @@ Environment variables (see `.env.example`):
 - **Editor**: colour-coded Markdown, `/` block inserter with live previews, ⌘K palette, problems panel, format, `.md`/PDF export.
 - **Auto-split**: a slide whose content would overflow continues on the next one, numbered like any other slide (display only — the Markdown is unchanged; opt out per slide with `<!-- split: false -->`). Long code, lists, tables and terminals are cut between rows.
 - **Pages** — a row of slides along the bottom: drag them left or right to arrange (or Alt+← →). Switch it off to see all slides below each other. The pages of a long slide can be moved, or given a transition, one by one: they then become slides of their own.
-- **Live preview** — click any block to restyle it, transform it into another block type, or edit images.
+- **Editing on the slide** — click any text on a slide and type: titles, cards, list points, table cells. The tools beside it colour and size a card (or pull its corner), move, add and delete rows and columns, and open other styles. Everything is written to the Markdown as you go, and ⌘Z takes it back. Code: `src/features/editor/inline`, on top of the pure edits in `src/domain/source/{spots,rows,slide-text}.ts`.
+- **Views** — Document (write slide by slide, the slide below), Split (Markdown beside the slide), Canvas (large slide, pages on the left, its Markdown and notes below), Filmstrip, All slides, Components and Markdown. The last one is remembered.
 - **Customizer**: 4 palettes × dark/light, accents, 6 backgrounds, 5 font pairings, glass, radius, density, aspect ratio, per-slide layouts / colours / padding, 21 transitions and 8 block animations.
 - **Templates**: decks, single slides and community templates — searched and paged inside the Wasm store; save any deck as a template.
 - **Template studio**: author HTML + Tailwind layouts with `{{slots}}`, live preview, validation, and publish as `<!-- layout: custom:id -->`.

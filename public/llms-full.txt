@@ -81,7 +81,10 @@ Style a list with a fence: `:::list style=dot|check|number|boxed` … `:::`
 - icon | Title | Description
 :::
 ```
-style: grid | glass | outline | numbered | iconLeft | accent. cols: 1–4.
+style: grid | glass | outline | numbered | iconLeft | accent | quote | quoteLines. cols: 1–4.
+quote / quoteLines are testimonials (in boxes / with lines between): `- user | Name, Role | What they said`. Use a picture's URL or path in place of `user` to show a face.
+At the end of a row, `{color=accent}` or `{color=#4ade80}` fills the card, and `{w=2}` / `{h=2}` lets it take up more columns / lines (leave out cols= then): `- star | Main point | Text {h=2 color=accent}`.
+Colours work the same on rows of stats, list, flow and tables (last cell of the row). A table column is made wider in its head: `| Item {w=2} | Owner |`.
 icon: any Phosphor icon name without `ph-` (lightning, rocket, lock, users, chart-line-up, git-branch, database, globe, shield-check, code, sparkle, bug, check, warning, clock, target, heart, paint-brush…).
 
 ### Stats

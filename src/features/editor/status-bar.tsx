@@ -30,12 +30,13 @@ function SyncButton() {
 
 /** Along the bottom of the editor: branch and sync on the left, place and sizes on the right. */
 export function StatusBar() {
-    const { ownActions } = useStudioHost();
+  const { ownActions, editMode } = useStudioHost();
   const { on: pages, toggle } = usePages();
   const src = useActiveSource();
   const { curLine, caret } = useEditor();
   const textPct = useSession((s) => s.textPct);
   const writing = useUi((s) => s.sourceOn);
+  const previewing = useUi((s) => editMode === "slides" || (s.width < 1000 ? s.pane === "preview" : s.previewOn));
   const col = caret - (src.lastIndexOf("\n", caret - 1) + 1) + 1;
   return (
     <div role="region" aria-label="Status" className="flex h-9 shrink-0 items-center gap-1 border-t border-border bg-background px-2 text-xs text-muted-foreground">
@@ -48,12 +49,14 @@ export function StatusBar() {
       )}
       <ProblemsButton className={ITEM} />
       <div className="flex-1" />
-      <button type="button" aria-pressed={pages} title={pages ? "Hide the pages and show all slides below each other" : "Show one slide, with the pages along the bottom"} aria-label="Pages" onClick={toggle} className={cn(ITEM, "transition-colors", pages && "bg-accent text-foreground")}>
-        <Icon name="film-strip" className="text-sm" />
-        <span className="hidden sm:inline">
-          Pages
-        </span>
-      </button>
+      {previewing && (
+        <button type="button" aria-pressed={pages} title={pages ? "Hide the pages and show all slides below each other" : "Show one slide, with the pages along the bottom"} aria-label="Pages" onClick={toggle} className={cn(ITEM, "transition-colors", pages && "bg-accent text-foreground")}>
+          <Icon name="film-strip" className="text-sm" />
+          <span className="hidden sm:inline">
+            Pages
+          </span>
+        </button>
+      )}
       {writing && (
         <>
           <span className="hidden px-2 whitespace-nowrap tabular-nums sm:inline">

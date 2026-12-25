@@ -27,6 +27,7 @@ Powered by a high-performance **Rust / Wasm engine**, md2slides gives you live t
 ## ✨ Features at a Glance
 
 * ⚡ **Live Two-Way Sync**: Write markdown in your editor and see slides update instantaneously. Edits or theme changes in the preview write directly back to your Markdown file.
+* ✏️ **Edit on the slide**: Click a title, card, list point or table cell and type. Colour and resize cards, add rows and columns; the Markdown follows.
 * 🪄 **Suggestions while typing**: A few loose letters are enough (`tmln` → timeline, `API -> postg` → PostgreSQL). Type `/` or `:::` to instantly insert animated blocks, CSV tables, cards, flow diagrams, or counters with live snippet tab stops.
 * 🎨 **IntelliSense for `style=` & `template=`**: Full autocompletion with inline documentation for all block styles (`glass`, `typewriter`, `pipeline`, `neon`, `gradient`).
 * 🎬 **Built-In Tailwind Animation Blocks (`:::anim`)**: Typewriter, shimmer, gradient text, float, bounce, pulse, stagger, and custom Tailwind CSS classes.
@@ -131,7 +132,7 @@ note: Thanks for checking out my work. Let's connect!
 | :--- | :--- | :--- |
 | **Animation** | `:::anim style=typewriter speed=fast`<br>`Your animated text here`<br>`:::` | `typewriter`, `shimmer`, `glow`, `stagger`, `gradient`, `float`, `pulse`, `wave`, `flip`, `bounce` |
 | **CSV & Charts** | `:::csv style=column`<br>`Quarter,Revenue,Costs`<br>`Q1,1.2,0.8`<br>`:::` | `table`, `column`, `bar`, `line` |
-| **Feature Cards** | `:::cards style=glass cols=3`<br>`- rocket \| Fast \| 10x performance`<br>`:::` | `grid`, `glass`, `outline`, `numbered`, `iconLeft`, `accent` |
+| **Feature Cards** | `:::cards style=glass cols=3`<br>`- rocket \| Fast \| 10x performance`<br>`:::` | `grid`, `glass`, `outline`, `numbered`, `iconLeft`, `accent`, `quote`, `quoteLines` |
 | **Flow & Pipeline** | `:::flow style=pipeline`<br>`- rocket \| Step 1 \| Initial setup`<br>`:::` | `pipeline`, `steps`, `stack`, `hub`, `cycle`, `funnel`, `pyramid` |
 | **Counters** | `:::counter style=up`<br>`99.98% \| Uptime \| Global SLA`<br>`:::` | `up`, `flip` |
 | **Stats** | `:::stats style=big`<br>`- 42% \| Conversion \| +12%`<br>`:::` | `boxed`, `plain`, `bar`, `big` |

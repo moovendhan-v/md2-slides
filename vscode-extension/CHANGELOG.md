@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.9 — 2026-12-25
+
+- Edit on the slide: click a title, card, list point or table cell and type. Tab goes on to the next one, and past the last cell of a table to a new row.
+- Tools beside what you click: colour, size (or pull a card's corner), icon, move, duplicate, add and delete, rows and columns of tables.
+- Charts, code and formulas open their Markdown right beside them.
+- New card styles for testimonials, `quote` and `quoteLines`. Cards can differ in colour and size: `{color=accent h=2}` at the end of a row; table columns in width: `| Item {w=2} |`.
+- Deleting or duplicating a formula, Mermaid diagram or CSV block now takes all of its lines.
+
 ## 0.3.8 — 2026-12-24
 
 - The pages of a long slide can be dragged one by one, and each can have its own transition. They then become slides of their own in the Markdown; Undo takes it back.

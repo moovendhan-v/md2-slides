@@ -2,7 +2,7 @@ import type { BlockType } from "@/engine/types";
 
 /** Restylable variants per block type (first entry is the default). */
 export const VARIANTS: Partial<Record<BlockType, string[]>> = {
-  cards: ["grid", "glass", "outline", "numbered", "iconLeft", "accent"],
+  cards: ["grid", "glass", "outline", "numbered", "iconLeft", "accent", "quote", "quoteLines"],
   stats: ["boxed", "plain", "bar", "big"],
   list: ["dot", "check", "number", "boxed"],
   flow: ["pipeline", "steps", "stack", "hub", "cycle", "funnel", "pyramid"],
@@ -80,6 +80,8 @@ export const SYNTAX: [string, string][] = [
   ["^ Kicker", "Small eyebrow label above the title"],
   ["- item / - [x] item", "Bullets / checklist"],
   [":::cards style=glass cols=3", "Cards — rows: - icon | Title | text  (close with :::)"],
+  [":::cards style=quote", "Testimonials — quote | quoteLines. rows: - user | Name, Role | What they said"],
+  ["- star | Title | text {h=2 color=accent}", "Row options: color (accent or #hex), w and h for larger cards; | Item {w=2} | for a wider table column"],
   [":::stats style=boxed", "Stats — rows: - 42% | Label | +12%"],
   [":::flow style=pipeline", "Diagram — pipeline | steps | stack | hub | cycle | funnel | pyramid. rows: - icon | Title | sub"],
   [":::timeline style=h", "Timeline — h | v. rows: - Q1 | What happened"],

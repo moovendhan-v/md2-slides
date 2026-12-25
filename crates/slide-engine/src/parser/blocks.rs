@@ -11,7 +11,7 @@ pub const CALLOUTS: [&str; 5] = ["NOTE", "TIP", "WARNING", "DANGER", "SUCCESS"];
 /// Allowed `style=` values per fenced block (warn on anything else).
 pub fn variants(kind: &str) -> &'static [&'static str] {
     match kind {
-        "cards" => &["grid", "glass", "outline", "numbered", "iconLeft", "accent"],
+        "cards" => &["grid", "glass", "outline", "numbered", "iconLeft", "accent", "quote", "quoteLines"],
         "stats" => &["boxed", "plain", "bar", "big"],
         "list" => &["dot", "check", "number", "boxed"],
         "flow" => &["pipeline", "steps", "stack", "hub", "cycle", "funnel", "pyramid"],

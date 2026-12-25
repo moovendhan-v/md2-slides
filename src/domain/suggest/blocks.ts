@@ -6,7 +6,7 @@ export const BLOCK_VARIANTS: Record<string, string[]> = {
   motion: ["typewriter", "shimmer", "glow", "stagger", "cascade", "gradient", "aurora", "bounce", "pop", "float", "levitate", "pulse", "radar", "wave", "flip", "spotlight"],
   csv: ["table", "bar", "column", "line"],
   counter: ["up", "flip"],
-  cards: ["grid", "glass", "outline", "numbered", "iconLeft", "accent"],
+  cards: ["grid", "glass", "outline", "numbered", "iconLeft", "accent", "quote", "quoteLines"],
   stats: ["boxed", "plain", "bar", "big"],
   flow: ["pipeline", "steps", "stack", "hub", "cycle", "funnel", "pyramid"],
   chart: ["column", "bar", "line", "donut", "pie", "rings"],
@@ -55,11 +55,11 @@ export const SNIPPET_REGISTRY: SnippetDef[] = [
   },
   {
     id: "cards",
-    words: "grid features boxes",
+    words: "grid features boxes testimonials quotes",
     isBlock: true,
     detail: ":::cards — Grid, glass, outline, numbered cards",
     doc: "### Cards Block\nResponsive card layout with icons, titles, and descriptions.\n```markdown\n:::cards style=glass cols=3\n- rocket | Launch | Fast delivery\n:::\n```",
-    snippet: ":::cards style=${1|grid,glass,outline,numbered,iconLeft,accent|} cols=${2:3}\n- ${3:sparkle} | ${4:Title} | ${5:Description}\n- ${6:rocket} | ${7:Fast} | ${8:High performance}\n:::\n",
+    snippet: ":::cards style=${1|grid,glass,outline,numbered,iconLeft,accent,quote,quoteLines|} cols=${2:3}\n- ${3:sparkle} | ${4:Title} | ${5:Description}\n- ${6:rocket} | ${7:Fast} | ${8:High performance}\n:::\n",
   },
   {
     id: "stats",

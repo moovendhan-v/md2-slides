@@ -6,7 +6,7 @@ import { clickCount } from "@/domain/deck/queries";
 import { usePresent } from "@/stores/present";
 import { useUi } from "@/stores/ui";
 
-export const isTyping = (t: EventTarget | null) => /INPUT|TEXTAREA|SELECT/.test((t as HTMLElement | null)?.tagName ?? "");
+export const isTyping = (t: EventTarget | null) => /INPUT|TEXTAREA|SELECT/.test((t as HTMLElement | null)?.tagName ?? "") || !!(t as HTMLElement | null)?.isContentEditable;
 
 export function toggleFullscreen() {
   if (document.fullscreenElement) void document.exitFullscreen();

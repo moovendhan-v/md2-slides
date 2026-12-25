@@ -12,6 +12,7 @@ import { BlockPicker } from "./block-picker";
 import { BlocksView } from "./blocks/blocks-view";
 import { EditorToolbar, SourceHeader } from "./editor-toolbar";
 import { ImageDrop } from "./image-drop";
+import { InlineTools } from "./inline/inline-tools";
 import { InsertMenu } from "./insert-menu";
 import { MarkdownEditor } from "./markdown-editor";
 import { PaneDivider } from "./pane-divider";
@@ -20,7 +21,11 @@ import { ProblemsList } from "./problems-bar";
 import { Pages } from "./slide-strip";
 import { StatusBar } from "./status-bar";
 import { SyntaxPanel } from "./syntax-panel";
-import { TitleEditor, useStudioHost } from "./studio-host";
+import { useStudioHost } from "./studio-host";
+import { PageView } from "./page-view";
+import { SlideDrawer } from "./slide-drawer";
+import { SlideRail } from "./slide-rail";
+import { useView } from "./views";
 import { useFullscreen } from "./use-fullscreen";
 
 /** Markdown | live preview | customizer, with the pages underneath. */
@@ -32,7 +37,8 @@ export function EditorView() {
   const showEditor = editMode === "markdown" && (narrow ? pane === "editor" : sourceOn);
   const showPreview = editMode === "slides" || (narrow ? pane === "preview" : previewOn || !sourceOn);
   const hasFile = useWorkspace((s) => !!s.activeKey);
-  const blocks = useEditor((s) => s.sourceView === "blocks");
+  const sourceView = useEditor((s) => s.sourceView);
+  const { canvas } = useView();
   const splitPct = useSession((s) => s.splitPct);
   const split = showEditor && showPreview;
   const { newDeck } = useFileActions();
@@ -53,21 +59,30 @@ export function EditorView() {
         {showEditor && (
           <div className="relative flex min-w-0 flex-1 flex-col" style={split ? { flexGrow: splitPct } : undefined}>
             <SourceHeader />
-            {blocks ? <BlocksView /> : <MarkdownEditor />}
+            {sourceView === "blocks" ? <BlocksView /> : sourceView === "page" ? <PageView preview={!split} /> : <MarkdownEditor />}
             <ProblemsList />
             <SyntaxPanel />
           </div>
         )}
         {split && <PaneDivider />}
-        {showPreview && <PreviewPane grow={split ? 100 - splitPct : undefined} />}
+        {canvas && <SlideRail />}
+        {showPreview &&
+          (canvas ? (
+            <div className="flex min-w-0 flex-1 flex-col">
+              <PreviewPane />
+              <SlideDrawer />
+            </div>
+          ) : (
+            <PreviewPane grow={split ? 100 - splitPct : undefined} />
+          ))}
         {customOpen && <CustomizePanel overlay={narrow} />}
       </div>
       {/* Phones: only below the slide, the text needs the room. */}
-      <Pages on={pagesOn && (showPreview || !narrow)} />
+      <Pages on={pagesOn && !canvas && showPreview} />
       {!full && <StatusBar />}
       <InsertMenu />
       <BlockPicker />
-      <TitleEditor />
+      <InlineTools />
     </ImageDrop>
   );
 }

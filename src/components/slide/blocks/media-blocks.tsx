@@ -39,7 +39,7 @@ export function GalleryBlock({ block }: { block: Block }) {
       }}
     >
       {items.map((g, k) => (
-        <div key={k} style={{ display: "flex", flexDirection: "column", gap: ".7cqw", minWidth: 0, gridRow: s === "mosaic" && k === 0 ? "span 2" : "span 1" }}>
+        <div key={k} data-row={k} style={{ display: "flex", flexDirection: "column", gap: ".7cqw", minWidth: 0, gridRow: s === "mosaic" && k === 0 ? "span 2" : "span 1" }}>
           <div
             style={{
               position: "relative", flex: 1, aspectRatio: s === "circles" ? "1 / 1" : s === "strip" ? "3 / 4" : "4 / 3",
@@ -62,6 +62,7 @@ export function ImageBlock({ block }: { block: Block }) {
   const filter = a.filter === "grayscale" ? "grayscale(1)" : a.filter === "blur" ? "blur(.4cqw)" : "none";
   return (
     <div
+      data-image
       style={{
         borderRadius: a.r != null ? +a.r / 10 + "cqw" : look.r, overflow: "hidden", width: `calc(${+a.w || 100}% * var(${FIT_VAR}, 1))`, height: a.h ? a.h + "cqw" : "auto",
         aspectRatio: a.h ? "auto" : (a.ar || "16 / 9").replace(":", " / "), alignSelf: a.align || "stretch", margin: "0 auto",

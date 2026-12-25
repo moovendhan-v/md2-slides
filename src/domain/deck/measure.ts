@@ -1,6 +1,7 @@
 import type { Block, Slide } from "@/engine/types";
 import type { DeckOptions } from "./look";
-import { rowCells } from "./rows";
+import { cardGrid } from "./card-grid";
+import { columnWidths, isQuote, quoteCells, rowCells, splitOptions } from "./rows";
 import { archDiagram, FRAME, scaleFor } from "@/domain/arch";
 
 /**
@@ -38,6 +39,8 @@ export function contentFrame(o: DeckOptions): Frame {
 type Estimator = (b: Block, w: number, f: Frame) => number;
 
 const rows = (b: Block) => b.rows?.length ?? 0;
+/** Text size of quote cards, in cqw. */
+export const QUOTE_SIZE = 2.1;
 const codeLine = 1.45 * 1.65;
 
 /** One estimator per block type — keep in step with `components/slide/blocks`. */
@@ -50,11 +53,16 @@ const ESTIMATE: Record<Block["type"], Estimator> = {
   },
   stats: (b) => Math.ceil(rows(b) / 4) * (b.args?.style === "big" ? 17 : 15),
   cards: (b, w) => {
-    const n = rows(b);
-    const cols = +(b.args?.cols ?? 0) || Math.min(n, n === 4 ? 2 : 3) || 1;
-    const textLines = Math.max(1, ...(b.rows ?? []).map((r) => lines(rowCells(r)[2], 1.55, w / cols - 5)));
-    const card = (b.args?.style === "iconLeft" ? 5 : 11) + textLines * 2.25;
-    return Math.ceil(n / cols) * (card + 1.8);
+    const grid = cardGrid(b);
+    const quote = isQuote(b);
+    // The tallest card sets the height of its line; one over several lines shares it between them.
+    const line = Math.max(1, ...(b.rows ?? []).map((r, i) => {
+      const { w: across, h: down } = grid.cards[i];
+      const wide = (w / grid.cols) * across - 5;
+      const h = quote ? 17 + lines(quoteCells(r).text, QUOTE_SIZE, wide) * QUOTE_SIZE * 1.3 : (b.args?.style === "iconLeft" ? 5 : 11) + lines(rowCells(r)[2], 1.55, wide) * 2.25;
+      return h / down;
+    }));
+    return grid.lines * (line + 1.8);
   },
   flow: (b, w) => {
     const s = b.args?.style || "pipeline";
@@ -75,8 +83,9 @@ const ESTIMATE: Record<Block["type"], Estimator> = {
   },
   table: (b, w) => {
     const cols = Math.max(1, b.head?.length ?? 1);
-    const cw = w / cols - 3.2;
-    const row = (cells: string[], size: number) => Math.max(...cells.map((c) => lines(c, size, cw))) * size * 1.4 + 2.4;
+    const widths = columnWidths(b.head ?? []);
+    const all = widths.reduce((a, x) => a + x, 0) || cols;
+    const row = (cells: string[], size: number) => Math.max(...cells.map((c, i) => lines(splitOptions(c).text, size, (w * (widths[i] ?? 1)) / all - 3.2))) * size * 1.4 + 2.4;
     return row(b.head ?? [""], 1.25) + (b.tableRows ?? []).reduce((h, r) => h + row(r, 1.6), 0);
   },
   callout: (b, w) => 5.6 + lines(b.text, 1.8, w - 6) * 2.5,

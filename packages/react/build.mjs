@@ -27,6 +27,7 @@ const t0 = Date.now();
 
 /** App modules replaced in the package, by path under src/ (without extension). */
 const STUBS = {
+  "components/shell/file-tree": "file-tree.tsx",
   "app-shell/services": "services.tsx",
   "services/templates/index": "templates.ts",
   "hooks/use-queries": "use-queries.ts",

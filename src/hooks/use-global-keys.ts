@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useDeck } from "@/app-shell/deck-context";
 import { usePushChanges } from "@/features/commit/use-push-changes";
 import { useEditor } from "@/stores/editor";
+import { useHistory } from "@/stores/history";
 import { pref, useSession } from "@/stores/session";
 import { usePresent } from "@/stores/present";
 import { useUi } from "@/stores/ui";
@@ -27,6 +28,12 @@ export function useGlobalKeys() {
         e.preventDefault();
         if (pref(useSession.getState().prefs, "autoCommit", false)) return void push();
         return ui.openModal("commit");
+      }
+      // Text boxes have their own undo.
+      if (mod && (k === "z" || k === "y") && !isTyping(e.target) && !ui.modal && !usePresent.getState().active) {
+        e.preventDefault();
+        const h = useHistory.getState();
+        return k === "y" || e.shiftKey ? h.redo() : h.undo();
       }
       if (mod && e.key === "Enter") {
         e.preventDefault();

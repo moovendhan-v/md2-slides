@@ -1,11 +1,12 @@
 "use client";
 
-import { memo, useEffect, useMemo } from "react";
+import { memo, useEffect, useMemo, type MouseEvent } from "react";
 import type { Slide } from "@/engine/types";
 import type { Look } from "@/domain/deck/look";
 import { animCss, slideFrame } from "@/domain/deck/slide-frame";
 import { slideNumber } from "@/domain/deck/paginate";
-import { RichText } from "./rich-text";
+import { headSpot, titleSpot } from "@/domain/source/spots";
+import { Editable, PlainEditable } from "./editable";
 import { BlockEnvProvider, type SlideRenderOptions } from "./render-context";
 import { BlockGroups } from "./block-groups";
 import { MediaLayer } from "./media-layer";
@@ -38,7 +39,21 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
   }, [authored, image, bgImage]);
   useEffect(() => look.webFonts.forEach(loadWebFont), [look.webFonts]);
   const f = useMemo(() => slideFrame(slide, index, look, !!opts.animate), [slide, index, look, opts.animate]);
-  const env = useMemo(() => ({ look: slide.dir.accent ? { ...look, accent: slide.dir.accent } : look, opts }), [look, opts, slide.dir.accent]);
+  const env = useMemo(() => {
+    // Slides from another file are changed there.
+    const own = slide.imported ? { ...opts, Text: undefined, onChoose: undefined } : opts;
+    return { look: slide.dir.accent ? { ...look, accent: slide.dir.accent } : look, opts: own };
+  }, [look, opts, slide.dir.accent, slide.imported]);
+  /** Makes the title, kicker and text of the slide something to choose. */
+  const part = (name: "title" | "kicker" | "body") =>
+    env.opts.onChoose && {
+      "data-part": name,
+      className: "outline-2 outline-offset-[.5cqw] outline-transparent hover:outline-[rgba(96,165,250,.55)]",
+      onClick: (e: MouseEvent) => {
+        e.stopPropagation();
+        env.opts.onChoose!({ line: slide.startLine, part: name }, index);
+      },
+    };
   const hasBlocks = slide.groups.some((g) => g.length);
   const clicksOn = slide.dir.clicks ? slide.dir.clicks !== "false" : look.clicks;
   const { ref, fit } = useFitToSlide([slide, look, f], f.zoom);
@@ -67,35 +82,28 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
           >
             {slide.kicker && (
               <div
+                {...part("kicker")}
                 style={{
                   flexShrink: 0, pointerEvents: "auto", animation: animCss(f.anim, 0, f.stagger), fontSize: "1.25cqw", letterSpacing: ".14em", textTransform: "uppercase",
                   color: env.look.accent, background: env.look.chip, padding: ".5cqw 1.1cqw", borderRadius: "99cqw", fontWeight: 600, whiteSpace: "nowrap",
                 }}
               >
-                {slide.kicker}
+                <PlainEditable at={headSpot(slide, "kicker")} text={slide.kicker} look={env.look} />
               </div>
             )}
             {slide.title && (
-              <div style={{ flexShrink: 0, pointerEvents: "auto", position: "relative", maxWidth: f.titleMax, animation: animCss(f.anim, 1, f.stagger) }}>
-                {opts.edit && (
-                  <div
-                    onClick={() => opts.onJump?.(slide.titleLine)}
-                    title={opts.titleHint ?? "Jump to source line"}
-                    className="hover:shadow-[0_0_0_2px_rgba(96,165,250,.8)]"
-                    style={{ position: "absolute", inset: "-.6cqw -1cqw", borderRadius: "1cqw", cursor: "text", zIndex: 3 }}
-                  />
-                )}
+              <div {...part("title")} style={{ flexShrink: 0, pointerEvents: "auto", position: "relative", maxWidth: f.titleMax, animation: animCss(f.anim, 1, f.stagger) }}>
                 <div style={{ fontFamily: look.headFont, fontSize: f.titleSize, lineHeight: 1.05, letterSpacing: look.headLs, fontWeight: look.headW, textWrap: "balance", color: f.titleColor }}>
-                  <RichText text={slide.title} look={env.look} />
+                  <Editable at={titleSpot(slide)} text={slide.title} look={env.look} />
                 </div>
               </div>
             )}
             {slide.body && (
-              <div style={{ flexShrink: 0, pointerEvents: "auto", animation: animCss(f.anim, 2, f.stagger), fontSize: look.bodySize, color: look.muted, maxWidth: "74%", lineHeight: 1.4, textWrap: "pretty" }}>
-                <RichText text={slide.body} look={env.look} />
+              <div {...part("body")} style={{ flexShrink: 0, pointerEvents: "auto", animation: animCss(f.anim, 2, f.stagger), fontSize: look.bodySize, color: look.muted, maxWidth: "74%", lineHeight: 1.4, textWrap: "pretty" }}>
+                <Editable at={headSpot(slide, "body")} text={slide.body} look={env.look} />
               </div>
             )}
-            {hasBlocks && <BlockGroups slide={slide} anim={f.anim} stagger={f.stagger} clicksOn={clicksOn} />}
+            {hasBlocks && <BlockGroups slide={slide} index={index} anim={f.anim} stagger={f.stagger} clicksOn={clicksOn} />}
           </div>
         </BlockEnvProvider>
         <SlideChrome look={look} label={slideNumber(index)} total={total} />
