@@ -1,3 +1,5 @@
+import { buildLook, deckOptions, slideLook } from "@/domain/deck/look";
+import { listLevels } from "@/domain/deck/rows";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -204,5 +206,27 @@ describe("a slide as a page", () => {
     expect(setHead(src, 6, "title", "")).toContain("^ Kick\nText");
     expect(setHead(setHead(src, 10, "title", "New"), 10, "kicker", "K")).toMatch(/---\n\n# New\n\^ K\nOnly text$/);
     expect(setHead("", 0, "title", "A")).toBe("# A\n");
+  });
+});
+
+describe("lists in lists", () => {
+  it("counts each level on its own, however it is indented", () => {
+    expect(listLevels(["1. a", "   - b", "   - c", "2. d", "    1. e", "      1. f", "3. g"])).toEqual([{ level: 0, n: 1 }, { level: 1, n: 1 }, { level: 1, n: 2 }, { level: 0, n: 2 }, { level: 1, n: 1 }, { level: 2, n: 1 }, { level: 0, n: 3 }]);
+    expect(listLevels(["- a", " - b"]).map((x) => x.level)).toEqual([0, 0]);
+    expect(listText("  - [x] done")).toBe("done");
+  });
+});
+
+describe("a slide with its own text colour", () => {
+  const light = buildLook(deckOptions({ mode: "light" }));
+  it("keeps small text and cards readable when it is dark in a light deck", () => {
+    const own = slideLook(light, { bg: "#0b1120", color: "#fafafa" });
+    expect(own.mode).toBe("dark");
+    expect(own.muted).not.toBe(light.muted);
+    expect(own.panel).not.toBe(light.panel);
+  });
+  it("changes nothing when the colour fits the deck", () => {
+    expect(slideLook(light, { color: "#18181b" })).toBe(light);
+    expect(slideLook(light, {})).toBe(light);
   });
 });

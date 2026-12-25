@@ -7,6 +7,7 @@ import { Icon } from "@/components/common/icon";
 import { useAddImages, type ImageTarget } from "@/hooks/use-add-images";
 import { imagesIn } from "@/lib/image-file";
 import { useEditor } from "@/stores/editor";
+import { isPresentation, startImport } from "@/stores/import";
 import { useRepoHost } from "@/stores/repo-host";
 
 const isSource = (el: Element | null) => !!el?.closest("[data-m2s-source]");
@@ -87,7 +88,11 @@ export function ImageDrop({ children }: { children: ReactNode }) {
         setHover(null);
         const files = imagesIn(e.dataTransfer);
         if (files.length) void add(files, target);
-        else toast.error("Only images can be dropped here");
+        else {
+          const deck = useRepoHost.getState().host && [...e.dataTransfer.files].find(isPresentation);
+          if (deck) startImport(deck);
+          else toast.error("Only images can be dropped here");
+        }
       }}
     >
       {children}

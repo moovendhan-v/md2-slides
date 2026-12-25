@@ -77,9 +77,9 @@ function CsvBars({ rows, head, look }: { rows: string[][]; head: string[]; look:
   // Expects: label col + one or more numeric cols
   const labelCol = 0;
   const valCols = head.slice(1).map((_, i) => i + 1);
-  const palette = [look.accent, hexA(look.accent, 0.65), hexA(look.accent, 0.4)];
+  const palette = paletteOf(look);
   const allNums = rows.flatMap((r) => valCols.map((c) => parseFloat(r[c] ?? "0") || 0));
-  const maxVal = Math.max(1, ...allNums);
+  const maxVal = Math.max(0, ...allNums) || 1;
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.1cqw" }}>
@@ -101,7 +101,7 @@ function CsvBars({ rows, head, look }: { rows: string[][]; head: string[]; look:
           <div style={{ display: "flex", flexDirection: "column", gap: ".5cqw" }}>
             {valCols.map((c, k) => {
               const val = parseFloat(row[c] ?? "0") || 0;
-              const pct = ((val / maxVal) * 100).toFixed(1) + "%";
+              const pct = (Math.max(0, val / maxVal) * 100).toFixed(1) + "%";
               return (
                 <div key={k} style={{ display: "flex", alignItems: "center", gap: "1cqw" }}>
                   <div style={{ flex: 1, height: "1.6cqw", borderRadius: "1cqw", background: look.rule, overflow: "hidden" }}>
@@ -126,11 +126,14 @@ function CsvBars({ rows, head, look }: { rows: string[][]; head: string[]; look:
   );
 }
 
+/** One colour per series, told apart also when there are more than three. */
+const paletteOf = (look: Look) => [look.accent, hexA(look.accent, 0.6), hexA(look.accent, 0.32), look.muted, look.fg];
+
 function CsvColumns({ rows, head, look }: { rows: string[][]; head: string[]; look: Look }) {
   const valCols = head.slice(1).map((_, i) => i + 1);
-  const palette = [look.accent, hexA(look.accent, 0.65), hexA(look.accent, 0.4)];
+  const palette = paletteOf(look);
   const allNums = rows.flatMap((r) => valCols.map((c) => parseFloat(r[c] ?? "0") || 0));
-  const maxVal = Math.max(1, ...allNums);
+  const maxVal = Math.max(0, ...allNums) || 1;
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1cqw" }}>
@@ -147,10 +150,10 @@ function CsvColumns({ rows, head, look }: { rows: string[][]; head: string[]; lo
       <div style={{ display: "flex", alignItems: "flex-end", gap: "1.2cqw", height: "18cqw" }}>
         {rows.map((row, ri) => (
           <div key={ri} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: ".4cqw", height: "100%", justifyContent: "flex-end" }}>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: ".3cqw", width: "100%" }}>
+            <div style={{ display: "flex", alignItems: "flex-end", gap: ".3cqw", width: "100%", flex: 1, minHeight: 0 }}>
               {valCols.map((c, k) => {
                 const val = parseFloat(row[c] ?? "0") || 0;
-                const pct = ((val / maxVal) * 100).toFixed(1) + "%";
+                const pct = (Math.max(0, val / maxVal) * 100).toFixed(1) + "%";
                 return (
                   <div
                     key={k}
@@ -177,9 +180,9 @@ function CsvColumns({ rows, head, look }: { rows: string[][]; head: string[]; lo
 
 function CsvLine({ rows, head, look }: { rows: string[][]; head: string[]; look: Look }) {
   const valCols = head.slice(1).map((_, i) => i + 1);
-  const palette = [look.accent, hexA(look.accent, 0.65), hexA(look.accent, 0.4)];
+  const palette = paletteOf(look);
   const allNums = rows.flatMap((r) => valCols.map((c) => parseFloat(r[c] ?? "0") || 0));
-  const maxVal = Math.max(1, ...allNums);
+  const maxVal = Math.max(0, ...allNums) || 1;
   const minVal = Math.min(0, ...allNums);
   const range = maxVal - minVal || 1;
   const n = rows.length;

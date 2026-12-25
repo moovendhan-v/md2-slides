@@ -10,6 +10,7 @@ import { useFileActions } from "@/hooks/use-file-actions";
 import { useSelectedRepos } from "@/hooks/use-selected-repos";
 import { useAi } from "@/stores/ai";
 import { useEditor } from "@/stores/editor";
+import { startImport } from "@/stores/import";
 import { useUi } from "@/stores/ui";
 import { splitKey, useWorkspace } from "@/stores/workspace";
 
@@ -65,6 +66,7 @@ export function CommandPalette() {
       { label: "Show problems", icon: "warning", run: inEditor(() => { useEditor.getState().set({ problemsOpen: true }); set({ sourceOn: true, pane: "editor" }); closeModal(); }) },
       { label: "Syntax reference", icon: "book-open", run: inEditor(() => { useEditor.getState().set({ syntaxOpen: true }); set({ sourceOn: true, pane: "editor" }); closeModal(); }) },
       { label: "Keyboard shortcuts", icon: "keyboard", run: () => openModal("shortcuts"), hint: "?" },
+      { label: "Import PowerPoint (.pptx)", icon: "microsoft-powerpoint-logo", run: () => startImport() },
       { label: "Brand kit: logo, colours and fonts", icon: "seal-check", run: () => openModal("brand") },
       { label: "Design: theme, fonts and motion", icon: "sliders-horizontal", run: inEditor(() => { set({ customOpen: true }); closeModal(); }) },
     ];

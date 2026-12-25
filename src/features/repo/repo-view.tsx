@@ -2,6 +2,7 @@
 
 import { createColumnHelper, createSortedRowModel, rowSortingFeature, tableFeatures, useTable } from "@tanstack/react-table";
 import { useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
 import { deckOptions, lookFromMeta, thumbLook, type Look } from "@/domain/deck/look";
 import { paginate } from "@/domain/deck/paginate";
 import type { Slide } from "@/engine/types";
@@ -21,6 +22,7 @@ import { useRepoTree } from "@/hooks/use-queries";
 import { useScrollPages } from "@/hooks/use-scroll-pages";
 import { useSelectedRepos } from "@/hooks/use-selected-repos";
 import { timeAgo } from "@/lib/time";
+import { isPresentation, startImport } from "@/stores/import";
 import { useDeckPreviews } from "./use-deck-previews";
 import { cn } from "@/lib/utils";
 import { pref, useSession } from "@/stores/session";
@@ -153,6 +155,7 @@ export function RepoView() {
   const asList = useSession((s) => pref(s.prefs, "deckList", false));
   const togglePref = useSession((s) => s.togglePref);
   const [q, setQ] = useState("");
+  const [dropping, setDropping] = useState(false);
   const repo = repos.find((r) => r.id === repoView) ?? repos[0];
   const tree = useRepoTree(repo);
   const all = useMemo(() => (repo ? paths[repo.id] ?? [] : []), [paths, repo]);
@@ -198,7 +201,25 @@ export function RepoView() {
     );
 
   return (
-    <div ref={scroller} className="min-h-0 flex-1 overflow-auto">
+    <div
+      ref={scroller}
+      className={cn("min-h-0 flex-1 overflow-auto", dropping && "ring-2 ring-blue-500 ring-inset")}
+      onDragOver={(e) => {
+        if (!e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault();
+        setDropping(true);
+      }}
+      onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setDropping(false)}
+      onDrop={(e) => {
+        if (!e.dataTransfer.types.includes("Files")) return;
+        // Also for other files: the browser would leave the page to open them.
+        e.preventDefault();
+        setDropping(false);
+        const file = [...e.dataTransfer.files].find(isPresentation);
+        if (file) startImport(file);
+        else toast.error("Drop a PowerPoint file (.pptx) here to import it");
+      }}
+    >
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-1.5">
@@ -213,6 +234,9 @@ export function RepoView() {
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" className="h-9 gap-1.5 border-input bg-transparent" onClick={() => useUi.getState().openModal("brand")}>
               <Icon name="seal-check" /> Brand kit
+            </Button>
+            <Button variant="outline" className="h-9 gap-1.5 border-input bg-transparent" onClick={() => startImport()}>
+              <Icon name="microsoft-powerpoint-logo" /> Import PowerPoint
             </Button>
             <Button variant="outline" className="h-9 gap-1.5 border-input bg-transparent" onClick={() => setView("templates")}>
               <Icon name="squares-four" /> Use a template
@@ -288,7 +312,7 @@ export function RepoView() {
         )}
         {tree.isError && <p className="text-xs text-red-400">Could not load files: {tree.error.message}</p>}
         {!tree.isPending && !rows.length && !tree.isError && (
-          <EmptyState icon="file-md" title="No Markdown decks in this repo" body="Create one with “New deck” or start from a template — nothing reaches GitHub until you commit." />
+          <EmptyState icon="file-md" title="No Markdown decks in this repo" body="Create one with “New deck” import a PowerPoint, or start from a template — nothing reaches GitHub until you commit." />
         )}
         {hidden > 0 && (
           <p className="flex items-center gap-2 text-xs text-zinc-500">

@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useMemo, type MouseEvent } from "react";
 import type { Slide } from "@/engine/types";
-import type { Look } from "@/domain/deck/look";
+import { slideLook, type Look } from "@/domain/deck/look";
 import { animCss, slideFrame } from "@/domain/deck/slide-frame";
 import { slideNumber } from "@/domain/deck/paginate";
 import { headSpot, titleSpot } from "@/domain/source/spots";
@@ -28,7 +28,7 @@ interface Props {
 const NO_OPTS: SlideRenderOptions = {};
 
 /** Renders one slide at any size: every measure is in container query units. */
-export const SlideView = memo(function SlideView({ slide: authored, index, total, look, opts = NO_OPTS }: Props) {
+export const SlideView = memo(function SlideView({ slide: authored, index, total, look: deckLook, opts = NO_OPTS }: Props) {
   // Images given as repository paths are shown from the loaded files.
   const image = useAsset(authored.dir.image);
   const bgImage = useAsset(authored.dir.bg);
@@ -37,6 +37,7 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
     if (image === i && bgImage === bg) return authored;
     return { ...authored, dir: { ...authored.dir, ...(i ? { image } : {}), ...(bg ? { bg: bgImage } : {}) } };
   }, [authored, image, bgImage]);
+  const look = useMemo(() => slideLook(deckLook, authored.dir), [deckLook, authored.dir]);
   useEffect(() => look.webFonts.forEach(loadWebFont), [look.webFonts]);
   const f = useMemo(() => slideFrame(slide, index, look, !!opts.animate), [slide, index, look, opts.animate]);
   const env = useMemo(() => {

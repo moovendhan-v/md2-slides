@@ -7,7 +7,7 @@ export type RichSeg =
   | { kind: "text"; t: string; style?: CSSProperties; href?: string }
   | { kind: "icon"; icon: string; color: string };
 
-const INLINE = /(\*\*[^*]+\*\*|==[^=]+==|`[^`]+`|\*[^*\s][^*]*\*|_[^_\s][^_]*_|\[[^\]]+\]\([^)]*\)|:[a-z][a-z0-9-]+:|~~[^~]+~~)/g;
+export const INLINE = /(\*\*[^*]+\*\*|==[^=]+==|`[^`]+`|\*[^*\s][^*]*\*|_[^_\s][^_]*_|\[[^\]]+\]\([^)]*\)|:[a-z][a-z0-9-]+:|~~[^~]+~~)/g;
 
 function styled(x: string, look: Look): RichSeg {
   if (x.startsWith("**")) return { kind: "text", t: x.slice(2, -2), style: { fontWeight: 700 } };

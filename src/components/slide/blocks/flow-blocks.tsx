@@ -43,7 +43,7 @@ function Pipeline({ nodes, look }: { nodes: Node[]; look: Look }) {
               boxShadow: n.color || n.last ? `inset 0 0 0 1px ${n.color ?? look.accent}` : look.card.ring,
             }}
           >
-            <Icon name={n.icon} style={{ fontSize: "2.2cqw", color: n.color ?? look.accent }} />
+            {n.icon && <Icon name={n.icon} style={{ fontSize: "2.2cqw", color: n.color ?? look.accent }} />}
             <div style={{ fontSize: "1.5cqw", fontWeight: 600, ...ellipsis }}>{n.title}</div>
             <div style={{ fontSize: "1.05cqw", color: look.muted, fontFamily: look.mono, ...ellipsis }}>{n.detail}</div>
           </div>
@@ -95,7 +95,7 @@ function Stack({ nodes, look, variant }: { nodes: Node[]; look: Look; variant: s
         const indent = shaped ? j * 5 + "cqw" : variant === "stack" ? k * 1.4 + "cqw" : "0";
         return (
           <div key={k} data-row={k} style={{ display: "flex", alignItems: "center", gap: "1.6cqw", padding: "1.1cqw 1.8cqw", borderRadius: "1cqw", background: bg, boxShadow: ring, margin: `0 ${indent}` }}>
-            <Icon name={n.icon} style={{ fontSize: "2cqw", color: shaped ? look.bgSolid : look.accent }} />
+            {n.icon && <Icon name={n.icon} style={{ fontSize: "2cqw", color: shaped ? look.bgSolid : look.accent }} />}
             <div style={{ fontSize: "1.7cqw", fontWeight: 600, flex: 1 }}>{n.title}</div>
             <div style={{ fontSize: "1.25cqw", color: look.muted, fontFamily: look.mono }}>{n.detail}</div>
           </div>
@@ -120,7 +120,7 @@ function Radial({ nodes, look, hub }: { nodes: Node[]; look: Look; hub: boolean 
         borderRadius: "99cqw", background: center ? (n.color ?? look.accent) : look.card.bg, boxShadow: center ? "none" : n.color ? `inset 0 0 0 1px ${n.color}` : look.card.ring, whiteSpace: "nowrap", backdropFilter: look.card.blur,
       }}
     >
-      <Icon name={n.icon} style={{ fontSize: "1.8cqw", color: center ? look.bgSolid : look.accent }} />
+      {n.icon && <Icon name={n.icon} style={{ fontSize: "1.8cqw", color: center ? look.bgSolid : look.accent }} />}
       <span style={{ fontSize: "1.45cqw", fontWeight: 600, color: center ? look.bgSolid : look.fg }}>{n.title}</span>
     </div>
   );

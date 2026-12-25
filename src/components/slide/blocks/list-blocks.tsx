@@ -8,7 +8,7 @@ import { isImage } from "@/domain/deck/assets";
 import { cardGrid } from "@/domain/deck/card-grid";
 import { QUOTE_SIZE } from "@/domain/deck/measure";
 import { Icon } from "@/components/common/icon";
-import { isQuote, listText, quoteCells, rowCells, rowColor, rowOptions } from "@/domain/deck/rows";
+import { isQuote, listLevels, listText, quoteCells, rowCells, rowColor, rowOptions } from "@/domain/deck/rows";
 import { cellSpot, pieces, rowIndex } from "@/domain/source/spots";
 import { Editable, PlainEditable } from "../editable";
 import { useBlockEnv } from "../render-context";
@@ -22,14 +22,19 @@ export function ListBlock({ block }: { block: Block }) {
   const isCheck = style === "check";
   const rows = block.rows ?? [];
   // A list that goes on from the slide before goes on counting.
-  const first = listStart(block.source ?? block) + (block.rowOffset ?? 0);
+  const all = (block.source ?? block).rows ?? [];
+  const first = listStart(block.source ?? block);
+  const levels = listLevels(all);
   return (
     <div style={{ display: "grid", gridTemplateColumns: boxed && rows.length > 3 ? "repeat(2,minmax(0,1fr))" : "1fr", gap: boxed ? "1.2cqw" : `${1.3 * look.sp}cqw` }}>
       {rows.map((r, k) => {
-        const done = /^[-*]\s+\[x\]/i.test(r);
-        const chk = /^[-*]\s+\[[ x]\]/i.test(r);
+        const done = /^\s*[-*]\s+\[x\]/i.test(r);
+        const chk = /^\s*[-*]\s+\[[ x]\]/i.test(r);
         const on = isCheck && (!chk || done);
         const text = listText(r);
+        const { level, n } = levels[rowIndex(block, k)] ?? { level: 0, n: k + 1 };
+        // Under a numbered item, only what is numbered itself.
+        const numbered = style === "number" && (!level || /^\s*\d/.test(r));
         const color = rowColor(rowOptions(r), look.accent);
         const filled = boxed ? onColor(look, rowOptions(r)) : { look, fill: undefined };
         return (
@@ -37,14 +42,15 @@ export function ListBlock({ block }: { block: Block }) {
             key={k}
             data-row={rowIndex(block, k)}
             style={{
-              display: "flex", gap: "1.4cqw", alignItems: "center", fontSize: look.bulletSize, lineHeight: 1.35, borderRadius: look.r,
+              display: "flex", gap: "1.4cqw", alignItems: "center", fontSize: level ? `calc(${look.bulletSize} * .88)` : look.bulletSize, lineHeight: 1.35, borderRadius: look.r,
+              ...(level ? { marginLeft: `${level * 2.8}cqw`, marginTop: boxed ? 0 : "-.4cqw" } : {}),
               ...(boxed ? surface(look.card, { padding: "1.4cqw 1.8cqw", ...(filled.fill ? { background: filled.fill, boxShadow: "none" } : {}) }) : {}),
             }}
           >
-            {(style === "dot" || boxed) && (
-              <span style={{ width: ".8cqw", height: ".8cqw", borderRadius: "50%", background: filled.look.accent, flex: "none", transform: "translateY(-.25cqw)" }} />
+            {(style === "dot" || boxed || (style === "number" && !numbered)) && (
+              <span style={{ width: level ? ".6cqw" : ".8cqw", height: level ? ".6cqw" : ".8cqw", borderRadius: "50%", background: level ? look.muted : filled.look.accent, flex: "none", transform: "translateY(-.25cqw)" }} />
             )}
-            {(isCheck || style === "number") && (
+            {(isCheck || numbered) && (
               <span
                 {...(isCheck && opts.onCheck ? {
                   role: "checkbox", tabIndex: 0, "aria-checked": on, "aria-label": text, title: on ? "Untick" : "Tick",
@@ -61,7 +67,7 @@ export function ListBlock({ block }: { block: Block }) {
                   boxShadow: isCheck && !on ? `inset 0 0 0 .15cqw ${look.muted}` : "none",
                 }}
               >
-                {isCheck ? (on ? "✓" : "") : first + k}
+                {isCheck ? (on ? "✓" : "") : level ? n : first + n - 1}
               </span>
             )}
             <span style={{ color: boxed ? filled.look.fg : (color ?? (isCheck && chk && !done ? look.muted : look.fg)) }}>
@@ -213,7 +219,7 @@ export function CardsBlock({ block }: { block: Block }) {
                   <div style={{ fontSize: "3.4cqw", lineHeight: 1, fontWeight: 600, fontFamily: look.headFont, color: look.accent, letterSpacing: "-.03em" }}>
                     {String(k + 1).padStart(2, "0")}
                   </div>
-                ) : (
+                ) : icon ? (
                   <div
                     style={{
                       width: "4.4cqw", height: "4.4cqw", borderRadius: "1.1cqw", display: "grid", placeItems: "center", flex: "none",
@@ -222,7 +228,7 @@ export function CardsBlock({ block }: { block: Block }) {
                   >
                     <Icon name={icon} style={{ fontSize: "2.3cqw" }} />
                   </div>
-                )}
+                ) : null}
                 <div style={{ display: "flex", flexDirection: "column", gap: ".6cqw", minWidth: 0, ...(large && s !== "iconLeft" ? { marginTop: "auto" } : {}) }}>
                   <div style={{ fontSize: large ? "2.8cqw" : "2cqw", fontWeight: 600, letterSpacing: "-.01em", fontFamily: look.headFont, ...(large ? { lineHeight: 1.2 } : {}) }}>
                     <Editable at={cellSpot(block, k, 1)} text={title ?? ""} look={look} hint="Title" />
