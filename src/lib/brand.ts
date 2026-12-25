@@ -13,6 +13,7 @@ export const BRAND = {
   /** VS Code Marketplace page of the extension in vscode-extension/. */
   vscode: "https://marketplace.visualstudio.com/items?itemName=moovendhan-the-cybertechmind.md2slides",
   vscodeId: "moovendhan-the-cybertechmind.md2slides",
+  author: { name: "Moovendhan V", url: "https://profile.cybertechmind.com" },
   support: {
     sponsors: "https://github.com/sponsors/moovendhan-v",
     buyMeACoffee: `https://buymeacoffee.com/${process.env.NEXT_PUBLIC_BMC_HANDLE || "moovendhan"}`,
