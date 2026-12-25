@@ -10,6 +10,7 @@ import { BlockPicker } from "@/features/editor/block-picker";
 import { BlocksView } from "@/features/editor/blocks/blocks-view";
 import { InsertMenu } from "@/features/editor/insert-menu";
 import { NewSlideDialog } from "@/features/editor/new-slide-dialog";
+import { usePasteTable } from "@/features/editor/paste-table";
 import { StudioHostProvider, type StudioHost } from "@/features/editor/studio-host";
 import { PreviewPane } from "@/features/editor/preview-pane";
 import { Presenter } from "@/features/present/presenter";
@@ -58,6 +59,14 @@ function EmbedShell({ settings }: { settings: EmbedSettings }) {
     });
   }, [actions]);
 
+  const pasteTable = usePasteTable();
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      if (!e.defaultPrevented && e.target instanceof Element && !document.querySelector("[role=dialog]")) pasteTable(e, e.target);
+    };
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, [pasteTable]);
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-zinc-950">

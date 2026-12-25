@@ -9,6 +9,8 @@ import type { EditableProps } from "@/components/slide/editable";
 import { RichText } from "@/components/slide/rich-text";
 import { useInline, type Caret } from "@/stores/inline";
 import { useWorkspace } from "@/stores/workspace";
+import { cellsIn } from "@/lib/clipboard-table";
+import { pasteOnText } from "../paste-table";
 import { neighbour, openSoon, openText, startTyping, stopTyping, takeCaret, type } from "./typing";
 
 function setCaret(el: HTMLElement, caret: Caret) {
@@ -97,7 +99,10 @@ function Field({ at, look }: EditableProps) {
   const onPaste = (e: ClipboardEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s*\n\s*/g, " "));
+    const cells = cellsIn(e.clipboardData);
+    if (cells && pasteOnText(cells, at)) return;
+    const text = cells?.rows.flat().filter(Boolean).join(" ") ?? e.clipboardData.getData("text/plain");
+    document.execCommand("insertText", false, text.replace(/\s*\n\s*/g, " "));
   };
   const style: CSSProperties = {
     display: "inline-block", minWidth: ".6em", maxWidth: "100%", outline: "none", cursor: "text", userSelect: "text", whiteSpace: "pre-wrap", overflowWrap: "break-word", textTransform: "none",

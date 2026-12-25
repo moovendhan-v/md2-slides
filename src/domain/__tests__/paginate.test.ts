@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Block, Deck, Slide } from "@/engine/types";
 import { deckOptions } from "@/domain/deck/look";
 import { paginate, slideNumber, sourceCount } from "@/domain/deck/paginate";
+import { slideAtLine, slideFocusLine } from "@/domain/deck/queries";
 
 const o = deckOptions({});
 const para = (line: number, words = 40): Block => ({ type: "para", line, text: "lorem ipsum ".repeat(words) });
@@ -47,6 +48,15 @@ describe("paginate", () => {
     expect(chunks.reduce((n, c) => n + (c.code?.length ?? 0), 0)).toBe(60);
     expect(chunks[1].codeOffset).toBe(chunks[0].code!.length);
     expect(chunks[1].source).toBe(code);
+  });
+
+  it("gives each page of a long table its own line, so it can be gone to", () => {
+    const table: Block = { type: "table", line: 4, head: ["A"], tableRows: Array.from({ length: 60 }, (_, i) => [`${i}`]), args: {} };
+    const d = paginate(deck(slide([[table]])), o);
+    expect(d.slides.length).toBeGreaterThan(3);
+    d.slides.forEach((s, i) => expect(slideAtLine(d, slideFocusLine(s))).toBe(i));
+    // The head of the table is on the first page.
+    expect(slideAtLine(d, 4)).toBe(0);
   });
 
   it("respects split: false and multi-column slides", () => {

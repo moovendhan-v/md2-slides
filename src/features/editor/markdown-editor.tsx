@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { caretPoint } from "@/components/editor/caret-point";
 import { typeInto, useSuggestions } from "@/components/editor/use-suggestions";
 import { continueList } from "@/domain/source/typing";
+import { pasteCells } from "./paste-table";
 
 const PAD = 12;
 
@@ -130,6 +131,7 @@ export function MarkdownEditor() {
         </div>
         <textarea
           data-m2s-source=""
+          onPaste={pasteCells}
           ref={ta}
           value={src}
           spellCheck={false}
