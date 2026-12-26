@@ -66,7 +66,7 @@ test("reads the slides aloud, stops where the notes say so, and marks what it sa
   await expect(bar).toContainText("Why a queue. The shop answers at once");
   await expect(bar).toContainText("Nothing is lost");
   const row = (n: number) => frame.locator(`[data-aloud] [data-nth="0"] [data-row="${n}"]`).first();
-  await expect(row(0)).toHaveCSS("outline-color", "rgb(96, 165, 250)");
+  await expect(row(0)).toHaveCSS("outline-color", "rgb(59, 130, 246)");
   await expect(row(1)).toHaveCSS("filter", "opacity(0.35)");
   await expect(bar).toContainText("Once, and never twice.");
   // It goes on to the second slide by itself, and waits there after the first card.

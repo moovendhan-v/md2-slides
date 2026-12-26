@@ -68,6 +68,7 @@ Cloudflare builds a preview of every branch at its own public address, with the 
 - **Templates**: decks, single slides and community templates — searched and paged inside the Wasm store; save any deck as a template.
 - **Template studio**: author HTML + Tailwind layouts with `{{slots}}`, live preview, validation, and publish as `<!-- layout: custom:id -->`.
 - **Presenter**: timer + limit, notes, next slide, pen, laser, blackout, zoom, overview, click-to-reveal, code step-through, share link settings.
+- **Read aloud** (V): says each slide point by point in a natural voice and highlights the point it is at. Choose whether it stops after every slide or point, click a point to read from there, and write `@audio 2: …`, `@pause 2: 3`, `@stop 2` or `@skip 2` in the notes. The voices are open models that run in the browser (Kitten TTS 2 Pico and Kokoro); the text is not sent anywhere. Code: `src/domain/deck/speech.ts` and `src/features/present/voice`.
 - **AI**:
   - Uses one server-side, OpenAI-compatible endpoint (base URL, key and model come from env), so users never enter keys.
   - The AI dialog pings the endpoint and shows whether it is reachable, along with the provider, model and latency. `GET /api/ai/health` returns the same check.

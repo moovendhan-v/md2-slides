@@ -15,10 +15,13 @@ const pointOf = (at: { block: number; row?: number }) => `[data-nth="${at.block}
 
 /** What is said stands out, and the rest of the slide steps back. What is not revealed yet stays hidden. */
 function markCss(at: Line["at"]): string {
-  const css = [`[data-aloud] :is(${HEAD}, [data-nth], [data-nth] [data-row]) { transition: filter .3s ease, outline-color .3s ease; outline: .25cqw solid transparent; outline-offset: .7cqw }`];
-  if (!at) return css[0];
+  const base = [`[data-aloud] :is(${HEAD}, [data-nth], [data-nth] [data-row]) { transition: filter .3s ease, outline-color .3s ease; outline: .25cqw solid transparent; outline-offset: .7cqw }`,
+    // The rows of a table touch each other.
+    `[data-aloud] [data-kind="table"] [data-row] { outline-offset: -.25cqw }`].join("\n");
+  if (!at) return base;
+  const css = [base];
   const dim = "{ filter: opacity(.35) }";
-  const ring = "{ outline-color: #60a5fa; border-radius: .6cqw }";
+  const ring = "{ outline-color: #3b82f6; border-radius: .6cqw }";
   if ("head" in at) return [...css, `[data-aloud] [data-nth] ${dim}`].join("\n");
   css.push(`[data-aloud] :is(${HEAD}, [data-nth]:not([data-nth="${at.block}"])) ${dim}`);
   if (at.row !== undefined) css.push(`[data-aloud] [data-nth="${at.block}"] [data-row]:not([data-row="${at.row}"]) ${dim}`);
@@ -26,7 +29,7 @@ function markCss(at: Line["at"]): string {
   return css.join("\n");
 }
 
-const HOVER = `[data-aloud] :is(${HEAD}, [data-nth]:not(:has([data-row])), [data-nth] [data-row]):hover { outline-color: rgba(96,165,250,.55); cursor: pointer }`;
+const HOVER = `[data-aloud] :is(${HEAD}, [data-nth]:not(:has([data-row])), [data-nth] [data-row]):hover { outline-color: rgba(59,130,246,.55); cursor: pointer }`;
 
 const STOPS: [Stops, string][] = [["never", "Never, go on to the end"], ["slide", "After every slide"], ["point", "After every point"]];
 const small = "text-xs font-normal text-muted-foreground";

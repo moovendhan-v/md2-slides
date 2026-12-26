@@ -334,6 +334,24 @@ Built-in ids: hero-split, bento, metric-wall.
 - `clicks: true` (front-matter or slide directive) reveals blocks one per → press.
 - `<!-- zoom: 0.8 -->` scales dense slides.
 - `<!-- src: ./appendix.md -->` imports another file's slides (relative to this file).
+- **Read aloud** (`V` in the presenter) says the title of a slide, then each point: a list item, card, number, step, table row, or a whole paragraph. The point being said stands out. It is chosen there where it stops: never, after every slide, or after every point.
+- What it says and where it waits can be written in the notes, one mark on a line. Points are counted from 1 in the order of the file; `0` is the title. Marks are not shown to the presenter.
+  - `@audio 2: …` says this about the second point instead of its text. `@audio: …` replaces the title and subtitle.
+  - `@pause 2: 3` waits 3 seconds after the second point. `@pause: 3` waits at the end of the slide.
+  - `@stop 2` waits after the second point until someone presses Play. `@stop` does so at the end of the slide.
+  - `@skip 2` does not say the second point.
+- With "Read my notes" on, the notes are read instead of the slide, and each sentence marks the point it shares its words with.
+
+```md
+## Why a queue
+- The shop answers at once
+- Nothing is lost
+
+Note: Ask who has waited for a page.
+@audio 1: The shop only writes the order down, so nobody waits.
+@pause 1: 2
+@stop
+```
 - `logo: ACME` front-matter adds a brand mark top-right. It can also be an image: `logo: ../assets/logo.svg` or a full URL.
 - Image paths can point into the deck's repository, relative to the deck (`../assets/photo.png`).
 - Presenter keys: → next/reveal, O overview grid, D pen, C clear, L laser, B blackout, F fullscreen, Z zoom, T strip.
