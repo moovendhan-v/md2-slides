@@ -35,5 +35,5 @@
 - Editor: color-coded Markdown, / insert menu with previews, ⌘K palette, problems panel, format
 - Blocks: click any block to restyle it or transform it into another block type
 - Git: nested repo browser, per-file dirty state, commit dialog with line diff
-- Present: presenter view, notes, timer + limit, pen, laser, blackout, zoom, click reveals, share links
+- Present: presenter view, notes, timer + limit, pen, laser, blackout, zoom, click reveals, reading aloud with `@audio`, `@pause`, `@stop` and `@skip` in the notes, share links
 - AI: generate decks from a prompt using llms-full.txt as context

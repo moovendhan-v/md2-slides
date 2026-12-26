@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { slideLabel } from "@/domain/deck/queries";
 import { EngineProvider } from "@/engine/provider";
 import { Presenter } from "@/features/present/presenter";
+import { usePrepared } from "@/features/present/voice/use-prepared";
 import { usePresenterKeys } from "@/hooks/use-presenter-keys";
 import { useViewportWidth } from "@/hooks/use-viewport-width";
 import { seedDeck } from "@/player/seed";
@@ -52,6 +53,7 @@ export function Embed() {
 
 function Slides({ dark }: { dark: boolean }) {
   const { deck, look } = useDeck();
+  usePrepared(true);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = root.current;
@@ -100,5 +102,5 @@ function Full({ start }: { start: number }) {
     let frame = requestAnimationFrame(() => (frame = requestAnimationFrame(() => tell("shown"))));
     return () => cancelAnimationFrame(frame);
   }, [active]);
-  return active ? <Presenter mode={{ notes: true, share: false }} /> : null;
+  return active ? <Presenter mode={{ notes: true, share: false, natural: true }} /> : null;
 }

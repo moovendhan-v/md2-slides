@@ -11,6 +11,7 @@ import type { SlideRenderOptions } from "@/components/slide/render-context";
 import { cn } from "@/lib/utils";
 import { usePresent } from "@/stores/present";
 import { InkCanvas } from "./ink-canvas";
+import { ReadAloud } from "./read-aloud";
 import { OverviewGrid } from "./overview-grid";
 import { PresenterSide } from "./presenter-side";
 import { PresenterToolbar } from "./presenter-toolbar";
@@ -23,6 +24,8 @@ export interface PresenterMode {
   side?: boolean;
   /** The "Phone" button (features/remote): only on the site, which has the relay it needs. */
   phone?: ComponentType<{ notes: boolean }>;
+  /** The natural voices: only on the site, which has the files they need. */
+  natural?: boolean;
 }
 
 /** True for a moment after the mouse moved. */
@@ -50,6 +53,7 @@ function useMouseAwake(on: boolean) {
 export function Presenter({ mode = { notes: true, share: true }, onCheck }: { mode?: PresenterMode; onCheck?: SlideRenderOptions["onCheck"] }) {
   const { deck, look, options } = useDeck();
   const p = usePresent();
+  const stage = useRef<HTMLDivElement>(null);
   const [laserAt, setLaserAt] = useState<{ x: number; y: number } | null>(null);
   const n = deck.slides.length;
   const i = Math.min(p.index, n - 1);
@@ -75,8 +79,9 @@ export function Presenter({ mode = { notes: true, share: true }, onCheck }: { mo
       <div className={cn("flex min-h-0 flex-1", !only && "gap-4 px-4 pb-4")}>
         <div className={cn("relative flex min-w-0 flex-1 overflow-auto", fit ? "items-center justify-center" : "items-start justify-start")}>
           <div
+            ref={stage}
             className="relative"
-            style={{ width: fit ? `min(100%, calc((100vh - ${only ? 0 : p.strip ? 230 : 90}px) * 1.7778))` : p.zoom, cursor: p.laser || (only && !awake) ? "none" : "default" }}
+            style={{ width: fit ? `min(100%, calc((100vh - ${(only ? 0 : p.strip ? 230 : 90) + (p.aloud && !only ? 64 : 0)}px) * 1.7778))` : p.zoom, cursor: p.laser || (only && !awake) ? "none" : "default" }}
             onMouseMove={(e) => {
               if (!p.laser) return;
               const r = e.currentTarget.getBoundingClientRect();
@@ -103,6 +108,11 @@ export function Presenter({ mode = { notes: true, share: true }, onCheck }: { mo
         </div>
         {mode.side !== false && !only && <PresenterSide index={i} notes={mode.notes} />}
       </div>
+      {p.aloud && (
+        <div className={cn(only && "absolute inset-x-0 bottom-0 z-20 bg-black/85 pt-3 transition-opacity duration-200 focus-within:opacity-100", only && !awake && "opacity-0")}>
+          <ReadAloud index={i} stage={stage} notes={mode.notes} natural={!!mode.natural} />
+        </div>
+      )}
       {p.strip && !only && (
         <div className="flex h-28 shrink-0 gap-3 overflow-x-auto border-t border-zinc-900 px-4 py-2">
           {deck.slides.map((s, k) => (

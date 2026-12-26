@@ -28,6 +28,7 @@ export function Tool({ icon, label, active, tip, onClick }: { icon: string; labe
     <button
       type="button"
       title={tip}
+      aria-label={label}
       onClick={onClick}
       className={cn("flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs", active ? "border-blue-500 bg-blue-500/15 text-zinc-50" : "border-zinc-800 text-zinc-400 hover:text-zinc-100")}
     >
@@ -52,6 +53,7 @@ export function PresenterToolbar({ index, total, mode }: { index: number; total:
         {clicks ? ` · click ${p.click}/${clicks}` : ""}
       </span>
       <div className="flex-1" />
+      <Tool icon="speaker-high" label="Read aloud" tip="V — read the slides aloud and show what is being said" active={p.aloud} onClick={() => p.set(p.aloud ? { aloud: false, speaking: false } : { aloud: true, speaking: true })} />
       <Tool icon="pen-nib" label="Pen" tip="D — draw on slide" active={p.pen} onClick={() => p.set({ pen: !p.pen, laser: false })} />
       <Tool icon="cursor-click" label="Laser" tip="L" active={p.laser} onClick={() => p.set({ laser: !p.laser, pen: false })} />
       <Tool icon="moon" label="Blackout" tip="B" active={p.black} onClick={() => p.set({ black: !p.black })} />

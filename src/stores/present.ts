@@ -19,6 +19,10 @@ interface PresentState {
   slideOnly: boolean;
   /** Where a phone points, in percent of the slide. */
   pointer: { x: number; y: number } | null;
+  /** The bar that reads the deck aloud is open. */
+  aloud: boolean;
+  /** It is reading. */
+  speaking: boolean;
   /** Increments to ask the ink canvas to clear. */
   inkClear: number;
   start: (index: number, overview?: boolean) => void;
@@ -43,9 +47,11 @@ export const usePresent = create<PresentState>((set) => ({
   overview: false,
   slideOnly: false,
   pointer: null,
+  aloud: false,
+  speaking: false,
   inkClear: 0,
-  start: (index, overview = false) => set({ active: true, index, click: 0, startedAt: Date.now(), overview }),
-  stop: () => set({ active: false, pen: false, laser: false, black: false, overview: false, slideOnly: false, pointer: null }),
+  start: (index, overview = false) => set({ active: true, index, click: 0, startedAt: Date.now(), overview, aloud: false, speaking: false }),
+  stop: () => set({ active: false, pen: false, laser: false, black: false, overview: false, slideOnly: false, pointer: null, aloud: false, speaking: false }),
   goTo: (index, click = 0) => set((s) => ({ index, click, inkClear: s.inkClear + 1 })),
   set: (patch) => set(patch),
   cycleZoom: () => set((s) => ({ zoom: ZOOMS[(ZOOMS.indexOf(s.zoom) + 1) % ZOOMS.length] })),

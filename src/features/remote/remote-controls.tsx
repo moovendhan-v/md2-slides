@@ -1,5 +1,6 @@
 "use client";
 
+import { notesText } from "@/domain/deck/speech";
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
@@ -50,7 +51,7 @@ export function RemoteControls({ name, now, notes: showNotes, online, send }: Pr
     navigator.vibrate?.(12);
     send(c);
   };
-  const notes = slide.notes.trim();
+  const notes = notesText(slide.notes);
 
   return (
     <div className="flex h-dvh touch-manipulation flex-col overflow-hidden bg-zinc-950 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] text-zinc-50 select-none">
