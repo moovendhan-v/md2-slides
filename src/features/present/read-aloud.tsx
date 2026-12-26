@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useMemo, useState, type RefObject } from "re
 import { useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { shortOf, speechOf, type Line } from "@/domain/deck/speech";
+import { scriptOf, type Line } from "@/domain/deck/speech";
 import { cn } from "@/lib/utils";
 import { usePresent } from "@/stores/present";
 import { FULL_VOICES, QUICK_VOICES, useVoice, type Stops, type Voice } from "@/stores/voice";
@@ -46,7 +46,7 @@ export function ReadAloud({ index, stage, notes, natural }: { index: number; sta
   const tour = host.play !== undefined;
   const voice: Voice = tour ? (host.voice as Voice) : natural ? v.voice : "device";
   const own = notes && v.notes;
-  const script = useMemo(() => deck.slides.map((_, i) => speechOf(deck.slides, i, options, own)).map((l) => (tour && host.brief ? shortOf(l) : l)), [deck.slides, options, own, tour, host.brief]);
+  const script = useMemo(() => scriptOf(deck.slides, options, own, tour && host.brief), [deck.slides, options, own, tour, host.brief]);
   const lines = script[index];
   /** Where it is on this slide. On another one it begins at the top; at `lines.length` it has said all of it. */
   const [place, setPlace] = useState({ index, at: 0, turn: 0 });
