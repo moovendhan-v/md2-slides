@@ -17,6 +17,7 @@ test("another page can show slides and present them", async ({ page, baseURL }) 
   await show({ mode: "present", index: 1 });
   await expect(deck.getByText("Slide 2 of 2")).toBeVisible();
   await expect(deck.getByText("say hello")).toBeVisible();
+  await expect.poll(heard).toContainEqual({ type: "md2magic:shown" });
   await deck.getByRole("button", { name: "Exit" }).click();
   await expect.poll(heard).toContainEqual({ type: "md2magic:close" });
 });
