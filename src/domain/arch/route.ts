@@ -1,4 +1,5 @@
 import type { ArchEdge, ArchGroup, EdgeKind } from "./parse";
+import { DX, DY, jointAt, jointsOf, type Anchor, type Joint } from "./anchors";
 import { GRID, monoWidth, ROLE, TILE, type Placed, type Rect } from "./layout";
 
 /**
@@ -20,22 +21,11 @@ export interface Route {
 }
 
 const MARGIN = 40;
-/** Right, down, left, up. */
-const DX = [1, 0, -1, 0];
-const DY = [0, 1, 0, -1];
 const TURN = 9;
 const HARD = 1e6;
 
-interface Port {
-  x: number;
-  y: number;
-  /** Direction away from the thing. */
-  out: number;
-  cost: number;
-  /** Where the line starts: at the thing's edge. */
-  px: number;
-  py: number;
-}
+/** `x` and `y` are cells: the first one outside the thing. */
+type Port = Joint;
 
 class Heap {
   private a: [number, number][] = [];
@@ -120,31 +110,9 @@ export function routeArch(placed: Placed, edges: ArchEdge[]): { routes: Route[];
   };
   for (const g of placed.groups.filter((x) => x.depth === 0)) walk(g.group, [g.group.id]);
 
-  const portsOf = (id: string): Port[] => {
-    const n = node.get(id);
-    const out: Port[] = [];
-    const add = (x: number, y: number, dir: number, cost: number) => out.push({ x: gx(x) + DX[dir], y: gy(y) + DY[dir], out: dir, cost, px: x + DX[dir] * 5, py: y + DY[dir] * 5 });
-    if (n) {
-      for (const [d, c] of [[0, 0], [-16, 5], [16, 5]]) {
-        add(n.cx + TILE / 2, n.cy + d, 0, c);
-        add(n.cx - TILE / 2, n.cy + d, 2, c);
-        add(n.cx + d, n.y + n.h, 1, c + 3);
-        add(n.cx + d, n.cy - TILE / 2, 3, c + 3);
-      }
-      return out;
-    }
-    const g = box.get(id)!;
-    for (let y = g.y + 48; y <= g.y + g.h - 16; y += GRID) {
-      const c = Math.abs(y - g.y - g.h / 2) / 40;
-      add(g.x + g.w, y, 0, c);
-      add(g.x, y, 2, c);
-    }
-    for (let x = g.x + 16; x <= g.x + g.w - 16; x += GRID) {
-      const c = 3 + Math.abs(x - g.x - g.w / 2) / 40;
-      add(x, g.y + g.h, 1, c);
-      add(x, g.y, 3, c);
-    }
-    return out.map((p) => ({ ...p, px: p.px - DX[p.out] * 2, py: p.py - DY[p.out] * 2 }));
+  const portsOf = (id: string, at?: Anchor): Port[] => {
+    const thing = node.get(id) ?? box.get(id)!;
+    return (at ? [jointAt(thing, at)] : jointsOf(thing)).map((j) => ({ ...j, x: gx(j.x) + DX[j.out], y: gy(j.y) + DY[j.out] }));
   };
 
   /** Which arrows already run through a cell: [sideways, up or down]. */
@@ -155,7 +123,7 @@ export function routeArch(placed: Placed, edges: ArchEdge[]): { routes: Route[];
     return a.kind === b.kind && !a.both && !b.both && (a.from === b.from || a.to === b.to);
   };
 
-  const find = (i: number): { points: [number, number][]; cells: [number, number, number][] } | null => {
+  const find = (i: number, pinned = true): { points: [number, number][]; cells: [number, number, number][] } | null => {
     const e = edges[i];
     const own = new Set([...(inside.get(e.from) ?? []), ...(inside.get(e.to) ?? [])]);
     const foreign = new Uint8Array(W * H);
@@ -187,8 +155,8 @@ export function routeArch(placed: Placed, edges: ArchEdge[]): { routes: Route[];
       return Math.max(0.2, v);
     };
     const free = (p: Port) => p.x >= 0 && p.y >= 0 && p.x < W && p.y < H && base[at(p.x, p.y)] < HARD;
-    const starts = portsOf(e.from).filter(free);
-    const ends = portsOf(e.to).filter(free);
+    const starts = portsOf(e.from, pinned ? e.fromAt : undefined).filter(free);
+    const ends = portsOf(e.to, pinned ? e.toAt : undefined).filter(free);
     const goal = new Map<number, Port>();
     for (const p of ends) goal.set(at(p.x, p.y) * 4 + ((p.out + 2) % 4), p);
     const [ex0, ex1] = [Math.min(...ends.map((p) => p.x)), Math.max(...ends.map((p) => p.x))];
@@ -301,7 +269,8 @@ export function routeArch(placed: Placed, edges: ArchEdge[]): { routes: Route[];
   const order = edges.map((_, i) => i).sort((a, b) => Number(edges[b].kind === "main") - Number(edges[a].kind === "main") || far(edges[a]) - far(edges[b]) || a - b);
   const found = new Map<number, [number, number][]>();
   for (const i of order) {
-    const r = find(i);
+    // When something stands right in front of the place it was given, any other will do.
+    const r = find(i) ?? find(i, false);
     if (!r) {
       faults += 5;
       continue;

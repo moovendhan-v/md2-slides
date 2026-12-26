@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { useDrafts } from "@/stores/drafts";
 import { useUi } from "@/stores/ui";
 import { selectChanged, useWorkspace } from "@/stores/workspace";
+import { AppSwitcher } from "./app-switcher";
 import { BranchSwitcher } from "./branch-switcher";
 import { UserMenu } from "./user-menu";
 
@@ -32,8 +33,7 @@ export function AppHeader() {
       <Button variant="ghost" size="icon" className="size-9 text-muted-foreground min-[761px]:hidden" onClick={toggleSidebar} aria-label="Toggle sidebar" title="Toggle sidebar">
         <Icon name="sidebar-simple" className="text-lg" />
       </Button>
-      {/* Md2Magic puts its app switcher here. */}
-      <span data-md2magic-slot="" className="flex shrink-0 items-center empty:hidden" />
+      <AppSwitcher />
       <Link href="/" title={`${BRAND.name} home`} className={cn("shrink-0 items-center px-1.5", inDeck ? "hidden sm:flex" : "flex")}>
         <Logo size={26} wordmark={!inDeck} />
       </Link>

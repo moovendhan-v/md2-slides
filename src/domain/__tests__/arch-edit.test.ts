@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { archDiagram, GRID, parseArch } from "@/domain/arch";
+import { ANCHORS, archDiagram, GRID, jointAt, parseArch } from "@/domain/arch";
 import * as edit from "@/domain/arch/edit";
 import { drawioFile } from "@/domain/arch/drawio";
 import { EXAMPLES } from "@/features/playground/examples";
@@ -158,6 +158,41 @@ describe("editing a diagram in its picture", () => {
         expect(arrows(same(edit.setEdge(code, e, { kind: "dashed" }), `arrow ${e}`))).toHaveLength(a.edges.length);
       });
     }
+  });
+
+  it("holds an arrow to a side", () => {
+    const code = "Cloud {\n  API | rest @+0-3\n}\nWeb -> API -> DB: SQL\nWeb -> Cloud";
+    const pinned = edit.reattach(code, 0, "to", "n2", "top-left")!;
+    expect(pinned).toBe("Cloud {\n  API | rest @+0-3\n}\nAPI -> DB: SQL\nWeb -> API @top-left\nWeb -> Cloud");
+    const i = parse(pinned).edges.findIndex((e) => e.toAt);
+    const d = archDiagram(pinned.split("\n"));
+    const end = d.routes.find((r) => r.edge === i)!.points.at(-1)!;
+    const api = d.nodes.find((n) => n.node.name === "API")!;
+    expect(end).toEqual([api.cx - 16, api.cy - 37]);
+    // Everything else about the arrow can change, and what was moved can go back.
+    expect(edit.setEdge(pinned, i, { kind: "main", label: "go" })).toContain("Web => API @top-left: go");
+    expect(edit.reverseEdge(pinned, i)).toContain("API @top-left -> Web");
+    expect(edit.rename(pinned, "n2", "Server")).toContain("Web -> Server @top-left");
+    expect(edit.tidy(pinned)).toContain("Web -> API @top-left");
+    // In the middle of a thing it is free again.
+    const id = edit.allItems(parse(pinned).root).find((x) => x.name === "API")!.id;
+    expect(edit.reattach(pinned, i, "to", id)).toContain("\nWeb -> API\n");
+    expect(edit.connect("A\nB", "n1", "n2", { from: "bottom", to: "left" })).toBe("A\nB\nA @bottom -> B @left");
+    expect(edit.connect("A @+1-2\nB @x", "n1", "n2")).toBe("A @+1-2\nB @x\nA -> B @x");
+  });
+
+  it("reaches every dot from every dot, without moving anything", () => {
+    const base = archDiagram(["A -> B"]);
+    for (const from of ANCHORS)
+      for (const to of ANCHORS) {
+        const d = archDiagram([`A @${from} -> B @${to}`]);
+        const [a, b] = d.nodes;
+        expect([b.cx - a.cx, b.cy - a.cy]).toEqual([base.nodes[1].cx - base.nodes[0].cx, base.nodes[1].cy - base.nodes[0].cy]);
+        const { points } = d.routes[0];
+        const [p, q] = [jointAt(a, from), jointAt(b, to)];
+        expect(points[0], `${from} to ${to}`).toEqual([p.px, p.py]);
+        expect(points.at(-1), `${from} to ${to}`).toEqual([q.px, q.py]);
+      }
   });
 
   it("goes along to draw.io", () => {

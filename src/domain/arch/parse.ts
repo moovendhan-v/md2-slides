@@ -1,3 +1,5 @@
+import { isAnchor, type Anchor } from "./anchors";
+
 /**
  * Architecture diagrams as text (```arch blocks):
  *
@@ -10,6 +12,7 @@
  *     api = Hono [hono] | routes    short name = name [logo or icon]
  *   }
  *   Redis | cache @+10-4          moved by hand: 10 steps right and 4 up from where it would be
+ *   Hono @right -> Redis @top     in an arrow: the side it leaves from, and where it arrives
  *   direction: down
  *
  * Things don't have to be declared: a name used in an arrow is enough. If it is found nowhere
@@ -54,6 +57,9 @@ export interface ArchEdge {
   label?: string;
   kind: EdgeKind;
   both?: boolean;
+  /** Where it has to leave, and arrive. */
+  fromAt?: Anchor;
+  toAt?: Anchor;
   /** Where it is written: the arrow on that line, and which of the names before and after it. */
   at: { line: number; arrow: number; before: number; after: number };
 }
@@ -84,12 +90,18 @@ export interface Decl {
   icon?: string;
   role?: string;
   move?: Move;
+  /** Only in arrows: where on it the arrow ends. */
+  at?: Anchor;
 }
 
 const MOVED = /\s*@([+-]\d{1,3})([+-]\d{1,3})$/;
+const PINNED = /\s+@([a-z]+(?:-[a-z]+)?)$/;
 
-/** `alias = Name [icon] | role @+1-2` */
-export function declaration(whole: string): Decl {
+/** `alias = Name [icon] | role @+1-2 @right` */
+export function declaration(given: string): Decl {
+  const pin = given.trim().match(PINNED);
+  const at = pin && isAnchor(pin[1]) ? pin[1] : undefined;
+  const whole = at ? given.trim().slice(0, pin!.index) : given;
   const moved = whole.trim().match(MOVED);
   const text = moved ? whole.trim().slice(0, moved.index) : whole;
   const move: Move | undefined = moved ? [Number(moved[1]), Number(moved[2])] : undefined;
@@ -103,7 +115,7 @@ export function declaration(whole: string): Decl {
     rest = rest.slice(0, ic.index).trim();
   }
   const eq = rest.match(/^([\w-]+)\s*=\s*(.+)$/);
-  return { alias: eq?.[1], name: (eq ? eq[2] : rest).trim(), icon, role, move };
+  return { alias: eq?.[1], name: (eq ? eq[2] : rest).trim(), icon, role, move, at };
 }
 
 export function parseArch(lines: string[]): Arch {
@@ -212,7 +224,7 @@ export function parseArch(lines: string[]): Arch {
     const to = find(e.to)!;
     if (from === to) problems.push({ line: e.line, msg: `"${e.from}" points at itself` });
     else if (contains(from, to) || contains(to, from)) problems.push({ line: e.line, msg: `"${from.name}" and "${to.name}" are inside one another, so an arrow can't join them` });
-    else out.push({ from: from.id, to: to.id, label: e.label, kind: e.kind, both: e.both, at: e.at });
+    else out.push({ from: from.id, to: to.id, label: e.label, kind: e.kind, both: e.both, fromAt: declaration(e.from).at, toAt: declaration(e.to).at, at: e.at });
   }
   return { root, edges: out, direction, problems: problems.sort((a, b) => a.line - b.line), find };
 }

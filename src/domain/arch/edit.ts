@@ -1,3 +1,4 @@
+import { isAnchor, type Anchor } from "./anchors";
 import { ARROW, COMMENT, contains, declaration, norm, parseArch, type Arch, type ArchEdge, type ArchGroup, type ArchItem, type Decl, type EdgeKind } from "./parse";
 
 /**
@@ -7,7 +8,9 @@ import { ARROW, COMMENT, contains, declaration, norm, parseArch, type Arch, type
  */
 
 const LIMIT = 250;
-const MOVED = /\s*@[+-]\d{1,3}[+-]\d{1,3}$/;
+const MOVED = /\s*@[+-]\d{1,3}[+-]\d{1,3}(?=$|\s+@[a-z-]+$)/;
+/** A name must not end in what would be read as a place. */
+const unpinned = (s: string) => s.replace(/(\s+@([a-z-]+))+$/, (m, _, at) => (isAnchor(at) ? "" : m));
 
 export const allItems = (g: ArchGroup): ArchItem[] => g.children.flatMap((c) => (c.kind === "group" ? [c, ...allItems(c)] : [c]));
 export const itemOf = (arch: Arch, id: string) => allItems(arch.root).find((i) => i.id === id);
@@ -21,12 +24,12 @@ const read = (code: string) => ({ lines: code.split("\n"), arch: parseArch(code.
 const indentOf = (line: string) => line.match(/^\s*/)![0];
 
 /** A name that can stand anywhere, also in a list or before a label. */
-const clean = (s: string) => ` ${s} `.replace(ARROW, " ").replace(/[,:|=[\]{}\n]/g, " ").replace(/\s+/g, " ").trim().replace(/^(#|\/\/|%%)+\s*/, "").replace(MOVED, "").slice(0, 60);
-const cleanRole = (s: string) => ` ${s} `.replace(ARROW, " ").replace(/[,:{}\n]/g, " ").replace(/\s+/g, " ").trim().replace(MOVED, "").slice(0, 60);
+const clean = (s: string) => unpinned(` ${s} `.replace(ARROW, " ").replace(/[,:|=[\]{}\n]/g, " ").replace(/\s+/g, " ").trim().replace(/^(#|\/\/|%%)+\s*/, "")).replace(MOVED, "").slice(0, 60);
+const cleanRole = (s: string) => unpinned(` ${s} `.replace(ARROW, " ").replace(/[,:{}\n]/g, " ").replace(/\s+/g, " ").trim()).replace(MOVED, "").slice(0, 60);
 
 const signed = (n: number) => (n < 0 ? String(n) : `+${n}`);
 const write = (d: Decl) =>
-  `${d.alias ? `${d.alias} = ` : ""}${d.name}${d.icon ? ` [${d.icon}]` : ""}${d.role ? ` | ${d.role}` : ""}${d.move && (d.move[0] || d.move[1]) ? ` @${signed(d.move[0])}${signed(d.move[1])}` : ""}`;
+  `${d.alias ? `${d.alias} = ` : ""}${d.name}${d.icon ? ` [${d.icon}]` : ""}${d.role ? ` | ${d.role}` : ""}${d.move && (d.move[0] || d.move[1]) ? ` @${signed(d.move[0])}${signed(d.move[1])}` : ""}${d.at ? ` @${d.at}` : ""}`;
 
 /** A line with arrows, taken apart: `names[0] arrows[0] names[1] …: label`. */
 interface Arrows {
@@ -194,17 +197,20 @@ export const joinable = (arch: Arch, a: string, b: string) => {
   return !!x && !!y && x !== y && !contains(x, y) && !contains(y, x) && refOf(arch, x) != null && refOf(arch, y) != null;
 };
 
-/** Point one end of an arrow at something else. */
-export const reattach = (code: string, index: number, side: "from" | "to", id: string) =>
+const pinned = (ref: string, at?: Anchor) => write({ ...declaration(ref), at });
+
+/** Point one end of an arrow at something else, or at another place of the same thing. Without `at` it finds its place by itself. */
+export const reattach = (code: string, index: number, side: "from" | "to", id: string, at?: Anchor) =>
   rewrite(code, index, (e, arch) => {
-    const other = arch.edges[index][side === "from" ? "to" : "from"];
-    return joinable(arch, id, other) ? { ...e, [side]: refOf(arch, itemOf(arch, id)!)! } : null;
+    const now = arch.edges[index];
+    if (now[side] === id) return { ...e, [side]: pinned(e[side], at) };
+    return joinable(arch, id, now[side === "from" ? "to" : "from"]) ? { ...e, [side]: pinned(refOf(arch, itemOf(arch, id)!)!, at) } : null;
   });
 
-export function connect(code: string, from: string, to: string): string | null {
+export function connect(code: string, from: string, to: string, at: { from?: Anchor; to?: Anchor } = {}): string | null {
   const { arch } = read(code);
   if (!joinable(arch, from, to)) return null;
-  return append(code, `${refOf(arch, itemOf(arch, from)!)} -> ${refOf(arch, itemOf(arch, to)!)}`);
+  return append(code, `${pinned(refOf(arch, itemOf(arch, from)!)!, at.from)} -> ${pinned(refOf(arch, itemOf(arch, to)!)!, at.to)}`);
 }
 const append = (code: string, line: string) => `${code.trimEnd()}${code.trim() ? "\n" : ""}${line}`;
 

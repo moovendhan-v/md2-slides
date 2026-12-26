@@ -151,7 +151,7 @@ test("changing a diagram in its picture changes its text", async ({ page, github
   // A new arrow, something new, and gone again.
   await thing("Orders").hover();
   await drag(page, await middle(page.getByRole("button", { name: "Draw an arrow from Orders" })), await middle(thing("User")));
-  await expect(text).toHaveValue(/\nOrders -> User$/);
+  await expect(text).toHaveValue(/\nOrders @right -> User$/);
   at = await middle(thing("API"));
   await drag(page, await middle(page.getByRole("button", { name: "Add Kafka" })), [at[0], at[1] + 40]);
   await expect(text).toHaveValue(/\n {2}Kafka\n\}/);
@@ -165,6 +165,36 @@ test("changing a diagram in its picture changes its text", async ({ page, github
   await thing("API").click();
   await expect(text).toHaveValue(/\n {2}Events( \[kafka\])?\n/);
   await expect(page.getByLabel("Name", { exact: true })).toHaveValue("API");
+});
+
+test("an arrow leaves and arrives at the dots it is given", async ({ page, github }) => {
+  void github;
+  await page.goto("/playground");
+  const text = page.getByLabel("Diagram as text");
+  const thing = (name: string) => page.getByRole("button", { name: `${name}, change it` });
+  await text.fill("Web -> API: calls\nAPI -> DB");
+  await page.getByRole("button", { name: "Arrow from Web to API" }).press("Enter");
+  await page.getByRole("button", { name: "Reach API at the top", exact: true }).click();
+  await expect(text).toHaveValue(/Web -> API @top: calls/);
+  await expect(page.getByRole("button", { name: "Reach API at the top", exact: true })).toHaveAttribute("aria-pressed", "true");
+  // Also the dot right beside where it is.
+  await page.mouse.click(...(await middle(page.getByRole("button", { name: "Reach API at the top, right" }))));
+  await expect(text).toHaveValue(/Web -> API @top-right: calls/);
+  await page.keyboard.press("Escape");
+  // Onto a dot of something else, then into its middle: there it finds its own place.
+  const db = (await thing("DB").boundingBox())!;
+  await drag(page, await middle(page.locator("[data-end=to]")), [db.x + db.width / 2, db.y + 2]);
+  await expect(text).toHaveValue(/Web -> DB @top: calls/);
+  await drag(page, await middle(page.locator("[data-end=to]")), await middle(thing("DB")));
+  await expect(text).toHaveValue(/Web -> DB: calls/);
+  // A new one from the bottom of a thing.
+  await thing("Web").hover();
+  await drag(page, await middle(page.locator("[data-link=bottom]")), await middle(thing("API")));
+  await expect(text).toHaveValue(/\nWeb @bottom -> API$/);
+  // The same dot, clicked, is for the arrow that is chosen.
+  await thing("Web").hover();
+  await page.mouse.click(...(await middle(page.locator("[data-link=top]"))));
+  await expect(text).toHaveValue(/\nWeb @top -> API$/);
 });
 
 test.describe("on a touch screen", () => {
