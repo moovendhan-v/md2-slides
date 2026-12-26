@@ -197,3 +197,13 @@ function fromNotes(sentences: string[], all: Line[]): Line[] {
   if (last) last.clicks = most;
   return lines;
 }
+
+/** Only what a slide is about: its title and a point or two in whole sentences, said while all of it is there. */
+export function shortOf(lines: Line[], enough = 70): Line[] {
+  const said = lines.map((l) => l.text).filter(Boolean);
+  if (!said.length) return lines.slice(0, 1);
+  let text = said[0];
+  const whole = said.slice(1).filter((t) => t.split(" ").length > 4);
+  for (const next of whole.slice(0, 2)) if (text.length < enough) text += `${/[.!?:]$/.test(text) ? "" : "."} ${next}`;
+  return [{ text, at: null, clicks: Math.max(...lines.map((l) => l.clicks)), pause: 1.4 }];
+}

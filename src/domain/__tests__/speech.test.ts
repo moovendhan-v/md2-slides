@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Block, Slide } from "@/engine/types";
 import { deckOptions } from "@/domain/deck/look";
-import { notesText, pieces, speechOf, spoken } from "@/domain/deck/speech";
+import { notesText, pieces, shortOf, speechOf, spoken } from "@/domain/deck/speech";
 
 const o = deckOptions({});
 const list: Block = { type: "list", line: 2, rows: ["- The shop answers at once", "- Nothing is **lost**", "- Orders are saved [once](https://x.y)"] };
@@ -81,4 +81,11 @@ it("pieces keeps every word and never goes over the limit", () => {
 
 it("notesText hides the marks from the presenter's notes", () => {
   expect(notesText("Say hello.\n@pause 2: 3\n@stop\nMail me@audio.com")).toBe("Say hello.\nMail me@audio.com");
+});
+
+it("shortOf says the title and the first points, while everything is shown", () => {
+  const lines = speechOf([slide()], 0, o);
+  expect(shortOf(lines)).toEqual([{ text: "Why a queue. The shop answers at once", at: null, clicks: lines.at(-1)!.clicks, pause: 1.4 }]);
+  expect(shortOf(lines, 10)[0].text).toBe("Why a queue");
+  expect(shortOf([{ text: "", at: null, clicks: 0 }])).toEqual([{ text: "", at: null, clicks: 0 }]);
 });

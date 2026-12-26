@@ -4,11 +4,12 @@ import { useEffect, useEffectEvent, useMemo, useState, type RefObject } from "re
 import { useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { speechOf, type Line } from "@/domain/deck/speech";
+import { shortOf, speechOf, type Line } from "@/domain/deck/speech";
 import { cn } from "@/lib/utils";
 import { usePresent } from "@/stores/present";
 import { FULL_VOICES, QUICK_VOICES, useVoice, type Stops, type Voice } from "@/stores/voice";
-import { canSpeak, useSpeech } from "./voice/use-speech";
+import { tell, useHost } from "./voice/host";
+import { canSpeak, useAhead, useSpeech } from "./voice/use-speech";
 
 const HEAD = "[data-head]";
 const pointOf = (at: { block: number; row?: number }) => `[data-nth="${at.block}"]${at.row === undefined ? "" : ` [data-row="${at.row}"]`}`;
@@ -40,9 +41,12 @@ export function ReadAloud({ index, stage, notes, natural }: { index: number; sta
   const { deck, options } = useDeck();
   const p = usePresent();
   const v = useVoice();
-  const voice: Voice = natural ? v.voice : "device";
+  const host = useHost();
+  /** Md2Magic shows it on the way through a file. */
+  const tour = host.play !== undefined;
+  const voice: Voice = tour ? (host.voice as Voice) : natural ? v.voice : "device";
   const own = notes && v.notes;
-  const script = useMemo(() => deck.slides.map((_, i) => speechOf(deck.slides, i, options, own)), [deck.slides, options, own]);
+  const script = useMemo(() => deck.slides.map((_, i) => speechOf(deck.slides, i, options, own)).map((l) => (tour && host.brief ? shortOf(l) : l)), [deck.slides, options, own, tour, host.brief]);
   const lines = script[index];
   /** Where it is on this slide. On another one it begins at the top; at `lines.length` it has said all of it. */
   const [place, setPlace] = useState({ index, at: 0, turn: 0 });
@@ -68,6 +72,12 @@ export function ReadAloud({ index, stage, notes, natural }: { index: number; sta
   const id = `${index} ${at} ${place.turn}`;
   const forward = useEffectEvent(() => {
     const end = at + 1 >= lines.length;
+    if (tour) {
+      if (!end) return go(at + 1);
+      if (!last) return nextSlide();
+      p.set({ speaking: false });
+      return tell("played");
+    }
     if (line?.stop || v.stops === "point" || (end && (v.stops === "slide" || last))) {
       p.set({ speaking: false });
       return go(at + 1);
@@ -85,6 +95,10 @@ export function ReadAloud({ index, stage, notes, natural }: { index: number; sta
   const soon = useMemo(() => [...lines.slice(at), ...(script[index + 1] ?? [])].map((l) => l.text).filter(Boolean), [lines, at, script, index]);
   const rest = useMemo(() => [...script.slice(index + 2), ...script.slice(0, index)].flat().map((l) => l.text).filter(Boolean), [script, index]);
   const { loading, waiting, progress, problem } = useSpeech({ voice, speaking: speaking && wait !== id, id, text: line?.text ?? "", soon, rest, onDone: () => setWait(id) });
+
+  // The tour opens it before its turn, to get the first words ready.
+  const coming = useMemo(() => (tour ? script.flat().map((l) => l.text).filter(Boolean) : []), [tour, script]);
+  useAhead(coming, voice, tour && !p.speaking);
 
   // What it is about has to be on the slide.
   const reveal = useEffectEvent((clicks: number) => p.click < clicks && p.set({ click: clicks }));
@@ -112,6 +126,11 @@ export function ReadAloud({ index, stage, notes, natural }: { index: number; sta
   useEffect(() => {
     if (p.speaking && !line) stuck();
   }, [p.speaking, line]);
+
+  const words = line?.text;
+  useEffect(() => {
+    if (tour && speaking && words) tell("saying", { text: words });
+  }, [tour, speaking, words]);
 
   // A click on a point reads from there.
   const pick = useEffectEvent((e: MouseEvent) => {

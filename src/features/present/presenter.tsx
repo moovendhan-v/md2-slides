@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { usePresent } from "@/stores/present";
 import { InkCanvas } from "./ink-canvas";
 import { ReadAloud } from "./read-aloud";
+import { useHost } from "./voice/host";
 import { OverviewGrid } from "./overview-grid";
 import { PresenterSide } from "./presenter-side";
 import { PresenterToolbar } from "./presenter-toolbar";
@@ -65,6 +66,8 @@ export function Presenter({ mode = { notes: true, share: true }, onCheck }: { mo
   );
   const stripLook = useMemo(() => thumbLook(look), [look]);
   const only = p.slideOnly;
+  /** Md2Magic shows it on the way through a file, and has the buttons. */
+  const tour = useHost((s) => s.play !== undefined);
   const awake = useMouseAwake(only);
   // Edge to edge, without the rounded corners.
   const mainLook = useMemo(() => (only ? { ...look, radius: "0" } : look), [look, only]);
@@ -73,7 +76,7 @@ export function Presenter({ mode = { notes: true, share: true }, onCheck }: { mo
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-black text-zinc-50">
       {/* Stays while hidden: the phone's connection lives in it. */}
-      <div className={cn(only && "absolute inset-x-0 top-0 z-20 bg-black/85 transition-opacity duration-200 focus-within:opacity-100", only && !awake && "opacity-0")}>
+      <div className={cn(tour && "hidden", only && "absolute inset-x-0 top-0 z-20 bg-black/85 transition-opacity duration-200 focus-within:opacity-100", only && !awake && "opacity-0")}>
         <PresenterToolbar index={i} total={n} mode={mode} />
       </div>
       <div className={cn("flex min-h-0 flex-1", !only && "gap-4 px-4 pb-4")}>
@@ -109,7 +112,7 @@ export function Presenter({ mode = { notes: true, share: true }, onCheck }: { mo
         {mode.side !== false && !only && <PresenterSide index={i} notes={mode.notes} />}
       </div>
       {p.aloud && (
-        <div className={cn(only && "absolute inset-x-0 bottom-0 z-20 bg-black/85 pt-3 transition-opacity duration-200 focus-within:opacity-100", only && !awake && "opacity-0")}>
+        <div className={cn(tour && "hidden", only && "absolute inset-x-0 bottom-0 z-20 bg-black/85 pt-3 transition-opacity duration-200 focus-within:opacity-100", only && !awake && "opacity-0")}>
           <ReadAloud index={i} stage={stage} notes={mode.notes} natural={!!mode.natural} />
         </div>
       )}
