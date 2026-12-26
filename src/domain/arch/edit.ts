@@ -1,4 +1,5 @@
 import { isAnchor, type Anchor } from "./anchors";
+import type { Way } from "./index";
 import { ARROW, COMMENT, contains, declaration, norm, parseArch, type Arch, type ArchEdge, type ArchGroup, type ArchItem, type Decl, type EdgeKind } from "./parse";
 
 /**
@@ -8,9 +9,11 @@ import { ARROW, COMMENT, contains, declaration, norm, parseArch, type Arch, type
  */
 
 const LIMIT = 250;
-const MOVED = /\s*@[+-]\d{1,3}[+-]\d{1,3}(?=$|\s+@[a-z-]+$)/;
+const MOVED = /\s*@[+-]\d{1,3}[+-]\d{1,3}(?=$|\s+@[a-z][a-z\d+-]*$)/;
+/** After a place: the way of a line. */
+const WAY = /(\s@[a-z]+(?:-[a-z]+)?)(?:[+-]\d{1,3})+$/;
 /** A name must not end in what would be read as a place. */
-const unpinned = (s: string) => s.replace(/(\s+@([a-z-]+))+$/, (m, _, at) => (isAnchor(at) ? "" : m));
+const unpinned = (s: string) => s.replace(/(\s+@([a-z]+(?:-[a-z]+)?)(?:[+-]\d+)*)+$/, (m, _, at) => (isAnchor(at) ? "" : m));
 
 export const allItems = (g: ArchGroup): ArchItem[] => g.children.flatMap((c) => (c.kind === "group" ? [c, ...allItems(c)] : [c]));
 export const itemOf = (arch: Arch, id: string) => allItems(arch.root).find((i) => i.id === id);
@@ -29,7 +32,7 @@ const cleanRole = (s: string) => unpinned(` ${s} `.replace(ARROW, " ").replace(/
 
 const signed = (n: number) => (n < 0 ? String(n) : `+${n}`);
 const write = (d: Decl) =>
-  `${d.alias ? `${d.alias} = ` : ""}${d.name}${d.icon ? ` [${d.icon}]` : ""}${d.role ? ` | ${d.role}` : ""}${d.move && (d.move[0] || d.move[1]) ? ` @${signed(d.move[0])}${signed(d.move[1])}` : ""}${d.at ? ` @${d.at}` : ""}`;
+  `${d.alias ? `${d.alias} = ` : ""}${d.name}${d.icon ? ` [${d.icon}]` : ""}${d.role ? ` | ${d.role}` : ""}${d.move && (d.move[0] || d.move[1]) ? ` @${signed(d.move[0])}${signed(d.move[1])}` : ""}${d.at ? ` @${d.at}${d.path?.map(signed).join("") ?? ""}` : ""}`;
 
 /** A line with arrows, taken apart: `names[0] arrows[0] names[1] …: label`. */
 interface Arrows {
@@ -122,7 +125,7 @@ const clamp = (n: number) => Math.max(-LIMIT, Math.min(LIMIT, Math.round(n)));
 
 /** Everything back to where it goes by itself. */
 export function tidy(code: string): string {
-  const lines = eachName(code.split("\n"), (n) => n.replace(MOVED, ""));
+  const lines = eachName(code.split("\n"), (n) => n.replace(WAY, "$1").replace(MOVED, ""));
   return lines.map((line) => (readArrows(line) || COMMENT.test(line.trim()) ? line : line.replace(/\s*@[+-]\d{1,3}[+-]\d{1,3}(\s*\{?\s*)$/, "$1"))).join("\n");
 }
 export const isMoved = (code: string) => tidy(code) !== code;
@@ -189,7 +192,11 @@ function rewrite(code: string, index: number, change: ((e: { from: string; to: s
 export const removeEdge = (code: string, index: number) => rewrite(code, index, null);
 export const setEdge = (code: string, index: number, look: { kind?: EdgeKind; both?: boolean; label?: string }) =>
   rewrite(code, index, (e) => ({ ...e, ...look, label: look.label === undefined ? e.label : look.label.replace(/\s+/g, " ").trim().slice(0, 80) || undefined }));
-export const reverseEdge = (code: string, index: number) => rewrite(code, index, (e) => ({ ...e, from: e.to, to: e.from }));
+const wayless = (ref: string) => pinned(ref, declaration(ref).at);
+export const reverseEdge = (code: string, index: number) => rewrite(code, index, (e) => ({ ...e, from: wayless(e.to), to: wayless(e.from) }));
+
+/** Lead an arrow along its own way, or (null) let it find one by itself. */
+export const setWay = (code: string, index: number, way: Way | null) => rewrite(code, index, (e) => ({ ...e, from: pinned(e.from, way?.fromAt, way?.path), to: pinned(e.to, way?.toAt) }));
 
 /** Can an arrow join these two? Not a thing with itself, nor with a box it is in. */
 export const joinable = (arch: Arch, a: string, b: string) => {
@@ -197,14 +204,16 @@ export const joinable = (arch: Arch, a: string, b: string) => {
   return !!x && !!y && x !== y && !contains(x, y) && !contains(y, x) && refOf(arch, x) != null && refOf(arch, y) != null;
 };
 
-const pinned = (ref: string, at?: Anchor) => write({ ...declaration(ref), at });
+const pinned = (ref: string, at?: Anchor, path?: number[]) => write({ ...declaration(ref), at, path });
 
-/** Point one end of an arrow at something else, or at another place of the same thing. Without `at` it finds its place by itself. */
-export const reattach = (code: string, index: number, side: "from" | "to", id: string, at?: Anchor) =>
+/** Point one end of an arrow at something else, or at another place of the same thing. Without `at` it finds its place by itself. Its line does too, unless `path` keeps it. */
+export const reattach = (code: string, index: number, side: "from" | "to", id: string, at?: Anchor, path?: number[]) =>
   rewrite(code, index, (e, arch) => {
     const now = arch.edges[index];
-    if (now[side] === id) return { ...e, [side]: pinned(e[side], at) };
-    return joinable(arch, id, now[side === "from" ? "to" : "from"]) ? { ...e, [side]: pinned(refOf(arch, itemOf(arch, id)!)!, at) } : null;
+    const same = now[side] === id;
+    if (!same && !joinable(arch, id, now[side === "from" ? "to" : "from"])) return null;
+    const next = { ...e, [side]: pinned(same ? e[side] : refOf(arch, itemOf(arch, id)!)!, at) };
+    return { ...next, from: pinned(next.from, declaration(next.from).at, same ? path : undefined) };
   });
 
 export function connect(code: string, from: string, to: string, at: { from?: Anchor; to?: Anchor } = {}): string | null {

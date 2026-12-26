@@ -8,7 +8,7 @@ import { loadLogos } from "@/components/slide/arch-logos";
 import { diagramLook } from "@/components/editor/diagram-editor";
 import { ArchView } from "@/components/slide/blocks/arch-block";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { ANCHORS, archDiagram, GRID, jointAt, parseArch, type Anchor, type Diagram } from "@/domain/arch";
+import { ANCHORS, archDiagram, bendRoute, canBend, GRID, heldPiece, jointAt, parseArch, pieceAt, type Anchor, type Diagram, type Way } from "@/domain/arch";
 import * as edit from "@/domain/arch/edit";
 import { boxIcon, tileIcon } from "@/domain/arch/icon";
 import type { Rect } from "@/domain/arch/layout";
@@ -23,6 +23,7 @@ type Side = "from" | "to";
 type Drag =
   | { kind: "move"; id: string; by: Point; box: string }
   | { kind: "end"; edge: number; side: Side; at: Point; over: string | null; dot: Anchor | null }
+  | { kind: "bend"; edge: number; points: Point[]; way: Way }
   | { kind: "link"; id: string; start: Anchor; at: Point; over: string | null; dot: Anchor | null }
   | { kind: "new"; part: Part | null; client: Point; box: string | null };
 
@@ -67,7 +68,9 @@ function dropAt(d: Diagram, p: Point, allowed: (id: string) => boolean): { over:
 }
 const SIDES = { right: "the right", left: "the left", top: "the top", bottom: "the bottom" } as const;
 const SIDE_KEYS = Object.keys(SIDES) as (keyof typeof SIDES)[];
-const sayDot = (at: Anchor) => at.replace("-", ", ");
+const pointsOf = (r: { points: [number, number][] }): Point[] => r.points.map(([x, y]) => ({ x, y }));
+const isLevel = (a: Point, b: Point) => Math.abs(a.y - b.y) < 0.01;
+const KEYS: Record<string, [number, number, keyof typeof SIDES]> = { ArrowLeft: [-1, 0, "left"], ArrowRight: [1, 0, "right"], ArrowUp: [0, -1, "top"], ArrowDown: [0, 1, "bottom"] };
 
 /** The nearest place, in steps of the grid, where a thing covers nothing beside it. */
 function freePlace(d: Diagram, arch: Arch, id: string, dx: number, dy: number): Point {
@@ -205,6 +208,10 @@ export function DiagramCanvas({ code, onChange, dark, picked, onPick }: Props) {
       const to = freePlace(d, arch, it.id, Math.round(last.by.x / GRID), Math.round(last.by.y / GRID));
       return apply(edit.nudge(code, it.id, to.x, to.y), it);
     }
+    if (last.kind === "bend") {
+      const now = arch.edges[last.edge];
+      return now && applyEdge(edit.setWay(code, last.edge, last.way), nameOf(arch, now.from), nameOf(arch, now.to));
+    }
     if (!last.over) return;
     if (last.kind === "link") {
       // Only what differs from where it would go by itself is written down.
@@ -217,9 +224,12 @@ export function DiagramCanvas({ code, onChange, dark, picked, onPick }: Props) {
     const now = arch.edges[last.edge];
     if (!now || (now[last.side] === last.over && (now[last.side === "from" ? "fromAt" : "toAt"] ?? null) === last.dot)) return;
     const ends = { from: now.from, to: now.to, [last.side]: last.over };
-    applyEdge(edit.reattach(code, last.edge, last.side, last.over, last.dot ?? undefined), nameOf(arch, ends.from), nameOf(arch, ends.to));
+    // Along the same side the rest of the line can stay.
+    const own = now[last.side === "from" ? "fromAt" : "toAt"];
+    const same = now[last.side] === last.over && last.dot && own?.split("-")[0] === last.dot.split("-")[0];
+    applyEdge(edit.reattach(code, last.edge, last.side, last.over, last.dot ?? undefined, same ? now.path : undefined), nameOf(arch, ends.from), nameOf(arch, ends.to));
   };
-  /** A click on a dot of something the chosen arrow joins. */
+  /** Put the end of an arrow on a place. */
   const pin = (index: number, side: Side, at: Anchor) => {
     const now = arch.edges[index];
     applyEdge(edit.reattach(code, index, side, now[side], at), nameOf(arch, now.from), nameOf(arch, now.to));
@@ -249,6 +259,46 @@ export function DiagramCanvas({ code, onChange, dark, picked, onPick }: Props) {
         return { kind: "end", edge: index, side, at, ...dropAt(d, at, (id) => id === arch.edges[index][side] || edit.joinable(arch, id, fixed)) };
       },
     );
+  };
+  /** One piece of an arrow, moved sideways. */
+  const startBend = (e: ReactPointerEvent, index: number, held?: number) => {
+    const r = d.routes.find((x) => x.edge === index)!;
+    const from = place(e)!;
+    const piece = held ?? pieceAt(pointsOf(r), from);
+    let last: Drag = { kind: "bend", edge: index, points: pointsOf(r), way: {} as Way };
+    follow(
+      e,
+      (m) => {
+        const p = place(m)!;
+        const next = bendRoute(d, r, arch.edges[index], piece, { x: p.x - from.x, y: p.y - from.y });
+        if (next) last = { kind: "bend", edge: index, ...next };
+        return last;
+      },
+      () => {
+        onPick({ edge: index });
+        setOpen(true);
+      },
+    );
+  };
+  /** The arrow keys, on the grip of a piece. */
+  const bendKeys = (e: KeyboardEvent, index: number, piece: number) => {
+    const by = KEYS[e.key];
+    const r = d.routes.find((x) => x.edge === index);
+    if (!by || !r) return;
+    e.preventDefault();
+    // A piece at an end first has to get clear of its own line.
+    const far = GRID * (piece === 0 || piece === r.points.length - 2 ? 2 : 1);
+    const next = bendRoute(d, r, arch.edges[index], piece, { x: by[0] * far, y: by[1] * far });
+    if (next) applyEdge(edit.setWay(code, index, next.way), nameOf(arch, r.from), nameOf(arch, r.to));
+  };
+  /** The arrow keys, on an end: that side, and once more for the next place on it. */
+  const endKeys = (e: KeyboardEvent, index: number, side: Side) => {
+    const to = KEYS[e.key]?.[2];
+    if (!to) return;
+    e.preventDefault();
+    const now = arch.edges[index][side === "from" ? "fromAt" : "toAt"];
+    const all = ANCHORS.filter((x) => x.split("-")[0] === to);
+    pin(index, side, all[(all.indexOf(now!) + 1) % all.length]);
   };
   const startLink = (e: ReactPointerEvent, id: string, start: Anchor) => {
     // On something the chosen arrow joins, a click puts that arrow on this side.
@@ -281,7 +331,7 @@ export function DiagramCanvas({ code, onChange, dark, picked, onPick }: Props) {
     const root = layer.current.parentElement!.querySelector<HTMLElement>('[role="img"]')!;
     const touched: (HTMLElement | SVGElement)[] = [];
     const fade = (i: number) => root.querySelectorAll<HTMLElement>(`[data-arch-edge="${i}"]`).forEach((el) => (touched.push(el), (el.style.opacity = "0.15")));
-    if (drag.kind === "end") fade(drag.edge);
+    if (drag.kind === "end" || drag.kind === "bend") fade(drag.edge);
     else {
       const it = edit.itemOf(arch, drag.id);
       if (!it) return;
@@ -339,16 +389,23 @@ export function DiagramCanvas({ code, onChange, dark, picked, onPick }: Props) {
         : drag.kind === "move"
           ? arch.edges.filter((e) => shift(e.from) !== shift(e.to) && (shift(e.from) === drag.by || shift(e.to) === drag.by)).map((e) => [middle(e.from), middle(e.to)])
           : [];
-  const goal = drag?.kind === "move" ? (drag.box && drag.box !== edit.boxOf(arch, drag.id).id ? drag.box : null) : drag?.kind === "new" ? drag.box : drag ? drag.over : null;
+  const goal = drag?.kind === "move" ? (drag.box && drag.box !== edit.boxOf(arch, drag.id).id ? drag.box : null) : drag?.kind === "new" ? drag.box : drag && drag.kind !== "bend" ? drag.over : null;
   const leaving = drag?.kind === "move" && drag.box !== edit.boxOf(arch, drag.id).id ? (drag.box ? `Into ${nameOf(arch, drag.box)}` : "Out of the box") : null;
   const grip = (item && !drag ? item.id : null) ?? hover;
   const gripId = !drag && grip && rectOf(d, grip) ? grip : undefined;
   const route = edge && picked && "edge" in picked ? d.routes.find((r) => r.edge === picked.edge) : undefined;
-  /** The dots an arrow can be put on: of what is under the pointer, or of both things the chosen arrow joins. */
-  const dots: { id: string; side?: Side; now?: Anchor | null }[] =
-    drag?.kind === "end" || drag?.kind === "link"
-      ? drag.over ? [{ id: drag.over, now: drag.dot }] : []
-      : route && edge && !drag ? [{ id: edge.from, side: "from", now: edge.fromAt }, { id: edge.to, side: "to", now: edge.toAt }] : [];
+  /** Where on a thing the dragged end would join it. */
+  const spotOn = (drag?.kind === "end" || drag?.kind === "link") && drag.over && drag.dot ? dotAt(d, drag.over, drag.dot) : null;
+  /** The grips on the pieces of the chosen line, beside any text. */
+  const line = route && !drag ? pointsOf(route) : [];
+  const pieces = !canBend(line) ? [] : line.slice(1).flatMap((b, i) => {
+    const a = line[i];
+    const level = isLevel(a, b);
+    if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 40) return [];
+    const on = (t: number) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    const clear = (p: Point) => d.routes.every(({ label: r }) => !r || p.x < r.x - 14 || p.x > r.x + r.w + 14 || p.y < r.y - 6 || p.y > r.y + r.h + 6);
+    return [{ i, level, ...([0.5, 0.35, 0.65, 0.2, 0.8].map(on).find(clear) ?? on(0.5)) }];
+  });
   const anchor: Rect | undefined = item ? rectOf(d, item.id) : route ? { x: route.points[Math.floor((route.points.length - 1) / 2)][0], y: route.points[Math.floor((route.points.length - 1) / 2)][1], w: 1, h: 1 } : undefined;
 
   const overlay = (): ReactNode => (
@@ -376,16 +433,12 @@ export function DiagramCanvas({ code, onChange, dark, picked, onPick }: Props) {
           const path = `M${r.points.map((p) => p.join(" ")).join("L")}`;
           const title = `Arrow from ${nameOf(arch, r.from)} to ${nameOf(arch, r.to)}`;
           return (
-            <g key={r.edge}>
+            <g key={r.edge} className="group/line" onPointerDown={(e) => startBend(e, r.edge)}>
               {on && !drag && <path d={path} fill="none" stroke="#3b82f6" strokeOpacity={0.35} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />}
               <path
                 d={path} fill="none" stroke="transparent" strokeWidth={18} role="button" tabIndex={0} aria-label={title} aria-pressed={!!on}
-                className="cursor-pointer outline-none hover:stroke-blue-500/20 focus-visible:stroke-blue-500/40"
+                strokeLinejoin="round" className={cn("cursor-pointer outline-none focus-visible:stroke-blue-500/40", !on && "group-hover/line:stroke-blue-500/20")}
                 style={{ pointerEvents: "stroke" }}
-                onClick={() => {
-                  onPick({ edge: r.edge });
-                  setOpen(true);
-                }}
                 onKeyDown={(e) => {
                   if (e.key === "Delete" || e.key === "Backspace") dropEdge(r.edge);
                   else if (e.key === "Enter" || e.key === " ") {
@@ -396,6 +449,13 @@ export function DiagramCanvas({ code, onChange, dark, picked, onPick }: Props) {
                   e.preventDefault();
                 }}
               />
+              {/* The pointer says which way a piece of the line can be dragged. */}
+              {canBend(pointsOf(r)) &&
+                r.points.slice(1).map(([x, y], k) => {
+                  const held = heldPiece(pointsOf(r), k);
+                  const [a, b] = pointsOf(r).slice(held, held + 2);
+                  return <line key={k} aria-hidden x1={r.points[k][0]} y1={r.points[k][1]} x2={x} y2={y} stroke="transparent" strokeWidth={18} style={{ pointerEvents: "stroke" }} className={isLevel(a, b) ? "cursor-ns-resize" : "cursor-ew-resize"} />;
+                })}
             </g>
           );
         })}
@@ -428,36 +488,48 @@ export function DiagramCanvas({ code, onChange, dark, picked, onPick }: Props) {
               title={route && edge && (edge.from === gripId || edge.to === gripId) ? "Click to put the chosen arrow here, or drag to draw a new one" : "Drag onto something to draw an arrow"}
               onPointerDown={(e) => startLink(e, gripId, at)}
               onPointerLeave={(e) => !(e.relatedTarget instanceof Element && e.relatedTarget.closest("[data-link]")) && setHover(null)}
-              className={cn("absolute z-10 size-3.5 -translate-x-1/2 -translate-y-1/2 cursor-crosshair touch-none rounded-full border-[3px] border-white bg-blue-600 shadow-md ring-1 ring-blue-600 outline-none transition-transform after:absolute hover:scale-140 focus-visible:scale-140 motion-reduce:transition-none", dots.some((x) => x.id === gripId) ? "after:-inset-0.5" : "after:-inset-2.5")}
+              className={cn("absolute z-10 size-3.5 -translate-x-1/2 -translate-y-1/2 cursor-crosshair touch-none rounded-full border-[3px] border-white bg-blue-600 shadow-md ring-1 ring-blue-600 outline-none transition-transform after:absolute hover:scale-140 focus-visible:scale-140 motion-reduce:transition-none", route ? "after:-inset-0.5" : "after:-inset-2.5")}
               style={{ left: em(p.x), top: em(p.y) }}
             />
           );
         })}
-      {dots.flatMap(({ id, side, now }) =>
-        ANCHORS.map((at) => {
-          const p = dotAt(d, id, at);
-          const look = cn("absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-600 bg-white transition-transform motion-reduce:transition-none", at === now && "scale-175 bg-blue-600");
-          const style = { left: em(p.x), top: em(p.y) };
-          if (!side) return <span key={`${id} ${at}`} data-dot={at} className={cn(look, "pointer-events-none")} style={style} />;
-          const say = `${side === "from" ? "Leave" : "Reach"} ${nameOf(arch, id)} at the ${sayDot(at)}`;
-          return <button key={`${side} ${at}`} type="button" data-dot={at} aria-label={say} aria-pressed={at === now} title={say} onClick={() => pin(route!.edge, side, at)} className={cn(look, "cursor-pointer outline-none after:absolute after:-inset-1 hover:scale-175 focus-visible:scale-175")} style={style} />;
-        }),
-      )}
       {route &&
         !drag &&
         (["from", "to"] as const).map((side) => {
           const p = side === "from" ? route.points[0] : route.points[route.points.length - 1];
           return (
-            <span
+            <button
               key={side}
+              type="button"
               data-end={side}
-              title="Drag to another dot, or to something else"
+              aria-label={side === "from" ? `Where it leaves ${nameOf(arch, route.from)}` : `Where it reaches ${nameOf(arch, route.to)}`}
+              onKeyDown={(e) => endKeys(e, route.edge, side)}
+              title="Drag along the edge, or onto something else"
               onPointerDown={(e) => startEnd(e, route.edge, side)}
-              className="absolute z-20 size-4 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full border-[3px] border-blue-500 bg-white shadow after:absolute after:-inset-0.5 pointer-coarse:after:-inset-2.5"
+              className="absolute z-20 size-4 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full border-[3px] border-blue-500 bg-white shadow outline-none focus-visible:ring-2 focus-visible:ring-blue-300 after:absolute after:-inset-0.5 pointer-coarse:after:-inset-2.5"
               style={{ left: em(p[0]), top: em(p[1]) }}
             />
           );
         })}
+      {pieces.map(({ i, level, x, y }) => (
+        <button
+          key={i}
+          type="button"
+          data-piece={i}
+          aria-label={level ? "Move the line up or down" : "Move the line left or right"}
+          title={level ? "Drag to move the line up or down" : "Drag to move the line left or right"}
+          onPointerDown={(e) => startBend(e, route!.edge, i)}
+          onKeyDown={(e) => bendKeys(e, route!.edge, i)}
+          className={cn("absolute z-10 -translate-x-1/2 -translate-y-1/2 touch-none rounded-full bg-blue-500 ring-2 ring-white outline-none transition-transform after:absolute after:-inset-2 hover:scale-120 focus-visible:scale-120 motion-reduce:transition-none", level ? "h-1.5 w-5 cursor-ns-resize" : "h-5 w-1.5 cursor-ew-resize")}
+          style={{ left: em(x), top: em(y) }}
+        />
+      ))}
+      {spotOn && <span data-spot="" className="pointer-events-none absolute z-10 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600 ring-2 ring-white" style={{ left: em(spotOn.x), top: em(spotOn.y) }} />}
+      {drag?.kind === "bend" && (
+        <svg viewBox={`0 0 ${d.w} ${d.h}`} className="pointer-events-none absolute inset-0 size-full overflow-visible">
+          <path d={`M${drag.points.map((p) => `${p.x} ${p.y}`).join("L")}`} fill="none" stroke="#3b82f6" strokeWidth={2.4} strokeLinejoin="round" strokeDasharray={arch.edges[drag.edge]?.kind === "dashed" ? "7 5" : undefined} />
+        </svg>
+      )}
       {loose.length > 0 && (
         <svg viewBox={`0 0 ${d.w} ${d.h}`} className="pointer-events-none absolute inset-0 size-full overflow-visible">
           {loose.map(([a, b], i) => (
@@ -540,6 +612,8 @@ export function DiagramCanvas({ code, onChange, dark, picked, onPick }: Props) {
               both={!!edge.both}
               label={edge.label ?? ""}
               onLook={(look) => applyEdge(edit.setEdge(code, picked.edge, look), nameOf(arch, edge.from), nameOf(arch, edge.to))}
+              led={!!(edge.fromAt || edge.toAt)}
+              onStraighten={() => applyEdge(edit.setWay(code, picked.edge, null), nameOf(arch, edge.from), nameOf(arch, edge.to))}
               onReverse={() => applyEdge(edit.reverseEdge(code, picked.edge), nameOf(arch, edge.to), nameOf(arch, edge.from))}
               onRemove={() => dropEdge(picked.edge)}
             />
@@ -598,7 +672,7 @@ function ItemPanel({ item, boxed, onIcon, onName, onRole, onOut, onRemove }: { i
 
 const KINDS: [EdgeKind, string, string][] = [["solid", "Normal", ""], ["main", "Main path", ""], ["dashed", "Dashed", "7 5"]];
 
-function EdgePanel({ kind, both, label, onLook, onReverse, onRemove }: { kind: EdgeKind; both: boolean; label: string; onLook: (look: { kind?: EdgeKind; both?: boolean; label?: string }) => void; onReverse: () => void; onRemove: () => void }) {
+function EdgePanel({ kind, both, label, led, onLook, onStraighten, onReverse, onRemove }: { /** Its line or its ends were put somewhere by hand. */ led: boolean; onStraighten: () => void; kind: EdgeKind; both: boolean; label: string; onLook: (look: { kind?: EdgeKind; both?: boolean; label?: string }) => void; onReverse: () => void; onRemove: () => void }) {
   return (
     <>
       <div role="group" aria-label="Kind of arrow" className="grid grid-cols-3 gap-1.5">
@@ -612,10 +686,11 @@ function EdgePanel({ kind, both, label, onLook, onReverse, onRemove }: { kind: E
       <Field key={label} label="Label" value={label} placeholder="like: HTTPS" onSave={(v) => onLook({ label: v })} />
       <div className="flex flex-wrap items-center gap-1 border-t border-border pt-2">
         <button type="button" aria-pressed={both} className={cn(act, both && "bg-accent text-foreground")} onClick={() => onLook({ both: !both })}><Icon name="arrows-left-right" /> Both ways</button>
+        {led && <button type="button" className={act} title="Let it find its own way" onClick={onStraighten}><Icon name="magic-wand" /> Straighten</button>}
         <button type="button" className={act} onClick={onReverse}><Icon name="arrow-u-up-left" /> Turn around</button>
         <button type="button" className={cn(act, "hover:text-red-400")} onClick={onRemove}><Icon name="trash" /> Delete</button>
       </div>
-      <p className="text-xs text-muted-foreground">Click a small dot to choose the side, or drag a round end to a dot of anything else.</p>
+      <p className="text-xs text-muted-foreground">Drag the line to move it. Drag a round end along the edge, or onto something else.</p>
     </>
   );
 }

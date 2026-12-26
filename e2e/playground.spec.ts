@@ -167,21 +167,34 @@ test("changing a diagram in its picture changes its text", async ({ page, github
   await expect(page.getByLabel("Name", { exact: true })).toHaveValue("API");
 });
 
-test("an arrow leaves and arrives at the dots it is given", async ({ page, github }) => {
+test("a line can be dragged, and its ends too", async ({ page, github }) => {
   void github;
   await page.goto("/playground");
   const text = page.getByLabel("Diagram as text");
   const thing = (name: string) => page.getByRole("button", { name: `${name}, change it` });
   await text.fill("Web -> API: calls\nAPI -> DB");
   await page.getByRole("button", { name: "Arrow from Web to API" }).press("Enter");
-  await page.getByRole("button", { name: "Reach API at the top", exact: true }).click();
-  await expect(text).toHaveValue(/Web -> API @top: calls/);
-  await expect(page.getByRole("button", { name: "Reach API at the top", exact: true })).toHaveAttribute("aria-pressed", "true");
-  // Also the dot right beside where it is.
-  await page.mouse.click(...(await middle(page.getByRole("button", { name: "Reach API at the top, right" }))));
-  await expect(text).toHaveValue(/Web -> API @top-right: calls/);
   await page.keyboard.press("Escape");
-  // Onto a dot of something else, then into its middle: there it finds its own place.
+  // Down, sideways, then with the keys; the text keeps it.
+  const line = page.getByRole("button", { name: "Arrow from Web to API" });
+  const on = await middle(line);
+  await drag(page, on, [on[0], on[1] + 60]);
+  await expect(text).toHaveValue(/Web @right[+-]\d+\+\d+[+-]\d+ -> API @left: calls/);
+  const before = await text.inputValue();
+  const across = page.getByRole("button", { name: "Move the line left or right" }).first();
+  await across.press("ArrowRight");
+  await expect(text).not.toHaveValue(before);
+  await line.press("Enter");
+  await page.getByRole("button", { name: "Straighten" }).click();
+  await expect(text).toHaveValue(/^Web -> API: calls$/m);
+  await page.keyboard.press("Escape");
+  // The end, with the keys: the side, then the next place on it.
+  const end = page.getByRole("button", { name: "Where it reaches API" });
+  await end.press("ArrowUp");
+  await expect(text).toHaveValue(/Web -> API @top: calls/);
+  await end.press("ArrowUp");
+  await expect(text).toHaveValue(/Web -> API @top-left: calls/);
+  // To the edge of something else, then into its middle: there it finds its own place.
   const db = (await thing("DB").boundingBox())!;
   await drag(page, await middle(page.locator("[data-end=to]")), [db.x + db.width / 2, db.y + 2]);
   await expect(text).toHaveValue(/Web -> DB @top: calls/);

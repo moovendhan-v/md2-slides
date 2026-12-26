@@ -13,6 +13,7 @@ import { isAnchor, type Anchor } from "./anchors";
  *   }
  *   Redis | cache @+10-4          moved by hand: 10 steps right and 4 up from where it would be
  *   Hono @right -> Redis @top     in an arrow: the side it leaves from, and where it arrives
+ *   Hono @right+5-12 -> Redis @top   the way of a line that was moved by hand
  *   direction: down
  *
  * Things don't have to be declared: a name used in an arrow is enough. If it is found nowhere
@@ -60,6 +61,8 @@ export interface ArchEdge {
   /** Where it has to leave, and arrive. */
   fromAt?: Anchor;
   toAt?: Anchor;
+  /** The way of its line when it was moved by hand (see bend.ts); only with both places. */
+  path?: number[];
   /** Where it is written: the arrow on that line, and which of the names before and after it. */
   at: { line: number; arrow: number; before: number; after: number };
 }
@@ -92,15 +95,18 @@ export interface Decl {
   move?: Move;
   /** Only in arrows: where on it the arrow ends. */
   at?: Anchor;
+  /** The way of the line that leaves there. */
+  path?: number[];
 }
 
 const MOVED = /\s*@([+-]\d{1,3})([+-]\d{1,3})$/;
-const PINNED = /\s+@([a-z]+(?:-[a-z]+)?)$/;
+const PINNED = /\s+@([a-z]+(?:-[a-z]+)?)((?:[+-]\d{1,3}){1,16})?$/;
 
 /** `alias = Name [icon] | role @+1-2 @right` */
 export function declaration(given: string): Decl {
   const pin = given.trim().match(PINNED);
   const at = pin && isAnchor(pin[1]) ? pin[1] : undefined;
+  const path = at && pin![2] ? pin![2].match(/[+-]\d+/g)!.map(Number) : undefined;
   const whole = at ? given.trim().slice(0, pin!.index) : given;
   const moved = whole.trim().match(MOVED);
   const text = moved ? whole.trim().slice(0, moved.index) : whole;
@@ -115,7 +121,7 @@ export function declaration(given: string): Decl {
     rest = rest.slice(0, ic.index).trim();
   }
   const eq = rest.match(/^([\w-]+)\s*=\s*(.+)$/);
-  return { alias: eq?.[1], name: (eq ? eq[2] : rest).trim(), icon, role, move, at };
+  return { alias: eq?.[1], name: (eq ? eq[2] : rest).trim(), icon, role, move, at, path };
 }
 
 export function parseArch(lines: string[]): Arch {
@@ -224,7 +230,10 @@ export function parseArch(lines: string[]): Arch {
     const to = find(e.to)!;
     if (from === to) problems.push({ line: e.line, msg: `"${e.from}" points at itself` });
     else if (contains(from, to) || contains(to, from)) problems.push({ line: e.line, msg: `"${from.name}" and "${to.name}" are inside one another, so an arrow can't join them` });
-    else out.push({ from: from.id, to: to.id, label: e.label, kind: e.kind, both: e.both, fromAt: declaration(e.from).at, toAt: declaration(e.to).at, at: e.at });
+    else {
+      const [a, b] = [declaration(e.from), declaration(e.to)];
+      out.push({ from: from.id, to: to.id, label: e.label, kind: e.kind, both: e.both, fromAt: a.at, toAt: b.at, path: b.at && a.path, at: e.at });
+    }
   }
   return { root, edges: out, direction, problems: problems.sort((a, b) => a.line - b.line), find };
 }

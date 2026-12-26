@@ -1,3 +1,4 @@
+import { follow } from "./bend";
 import type { ArchEdge, ArchGroup, EdgeKind } from "./parse";
 import { DX, DY, jointAt, jointsOf, type Anchor, type Joint } from "./anchors";
 import { GRID, monoWidth, ROLE, TILE, type Placed, type Rect } from "./layout";
@@ -268,7 +269,25 @@ export function routeArch(placed: Placed, edges: ArchEdge[]): { routes: Route[];
   };
   const order = edges.map((_, i) => i).sort((a, b) => Number(edges[b].kind === "main") - Number(edges[a].kind === "main") || far(edges[a]) - far(edges[b]) || a - b);
   const found = new Map<number, [number, number][]>();
+  const drawn = new Set<number>();
+  // Lines moved by hand are as they were left, while that still fits; the others go around them.
   for (const i of order) {
+    const { from, to, fromAt, toAt, path } = edges[i];
+    if (!path || !fromAt || !toAt) continue;
+    const [a, b] = [jointAt(node.get(from) ?? box.get(from)!, fromAt), jointAt(node.get(to) ?? box.get(to)!, toAt)];
+    const way = follow({ x: a.px, y: a.py, out: a.out }, { x: b.px, y: b.py, out: b.out }, path);
+    if (!way) continue;
+    drawn.add(i);
+    found.set(i, way.map((p) => [p.x, p.y]));
+    way.slice(1).forEach((p, k) => {
+      const q = way[k];
+      const [x0, x1, y0, y1] = [gx(Math.min(p.x, q.x)), gx(Math.max(p.x, q.x)), gy(Math.min(p.y, q.y)), gy(Math.max(p.y, q.y))];
+      const m = used[y0 === y1 ? 0 : 1];
+      for (let y = Math.max(0, y0); y <= Math.min(H - 1, y1); y++) for (let x = Math.max(0, x0); x <= Math.min(W - 1, x1); x++) (m[at(x, y)] ??= []).push(i);
+    });
+  }
+  for (const i of order) {
+    if (drawn.has(i)) continue;
     // When something stands right in front of the place it was given, any other will do.
     const r = find(i) ?? find(i, false);
     if (!r) {
