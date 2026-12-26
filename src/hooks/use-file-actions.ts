@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { toast } from "sonner";
 import { buildPdf } from "@/features/export/pdf-exporter";
 import { saveBlob } from "@/features/export/save-blob";
+import { isDocument } from "@/services/git/slides-of-documents";
 import type { Repo } from "@/services/git/types";
 import type { TemplateRecord } from "@/engine/types";
 import { diagramRef, diagramsIn } from "@/domain/deck/md2arch";
@@ -62,6 +63,7 @@ export function useFileActions() {
       useWorkspace.getState().openFile(key);
       useEditor.getState().set({ curLine: 0, pick: null, jump: { line: 0, nonce: Date.now() } });
       ui().set({ view: "editor", pane: "editor", modal: null, sidebarOpen: false });
+      if (isDocument(repoId, path)) toast(`These are the slides in ${path}. The rest of the file stays as it is.`, { id: "document" });
     };
 
     const createFromTemplate = async (t: Pick<TemplateRecord, "id" | "name" | "md" | "look">, into?: string) => {
