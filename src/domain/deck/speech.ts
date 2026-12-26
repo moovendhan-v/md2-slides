@@ -207,3 +207,7 @@ export function shortOf(lines: Line[], enough = 70): Line[] {
   for (const next of whole.slice(0, 2)) if (text.length < enough) text += `${/[.!?:]$/.test(text) ? "" : "."} ${next}`;
   return [{ text, at: null, clicks: Math.max(...lines.map((l) => l.clicks)), pause: 1.4 }];
 }
+
+/** What is said on each slide. */
+export const scriptOf = (slides: Slide[], o: DeckOptions, notes: boolean, brief: boolean): Line[][] =>
+  slides.map((_, i) => speechOf(slides, i, o, notes)).map((l) => (brief ? shortOf(l) : l));

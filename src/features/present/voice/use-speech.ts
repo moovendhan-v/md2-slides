@@ -6,8 +6,8 @@ import { fetchVoice, hasVoice, naturalOf, presenting } from "./natural";
 
 const isNatural = (v: Voice): v is NaturalVoice => v !== "device";
 export const canSpeak = () => typeof speechSynthesis !== "undefined";
-/** Rather a wait here and there than one longer than this before anything is said. */
-const PATIENCE = 30_000;
+/** It begins once it can go on to the end. If that takes longer than this, rather with a wait here and there. */
+const PATIENCE = 300_000;
 /** How long something without words is shown. */
 const SILENT = 2500;
 
@@ -68,7 +68,8 @@ export function useSpeech({ voice, speaking, id, text, soon, rest, onDone }: Spe
     if (!speaking) begun.current = false;
   }, [speaking]);
   const natural = isNatural(voice) && !problem;
-  const mustWait = useEffectEvent((since: number) => !begun.current && Date.now() - since < PATIENCE && !naturalOf(voice).canGoOn(soon, voice));
+  // On a tour, the page has seen to that for the whole file.
+  const mustWait = useEffectEvent((since: number) => useHost.getState().play === undefined && !begun.current && Date.now() - since < PATIENCE && !naturalOf(voice).canGoOn(soon, voice));
 
   useEffect(() => presenting(), []);
   useEffect(() => naturalOf(voice).again(), [voice]);

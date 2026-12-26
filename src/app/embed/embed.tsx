@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { DeckProvider, useDeck } from "@/app-shell/deck-context";
 import { SlideView } from "@/components/slide/slide-view";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { scriptOf } from "@/domain/deck/speech";
 import { slideLabel } from "@/domain/deck/queries";
 import { EngineProvider } from "@/engine/provider";
 import { Presenter } from "@/features/present/presenter";
@@ -12,6 +13,7 @@ import { usePrepared } from "@/features/present/voice/use-prepared";
 import { usePresenterKeys } from "@/hooks/use-presenter-keys";
 import { useViewportWidth } from "@/hooks/use-viewport-width";
 import { seedDeck } from "@/player/seed";
+import { useVoice } from "@/stores/voice";
 import { usePresent } from "@/stores/present";
 
 /**
@@ -21,7 +23,8 @@ import { usePresent } from "@/stores/present";
  *
  * With `{ type: "md2magic:voice", voice, play?, brief? }` that page makes the voices: it hears `md2magic:say` with
  * `{ id, text, voice }`, and answers `{ type: "md2magic:said", id, audio }`. With `play`, the deck is part of a tour:
- * it reads itself aloud, and says `md2magic:played` at the end.
+ * it reads itself aloud, and says `md2magic:played` at the end. An empty frame answers
+ * `{ type: "md2magic:lines", id, md, brief }`, what a tour would say, with `{ type: "md2magic:lines", id, lines }`.
  */
 interface Show {
   md: string;
@@ -31,21 +34,44 @@ interface Show {
   dark: boolean;
 }
 
+interface Ask {
+  id: unknown;
+  md: string;
+  brief: boolean;
+  n: number;
+}
+let asked = 0;
+const open = (md: string, name: string) => seedDeck({ v: 1, md, path: "deck.md", name, created: 0, opts: { notes: true, download: false, present: false } });
+
 export function Embed() {
   const [show, setShow] = useState<Show | null>(null);
+  /** One after the other: there is one open deck in a page. */
+  const [asks, setAsks] = useState<Ask[]>([]);
+  const ask = show ? undefined : asks[0];
+  useEffect(() => {
+    if (ask) open(ask.md, "Slides");
+  }, [ask]);
   useEffect(() => {
     const hear = (e: MessageEvent) => {
       if (e.source !== window.parent || hearHost(e.data)) return;
+      if (e.data?.type === "md2magic:lines" && typeof e.data.md === "string") return setAsks((all) => [...all, { id: e.data.id, md: e.data.md, brief: e.data.brief === true, n: ++asked }]);
       if (e.data?.type !== "md2magic:show" || typeof e.data.md !== "string") return;
       const { md, name, mode, index, dark } = e.data;
       const title = typeof name === "string" && name ? name : "Slides";
-      seedDeck({ v: 1, md, path: "deck.md", name: title, created: 0, opts: { notes: true, download: false, present: false } });
+      open(md, title);
       setShow({ md, name: title, present: mode === "present", index: Number.isInteger(index) ? index : 0, dark: !!dark });
     };
     window.addEventListener("message", hear);
     tell("ready");
     return () => window.removeEventListener("message", hear);
   }, []);
+  if (ask) {
+    return (
+      <EngineProvider fallback={null}>
+        <DeckProvider key={ask.n}><Script ask={ask} onDone={() => setAsks((all) => all.filter((a) => a !== ask))} /></DeckProvider>
+      </EngineProvider>
+    );
+  }
   if (!show) return null;
   return (
     <TooltipProvider delayDuration={300}>
@@ -54,6 +80,20 @@ export function Embed() {
       </EngineProvider>
     </TooltipProvider>
   );
+}
+
+/** Tells the page what a tour says about a deck. */
+function Script({ ask, onDone }: { ask: Ask; onDone(): void }) {
+  const { deck, options, src } = useDeck();
+  const notes = useVoice((s) => s.notes);
+  const done = useEffectEvent(onDone);
+  useEffect(() => {
+    // The one before is open until this one is.
+    if (src !== ask.md) return;
+    tell("lines", { id: ask.id, lines: scriptOf(deck.slides, options, notes, ask.brief).flatMap((lines) => lines.map((l) => l.text)).filter(Boolean) });
+    done();
+  }, [ask, src, deck, options, notes]);
+  return null;
 }
 
 function Slides({ dark }: { dark: boolean }) {
