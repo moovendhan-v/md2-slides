@@ -1,0 +1,19 @@
+{
+  "name": "Why is the first call slow?",
+  "description": "What happens in a cold start, what you can really do about it, and when it doesn’t matter. With numbers to measure instead of advice to believe.",
+  "category": "Cloud",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#4fb3ff",
+    "style": "aurora",
+    "bgColor": "#06172b",
+    "textColor": "#e3f1ff",
+    "headingFont": "Merriweather",
+    "nums": false
+  }
+}

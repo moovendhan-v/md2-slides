@@ -1,0 +1,19 @@
+{
+  "name": "Two branches open at once",
+  "description": "Stop stashing half a feature for every urgent fix. Git worktrees, explained with the four commands you need and the three things that surprise people.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#3f7d20",
+    "style": "leaves",
+    "bgColor": "#f1f7ec",
+    "textColor": "#1d2f14",
+    "headingFont": "Karla",
+    "nums": false
+  }
+}

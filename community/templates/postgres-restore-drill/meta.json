@@ -1,0 +1,19 @@
+{
+  "name": "The restore drill",
+  "description": "A backup that nobody has restored is only a hope. Plan, run and time a Postgres restore with your team, including going back to a minute before the mistake.",
+  "category": "Database",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#ffb020",
+    "style": "stage",
+    "bgColor": "#1c1206",
+    "textColor": "#fff1dc",
+    "headingFont": "Spectral",
+    "nums": false
+  }
+}

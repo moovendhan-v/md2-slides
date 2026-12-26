@@ -982,6 +982,15 @@
       "slides": 7
     },
     {
+      "id": "community-cold-starts-explained",
+      "name": "Why is the first call slow?",
+      "description": "What happens in a cold start, what you can really do about it, and when it doesn’t matter. With numbers to measure instead of advice to believe.",
+      "cat": "Cloud",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
       "id": "community-color-block-title",
       "name": "Color block title",
       "description": "Bold title on a full-height accent block, with an image or shape on the side.",
@@ -1167,6 +1176,15 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 7
+    },
+    {
+      "id": "community-cron-jobs-that-behave",
+      "name": "Cron jobs that behave",
+      "description": "Jobs that run twice, not at all, or for nine hours. How to schedule them, keep them from overlapping, and notice when one doesn’t come.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-css-grid-or-flex",
@@ -1463,6 +1481,15 @@
         ],
         "description": "Skills, tools or values as chemical elements. Each row is a tile: a symbol of one or two letters, then its name. Up to fifteen."
       }
+    },
+    {
+      "id": "community-emails-that-arrive",
+      "name": "Emails that arrive",
+      "description": "“I didn’t get the mail.” What SPF, DKIM and DMARC do, how to set them up in order, and how to keep password mails out of the spam folder.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-empathy-map",
@@ -1767,6 +1794,15 @@
       }
     },
     {
+      "id": "community-file-uploads-that-work",
+      "name": "File uploads that work",
+      "description": "Large files, bad connections, wrong types: let the browser upload straight to storage, and keep your server out of the way and safe.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
       "id": "community-film-poster",
       "name": "Film poster",
       "description": "A title slide like a cinema poster: tagline on top, the big title, and the people as the credits (their job, then their name).",
@@ -1895,6 +1931,15 @@
       "slides": 7
     },
     {
+      "id": "community-git-worktrees-not-stash",
+      "name": "Two branches open at once",
+      "description": "Stop stashing half a feature for every urgent fix. Git worktrees, explained with the four commands you need and the three things that surprise people.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
       "id": "community-glass-bento-page",
       "name": "Glass bento page",
       "description": "Soft colours behind frosted tiles of different sizes, like a lunch box. The first tile is the big one. Best with five rows.",
@@ -1917,6 +1962,15 @@
         ],
         "description": "Soft colours behind frosted tiles of different sizes, like a lunch box. The first tile is the big one. Best with five rows."
       }
+    },
+    {
+      "id": "community-go-goroutines-and-channels",
+      "name": "Go: many things at once",
+      "description": "Goroutines, channels, wait groups and context, each with a small program that you can run, and the two mistakes that everybody makes first.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-graphql-intro",
@@ -1981,6 +2035,15 @@
         ],
         "description": "Keys go through one funnel and land in numbered buckets. Five rows at most: the key, and what is in its bucket."
       }
+    },
+    {
+      "id": "community-helm-without-tears",
+      "name": "Helm without tears",
+      "description": "Three copies of the same YAML become one chart. Values, templates, upgrades and rollbacks, and how to see what will change before it does.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-hero-split-grid",
@@ -2187,6 +2250,24 @@
         ],
         "description": "Four parts that only make sense together, as a finished puzzle. Exactly four rows: an icon, the part, and what it brings."
       }
+    },
+    {
+      "id": "community-jsonb-or-columns",
+      "name": "JSONB or a column?",
+      "description": "When a JSON field in Postgres is the right choice, when it becomes a mess, and how to query, index and tame the one you already have.",
+      "cat": "Database",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
+      "id": "community-jwt-mistakes",
+      "name": "Seven mistakes with JWTs",
+      "description": "What a token really is, seven mistakes that turn up in reviews again and again, and a short function that avoids most of them.",
+      "cat": "Security",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-kafka-from-the-start",
@@ -2823,6 +2904,24 @@
       }
     },
     {
+      "id": "community-nginx-config-by-example",
+      "name": "nginx by example",
+      "description": "Static files, a proxy, HTTPS, WebSockets, limits and the slash that breaks everything: eight snippets that cover most of what you will ever need.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
+      "id": "community-node-memory-leak-hunt",
+      "name": "Hunting a memory leak",
+      "description": "The server needs a restart every night. Find out in an hour which line keeps everything alive: heap snapshots, the three usual suspects, and how to prove the fix.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
       "id": "community-nonprofit-impact",
       "name": "Nonprofit impact report",
       "description": "Show donors what their money did: the need, results, one personal story, where the money went and how to help.",
@@ -2948,6 +3047,15 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 6
+    },
+    {
+      "id": "community-opentelemetry-first-trace",
+      "name": "OpenTelemetry: the first trace",
+      "description": "One slow checkout, five services, one picture. What spans, context and the collector are, and how to get the first trace this afternoon.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-org-chart",
@@ -3125,6 +3233,15 @@
       }
     },
     {
+      "id": "community-postgres-restore-drill",
+      "name": "The restore drill",
+      "description": "A backup that nobody has restored is only a hope. Plan, run and time a Postgres restore with your team, including going back to a minute before the mistake.",
+      "cat": "Database",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
       "id": "community-pricing-tiers",
       "name": "Pricing tiers",
       "description": "Three plan cards with the middle one highlighted. Put the price in the third cell of each row.",
@@ -3262,6 +3379,15 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 7
+    },
+    {
+      "id": "community-prompt-injection",
+      "name": "When the email talks to your AI",
+      "description": "An assistant that reads emails also reads what attackers write. What prompt injection is, why a better prompt isn’t the answer, and how to limit the damage.",
+      "cat": "AI",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-pull-request-card",
@@ -4985,6 +5111,8 @@
         "Portfolio",
         "Features",
         "Media",
+        "Database",
+        "Security",
         "Nonprofit",
         "Plan",
         "Business",
@@ -4992,11 +5120,9 @@
         "Personal",
         "Timeline",
         "Structure",
-        "Security",
-        "Database",
         "Comparison"
       ],
-      "templates": 300,
+      "templates": 314,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",

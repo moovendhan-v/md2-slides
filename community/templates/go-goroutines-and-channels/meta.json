@@ -1,0 +1,19 @@
+{
+  "name": "Go: many things at once",
+  "description": "Goroutines, channels, wait groups and context, each with a small program that you can run, and the two mistakes that everybody makes first.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#007d9c",
+    "style": "waves",
+    "bgColor": "#e6f7fb",
+    "textColor": "#06323d",
+    "headingFont": "Asap",
+    "nums": false
+  }
+}
