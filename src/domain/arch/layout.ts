@@ -307,6 +307,45 @@ export interface Candidate extends Placed {
   score: number;
 }
 
+/** Moves what was moved by hand; the boxes around it grow or shrink with it. */
+export function shiftPlaced(placed: Placed, root: ArchGroup): Placed {
+  const nodes = new Map(placed.nodes.map((n) => [n.node.id, { ...n }]));
+  const groups = new Map(placed.groups.map((g) => [g.group.id, { ...g }]));
+  /** True when something in it changed its place inside it. */
+  const visit = (item: ArchItem, dx: number, dy: number): boolean => {
+    const x = dx + (item.move?.[0] ?? 0) * GRID;
+    const y = dy + (item.move?.[1] ?? 0) * GRID;
+    if (item.kind === "node") {
+      const n = nodes.get(item.id)!;
+      Object.assign(n, { x: n.x + x, y: n.y + y, cx: n.cx + x, cy: n.cy + y });
+      return false;
+    }
+    let changed = false;
+    for (const c of item.children) changed = visit(c, x, y) || !!c.move || changed;
+    const g = groups.get(item.id);
+    if (!g) return changed;
+    g.x += x;
+    g.y += y;
+    if (changed) Object.assign(g, around(item.children.map((c) => nodes.get(c.id) ?? groups.get(c.id)!), g.headW));
+    return changed;
+  };
+  visit(root, 0, 0);
+  const all: Rect[] = [...nodes.values(), ...groups.values()];
+  const x0 = Math.min(...all.map((r) => r.x));
+  const y0 = Math.min(...all.map((r) => r.y));
+  for (const n of nodes.values()) Object.assign(n, { x: n.x - x0, y: n.y - y0, cx: n.cx - x0, cy: n.cy - y0 });
+  for (const g of groups.values()) Object.assign(g, { x: g.x - x0, y: g.y - y0 });
+  return { w: Math.max(...all.map((r) => r.x + r.w)), h: Math.max(...all.map((r) => r.y + r.h)), nodes: [...nodes.values()], groups: [...groups.values()] };
+}
+
+/** The box around some things, with room for its name. */
+function around(inside: Rect[], headW: number): Rect {
+  const x = Math.min(...inside.map((r) => r.x)) - PAD;
+  const y = Math.min(...inside.map((r) => r.y)) - HEAD;
+  const w = Math.max(Math.max(...inside.map((r) => r.x + r.w)) + PAD - x, up(headW, 2 * GRID) + 2 * PAD);
+  return { x, y, w, h: Math.max(...inside.map((r) => r.y + r.h)) + PAD - y };
+}
+
 /** Ways to lay the diagram out, best first: boxes can run down or to the right. */
 export function layoutArch(arch: Arch): Candidate[] {
   const groups: ArchGroup[] = [];

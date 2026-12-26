@@ -5,7 +5,8 @@ import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
 /**
  * One long scrolling list that is still counted in pages of `per`. Every item is in the list from the
  * start, so the scrollbar is right; only the pages around the one in view (`near`) need loading.
- * The first item of each page carries `data-page-start={page}`. Another `list` starts at the top.
+ * The first item of each page carries `data-page-start={page}`. Another `list` starts at the top: where
+ * `data-list-top` is, if there is one, so that a bar that sticks above the list (`data-list-bar`) stays put.
  */
 export function useScrollPages(scroller: RefObject<HTMLElement | null>, { list, total, per }: { list: string; total: number; per: number }) {
   const [at, setAt] = useState({ list, page: 0 });
@@ -13,7 +14,10 @@ export function useScrollPages(scroller: RefObject<HTMLElement | null>, { list, 
   const page = at.list === list ? Math.min(at.page, last) : 0;
 
   useLayoutEffect(() => {
-    scroller.current?.scrollTo({ top: 0 });
+    const el = scroller.current;
+    if (!el) return;
+    const mark = el.querySelector("[data-list-top]");
+    el.scrollTo({ top: mark ? Math.min(el.scrollTop, el.scrollTop + mark.getBoundingClientRect().top - el.getBoundingClientRect().top) : 0 });
   }, [list, scroller]);
 
   useEffect(() => {
@@ -43,8 +47,14 @@ export function useScrollPages(scroller: RefObject<HTMLElement | null>, { list, 
     const el = scroller.current;
     const start = el?.querySelector(`[data-page-start="${n}"]`);
     if (!el || !start) return;
+    const bar = el.querySelector("[data-list-bar]")?.getBoundingClientRect().height ?? 0;
     // Page 1 goes back to the very top, with the heading and the search.
-    el.scrollTo({ top: n ? el.scrollTop + start.getBoundingClientRect().top - el.getBoundingClientRect().top - 20 : 0 });
+    const top = n ? el.scrollTop + start.getBoundingClientRect().top - el.getBoundingClientRect().top - bar - 20 : 0;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return el.scrollTo({ top });
+    // Far away it starts nearer, or everything on the way would fly past.
+    const far = 1.5 * el.clientHeight;
+    if (Math.abs(top - el.scrollTop) > 3 * el.clientHeight) el.scrollTo({ top: top + Math.sign(el.scrollTop - top) * far });
+    el.scrollTo({ top, behavior: "smooth" });
   };
   return { page, goTo, near: (index: number) => Math.abs(Math.floor(index / per) - page) <= 1 };
 }

@@ -78,7 +78,8 @@ export function tileIcon(item: { name: string; role?: string; icon?: string }): 
     const logo = exact(asked);
     if (logo && !asked.startsWith("ph-")) return { logo };
     const word = asked.toLowerCase().replace(/^ph-/, "").replace(/[^a-z0-9]+/g, "-");
-    return { icon: SHORT[word] ?? word };
+    // With ph- it is exactly that icon.
+    return { icon: (asked.startsWith("ph-") ? undefined : SHORT[word]) ?? word };
   }
   const logo = exact(item.name) ?? mentioned(item.name) ?? (item.role ? exact(item.role) : undefined);
   if (logo) return { logo };

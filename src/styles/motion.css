@@ -140,4 +140,10 @@
 .ui-sink { animation: ui-sink .22s cubic-bezier(.4,0,1,1) both }
 .ui-from-right { animation: ui-from-right .24s cubic-bezier(.2,.8,.2,1) }
 .ui-fade { animation: ui-fade .22s ease-out }
-@media (prefers-reduced-motion: reduce) { .ui-rise, .ui-sink, .ui-from-right, .ui-fade { animation: none } }
+
+/* Cards of a long list come up as they scroll into view, at the pace of the scrolling. */
+@keyframes ui-enter { from { opacity: .2; transform: translateY(36px) scale(.965) } }
+@supports (animation-timeline: view()) {
+  .ui-enter { animation: ui-enter cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 0% entry 55% }
+}
+@media (prefers-reduced-motion: reduce) { .ui-rise, .ui-sink, .ui-from-right, .ui-fade, .ui-enter { animation: none } }

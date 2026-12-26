@@ -3,7 +3,6 @@
 import { useMemo, useRef, useState } from "react";
 import type { TemplateRecord, TemplateSource } from "@/engine/types";
 import { Seg } from "@/components/common/controls";
-import { Pager } from "@/components/common/pager";
 import { Icon } from "@/components/common/icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,7 +11,9 @@ import { useScrollPages } from "@/hooks/use-scroll-pages";
 import { useFileActions } from "@/hooks/use-file-actions";
 import { useUi } from "@/stores/ui";
 import { CONTRIBUTORS, type Contributor } from "@/data";
-import { TemplateCard, TemplateSkeleton } from "./template-card";
+import { CategoryPicker } from "./category-picker";
+import { ListPlace } from "./list-place";
+import { TemplateSlot } from "./template-card";
 import { TemplatePreviewDialog } from "./template-preview-dialog";
 import { ContributorCard } from "@/features/community/contributor-card";
 import { ContributorProfileDialog } from "@/features/community/contributor-profile-dialog";
@@ -24,7 +25,7 @@ const PER = 12;
 type TabSource = "builtin" | "single" | "community" | "contributors";
 
 export function TemplatesView() {
-  const [source, setSource] = useState<TabSource>("builtin");
+  const [source, setSource] = useState<TabSource>("single");
   const [category, setCategory] = useState("All");
   const [q, setQ] = useState("");
   const [preview, setPreview] = useState<TemplateRecord | null>(null);
@@ -37,10 +38,10 @@ export function TemplatesView() {
   const querySource = (source === "contributors" ? "community" : source) as Exclude<TemplateSource, "all">;
   const scroller = useRef<HTMLDivElement>(null);
   const [total, setTotal] = useState(0);
-  const { page, goTo, near } = useScrollPages(scroller, { list: `${source} ${category} ${q}`, total, per: PER });
-  const found = useTemplatePages({ source: querySource, category, q }, PER, [page - 1, page, page + 1].filter((p) => p >= 0 && p * PER < total));
+  const { page, goTo } = useScrollPages(scroller, { list: `${source} ${category} ${q}`, total, per: PER });
+  const found = useTemplatePages({ source: querySource, category, q }, PER, [page - 1, page, page + 1, page + 2, page + 3].filter((p) => p >= 0 && p * PER < total));
   if (found.total != null && found.total !== total) setTotal(found.total);
-  const cats = ["All", ...(useTemplateCategories(querySource).data ?? [])];
+  const cats = useTemplateCategories(querySource).data ?? [];
 
   const filteredContributors = useMemo(() => {
     if (source !== "contributors") return [];
@@ -58,7 +59,7 @@ export function TemplatesView() {
   }, [source, q]);
 
   return (
-    <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
+    <div ref={scroller} data-scroller="" className="min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-8 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
@@ -87,49 +88,37 @@ export function TemplatesView() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div data-list-top="" className="-mb-6 h-0" />
+        {/* Stays in reach, however far the list is scrolled. */}
+        <div data-list-bar="" className="sticky top-0 z-20 -mx-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border/70 bg-background/95 px-6 py-3 backdrop-blur-md md:-mx-10 md:px-10">
           <Seg
+            className="max-w-full flex-nowrap overflow-x-auto [scrollbar-width:none]"
             value={source}
             onChange={(v) => {
               setSource(v);
               setCategory("All");
             }}
             options={[
-              { id: "builtin", label: "Decks" },
               { id: "single", label: "Single slides" },
+              { id: "builtin", label: "Decks" },
               { id: "community", label: "Community" },
               { id: "contributors", label: "Contributors" },
             ]}
           />
-          {source !== "contributors" &&
-            (cats.length <= 11 ? (
-              <Seg pill value={category} onChange={setCategory} options={cats.map((id) => ({ id, label: id }))} />
-            ) : (
-              // Too many for buttons.
-              <div className="relative">
-                <select
-                  aria-label="Category"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="h-9 appearance-none rounded-md border border-zinc-800 bg-transparent pr-8 pl-3 text-[13px] outline-none focus-visible:border-ring [&>option]:bg-popover"
-                >
-                  {cats.map((c) => (
-                    <option key={c} value={c}>
-                      {c === "All" ? "All categories" : c}
-                    </option>
-                  ))}
-                </select>
-                <Icon name="caret-down" className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-xs text-zinc-500" />
-              </div>
-            ))}
-          <div className="relative ml-auto w-full sm:w-60">
+          {source !== "contributors" && <CategoryPicker categories={cats} value={category} onChange={setCategory} />}
+          <div className="relative ml-auto min-w-0 flex-1 sm:w-60 sm:flex-none">
             <Icon name="magnifying-glass" className="absolute top-1/2 left-3 -translate-y-1/2 text-zinc-500" />
             <Input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={source === "contributors" ? "Search contributors…" : "Search templates…"}
-              className="h-9 border-zinc-800 pl-9 text-[13px]"
+              className="h-9 border-zinc-800 pr-9 pl-9 text-[13px]"
             />
+            {q && (
+              <button type="button" aria-label="Clear the search" onClick={() => setQ("")} className="absolute top-1/2 right-1 grid size-7 -translate-y-1/2 place-items-center rounded text-zinc-500 hover:text-foreground">
+                <Icon name="x" />
+              </button>
+            )}
           </div>
         </div>
 
@@ -146,20 +135,14 @@ export function TemplatesView() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {Array.from({ length: total }, (_, i) => {
-              const t = near(i) ? found.items.get(i) : undefined;
-              const pageStart = i % PER ? undefined : i / PER;
-              if (!t) return <TemplateSkeleton key={i} pageStart={pageStart} />;
-              return <TemplateCard key={i} template={t} pageStart={pageStart} onOpen={() => setPreview(t)} onAuthorClick={(github) => github && setContributorGithub(github)} />;
-            })}
+            {Array.from({ length: total }, (_, i) => (
+              <TemplateSlot key={i} template={found.items.get(i)} pageStart={i % PER ? undefined : i / PER} onOpen={setPreview} onAuthorClick={(github) => github && setContributorGithub(github)} />
+            ))}
           </div>
         )}
 
         {source !== "contributors" && total > PER && (
-          // Always in reach, however long the list is.
-          <div className="sticky bottom-3 z-10 rounded-xl border border-border bg-background/95 px-3 py-2 shadow-lg backdrop-blur">
-            <Pager page={page} per={PER} total={total} noun="templates" onPage={goTo} />
-          </div>
+          <ListPlace page={page} per={PER} total={total} onPage={goTo} />
         )}
         {source !== "contributors" && found.total === 0 && <p className="py-12 text-center text-sm text-zinc-500">No templates match</p>}
       </div>
