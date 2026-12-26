@@ -1,0 +1,19 @@
+{
+  "name": "Hunting a memory leak",
+  "description": "The server needs a restart every night. Find out in an hour which line keeps everything alive: heap snapshots, the three usual suspects, and how to prove the fix.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#36d399",
+    "style": "contour",
+    "bgColor": "#0c1f1a",
+    "textColor": "#e2f7ee",
+    "headingFont": "Exo",
+    "nums": false
+  }
+}

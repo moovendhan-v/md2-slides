@@ -1,0 +1,19 @@
+{
+  "name": "JSONB or a column?",
+  "description": "When a JSON field in Postgres is the right choice, when it becomes a mess, and how to query, index and tame the one you already have.",
+  "category": "Database",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#6d3bf0",
+    "style": "terrazzo",
+    "bgColor": "#f6f3ff",
+    "textColor": "#241a4d",
+    "headingFont": "Josefin Sans",
+    "nums": false
+  }
+}

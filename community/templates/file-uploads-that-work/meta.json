@@ -1,0 +1,19 @@
+{
+  "name": "File uploads that work",
+  "description": "Large files, bad connections, wrong types: let the browser upload straight to storage, and keep your server out of the way and safe.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#e07a00",
+    "style": "sunrise",
+    "bgColor": "#fff6e5",
+    "textColor": "#3d2405",
+    "headingFont": "Crimson Pro",
+    "nums": false
+  }
+}

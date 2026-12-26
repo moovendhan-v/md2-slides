@@ -1,0 +1,19 @@
+{
+  "name": "Helm without tears",
+  "description": "Three copies of the same YAML become one chart. Values, templates, upgrades and rollbacks, and how to see what will change before it does.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#3448c5",
+    "style": "circle",
+    "bgColor": "#eef2ff",
+    "textColor": "#111a44",
+    "headingFont": "Red Hat Mono",
+    "nums": false
+  }
+}

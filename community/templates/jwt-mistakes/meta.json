@@ -1,0 +1,19 @@
+{
+  "name": "Seven mistakes with JWTs",
+  "description": "What a token really is, seven mistakes that turn up in reviews again and again, and a short function that avoids most of them.",
+  "category": "Security",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#d9480f",
+    "style": "stripes",
+    "bgColor": "#fff5f0",
+    "textColor": "#3a1206",
+    "headingFont": "Kalam",
+    "nums": false
+  }
+}

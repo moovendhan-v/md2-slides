@@ -1,0 +1,19 @@
+{
+  "name": "When the email talks to your AI",
+  "description": "An assistant that reads emails also reads what attackers write. What prompt injection is, why a better prompt isn’t the answer, and how to limit the damage.",
+  "category": "AI",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#d16bff",
+    "style": "neon",
+    "bgColor": "#170a24",
+    "textColor": "#f6e9ff",
+    "headingFont": "Fira Code",
+    "nums": false
+  }
+}

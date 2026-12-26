@@ -1,0 +1,19 @@
+{
+  "name": "Cron jobs that behave",
+  "description": "Jobs that run twice, not at all, or for nine hours. How to schedule them, keep them from overlapping, and notice when one doesn’t come.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#e11d48",
+    "style": "metro",
+    "bgColor": "#f3f4f6",
+    "textColor": "#1b1f2a",
+    "headingFont": "Inconsolata",
+    "nums": false
+  }
+}

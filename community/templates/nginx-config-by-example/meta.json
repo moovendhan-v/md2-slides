@@ -1,0 +1,19 @@
+{
+  "name": "nginx by example",
+  "description": "Static files, a proxy, HTTPS, WebSockets, limits and the slash that breaks everything: eight snippets that cover most of what you will ever need.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#22c55e",
+    "style": "console",
+    "bgColor": "#07140c",
+    "textColor": "#dcfce7",
+    "headingFont": "Martian Mono",
+    "nums": false
+  }
+}

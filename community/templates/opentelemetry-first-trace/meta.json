@@ -1,0 +1,19 @@
+{
+  "name": "OpenTelemetry: the first trace",
+  "description": "One slow checkout, five services, one picture. What spans, context and the collector are, and how to get the first trace this afternoon.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#8b9cff",
+    "style": "orbit",
+    "bgColor": "#0b0f2b",
+    "textColor": "#e8ebff",
+    "headingFont": "Orbitron",
+    "nums": false
+  }
+}

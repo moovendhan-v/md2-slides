@@ -1,0 +1,19 @@
+{
+  "name": "Emails that arrive",
+  "description": "“I didn’t get the mail.” What SPF, DKIM and DMARC do, how to set them up in order, and how to keep password mails out of the spam folder.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#0f8a78",
+    "style": "skyline",
+    "bgColor": "#eef8f6",
+    "textColor": "#08302a",
+    "headingFont": "Libre Franklin",
+    "nums": false
+  }
+}
