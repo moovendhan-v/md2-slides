@@ -5,9 +5,11 @@ import { DeckProvider, useDeck } from "@/app-shell/deck-context";
 import { Icon } from "@/components/common/icon";
 import { SlideView } from "@/components/slide/slide-view";
 import { slideLabel } from "@/domain/deck/queries";
+import { notesText } from "@/domain/deck/speech";
 import { slideNumber } from "@/domain/deck/paginate";
 import { expiresIn, type SharePayload } from "@/domain/share/payload";
 import { Presenter, type PresenterMode } from "@/features/present/presenter";
+import { usePrepared } from "@/features/present/voice/use-prepared";
 import { usePresenterKeys } from "@/hooks/use-presenter-keys";
 import { useViewportWidth } from "@/hooks/use-viewport-width";
 import { usePresent } from "@/stores/present";
@@ -32,6 +34,7 @@ function PlayerShell({ payload, speaker, phone }: { payload: SharePayload; speak
   const channel = useMemo(() => `md2slides:${payload.name}:${payload.created}`, [payload]);
   useViewportWidth();
   usePresenterKeys();
+  usePrepared(!!phone);
   useSlideSync(channel);
 
   useEffect(() => {
@@ -98,14 +101,14 @@ function PlayerShell({ payload, speaker, phone }: { payload: SharePayload; speak
             <button type="button" className="text-left" onClick={() => usePresent.getState().start(i)} aria-label={`Present slide ${i + 1}`}>
               <SlideView slide={sl} index={i} total={deck.slides.length} look={look} />
             </button>
-            {payload.opts.notes && sl.notes.trim() && <p className="rounded-lg bg-zinc-900/60 px-3 py-2 text-[13px] whitespace-pre-wrap text-zinc-400">{sl.notes}</p>}
+            {payload.opts.notes && notesText(sl.notes) && <p className="rounded-lg bg-zinc-900/60 px-3 py-2 text-[13px] whitespace-pre-wrap text-zinc-400">{notesText(sl.notes)}</p>}
           </section>
         ))}
         <footer className="py-6 text-center text-xs text-zinc-600">
           Made with md2slides · this deck lives only in the link, nothing is stored on a server
         </footer>
       </main>
-      {presenting && <Presenter mode={{ notes: payload.opts.notes && (speaker || !audience), share: false, side: speaker || !audience, phone }} />}
+      {presenting && <Presenter mode={{ notes: payload.opts.notes && (speaker || !audience), share: false, side: speaker || !audience, phone, natural: !!phone }} />}
     </div>
   );
 }

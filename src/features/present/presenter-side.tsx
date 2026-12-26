@@ -5,6 +5,7 @@ import { Seg } from "@/components/common/controls";
 import { Swatch } from "@/components/common/controls";
 import { SlideView } from "@/components/slide/slide-view";
 import { thumbLook } from "@/domain/deck/look";
+import { notesText } from "@/domain/deck/speech";
 import { usePresent } from "@/stores/present";
 import { useTimer } from "./presenter-toolbar";
 
@@ -16,7 +17,7 @@ export function PresenterSide({ index, notes: showNotes = true }: { index: numbe
   const p = usePresent();
   const timer = useTimer();
   const next = deck.slides[index + 1];
-  const notes = deck.slides[index]?.notes.trim();
+  const notes = notesText(deck.slides[index]?.notes ?? "");
   return (
     <aside className="hidden w-[400px] shrink-0 flex-col gap-3 lg:flex">
       <span className="text-xs text-zinc-500">{next ? "Up next" : "End of deck"}</span>
@@ -60,7 +61,7 @@ export function PresenterSide({ index, notes: showNotes = true }: { index: numbe
           <div className="h-full transition-all" style={{ width: `${timer.pct}%`, background: timer.color }} />
         </div>
       )}
-      <p className="text-[11px] leading-relaxed text-zinc-600">← → navigate / reveal · D pen · C clear · L laser · B blackout · F fullscreen · S slide only · Z zoom · T strip · O overview · Esc exit</p>
+      <p className="text-[11px] leading-relaxed text-zinc-600">← → navigate / reveal · D pen · C clear · L laser · V read aloud · B blackout · F fullscreen · S slide only · Z zoom · T strip · O overview · Esc exit</p>
     </aside>
   );
 }

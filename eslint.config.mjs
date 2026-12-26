@@ -29,6 +29,8 @@ const eslintConfig = [
       "crates/**",
       "vscode-extension/dist/**",
       "public/player/**",
+      // Someone else's, already built.
+      "public/voice/kokoro-*.js",
       "packages/*/dist/**",
       "**/.vscode-test/**",
     ],

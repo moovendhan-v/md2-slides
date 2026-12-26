@@ -38,6 +38,7 @@ export function BlockGroups({ slide, index, frame, clicksOn }: { slide: Slide; i
                 <div
                   // Not by its line: a line added further up would play its entrance again.
                   key={k + b.type}
+                  data-nth={i}
                   {...(opts.onChoose && {
                     "data-block": line,
                     className: HOVER,

@@ -52,7 +52,7 @@ const VIEWS: Record<View, () => React.ReactNode> = {
   profile: () => <ProfileView />,
 };
 
-const WITH_PHONE = { notes: true, share: true, phone: PhoneRemote };
+const WITH_PHONE = { notes: true, share: true, phone: PhoneRemote, natural: true };
 
 function Shell() {
   useGlobalKeys();

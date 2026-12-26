@@ -87,6 +87,7 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
             {slide.kicker && (
               <div
                 {...part("kicker")}
+                data-head=""
                 style={{
                   flexShrink: 0, pointerEvents: "auto", animation: animCss(f.anim, 0, f.stagger), fontSize: "1.25cqw", letterSpacing: ".14em", textTransform: "uppercase",
                   color: env.look.accent, background: env.look.chip, padding: ".5cqw 1.1cqw", borderRadius: "99cqw", fontWeight: 600, whiteSpace: "nowrap", ...styled?.kicker,
@@ -96,14 +97,14 @@ export const SlideView = memo(function SlideView({ slide: authored, index, total
               </div>
             )}
             {slide.title && (
-              <div {...part("title")} style={{ flexShrink: 0, pointerEvents: "auto", position: "relative", maxWidth: f.titleMax, animation: animCss(f.anim, 1, f.stagger) }}>
+              <div {...part("title")} data-head="" style={{ flexShrink: 0, pointerEvents: "auto", position: "relative", maxWidth: f.titleMax, animation: animCss(f.anim, 1, f.stagger) }}>
                 <div style={{ fontFamily: look.headFont, fontSize: f.titleSize, lineHeight: 1.05, letterSpacing: look.headLs, fontWeight: look.headW, textWrap: "balance", color: f.titleColor, ...styled?.title }}>
                   <Editable at={titleSpot(slide)} text={slide.title} look={env.look} />
                 </div>
               </div>
             )}
             {slide.body && (
-              <div {...part("body")} style={{ flexShrink: 0, pointerEvents: "auto", animation: animCss(f.anim, 2, f.stagger), fontSize: look.bodySize, color: look.muted, maxWidth: "74%", lineHeight: 1.4, textWrap: "pretty" }}>
+              <div {...part("body")} data-head="" style={{ flexShrink: 0, pointerEvents: "auto", animation: animCss(f.anim, 2, f.stagger), fontSize: look.bodySize, color: look.muted, maxWidth: "74%", lineHeight: 1.4, textWrap: "pretty" }}>
                 <Editable at={headSpot(slide, "body")} text={slide.body} look={env.look} />
               </div>
             )}

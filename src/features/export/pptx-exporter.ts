@@ -1,3 +1,4 @@
+import { notesText } from "@/domain/deck/speech";
 import type PptxGenJS from "pptxgenjs";
 import type { Exporter } from "./types";
 import { CAPTURE_SCALE, copyCanvas, eachSlide, slideCanvas, withFrame } from "./slide-capture";
@@ -132,7 +133,7 @@ export const pptxExporter: Exporter = {
       const slide = pptx.addSlide();
       if (options.editable) await editableSlide(slide, el, SLIDE_H / box.height);
       else slide.addImage({ data: (await slideCanvas(el)).toDataURL("image/png"), x: 0, y: 0, w: width, h: SLIDE_H });
-      const notes = deck.deck.slides[i]?.notes?.trim();
+      const notes = notesText(deck.deck.slides[i]?.notes ?? "");
       if (options.notes && notes) slide.addNotes(notes);
     });
     const blob = (await pptx.write({ outputType: "blob" })) as Blob;
