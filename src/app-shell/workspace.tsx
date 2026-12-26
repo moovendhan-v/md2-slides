@@ -39,6 +39,9 @@ import { readFileLink, readNewLink } from "@/domain/file-link";
 import { useComments } from "@/stores/comments";
 import { usePresent } from "@/stores/present";
 import { useUi, type View } from "@/stores/ui";
+import { useWorkspace } from "@/stores/workspace";
+import { isQuick, useVoice } from "@/stores/voice";
+import { useEarlyVoice } from "@/features/present/voice/use-speech";
 import { DeckProvider } from "./deck-context";
 import { useRepoHostRegistration } from "./use-repo-host";
 
@@ -65,6 +68,9 @@ function Shell() {
   const view = useUi((s) => s.view);
   const presenting = usePresent((s) => s.active);
   const printing = useUi((s) => s.printing);
+  const open = useWorkspace((s) => !!s.activeKey) && view === "editor";
+  const voice = useVoice((s) => s.voice);
+  useEarlyVoice(open && isQuick(voice));
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-zinc-950">
       <AppHeader />

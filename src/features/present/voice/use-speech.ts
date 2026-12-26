@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { bestVoice } from "@/domain/voice";
 import type { NaturalVoice, Voice } from "@/stores/voice";
-import { naturalOf, presenting } from "./natural";
+import { fetchQuick, hasQuick, naturalOf, presenting } from "./natural";
 
 const isNatural = (v: Voice): v is NaturalVoice => v !== "device";
 export const canSpeak = () => typeof speechSynthesis !== "undefined";
@@ -164,4 +164,24 @@ export function useAhead(texts: string[], voice: Voice, on: boolean) {
     void from.ahead(all.split("\n"), voice);
     return () => void from.ahead([], voice);
   }, [all, voice, on]);
+}
+
+/** The page itself comes first. */
+const SETTLED = 2000;
+
+/** Downloads the quick voice while someone looks at the page, so that the first Play does not wait for it. */
+export function useEarlyVoice(on: boolean) {
+  useEffect(() => {
+    const { saveData, type, effectiveType } = (navigator as { connection?: { saveData?: boolean; type?: string; effectiveType?: string } }).connection ?? {};
+    if (!on || saveData || type === "cellular" || effectiveType?.includes("2g") || !navigator.locks || typeof caches === "undefined") return;
+    let gone = false;
+    const wait = setTimeout(async () => {
+      if (!(await hasQuick().catch(() => true)) && !gone) fetchQuick();
+    }, SETTLED);
+    // One that has begun goes on: whoever pressed Play waits for it.
+    return () => {
+      gone = true;
+      clearTimeout(wait);
+    };
+  }, [on]);
 }
