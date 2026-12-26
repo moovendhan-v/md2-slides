@@ -7,6 +7,7 @@ export const QUICK_VOICES = [["eleanor", "Eleanor", "Calm"], ["otis", "Otis", "D
 export const FULL_VOICES = [["af_heart", "Heart", "American"], ["am_michael", "Michael", "American"], ["bf_emma", "Emma", "British"], ["bm_george", "George", "British"]] as const;
 export type NaturalVoice = (typeof QUICK_VOICES | typeof FULL_VOICES)[number][0];
 export type Voice = "device" | NaturalVoice;
+export const isQuick = (v: Voice) => QUICK_VOICES.some(([key]) => key === v);
 /** Where it waits until someone goes on. */
 export type Stops = "never" | "slide" | "point";
 

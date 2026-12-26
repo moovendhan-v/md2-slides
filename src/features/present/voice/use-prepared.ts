@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from "react";
 import { useDeck } from "@/app-shell/deck-context";
 import { speechOf } from "@/domain/deck/speech";
-import { useVoice, VOICE_KEY } from "@/stores/voice";
-import { useAhead } from "./use-speech";
+import { isQuick, useVoice, VOICE_KEY } from "@/stores/voice";
+import { useAhead, useEarlyVoice } from "./use-speech";
 
 /** As many as are kept, with room for other decks. */
 const MOST = 150;
@@ -24,4 +24,5 @@ export function usePrepared(on: boolean) {
     [on, used, deck.slides, options, notes],
   );
   useAhead(texts, voice, on && used);
+  useEarlyVoice(on && !used && isQuick(voice));
 }
