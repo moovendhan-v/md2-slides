@@ -6,6 +6,8 @@ visually, present with a full presenter view, and push changes as commits.
 Built with **Next.js (App Router)**, **shadcn/ui**, **Zustand**, **TanStack Query + Table**, and a
 **Rust core compiled to WebAssembly** that runs in the browser and in Cloudflare Workers / server runtimes.
 
+[**Documentation**](https://md2magic.cybertechmind.com/docs/slides)
+
 ## Quick start
 
 ```bash
