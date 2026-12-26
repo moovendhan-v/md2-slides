@@ -1,22 +1,33 @@
 # md2slides
 
-> Markdown slide decks synced to GitHub. One .md file = one deck.
+> Markdown slide decks synced to GitHub. One .md file = one deck. To make one, write the file; no account or API is needed for that.
 
 ## Docs
 
-- [Full syntax, single file](/llms-full.txt): everything below in one document — give this to your LLM.
-- [File structure](/llms-full.txt#file-structure): front-matter, --- separators, kicker, title, notes, columns
-- [Slide directives](/llms-full.txt#slide-directives): per-slide bg, color, pad, align, titleSize, zoom, clicks, src
-- [Blocks](/llms-full.txt#blocks): lists, cards, stats, flow, timeline, code, terminal, table, callout, quote, image, math, csv, counter, anim (typewriter, shimmer, stagger, gradient, float, pulse)
-- [Charts](/llms-full.txt#chart): column, bar, line, donut, pie, rings
+- [Full syntax, single file](https://md2slides.cybertechmind.com/llms-full.txt): everything below in one document — give this to your LLM.
+- [File structure](https://md2slides.cybertechmind.com/llms-full.txt#file-structure): front-matter, --- separators, kicker, title, notes, columns
+- [Slide directives](https://md2slides.cybertechmind.com/llms-full.txt#slide-directives): per-slide bg, color, pad, align, titleSize, zoom, clicks, src
+- [Blocks](https://md2slides.cybertechmind.com/llms-full.txt#blocks): lists, cards, stats, flow, timeline, code, terminal, table, callout, quote, image, math, csv, counter, anim (typewriter, shimmer, stagger, gradient, float, pulse)
+- [Charts](https://md2slides.cybertechmind.com/llms-full.txt#chart): column, bar, line, donut, pie, rings
+- [Gallery](https://md2slides.cybertechmind.com/llms-full.txt#gallery): grid, strip, circles, mosaic
+- [Architecture diagrams](https://md2slides.cybertechmind.com/llms-full.txt#architecture-diagrams): systems and cloud stacks as text, drawn with logos, boxes and arrows
+- [Diagrams](https://md2slides.cybertechmind.com/llms-full.txt#more-diagrams): pipeline, steps, stack, hub, cycle, funnel, pyramid, Mermaid (all diagram types)
+- [Media layouts](https://md2slides.cybertechmind.com/llms-full.txt#media-layouts): image-left, image-right, image-full, image-top, diagonal, circle, arch
+- [Presenting](https://md2slides.cybertechmind.com/llms-full.txt#presenting): click reveals, zoom, imports, logo
+- [Motion](https://md2slides.cybertechmind.com/llms-full.txt#motion): 21 transitions, 8 block animations, stagger
+- [Writing rules](https://md2slides.cybertechmind.com/llms-full.txt#writing-rules-for-good-decks): how to write decks that look good
 
-- [Gallery](/llms-full.txt#gallery): grid, strip, circles, mosaic
-- [Architecture diagrams](/llms-full.txt#architecture-diagrams): systems and cloud stacks as text, drawn with logos, boxes and arrows
-- [Diagrams](/llms-full.txt#more-diagrams): pipeline, steps, stack, hub, cycle, funnel, pyramid, Mermaid (all diagram types)
-- [Media layouts](/llms-full.txt#media-layouts): image-left, image-right, image-full, image-top, diagonal, circle, arch
-- [Presenting](/llms-full.txt#presenting): click reveals, zoom, imports, logo
-- [Motion](/llms-full.txt#motion): 21 transitions, 8 block animations, stagger
-- [Writing rules](/llms-full.txt#writing-rules-for-good-decks): how to write decks that look good
+## Guides
+
+- [Slides with md2slides](https://md2magic.cybertechmind.com/docs/slides.md): the app, export, import and sharing
+- [Present](https://md2magic.cybertechmind.com/docs/present.md): keys and the phone as a remote
+- [Md2Magic files](https://md2magic.cybertechmind.com/llms-full.txt): a document, its architecture diagrams and its slides in one Markdown file
+
+## Tools
+
+- [md2slides-mcp](https://www.npmjs.com/package/md2slides-mcp): `npx -y md2slides-mcp`, an MCP server that finds templates, checks decks and writes them into the user's project
+- [UTCP manual](https://md2slides.cybertechmind.com/utcp.json): the same over plain HTTP, without a key
+- Check a deck: `POST https://md2slides.cybertechmind.com/api/tools/validate` with `{"markdown": "..."}` answers with the number of slides, their titles, and problems with their line
 
 ## Features
 
