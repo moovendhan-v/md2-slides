@@ -1,0 +1,19 @@
+{
+  "name": "CI in four minutes",
+  "description": "Builds take 18 minutes and people stop waiting for them. Cut a GitHub Actions run with caching, parallel jobs and by skipping what did not change.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#2f55d4",
+    "style": "skyline",
+    "bgColor": "#f4f6fb",
+    "textColor": "#141b34",
+    "headingFont": "Rajdhani",
+    "nums": false
+  }
+}

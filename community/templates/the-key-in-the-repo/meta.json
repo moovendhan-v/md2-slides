@@ -1,0 +1,19 @@
+{
+  "name": "The key in the repo",
+  "description": "Somebody pushed a secret. What to do in the next ten minutes, why deleting the commit is not enough, and how to stop the next one.",
+  "category": "Security",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#fb3b5e",
+    "style": "stage",
+    "bgColor": "#12060a",
+    "textColor": "#fde8ec",
+    "headingFont": "Alfa Slab One",
+    "nums": false
+  }
+}

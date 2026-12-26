@@ -1,0 +1,19 @@
+{
+  "name": "Kafka from the start",
+  "description": "Topics, partitions, keys, consumer groups and lag, explained with a notebook that nobody tears pages out of. For teams that are about to use it.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#a16207",
+    "style": "ledger",
+    "bgColor": "#faf6ea",
+    "textColor": "#2a2410",
+    "headingFont": "Alegreya",
+    "nums": false
+  }
+}

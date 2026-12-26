@@ -1,0 +1,19 @@
+{
+  "name": "Local setup in one command",
+  "description": "Replace the two-page setup guide with one Compose file: database, cache, seed data, health checks and live reload for the whole team.",
+  "category": "DevOps",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#1d63ed",
+    "style": "blueprint",
+    "bgColor": "#e8f1fb",
+    "textColor": "#0c2747",
+    "headingFont": "Chakra Petch",
+    "nums": false
+  }
+}

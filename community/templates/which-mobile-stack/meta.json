@@ -1,0 +1,19 @@
+{
+  "name": "How should we build the mobile app?",
+  "description": "React Native, Flutter, native or just a better website? Compare them with your own needs, test the risky part first, and decide in two weeks.",
+  "category": "Technology",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#a78bfa",
+    "style": "terrazzo",
+    "bgColor": "#1b1530",
+    "textColor": "#f3efff",
+    "headingFont": "Poppins",
+    "nums": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Timeouts, retries and backoff",
+  "description": "One slow service takes down five others. Set timeouts that add up, retry without making it worse, and know when to stop asking.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#f0abfc",
+    "style": "aurora",
+    "bgColor": "#0d0b26",
+    "textColor": "#ecebff",
+    "headingFont": "Syne",
+    "nums": false
+  }
+}

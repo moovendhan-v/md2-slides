@@ -1224,6 +1224,27 @@
       }
     },
     {
+      "id": "community-ci-in-four-minutes",
+      "name": "CI in four minutes",
+      "description": "Builds take 18 minutes and people stop waiting for them. Cut a GitHub Actions run with caching, parallel jobs and by skipping what did not change.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ Faster feedback\n# From 18 minutes to four\nOur build, one change at a time\n\n---\n^ Why bother?\n# Nobody waits 18 minutes\n\n:::cards style=iconLeft cols=2\n- coffee | You start something else | And come back an hour later\n- stack | Changes get bigger | One run for five things\n- git-merge | Merging becomes a queue | Everybody at 4 p.m.\n- skip-forward | “It's only a small fix” | So it is merged without a check\n:::\n\n---\n^ Look first\n# Where do the minutes go?\n\n:::chart style=bar\n- Browser tests | 8\n- Install packages | 4\n- Build | 3\n- Unit tests | 2\n- Lint and types | 1\n:::\n\nExample numbers. Yours are in the list of steps of any run.\n\n---\n^ Change 1\n# Install once, not every time\n\n```yaml ci.yml {3-5}\nsteps:\n  - uses: actions/checkout@v4\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 22\n      cache: npm\n  - run: npm ci\n```\n\n---\n^ Change 2\n# Side by side, not in a row\n\n```yaml ci.yml {3-5|9}\n  browser-tests:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        part: [1, 2, 3, 4]\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci && npx playwright install --with-deps chromium\n      - run: npx playwright test --shard=${{ matrix.part }}/4\n```\n\n---\n^ Change 3\n# Stop what nobody needs any more\n\n```yaml ci.yml {3}\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n```\n\nYou push again, and the run for the old commit ends.\n\n---\n^ Change 4\n# Skip what can't break\n\n```yaml ci.yml {3}\non:\n  pull_request:\n    paths-ignore: [\"docs/**\", \"**.md\"]\n```\n\n> [!WARNING] If this check is required for merging, a skipped run stays “pending”. Then skip inside a job instead.\n\n---\n^ The result\n# What each change brought\n\n:::chart style=column\n- Before | 18\n- Cache | 15\n- In parallel | 6\n- One build for all | 4\n:::\n\n---\n^ Keep it that way\n# A budget for the build\n\n:::list style=check\n- Everything over five minutes is a bug\n- Set timeout-minutes on each job\n- Slow, rare tests run at night\n- Look at the numbers once a month\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#2f55d4",
+        "style": "skyline",
+        "bgColor": "#f4f6fb",
+        "textColor": "#141b34",
+        "headingFont": "Rajdhani",
+        "nums": false
+      }
+    },
+    {
       "id": "community-ci-pipeline",
       "name": "CI pipeline",
       "description": "A CI/CD run as connected stages. Status from the icon: check-circle passed, x-circle failed, spinner running, circle queued.",
@@ -1535,6 +1556,27 @@
         "theme": "night",
         "accent": "#22d3ee",
         "font": "grotesk",
+        "nums": false
+      }
+    },
+    {
+      "id": "community-coding-interview-plan",
+      "name": "Coding interview in six weeks",
+      "description": "A calm plan for the coding interview: eight patterns that cover most tasks, one task a day, and what to say out loud while you solve it.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ Six weeks, one task a day\n# Level up for the coding interview\nYou don't need 500 tasks. You need eight patterns\n\n---\n^ The map\n# Six levels\n\n:::timeline style=v\n- Week 1 | Arrays and hash maps: count, group, find a pair\n- Week 2 | Two pointers and the sliding window\n- Week 3 | Stacks and binary search\n- Week 4 | Trees and graphs: go deep, or go wide\n- Week 5 | Heaps, and a first look at dynamic programming\n- Week 6 | Practise out loud, with a friend and a clock\n:::\n\n---\n^ Spot the pattern\n# The task tells you what it wants\n\n| When you read | Think of |\n|---|---|\n| “a pair that adds up to” | A hash map |\n| “the longest part without” | A sliding window |\n| “the k largest” | A heap |\n| “the shortest way” | Breadth-first search |\n| “how many ways” | Dynamic programming |\n\n---\n^ The longest part without a repeated letter\n# A frame that slides\n\n```python longest.py {4-5|6-7}\ndef longest_unique(text):\n    seen, start, best = {}, 0, 0\n    for i, c in enumerate(text):\n        if c in seen and seen[c] >= start:\n            start = seen[c] + 1\n        seen[c] = i\n        best = max(best, i - start + 1)\n    return best\n```\n\n---\n^ In the room\n# 45 minutes, well spent\n\n:::chart style=bar\n- Ask | 5\n- Example | 5\n- Your plan | 5\n- Code | 20\n- Odd input | 7\n- Questions | 3\n:::\n\n---\n^ Say it out loud\n# They can't see what you think\n\n:::cards style=quote cols=2\n- question | “Can the list be empty?” | You look for the edges\n- clock | “The slow way is n². Let me start there” | You have something that works\n- magnifying-glass | “A map. I look things up a lot” | You choose for a reason\n- hand | “I'm stuck. May I think for a minute?” | That is allowed\n:::\n\n---\n^ One task a day\n# How to practise so that it stays\n\n:::list style=check\n- 30 minutes alone. Then read the answer without a bad feeling\n- Close it, and write it again from memory\n- Note the pattern in one sentence\n- Do it once more after three days\n:::\n\n---\n<!-- layout: center -->\n^ Before you go in\n# They want you to pass\nThey need a colleague. You are there to find out if it fits\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#7c3aed",
+        "style": "pixels",
+        "bgColor": "#f3efff",
+        "textColor": "#241746",
+        "headingFont": "Handjet",
         "nums": false
       }
     },
@@ -2129,6 +2171,27 @@
         "bgColor": "#eaf7ff",
         "textColor": "#0b2a40",
         "headingFont": "Quicksand"
+      }
+    },
+    {
+      "id": "community-docker-compose-local-setup",
+      "name": "Local setup in one command",
+      "description": "Replace the two-page setup guide with one Compose file: database, cache, seed data, health checks and live reload for the whole team.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ Developer setup\n# From clone to running in one command\nNo more “ask Sam, it works on Sam's laptop”\n\n---\n^ Before\n# What a new colleague does today\n\n:::timeline style=v\n- 9:00 | Install Postgres. The wrong version, it turns out\n- 10:30 | Install Redis, and find out it was optional\n- 13:00 | Copy a .env file from a chat message\n- 15:00 | Ask for test data. “I'll send you a dump”\n- Tomorrow | First commit?\n:::\n\n---\n^ After\n# One file describes it all\n\n```yaml compose.yaml {2-3|5-7|8-9}\nservices:\n  app:\n    build: .\n    ports: [\"3000:3000\"]\n    environment:\n      DATABASE_URL: postgres://dev:dev@db:5432/shop\n    depends_on:\n      db: { condition: service_healthy }\n  db:\n    image: postgres:17\n```\n\n---\n^ The part most people forget\n# “Started” is not “ready”\n\n```yaml compose.yaml {4-7}\n  db:\n    image: postgres:17\n    environment: { POSTGRES_USER: dev, POSTGRES_PASSWORD: dev, POSTGRES_DB: shop }\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U dev -d shop\"]\n      interval: 2s\n      retries: 20\n```\n\nThe app starts when the database answers, not when its box is open.\n\n---\n^ Not an empty shop\n# Data in it from the first start\n\n```yaml compose.yaml {4-5}\n  db:\n    image: postgres:17\n    volumes:\n      - data:/var/lib/postgresql/data\n      - ./seed:/docker-entrypoint-initdb.d\nvolumes: { data: {} }\n```\n\n> [!TIP] The files in the seed folder run once, when the volume is still empty.\n\n---\n^ Save, and see it\n# Keep the fast feedback\n\n```yaml compose.yaml {3-8}\n  app:\n    build: .\n    develop:\n      watch:\n        - { action: sync, path: ./src, target: /app/src }\n        - { action: rebuild, path: package.json }\n```\n\n:::terminal zsh\n$ docker compose up --watch\n:::\n\n---\n^ For the README\n# Four commands are enough\n\n| I want to | Type |\n|---|---|\n| Start everything | docker compose up --watch |\n| Look into the database | docker compose exec db psql -U dev shop |\n| Read one log | docker compose logs -f app |\n| Delete my data, start from zero | docker compose down -v |\n\n---\n^ Done when\n# The test: somebody new, a clean laptop\n\n:::list style=check\n- Only Docker and Git are installed by hand\n- No password for a real system is needed\n- The page opens with data in it\n- It works again after a restart\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#1d63ed",
+        "style": "blueprint",
+        "bgColor": "#e8f1fb",
+        "textColor": "#0c2747",
+        "headingFont": "Chakra Petch",
+        "nums": false
       }
     },
     {
@@ -3411,6 +3474,27 @@
       }
     },
     {
+      "id": "community-kafka-from-the-start",
+      "name": "Kafka from the start",
+      "description": "Topics, partitions, keys, consumer groups and lag, explained with a notebook that nobody tears pages out of. For teams that are about to use it.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ Kafka from the start\n# A notebook that nobody tears pages out of\nYou write at the end. Everybody reads at their own speed\n\n---\n^ Not a queue\n# What happens to a message after it is read?\n\n:::cards style=iconLeft cols=2\n- tray | In a queue | It is handed to one reader, and then it is gone\n- notebook | In Kafka | It stays until its time is over. Others can read it too\n:::\n\n---\n^ The words\n# Five words, and you can follow any talk\n\n| Word | In the notebook |\n|---|---|\n| Topic | One notebook, such as “orders” |\n| Partition | One of its volumes. Each has its own order |\n| Offset | The line number in that volume |\n| Producer | Who writes |\n| Consumer group | A team that shares the reading |\n\n---\n^ The one decision that matters\n# The key decides the order\n\n```ts producer.ts {4}\nawait producer.send({\n  topic: \"orders\",\n  messages: [\n    { key: order.customerId, value: JSON.stringify(order) },\n  ],\n});\n```\n\nThe same key lands in the same partition, and only there is the order kept.\n\n---\n^ Three partitions: a fourth reader would only wait\n# One partition, one reader per group\n\n```mermaid\nflowchart LR\n  P0[Partition 0] --> A[Mail 1]\n  P1[Partition 1] --> A\n  P2[Partition 2] --> B[Mail 2]\n  P0 --> C[Reports]\n  P1 --> C\n  P2 --> C\n```\n\n---\n^ It will come twice\n# Write readers that don't mind\n\n```ts consumer.ts {2-3}\nasync function onPaid(event) {\n  const fresh = await db.markSeen(event.id);\n  if (!fresh) return;\n  await sendReceipt(event);\n}\n```\n\nThe usual setting delivers at least once. After a crash, the last few messages come again.\n\n---\n^ What to watch\n# Lag: how far behind is the reader?\n\n:::chart style=line\n- 12:00 | 40\n- 12:10 | 55\n- 12:20 | 900\n- 12:30 | 2400\n- 12:40 | 700\n- 12:50 | 60\n:::\n\nA bump is fine. A line that only goes up means that the reader will never catch up.\n\n---\n^ Be honest\n# Do we need it?\n\n:::cards style=outline cols=2\n- check | Yes | Several teams read the same events, or you want to read them again later\n- x | Not yet | One app sends mails in the background. A table with jobs does that\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#a16207",
+        "style": "ledger",
+        "bgColor": "#faf6ea",
+        "textColor": "#2a2410",
+        "headingFont": "Alegreya",
+        "nums": false
+      }
+    },
+    {
       "id": "community-keyboard-shortcuts",
       "name": "Keyboard shortcuts",
       "description": "Shortcuts as key caps. Keys in the first cell (separate with +), action in the second.",
@@ -4652,6 +4736,27 @@
       }
     },
     {
+      "id": "community-paid-twice",
+      "name": "Paid twice",
+      "description": "A customer clicks once and pays twice. Follow the request, find the gap, and close it with an idempotency key and one unique index.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ A true classic\n# One click, two payments\nHow to make a request that may safely come twice\n\n---\n^ What happened\n# The answer got lost, not the request\n\n```mermaid\nsequenceDiagram\n  participant A as App\n  participant S as Shop\n  A->>S: Pay 49.00\n  Note over S: Paid, saved\n  S--xA: OK (lost in a tunnel)\n  A->>S: Pay 49.00\n  Note over S: Paid again\n```\n\n---\n^ Why we can't just stop trying\n# Three things can go wrong, and they look the same\n\n:::cards style=numbered cols=3\n- paper-plane-tilt | It never arrived | Trying again is right\n- gear | It failed on the way | Trying again is maybe right\n- check-circle | It worked, but the answer is lost | Trying again costs money\n:::\n\n---\n^ The idea\n# Give the click a name\n\n```js checkout.js {2|6}\n// made once, when the page opens\nconst key = crypto.randomUUID();\n\nconst pay = () => fetch(\"/api/payments\", {\n  method: \"POST\",\n  headers: { \"Idempotency-Key\": key },\n  body: JSON.stringify(cart),\n});\n```\n\nHowever often it is sent, it stays the same click.\n\n---\n^ On the server\n# Let the database say no\n\n```sql payments.sql {3|6}\nCREATE TABLE payment_requests (\n  customer_id bigint NOT NULL,\n  key         uuid   NOT NULL,\n  status      text   NOT NULL DEFAULT 'started',\n  answer      jsonb,\n  PRIMARY KEY (customer_id, key)\n);\n```\n\n---\n^ Then\n# Insert first, ask later\n\n```sql pay.sql {3}\nINSERT INTO payment_requests (customer_id, key)\nVALUES ($1, $2)\nON CONFLICT DO NOTHING;\n```\n\n> [!TIP] Zero rows inserted? Then we know this click. Don't look first and insert later: two requests can look at the same moment.\n\n---\n^ Second time\n# What do we answer?\n\n| We find | We answer |\n|---|---|\n| Finished | The same answer as the first time |\n| Still running | 409, try again in a second |\n| The same key, another amount | 422, something is wrong in the app |\n\n---\n^ Pass it on\n# The key has to travel to the bank\n\n:::flow style=pipeline\n- device-mobile | App | Makes the key\n- storefront | Shop | Saves the key\n- credit-card | Payment provider | Gets a key too\n:::\n\nMost payment providers accept one. Without it, a crash between “paid” and “saved” still charges twice.\n\n---\n^ Try it\n# Four tests that find the gap\n\n:::list style=check\n- Send it twice, one after the other\n- Send it ten times at once\n- Stop the server right after the payment\n- Send the same key with another amount\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#0f9d58",
+        "style": "ticket",
+        "bgColor": "#eafbf3",
+        "textColor": "#07301f",
+        "headingFont": "Bebas Neue",
+        "nums": false
+      }
+    },
+    {
       "id": "community-pair-programming-guide",
       "name": "Pair programming, a friendly guide",
       "description": "Two people, one task: the two roles, four ways to do it, what to say, and when it is better to work alone.",
@@ -5094,6 +5199,27 @@
       }
     },
     {
+      "id": "community-python-async-or-threads",
+      "name": "Async, threads or processes?",
+      "description": "Python can wait for many things or calculate many things, but not in the same way. Choose the right tool, with one short example for each.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ Python\n# It is slow. Async, threads or processes?\nFirst find out: does it wait, or does it work?\n\n---\n^ The question\n# Waiting or working?\n\n:::cards style=iconLeft cols=2\n- hourglass | It waits | For a website, a database, a file. The processor has nothing to do\n- cpu | It works | It resizes pictures or counts words. The processor is at 100%\n:::\n\n---\n^ The answer\n# Three tools\n\n| Your program | Use | Why |\n|---|---|---|\n| Waits for thousands of things | asyncio | One thread, no cost per wait |\n| Waits, with a library that can't do async | Threads | Works with old code |\n| Works hard | Processes | Each has its own Python, so all cores help |\n\n---\n^ Waiting\n# Ask 200 addresses, 20 at a time\n\n```python fetch.py {4|7|9}\nimport asyncio, httpx\n\nasync def main(urls):\n    gate = asyncio.Semaphore(20)\n    async with httpx.AsyncClient(timeout=10) as client:\n        async def get(url):\n            async with gate:\n                return await client.get(url)\n        return await asyncio.gather(*map(get, urls))\n```\n\n---\n^ Working. To wait instead, use ThreadPoolExecutor\n# Shrink pictures on all cores\n\n```python shrink.py {8-9}\nfrom concurrent.futures import ProcessPoolExecutor\nfrom pathlib import Path\n\ndef shrink(path):\n    ...  # open, resize, save\n\nif __name__ == \"__main__\":\n    with ProcessPoolExecutor() as pool:\n        list(pool.map(shrink, Path(\"in\").glob(\"*.jpg\")))\n```\n\n---\n^ Why don't threads help with work?\n# One key for the whole kitchen\n\nPython has one lock, the GIL. Only the thread that holds it can run Python code. While a thread waits, it gives the key away.\n\n> [!NOTE] Newer versions of Python also come in a build without this lock. Check first that your libraries support it.\n\n---\n^ The most common mistake\n# One slow line stops everyone\n\n```python stop.py {2|5}\nasync def report():\n    time.sleep(5)          # nobody else moves\n\nasync def report():\n    await asyncio.sleep(5) # the others go on\n```\n\nInside async code, everything slow needs an await. If it can't, use asyncio.to_thread.\n\n---\n^ In short\n# Measure, then choose\n\n:::flow style=steps\n- magnifying-glass | Measure | py-spy or cProfile\n- list-checks | Do less | One query instead of a hundred\n- hourglass | It waits? | asyncio or threads\n- cpu | It works? | Processes\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "dark",
+        "accent": "#ffd43b",
+        "style": "stripes",
+        "bgColor": "#0f1e2e",
+        "textColor": "#eaf3fb",
+        "headingFont": "Cabin",
+        "nums": false
+      }
+    },
+    {
       "id": "community-quiz-question",
       "name": "Quiz question",
       "description": "A multiple-choice question with lettered answers. Use circle as the icon, and check-circle on the right answer to reveal it. Best with 4 answers.",
@@ -5340,6 +5466,27 @@
           "code"
         ],
         "description": "A Swiss poster: one huge red circle, a strict grid and thin lines. With rows it becomes a numbered list, with code a quiet listing."
+      }
+    },
+    {
+      "id": "community-redis-more-than-a-cache",
+      "name": "Redis is more than a cache",
+      "description": "Counters, leaderboards, locks, sessions and streams: which Redis type solves which everyday problem, and three habits that keep it fast.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ You already run it\n# Redis can do more than remember\nFive small problems, and what to type\n\n---\n^ Pick by problem\n# What are you trying to do?\n\n| Problem | Type | Commands |\n|---|---|---|\n| Count views | String | INCR |\n| Top ten players | Sorted set | ZADD, ZRANGE |\n| Who is online? | Set | SADD, SCARD |\n| A shopping cart | Hash | HSET, HGETALL |\n| Work for later | Stream | XADD, XREADGROUP |\n\n---\n^ Leaderboard\n# The top ten, without sorting anything\n\n:::terminal redis-cli\n> ZADD scores 420 ana 380 ben 510 cleo\n(integer) 3\n> ZINCRBY scores 100 ben\n\"480\"\n> ZRANGE scores 0 1 REV WITHSCORES\n1) \"cleo\"\n2) \"510\"\n3) \"ben\"\n4) \"480\"\n:::\n\n---\n^ Count without a race\n# Read, add, write is one step too many\n\n```js views.js {2|6}\n// two visitors at once: one is lost\nawait redis.set(\"views\", Number(await redis.get(\"views\")) + 1);\n\n// Redis does one thing at a time\n// so this is always right\nawait redis.incr(\"views\");\n```\n\n---\n^ It saves work. It does not guard money\n# One job at a time\n\n```js lock.js {1-2|4-7}\nconst mine = crypto.randomUUID();\nconst got = await redis.set(\"lock:report\", mine, { NX: true, PX: 60_000 });\n\nif (got) {\n  await makeReport();\n  await releaseIfMine(\"lock:report\", mine);\n}\n// longer than a minute? Then a second one starts\n```\n\n---\n^ Habits\n# Three things that make it slow\n\n:::cards style=numbered cols=3\n- magnifying-glass | KEYS * | It looks at everything, and all others wait. Use SCAN\n- package | One huge value | Reading 5 MB for one field. Split it\n- infinity | No expiry date | Memory only grows. Decide for each key\n:::\n\n---\n^ What if it restarts?\n# Know what you would lose\n\n:::flow style=steps\n- lightning | Cache | Nothing. It fills up again\n- sign-in | Sessions | Everybody signs in again\n- shopping-cart | Carts | Angry customers. Save them elsewhere too\n- receipt | Orders | Never only here\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "dark",
+        "accent": "#ff5c4d",
+        "style": "halftone",
+        "bgColor": "#2a0a0a",
+        "textColor": "#ffeceb",
+        "headingFont": "Rubik Mono One",
+        "nums": false
       }
     },
     {
@@ -5818,6 +5965,27 @@
         "mode": "light",
         "accent": "#7c3aed",
         "headingFont": "Sora",
+        "nums": false
+      }
+    },
+    {
+      "id": "community-server-or-client-component",
+      "name": "Server or client component?",
+      "description": "Where does this component run? A clear rule for the Next.js App Router, the border between both sides, and the three errors everybody meets first.",
+      "cat": "Frontend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ Next.js App Router\n# Where does this component run?\nOne rule, one border and three errors you will meet\n\n---\n^ The rule\n# It runs on the server, unless it must not\n\n:::cards style=iconLeft cols=2\n- hard-drives | Server component | Reads data, keeps secrets, sends finished HTML. Its code stays home\n- cursor-click | Client component | Reacts to clicks and typing, keeps state, uses the browser\n:::\n\n---\n^ Ask the component\n# Does it need one of these?\n\n| It uses | So it is |\n|---|---|\n| useState, useEffect | Client |\n| onClick, onChange | Client |\n| window, localStorage | Client |\n| A database, a secret key | Server |\n| Only props and text | Server |\n\n---\n^ Small islands\n# Move the border down, not up\n\n```tsx app/product/page.tsx {2-3|5-6}\nexport default async function Page({ params }) {\n  const { id } = await params;\n  const product = await db.product.find(id);\n  return <article>\n    <h1>{product.name}</h1>\n    <LikeButton id={product.id} />\n  </article>;\n}\n```\n\nOnly the button is sent as JavaScript.\n\n---\n^ The trick\n# A client component can hold a server one\n\n```tsx page.tsx {2-4}\n// Tabs is a client component, Reviews reads the database\n<Tabs>\n  <Reviews productId={id} />\n</Tabs>\n```\n\n> [!TIP] Hand it over as children. An import inside Tabs would pull Reviews into the browser.\n\n---\n^ You will see these\n# Three errors, translated\n\n:::cards style=numbered cols=3\n- warning | “useState only works in a Client Component” | Write “use client” in the first line of that file\n- package | “Functions cannot be passed directly…” | Props must survive the trip. Send data, or a server action\n- arrows-left-right | “Hydration failed” | Server and browser drew different things. Often a date or a random number\n:::\n\n---\n^ Keep it honest\n# A line that guards your secrets\n\n```ts lib/billing.ts {1}\nimport \"server-only\";\n\nexport const getInvoices = (user: string) =>\n  billing.list(user, process.env.BILLING_KEY);\n```\n\nIf a client component imports this file, the build fails. That is much better than finding the key in the browser.\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "dark",
+        "accent": "#38bdf8",
+        "style": "band",
+        "bgColor": "#0a0a0a",
+        "textColor": "#fafafa",
+        "headingFont": "Sen",
         "nums": false
       }
     },
@@ -6913,6 +7081,27 @@
       }
     },
     {
+      "id": "community-the-key-in-the-repo",
+      "name": "The key in the repo",
+      "description": "Somebody pushed a secret. What to do in the next ten minutes, why deleting the commit is not enough, and how to stop the next one.",
+      "cat": "Security",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ It happens to good people\n# There is a key in the repo\nAnd it has been public for four minutes\n\n---\n^ Right now\n# In this order\n\n:::flow style=steps\n- key | Replace it | Make a new key, end the old one\n- magnifying-glass | Look | Was the old one used?\n- megaphone | Tell | Team and security, right away\n- broom | Clean up | The code, then the history\n:::\n\n---\n^ The common mistake\n# “I deleted it and pushed again”\n\n:::terminal zsh\n$ git log -S \"sk_live_\" --oneline\n8c1f0aa remove key\n4be20d7 add checkout\n$ git show 4be20d7:config.js\nexport const key = \"sk_live_…\";\n:::\n\n> [!DANGER] It is still in the history, in every fork, and with every bot that was watching. Only a new key helps.\n\n---\n^ Look closely\n# Was it used?\n\n| Where | What to look for |\n|---|---|\n| The provider's log | Requests from places you don't know |\n| The bill | A sudden jump |\n| Accounts | New users, new keys, new servers |\n| Your data | Large exports |\n\n---\n^ Where they belong\n# Not in the code, not in the chat\n\n:::cards style=numbered cols=3\n- laptop | On your computer | A .env file that Git ignores. Test keys only\n- git-branch | In the build | Secrets of the repository, or short-lived tokens\n- cloud | On the server | A secret manager, or the platform's settings\n:::\n\n---\n^ Stop the next one\n# Check before it leaves\n\n```yaml .pre-commit-config.yaml {2-4}\nrepos:\n  - repo: https://github.com/gitleaks/gitleaks\n    rev: v8.24.2\n    hooks:\n      - id: gitleaks\n```\n\nAlso switch on push protection in the settings of the repository. It stops known kinds of keys at the door.\n\n---\n^ Make it matter less\n# A small key opens a small door\n\n:::list style=check\n- One key for each app, not one for all\n- Only the rights it needs. Reading is often enough\n- It ends by itself after 90 days\n- We have practised changing it\n:::\n\n---\n<!-- layout: center -->\n^ And please\n# Say it at once\nNobody is blamed for a leaked key. Only silence makes it expensive\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "dark",
+        "accent": "#fb3b5e",
+        "style": "stage",
+        "bgColor": "#12060a",
+        "textColor": "#fde8ec",
+        "headingFont": "Alfa Slab One",
+        "nums": false
+      }
+    },
+    {
       "id": "community-the-n-plus-one-problem",
       "name": "The N+1 problem",
       "description": "A page with 101 queries, how to see it, and how to get down to two. With an example in SQL and one with an ORM.",
@@ -7003,6 +7192,27 @@
         "mode": "light",
         "accent": "#4f46e5",
         "headingFont": "Lexend",
+        "nums": false
+      }
+    },
+    {
+      "id": "community-timeouts-and-retries",
+      "name": "Timeouts, retries and backoff",
+      "description": "One slow service takes down five others. Set timeouts that add up, retry without making it worse, and know when to stop asking.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ When others are slow\n# Stop waiting. Ask again, but nicely\nTimeouts, retries, backoff and the switch that turns it off\n\n---\n^ How one slow service stops all\n# Everyone is on hold\n\n:::flow style=pipeline\n- clock | Reviews are slow | 30 s instead of 30 ms\n- hourglass | Product page waits | Out of connections\n- shopping-cart | The shop waits | For the product page\n- fire | Nothing works | Because of the stars\n:::\n\n---\n^ Rule 1\n# No call without an end\n\n```js reviews.js {2}\nconst answer = await fetch(url, {\n  signal: AbortSignal.timeout(800),\n});\n```\n\n> [!WARNING] The default is often “for ever”, or some minutes. Look it up for your database, your cache and your HTTP client.\n\n---\n^ Rule 2\n# Inside is shorter than outside\n\n:::flow style=stack\n- browser | The browser waits | 10 s\n- globe | The gateway waits | 8 s\n- storefront | The shop waits | 5 s\n- star | Each call for reviews | 0.8 s, two tries\n:::\n\nOtherwise you still work on an answer that nobody is waiting for.\n\n---\n^ Rule 3: a random pause, or they all come back at once\n# Ask again, later and not all together\n\n```js retry.js {5|6-7}\nexport async function retry(job, tries = 3) {\n  for (let i = 1; ; i++) {\n    try { return await job(); }\n    catch (error) {\n      if (i === tries || !canRetry(error)) throw error;\n      const longest = Math.min(5000, 100 * 2 ** i);\n      await sleep(Math.random() * longest);\n    }\n  }\n}\n```\n\n---\n^ Not everything\n# May I try this again?\n\n| What came back | Again? |\n|---|---|\n| No connection, 503 | Yes |\n| 429 | Yes, after the time in Retry-After |\n| 400, 401, 404 | No, it will not get better |\n| A timeout while paying | Only with an idempotency key |\n\n---\n^ Careful\n# Three layers that each try three times\n\n:::stats style=big\n- 27 | requests for one click | 3 × 3 × 3\n:::\n\nRetry in one place, close to the call that failed.\n\n---\n^ Rule 4: meanwhile, show the page without stars\n# If it is down, leave it alone\n\n```mermaid\nstateDiagram-v2\n  [*] --> Closed\n  Closed --> Open: half of the calls fail\n  Open --> HalfOpen: after 30 seconds\n  HalfOpen --> Closed: a test call works\n  HalfOpen --> Open: it fails\n```\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "dark",
+        "accent": "#f0abfc",
+        "style": "aurora",
+        "bgColor": "#0d0b26",
+        "textColor": "#ecebff",
+        "headingFont": "Syne",
         "nums": false
       }
     },
@@ -7507,6 +7717,27 @@
       }
     },
     {
+      "id": "community-which-mobile-stack",
+      "name": "How should we build the mobile app?",
+      "description": "React Native, Flutter, native or just a better website? Compare them with your own needs, test the risky part first, and decide in two weeks.",
+      "cat": "Technology",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ A decision in two weeks\n# How should we build the mobile app?\nFour ways, and none of them is wrong\n\n---\n^ First question\n# Does it have to be an app?\n\n:::cards style=iconLeft cols=2\n- globe | A website is enough | People come once a month, from a link\n- device-mobile | You need an app | It works offline, uses the camera a lot, or is opened every day\n:::\n\nA website can also be put on the home screen and send notifications. On iPhones only after it was added there.\n\n---\n^ The four ways\n# What you get, and what it costs\n\n| | Code for both | Feels at home | Who can build it |\n|---|---|---|---|\n| Website | All | Nearly | Web developers |\n| React Native | Most | Yes | React developers |\n| Flutter | Most | Its own look | Dart is learned quickly |\n| Swift and Kotlin | Little | Yes, fully | Two specialists |\n\n---\n^ Weigh it\n# What matters to us?\n\n:::chart style=bar\n- We know it | 30\n- One code base | 25\n- Works offline | 20\n- Fast screens | 15\n- Size of the app | 10\n:::\n\nShare out 100 points **before** you talk about names.\n\n---\n^ Two weeks\n# Build the hardest screen, not the login\n\n:::timeline style=v\n- Day 1 | Choose the riskiest part, such as scanning offline\n- Day 2–4 | Build it in the first way, on a real, old phone\n- Day 5–8 | Build it in the second way, with the same people\n- Day 9 | Compare speed, size and how it felt\n- Day 10 | Decide, and write down why\n:::\n\n---\n^ Often forgotten\n# The app is only half of it\n\n:::cards style=iconLeft cols=2\n- storefront | Two shops | Reviews, pictures, rules, waiting\n- clock-counter-clockwise | Old versions | Some people never update. The API must know them\n- key | Signing keys | Who has them when Kim is on holiday?\n- bug | Crash reports | From the first day\n:::\n\n---\n^ Our choice\n# We take … because …\n\n:::list style=dot\n- What we gain\n- What we give up, and know it\n- When we would look again\n- Who decides if we disagree\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "dark",
+        "accent": "#a78bfa",
+        "style": "terrazzo",
+        "bgColor": "#1b1530",
+        "textColor": "#f3efff",
+        "headingFont": "Poppins",
+        "nums": false
+      }
+    },
+    {
       "id": "community-whiteboard-page",
       "name": "Whiteboard page",
       "description": "A real whiteboard with markers in the tray. Rows become hand-drawn boxes in four marker colours. The icon arrow-right joins a box to the next one. For thinking out loud.",
@@ -7539,6 +7770,27 @@
           "code"
         ],
         "description": "A real whiteboard with markers in the tray. Rows become hand-drawn boxes in four marker colours. The icon arrow-right joins a box to the next one. For thinking out loud."
+      }
+    },
+    {
+      "id": "community-who-holds-the-lock",
+      "name": "Who is holding the lock?",
+      "description": "The app hangs, the database is not busy. Find the blocking query in Postgres, end it safely, understand deadlocks and stop it from happening again.",
+      "cat": "Database",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "md": "^ Postgres, 14:05 on a Tuesday\n# Who is holding the lock?\nNothing moves, and the processor is bored\n\n---\n^ The scene\n# One forgot to finish, all others wait\n\n```mermaid\nflowchart LR\n  A[Ana: BEGIN, UPDATE, lunch] --> L((Row 42))\n  B[Checkout 1 waits] --> L\n  C[Checkout 2 waits] --> L\n  D[Checkout 3 waits] --> L\n```\n\n---\n^ Step 1\n# Ask who waits for whom\n\n```sql blocked.sql {4}\nSELECT waiting.pid, waiting.query, blocker.pid AS blocked_by,\n       blocker.state, now() - blocker.xact_start AS open_for\nFROM pg_stat_activity waiting\nJOIN pg_stat_activity blocker\n  ON blocker.pid = ANY (pg_blocking_pids(waiting.pid));\n```\n\n> [!NOTE] If the state is “idle in transaction”, somebody opened a transaction and walked away.\n\n---\n^ Step 2\n# Ask politely first\n\n| Command | What it does |\n|---|---|\n| pg_cancel_backend(pid) | Stops the query. The connection stays |\n| pg_terminate_backend(pid) | Ends the connection, and undoes its open work |\n\nLook at what it is doing before you end it. Undoing a long change can take a while too.\n\n---\n^ Postgres notices, and ends one of the two\n# A deadlock: each holds what the other needs\n\n```mermaid\nflowchart LR\n  T1[Transfer 1] -->|has| A((Account A))\n  T1 -.->|wants| B((Account B))\n  T2[Transfer 2] -->|has| B\n  T2 -.->|wants| A\n```\n\n\n---\n^ The cure\n# Always lock in the same order\n\n```sql transfer.sql {3-5}\nBEGIN;\n-- the lowest id first, in every transfer\nSELECT id FROM accounts\nWHERE id IN (7, 42)\nORDER BY id FOR UPDATE;\n\nUPDATE accounts SET balance = balance - 50 WHERE id = 42;\nUPDATE accounts SET balance = balance + 50 WHERE id = 7;\nCOMMIT;\n```\n\n---\n^ So that it can't last\n# Three limits, set today\n\n```sql limits.sql\nALTER ROLE app SET lock_timeout = '3s';\nALTER ROLE app SET statement_timeout = '30s';\nALTER ROLE app SET idle_in_transaction_session_timeout = '60s';\n```\n\nAn error after three seconds can be tried again. A page that hangs is closed.\n\n---\n^ Afterwards\n# Rules for short transactions\n\n:::list style=check\n- No call to another service between BEGIN and COMMIT\n- Change big tables in small portions\n- Set a short lock_timeout before every migration\n- An alert for transactions older than a minute\n:::\n",
+      "stars": 0,
+      "community": true,
+      "look": {
+        "theme": "zinc",
+        "mode": "light",
+        "accent": "#336791",
+        "style": "tape",
+        "bgColor": "#eef2f6",
+        "textColor": "#17202b",
+        "headingFont": "Barlow Condensed",
+        "nums": false
       }
     },
     {
@@ -7663,7 +7915,7 @@
         "Database",
         "Comparison"
       ],
-      "templates": 288,
+      "templates": 300,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",
