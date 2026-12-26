@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ANCHORS, archDiagram, GRID, jointAt, parseArch } from "@/domain/arch";
+import { ANCHORS, archDiagram, bendRoute, GRID, jointAt, parseArch } from "@/domain/arch";
 import * as edit from "@/domain/arch/edit";
 import { drawioFile } from "@/domain/arch/drawio";
+import { archTokens } from "@/domain/arch/highlight";
 import { EXAMPLES } from "@/features/playground/examples";
 
 const parse = (code: string) => parseArch(code.split("\n"));
@@ -193,6 +194,48 @@ describe("editing a diagram in its picture", () => {
         expect(points[0], `${from} to ${to}`).toEqual([p.px, p.py]);
         expect(points.at(-1), `${from} to ${to}`).toEqual([q.px, q.py]);
       }
+  });
+
+  it("keeps a line where it was dragged", () => {
+    const code = "Web -> API: calls\nCloud {\n  API\n  DB\n  Cache\n}\nAPI -> DB\nAPI --> Cache\nWeb -> Cloud\nWeb -> Cache";
+    const base = archDiagram(code.split("\n"));
+    const spots = (d: typeof base) => d.nodes.map((n) => [n.node.name, n.cx - d.nodes[0].cx, n.cy - d.nodes[0].cy]);
+    let moved = 0;
+    for (const r of base.routes)
+      for (let piece = 0; piece + 1 < r.points.length; piece++)
+        for (const by of [-48, -24, 24, 48]) {
+          const next = bendRoute(base, r, {}, piece, { x: by, y: by });
+          if (!next) continue;
+          moved++;
+          const text = edit.setWay(code, r.edge, next.way)!;
+          const arch = parse(text);
+          expect(arch.problems).toEqual([]);
+          const e = arch.edges.findIndex((x) => x.fromAt);
+          const d = archDiagram(text.split("\n"));
+          expect(spots(d)).toEqual(spots(base));
+          // What was shown while dragging is what it becomes, wherever the picture now starts.
+          const off = [d.nodes[0].cx - base.nodes[0].cx, d.nodes[0].cy - base.nodes[0].cy];
+          expect(d.routes.find((x) => x.edge === e)!.points, text).toEqual(next.points.map((p) => [p.x + off[0], p.y + off[1]]));
+          expect(edit.setWay(text, e, null)).not.toContain("@");
+        }
+    expect(moved).toBeGreaterThan(30);
+  });
+
+  it("writes the way of a line after the place it leaves from", () => {
+    const one = edit.setWay("A -> B: x", 0, { fromAt: "right", toAt: "left", path: [5, -12] })!;
+    expect(one).toBe("A @right+5-12 -> B @left: x");
+    expect(parse(one).edges[0]).toMatchObject({ fromAt: "right", toAt: "left", path: [5, -12], label: "x" });
+    expect(parse(one).root.children.map((c) => c.name)).toEqual(["A", "B"]);
+    expect(parse("A @right+5 -> B").edges[0].path).toBeUndefined();
+    expect(parse("B @left <- A @right+5").edges[0]).toMatchObject({ fromAt: "right", path: [5] });
+    expect(edit.setEdge(one, 0, { kind: "main" })).toBe("A @right+5-12 => B @left: x");
+    expect(edit.rename(one, "n1", "Web")).toBe("Web @right+5-12 -> B @left: x");
+    expect(edit.reverseEdge(one, 0)).toBe("B @left -> A @right: x");
+    expect(edit.reattach(one, 0, "to", "n2", "top")).toBe("A @right -> B @top: x");
+    expect(edit.reattach(one, 0, "to", "n2", "left-top", [5, -12])).toBe("A @right+5-12 -> B @left-top: x");
+    expect(edit.isMoved(one)).toBe(true);
+    expect(edit.tidy(one)).toBe("A @right -> B @left: x");
+    expect(archTokens(one).map(([t]) => t).join("")).toBe(one);
   });
 
   it("goes along to draw.io", () => {
