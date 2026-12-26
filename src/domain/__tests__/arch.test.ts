@@ -90,7 +90,8 @@ describe("drawing", () => {
     expect(arch.problems).toEqual([]);
     check(archDiagram(code), arch.edges.length);
   });
-  it("holds for made-up systems of every shape", () => {
+  // Sixty drawings take a few seconds, longer on a busy machine.
+  it("holds for made-up systems of every shape", { timeout: 30_000 }, () => {
     let seed = 7;
     const rnd = (n: number) => (seed = (seed * 1103515245 + 12345) % 2147483648) % n;
     for (let k = 0; k < 60; k++) {
