@@ -1,6 +1,7 @@
 {
   "name": "md2-slides",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
@@ -16,7 +17,7 @@
     "wasm:build": "./scripts/build-wasm.sh",
     "vscode:build": "node vscode-extension/scripts/build.mjs",
     "vscode:dev-build": "node vscode-extension/scripts/build.mjs --dev",
-    "vscode:package": "cd vscode-extension && vsce package --no-dependencies --skip-license",
+    "vscode:package": "cd vscode-extension && vsce package --no-dependencies",
     "vscode:test": "npm run vscode:build && node vscode-extension/test/run.mjs",
     "postinstall": "node scripts/patch-webllm.mjs",
     "player:build": "node scripts/build-player.mjs",

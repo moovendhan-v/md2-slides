@@ -228,3 +228,8 @@ make it durable, save `store.snapshot()` bytes to Cloudflare KV or R2 in `src/se
 - The GitHub token never reaches the browser: it lives in an encrypted, http-only, SameSite=Lax cookie and every GitHub call goes through `/api/github/*`. OAuth uses a one-time `state` cookie against CSRF.
 - The AI key stays on the server and is never sent to the browser or returned by `/api/ai/health`.
 - `/api/ai` is rate limited to 10 requests/min per IP per instance, and `/api/ai/health` to 12 checks/min.
+
+## Licence
+
+[MIT](LICENSE). Names, logos and icons of other companies belong to them, and their own terms apply.
+[How to contribute](CONTRIBUTING.md) and [how to report a security problem](SECURITY.md).
