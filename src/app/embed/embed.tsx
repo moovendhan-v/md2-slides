@@ -15,7 +15,7 @@ import { usePresent } from "@/stores/present";
 /**
  * The page around it sends `{ type: "md2magic:show", md, mode: "view" | "present", index?, dark }` once it has heard
  * `md2magic:ready`. It hears `{ type: "md2magic:size", height }`, `{ type: "md2magic:open", index }` when a slide is
- * clicked, and `md2magic:close` when presenting ends.
+ * clicked, `md2magic:shown` when the presenter is on the screen, and `md2magic:close` when presenting ends.
  */
 interface Show {
   md: string;
@@ -94,5 +94,11 @@ function Full({ start }: { start: number }) {
     // The deck does not change while it is presented.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    if (!active) return;
+    // The frame after the next one: by then this one is painted.
+    let frame = requestAnimationFrame(() => (frame = requestAnimationFrame(() => tell("shown"))));
+    return () => cancelAnimationFrame(frame);
+  }, [active]);
   return active ? <Presenter mode={{ notes: true, share: false }} /> : null;
 }
