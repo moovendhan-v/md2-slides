@@ -3,6 +3,7 @@
   "displayName": "md2slides — Markdown Slides",
   "description": "Open Markdown decks as slides: live preview, draggable components, customizer and presenter mode, powered by the md2slides engine.",
   "version": "0.3.0",
+  "license": "MIT",
   "publisher": "moovendhan-the-cybertechmind",
   "icon": "media/icon.png",
   "repository": {

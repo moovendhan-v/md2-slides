@@ -45,3 +45,5 @@ Thanks for helping! The easiest way to contribute is a **community template**. Y
 - See the README for the architecture.
 
 Contributors are credited on the landing page. Add yourself to `community/CONTRIBUTORS.json` in your PR.
+
+What you contribute, templates included, is published under the [MIT licence](LICENSE), like the rest.
