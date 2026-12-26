@@ -7,7 +7,8 @@ export const QUICK_VOICES = [["eleanor", "Eleanor", "Calm"], ["otis", "Otis", "D
 export const FULL_VOICES = [["af_heart", "Heart", "American"], ["am_michael", "Michael", "American"], ["bf_emma", "Emma", "British"], ["bm_george", "George", "British"]] as const;
 export type NaturalVoice = (typeof QUICK_VOICES | typeof FULL_VOICES)[number][0];
 export type Voice = "device" | NaturalVoice;
-export const isQuick = (v: Voice) => QUICK_VOICES.some(([key]) => key === v);
+/** Where nobody chose another one. */
+export const DEFAULT_VOICE = "af_heart" satisfies NaturalVoice;
 /** Where it waits until someone goes on. */
 export type Stops = "never" | "slide" | "point";
 
@@ -27,5 +28,13 @@ export const VOICE_KEY = "md2slides.voice";
 
 /** How decks are read aloud, remembered in this browser. */
 export const useVoice = create<VoiceState>()(
-  persist((set) => ({ voice: "eleanor", used: false, stops: "never", mark: true, notes: false, set: (patch) => set(patch) }), { name: VOICE_KEY }),
+  persist((set) => ({ voice: DEFAULT_VOICE, used: false, stops: "never", mark: true, notes: false, set: (patch) => set(patch) }), {
+    name: VOICE_KEY,
+    version: 1,
+    // Eleanor was what everybody began with. Whoever has read a deck aloud keeps the voice they know.
+    migrate: (old) => {
+      const was = old as VoiceState;
+      return was.voice === "eleanor" && !was.used ? { ...was, voice: DEFAULT_VOICE } : was;
+    },
+  }),
 );

@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { bestVoice } from "@/domain/voice";
-import type { NaturalVoice, Voice } from "@/stores/voice";
-import { fetchQuick, hasQuick, naturalOf, presenting } from "./natural";
+import { DEFAULT_VOICE, type NaturalVoice, type Voice } from "@/stores/voice";
+import { useHost } from "./host";
+import { fetchVoice, hasVoice, naturalOf, presenting } from "./natural";
 
 const isNatural = (v: Voice): v is NaturalVoice => v !== "device";
 export const canSpeak = () => typeof speechSynthesis !== "undefined";
@@ -169,19 +170,19 @@ export function useAhead(texts: string[], voice: Voice, on: boolean) {
 /** The page itself comes first. */
 const SETTLED = 2000;
 
-/** Downloads the quick voice while someone looks at the page, so that the first Play does not wait for it. */
-export function useEarlyVoice(on: boolean) {
+/** Downloads a voice while someone looks at the page, so that the first Play does not wait for it. */
+export function useEarlyVoice(on: boolean, voice: Voice = DEFAULT_VOICE) {
   useEffect(() => {
     const { saveData, type, effectiveType } = (navigator as { connection?: { saveData?: boolean; type?: string; effectiveType?: string } }).connection ?? {};
-    if (!on || saveData || type === "cellular" || effectiveType?.includes("2g") || !navigator.locks || typeof caches === "undefined") return;
+    if (!on || !isNatural(voice) || saveData || type === "cellular" || effectiveType?.includes("2g") || !navigator.locks || typeof caches === "undefined") return;
     let gone = false;
     const wait = setTimeout(async () => {
-      if (!(await hasQuick().catch(() => true)) && !gone) fetchQuick();
+      if (!useHost.getState().on && !(await hasVoice(voice).catch(() => true)) && !gone) fetchVoice(voice);
     }, SETTLED);
     // One that has begun goes on: whoever pressed Play waits for it.
     return () => {
       gone = true;
       clearTimeout(wait);
     };
-  }, [on]);
+  }, [on, voice]);
 }

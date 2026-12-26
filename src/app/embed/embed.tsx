@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { slideLabel } from "@/domain/deck/queries";
 import { EngineProvider } from "@/engine/provider";
 import { Presenter } from "@/features/present/presenter";
+import { hearHost, tell, useHost } from "@/features/present/voice/host";
 import { usePrepared } from "@/features/present/voice/use-prepared";
 import { usePresenterKeys } from "@/hooks/use-presenter-keys";
 import { useViewportWidth } from "@/hooks/use-viewport-width";
@@ -17,6 +18,10 @@ import { usePresent } from "@/stores/present";
  * The page around it sends `{ type: "md2magic:show", md, mode: "view" | "present", index?, dark }` once it has heard
  * `md2magic:ready`. It hears `{ type: "md2magic:size", height }`, `{ type: "md2magic:open", index }` when a slide is
  * clicked, `md2magic:shown` when the presenter is on the screen, and `md2magic:close` when presenting ends.
+ *
+ * With `{ type: "md2magic:voice", voice, play?, brief? }` that page makes the voices: it hears `md2magic:say` with
+ * `{ id, text, voice }`, and answers `{ type: "md2magic:said", id, audio }`. With `play`, the deck is part of a tour:
+ * it reads itself aloud, and says `md2magic:played` at the end.
  */
 interface Show {
   md: string;
@@ -25,13 +30,13 @@ interface Show {
   index: number;
   dark: boolean;
 }
-const tell = (type: string, more = {}) => window.parent.postMessage({ type: `md2magic:${type}`, ...more }, "*");
 
 export function Embed() {
   const [show, setShow] = useState<Show | null>(null);
   useEffect(() => {
     const hear = (e: MessageEvent) => {
-      if (e.source !== window.parent || e.data?.type !== "md2magic:show" || typeof e.data.md !== "string") return;
+      if (e.source !== window.parent || hearHost(e.data)) return;
+      if (e.data?.type !== "md2magic:show" || typeof e.data.md !== "string") return;
       const { md, name, mode, index, dark } = e.data;
       const title = typeof name === "string" && name ? name : "Slides";
       seedDeck({ v: 1, md, path: "deck.md", name: title, created: 0, opts: { notes: true, download: false, present: false } });
@@ -86,16 +91,21 @@ function Full({ start }: { start: number }) {
   const { deck } = useDeck();
   const active = usePresent((s) => s.active);
   const count = deck.slides.length;
+  const play = useHost((s) => s.play);
   useViewportWidth();
   usePresenterKeys();
   useEffect(() => {
     usePresent.getState().start(Math.max(0, Math.min(start, count - 1)));
+    if (useHost.getState().play !== undefined) usePresent.getState().set({ aloud: true, slideOnly: true });
     return usePresent.subscribe((s, before) => {
       if (before.active && !s.active) tell("close");
     });
     // The deck does not change while it is presented.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    if (active && play !== undefined) usePresent.getState().set({ speaking: play });
+  }, [active, play]);
   useEffect(() => {
     if (!active) return;
     // The frame after the next one: by then this one is painted.
