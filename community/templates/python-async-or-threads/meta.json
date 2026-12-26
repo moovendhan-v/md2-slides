@@ -1,0 +1,19 @@
+{
+  "name": "Async, threads or processes?",
+  "description": "Python can wait for many things or calculate many things, but not in the same way. Choose the right tool, with one short example for each.",
+  "category": "Developer",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#ffd43b",
+    "style": "stripes",
+    "bgColor": "#0f1e2e",
+    "textColor": "#eaf3fb",
+    "headingFont": "Cabin",
+    "nums": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Redis is more than a cache",
+  "description": "Counters, leaderboards, locks, sessions and streams: which Redis type solves which everyday problem, and three habits that keep it fast.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#ff5c4d",
+    "style": "halftone",
+    "bgColor": "#2a0a0a",
+    "textColor": "#ffeceb",
+    "headingFont": "Rubik Mono One",
+    "nums": false
+  }
+}

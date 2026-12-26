@@ -1,0 +1,19 @@
+{
+  "name": "Coding interview in six weeks",
+  "description": "A calm plan for the coding interview: eight patterns that cover most tasks, one task a day, and what to say out loud while you solve it.",
+  "category": "Education",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#7c3aed",
+    "style": "pixels",
+    "bgColor": "#f3efff",
+    "textColor": "#241746",
+    "headingFont": "Handjet",
+    "nums": false
+  }
+}

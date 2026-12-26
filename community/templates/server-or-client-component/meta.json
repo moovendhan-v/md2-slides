@@ -1,0 +1,19 @@
+{
+  "name": "Server or client component?",
+  "description": "Where does this component run? A clear rule for the Next.js App Router, the border between both sides, and the three errors everybody meets first.",
+  "category": "Frontend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "dark",
+    "accent": "#38bdf8",
+    "style": "band",
+    "bgColor": "#0a0a0a",
+    "textColor": "#fafafa",
+    "headingFont": "Sen",
+    "nums": false
+  }
+}

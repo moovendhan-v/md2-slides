@@ -1,0 +1,19 @@
+{
+  "name": "Who is holding the lock?",
+  "description": "The app hangs, the database is not busy. Find the blocking query in Postgres, end it safely, understand deadlocks and stop it from happening again.",
+  "category": "Database",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#336791",
+    "style": "tape",
+    "bgColor": "#eef2f6",
+    "textColor": "#17202b",
+    "headingFont": "Barlow Condensed",
+    "nums": false
+  }
+}

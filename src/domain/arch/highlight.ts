@@ -6,8 +6,8 @@ const lead = (s: string) => s.match(/^\s*/)![0];
 
 /** `short = Name [icon] | small text`, as tokens. */
 function declaration(whole: string, name: ArchToken): [string, ArchToken][] {
-  const moved = whole.match(/\s*@[+-]\d{1,3}[+-]\d{1,3}\s*$/);
-  const t = moved ? whole.slice(0, moved.index) : whole;
+  const moved = whole.match(/(\s*@[+-]\d{1,3}[+-]\d{1,3})?(\s+@(right|left|top|bottom)(-(right|left|top|bottom))?)?\s*$/);
+  const t = moved?.[0].trim() ? whole.slice(0, moved.index) : whole;
   const m = t.match(/^(\s*)([\w-]+)(\s*=\s*)(?=\S)/);
   const out: [string, ArchToken][] = m ? [[m[1] + m[2], "short"], [m[3], "mark"]] : [];
   const rest = m ? t.slice(m[0].length) : t;
@@ -17,7 +17,7 @@ function declaration(whole: string, name: ArchToken): [string, ArchToken][] {
   out.push([icon ? head.slice(0, icon.index) : head, name]);
   if (icon) out.push([icon[0], "icon"]);
   if (bar >= 0) out.push(["|", "mark"], [rest.slice(bar + 1), "role"]);
-  if (moved) out.push([moved[0], "mark"]);
+  if (moved?.[0].trim()) out.push([moved[0], "mark"]);
   return out;
 }
 

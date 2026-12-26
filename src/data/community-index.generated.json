@@ -749,6 +749,15 @@
       }
     },
     {
+      "id": "community-ci-in-four-minutes",
+      "name": "CI in four minutes",
+      "description": "Builds take 18 minutes and people stop waiting for them. Cut a GitHub Actions run with caching, parallel jobs and by skipping what did not change.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 9
+    },
+    {
       "id": "community-ci-pipeline",
       "name": "CI pipeline",
       "description": "A CI/CD run as connected stages. Status from the icon: check-circle passed, x-circle failed, spinner running, circle queued.",
@@ -953,6 +962,15 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 5
+    },
+    {
+      "id": "community-coding-interview-plan",
+      "name": "Coding interview in six weeks",
+      "description": "A calm plan for the coding interview: eight patterns that cover most tasks, one task a day, and what to say out loud while you solve it.",
+      "cat": "Education",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-coding-workshop",
@@ -1327,6 +1345,15 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 6
+    },
+    {
+      "id": "community-docker-compose-local-setup",
+      "name": "Local setup in one command",
+      "description": "Replace the two-page setup guide with one Compose file: database, cache, seed data, health checks and live reload for the whole team.",
+      "cat": "DevOps",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-docker-image-diet",
@@ -2162,6 +2189,15 @@
       }
     },
     {
+      "id": "community-kafka-from-the-start",
+      "name": "Kafka from the start",
+      "description": "Topics, partitions, keys, consumer groups and lag, explained with a notebook that nobody tears pages out of. For teams that are about to use it.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
       "id": "community-keyboard-shortcuts",
       "name": "Keyboard shortcuts",
       "description": "Shortcuts as key caps. Keys in the first cell (separate with +), action in the second.",
@@ -2945,6 +2981,15 @@
       "slides": 7
     },
     {
+      "id": "community-paid-twice",
+      "name": "Paid twice",
+      "description": "A customer clicks once and pays twice. Follow the request, find the gap, and close it with an idempotency key and one unique index.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 9
+    },
+    {
       "id": "community-pair-programming-guide",
       "name": "Pair programming, a friendly guide",
       "description": "Two people, one task: the two roles, four ways to do it, what to say, and when it is better to work alone.",
@@ -3242,6 +3287,15 @@
       }
     },
     {
+      "id": "community-python-async-or-threads",
+      "name": "Async, threads or processes?",
+      "description": "Python can wait for many things or calculate many things, but not in the same way. Choose the right tool, with one short example for each.",
+      "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
       "id": "community-quiz-question",
       "name": "Quiz question",
       "description": "A multiple-choice question with lettered answers. Use circle as the icon, and check-circle on the right answer to reveal it. Best with 4 answers.",
@@ -3387,6 +3441,15 @@
         ],
         "description": "A Swiss poster: one huge red circle, a strict grid and thin lines. With rows it becomes a numbered list, with code a quiet listing."
       }
+    },
+    {
+      "id": "community-redis-more-than-a-cache",
+      "name": "Redis is more than a cache",
+      "description": "Counters, leaderboards, locks, sessions and streams: which Redis type solves which everyday problem, and three habits that keep it fast.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
     },
     {
       "id": "community-refactor-in-small-steps",
@@ -3697,6 +3760,15 @@
       "name": "What a version number promises",
       "description": "Major, minor, patch: who may change what, what ^ and ~ mean in your package file, and why a small update broke the build.",
       "cat": "Developer",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
+      "id": "community-server-or-client-component",
+      "name": "Server or client component?",
+      "description": "Where does this component run? A clear rule for the Next.js App Router, the border between both sides, and the three errors everybody meets first.",
+      "cat": "Frontend",
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 7
@@ -4396,6 +4468,15 @@
       "slides": 7
     },
     {
+      "id": "community-the-key-in-the-repo",
+      "name": "The key in the repo",
+      "description": "Somebody pushed a secret. What to do in the next ten minutes, why deleting the commit is not enough, and how to stop the next one.",
+      "cat": "Security",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
+    },
+    {
       "id": "community-the-n-plus-one-problem",
       "name": "The N+1 problem",
       "description": "A page with 101 queries, how to see it, and how to get down to two. With an example in SQL and one with an ORM.",
@@ -4444,6 +4525,15 @@
       "author": "Moovendhan V",
       "authorGithub": "moovendhan-v",
       "slides": 7
+    },
+    {
+      "id": "community-timeouts-and-retries",
+      "name": "Timeouts, retries and backoff",
+      "description": "One slow service takes down five others. Set timeouts that add up, retry without making it worse, and know when to stop asking.",
+      "cat": "Backend",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-traffic-light",
@@ -4776,6 +4866,15 @@
       }
     },
     {
+      "id": "community-which-mobile-stack",
+      "name": "How should we build the mobile app?",
+      "description": "React Native, Flutter, native or just a better website? Compare them with your own needs, test the risky part first, and decide in two weeks.",
+      "cat": "Technology",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 7
+    },
+    {
       "id": "community-whiteboard-page",
       "name": "Whiteboard page",
       "description": "A real whiteboard with markers in the tray. Rows become hand-drawn boxes in four marker colours. The icon arrow-right joins a box to the next one. For thinking out loud.",
@@ -4798,6 +4897,15 @@
         ],
         "description": "A real whiteboard with markers in the tray. Rows become hand-drawn boxes in four marker colours. The icon arrow-right joins a box to the next one. For thinking out loud."
       }
+    },
+    {
+      "id": "community-who-holds-the-lock",
+      "name": "Who is holding the lock?",
+      "description": "The app hangs, the database is not busy. Find the blocking query in Postgres, end it safely, understand deadlocks and stop it from happening again.",
+      "cat": "Database",
+      "author": "Moovendhan V",
+      "authorGithub": "moovendhan-v",
+      "slides": 8
     },
     {
       "id": "community-word-definition",
@@ -4888,7 +4996,7 @@
         "Database",
         "Comparison"
       ],
-      "templates": 288,
+      "templates": 300,
       "github": "moovendhan-v",
       "name": "Moovendhan V",
       "role": "Creator & maintainer",

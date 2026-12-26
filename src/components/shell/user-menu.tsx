@@ -6,6 +6,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { useMeQuery } from "@/hooks/use-queries";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { useUi } from "@/stores/ui";
+import { AppItems } from "./app-switcher";
 
 export function Avatar({ size = 28 }: { size?: number }) {
   const me = useMeQuery().data?.user;
@@ -27,7 +28,7 @@ export function UserMenu() {
       <DropdownMenuTrigger className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-label="Account menu">
         <Avatar />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel className="font-normal text-zinc-400">@{me?.login}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => setView("profile")}>
@@ -39,6 +40,9 @@ export function UserMenu() {
         <DropdownMenuItem onClick={() => openModal("shortcuts")}>
           <Icon name="keyboard" /> Keyboard shortcuts
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">Switch app</DropdownMenuLabel>
+        <AppItems />
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={signOut} className="text-red-400 focus:text-red-400">
           <Icon name="sign-out" /> Sign out

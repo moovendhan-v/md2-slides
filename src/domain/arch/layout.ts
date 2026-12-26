@@ -307,8 +307,8 @@ export interface Candidate extends Placed {
   score: number;
 }
 
-/** Moves what was moved by hand; the boxes around it grow or shrink with it. */
-export function shiftPlaced(placed: Placed, root: ArchGroup): Placed {
+/** Moves what was moved by hand; the boxes around it grow or shrink with it. `under`: what arrows reach from above, so between it and the name of its box there must be room. */
+export function shiftPlaced(placed: Placed, root: ArchGroup, under = new Set<string>()): Placed {
   const nodes = new Map(placed.nodes.map((n) => [n.node.id, { ...n }]));
   const groups = new Map(placed.groups.map((g) => [g.group.id, { ...g }]));
   /** True when something in it changed its place inside it. */
@@ -330,6 +330,14 @@ export function shiftPlaced(placed: Placed, root: ArchGroup): Placed {
     return changed;
   };
   visit(root, 0, 0);
+  const raise = (g: ArchGroup) => {
+    for (const c of g.children) if (c.kind === "group") raise(c);
+    const box = groups.get(g.id);
+    if (!box) return;
+    const y = Math.min(...g.children.map((c) => (nodes.get(c.id) ?? groups.get(c.id)!).y - HEAD - (under.has(c.id) ? 3 * GRID : 0)));
+    if (y < box.y) Object.assign(box, { y, h: box.h + box.y - y });
+  };
+  if (under.size) raise(root);
   const all: Rect[] = [...nodes.values(), ...groups.values()];
   const x0 = Math.min(...all.map((r) => r.x));
   const y0 = Math.min(...all.map((r) => r.y));

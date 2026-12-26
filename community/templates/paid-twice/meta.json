@@ -1,0 +1,19 @@
+{
+  "name": "Paid twice",
+  "description": "A customer clicks once and pays twice. Follow the request, find the gap, and close it with an idempotency key and one unique index.",
+  "category": "Backend",
+  "author": {
+    "github": "moovendhan-v",
+    "name": "Moovendhan V"
+  },
+  "look": {
+    "theme": "zinc",
+    "mode": "light",
+    "accent": "#0f9d58",
+    "style": "ticket",
+    "bgColor": "#eafbf3",
+    "textColor": "#07301f",
+    "headingFont": "Bebas Neue",
+    "nums": false
+  }
+}

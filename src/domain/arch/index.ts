@@ -3,6 +3,7 @@ import { parseArch, type ArchItem, type ArchProblem } from "./parse";
 import { routeArch, type Route } from "./route";
 
 export { FRAME, GRID, NAME, ROLE, TILE, scaleFor } from "./layout";
+export { ANCHORS, jointAt, type Anchor } from "./anchors";
 export { parseArch } from "./parse";
 export type { ArchProblem } from "./parse";
 
@@ -28,18 +29,20 @@ export function archDiagram(code: string[]): Diagram {
   if (arch.root.children.length) {
     // The arrows decide between the best few layouts.
     let best = -1;
+    const loose = arch.edges.map((e) => ({ ...e, fromAt: undefined, toAt: undefined }));
     for (const { score, ...placed } of layoutArch(arch).slice(0, 5)) {
       if (score <= best) break;
-      const { routes, faults } = routeArch(placed, arch.edges);
+      const { routes, faults } = routeArch(placed, loose);
       const v = score * 0.9 ** faults;
       if (v > best) {
         best = v;
         d = { ...placed, routes, problems: arch.problems };
       }
     }
-    // Moving one thing by hand never rearranges the others: the best layout is chosen without it.
-    if (hasMove(arch.root)) {
-      const placed = shiftPlaced(d, arch.root);
+    // Moving one thing, or the end of an arrow, by hand never rearranges the others: the best layout is chosen without it.
+    if (hasMove(arch.root) || arch.edges.some((e) => e.fromAt || e.toAt)) {
+      const under = arch.edges.flatMap((e) => [...(e.fromAt?.startsWith("top") ? [e.from] : []), ...(e.toAt?.startsWith("top") ? [e.to] : [])]);
+      const placed = shiftPlaced(d, arch.root, new Set(under));
       d = { ...placed, routes: routeArch(placed, arch.edges).routes, problems: arch.problems };
     }
     d = crop(d);
