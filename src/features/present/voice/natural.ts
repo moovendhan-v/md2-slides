@@ -3,7 +3,7 @@ import { HostHand, useHost } from "./host";
 
 /** What public/voice/worker.js takes and answers. */
 type ToWorker = { id: number; text: string; voice: string };
-type FromWorker = { progress: number } | { ready: true } | { failed: string } | { id: number; audio: ArrayBuffer } | { id: number; error: string };
+type FromWorker = { progress: number } | { ready: true } | { failed: string } | { id: number; audio: ArrayBuffer | Blob } | { id: number; error: string };
 
 interface Line {
   key: string;
@@ -223,7 +223,8 @@ class Natural {
       const line = hand.line;
       hand.line = null;
       if (line && "audio" in data) {
-        const sound = new Blob([data.audio], { type: "audio/wav" });
+        // The page around this frame may have a saved voice, which is smaller than what a worker makes.
+        const sound = data.audio instanceof Blob ? data.audio : new Blob([data.audio], { type: "audio/wav" });
         this.sounds.set(line.key, URL.createObjectURL(sound));
         void keep(line.key, sound);
         const took = (performance.now() - hand.since) / line.text.length;
