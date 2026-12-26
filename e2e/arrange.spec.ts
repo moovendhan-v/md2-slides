@@ -27,10 +27,14 @@ async function open(page: Page, github: FakeGitHub) {
   await openDeck(page, "decks/new.md");
 }
 
-/** Where it is. A slide that has just changed is drawn anew, and has no place for a moment. */
+/** Where it is. A slide that has just changed is drawn anew: it has no place for a moment, and then moves until it fits. */
 async function place(el: Locator) {
   let box: Awaited<ReturnType<Locator["boundingBox"]>> = null;
-  await expect.poll(async () => (box = await el.boundingBox())).not.toBeNull();
+  await expect.poll(async () => {
+    const was = box;
+    box = await el.boundingBox();
+    return box !== null && JSON.stringify(box) === JSON.stringify(was);
+  }).toBe(true);
   return box!;
 }
 
@@ -107,10 +111,10 @@ test("space is pulled on the slide and written as numbers", async ({ page, githu
     await page.mouse.move(b.x + b.width / 2 + dx, b.y + b.height / 2 + dy);
     await page.mouse.up();
   };
-  const before = (await block(page, "First").boundingBox())!;
+  const before = await place(block(page, "First"));
   await pull("Space at the left", 40, 0);
   await expect(md(page)).toHaveValue(/^<!-- pad: 5\.6 6\.4 5\.6 [\d.]+ -->\n# Plan/);
-  const after = (await block(page, "First").boundingBox())!;
+  const after = await place(block(page, "First"));
   expect(Math.abs(after.x - before.x - 40)).toBeLessThan(3);
   await pull("Space between blocks", 0, 12);
   await expect(md(page)).toHaveValue(/pad: [\d. ]+; gap: [\d.]+ -->/);
