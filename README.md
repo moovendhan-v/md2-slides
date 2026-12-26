@@ -75,7 +75,7 @@ The full Markdown syntax is in [`public/llms-full.txt`](public/llms-full.txt).
 
 ## Landing page and brand
 
-- **Routes:** `/` is the landing page, `/app` is the editor (GitHub sign-in returns there), and `/v#…` is the share viewer.
+- **Routes:** `/` is the landing page, `/app` is the editor (GitHub sign-in returns there), `/v#…` is the share viewer, and `/embed` shows a deck that the page around it sends (`src/app/embed/embed.tsx`), as Md2Magic does.
 - **Audience and message:** the landing page is written for developers: the deck is a Markdown file in your repo, and updating it updates what the client sees.
 - **Live demo:** its hero is a real editor-plus-preview. The Markdown types itself and the md2slides engine re-renders the slide on every keystroke, with a static version for reduced motion.
 - **Sections:** the pain → fix grid, workflow, features, the MCP server, export, community templates, contribute and donate, and FAQ.
